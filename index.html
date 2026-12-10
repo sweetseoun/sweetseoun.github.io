@@ -568,6 +568,14 @@ figcaption.portrait-cap{
   margin-top:clamp(18px,3vw,26px);
 }
 .goods-bar .chips{margin-top:0}
+.goods-bar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.goods-bar-row .chips{margin-top:0}
+.goods-share{
+  display:inline-flex;align-items:center;gap:7px;
+  width:auto;min-height:36px;padding:0 15px;
+  font-size:12.5px;font-weight:600;white-space:nowrap;
+}
+.goods-share-ic{width:15px;height:15px;flex:none}
 .goods-hint{font-size:12.5px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
 .goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .gcard{
@@ -1130,12 +1138,18 @@ figcaption.portrait-cap{
       </p>
 
       <div class="goods-bar">
-        <div class="chips" id="goods-filters" role="group" aria-label="물품 분류">
-          <button class="chip is-on" type="button" data-goods-cat="전체">전체 <b id="goods-count">0</b></button>
-          <button class="chip" type="button" data-goods-cat="굿즈">굿즈</button>
-          <button class="chip" type="button" data-goods-cat="디지털">디지털</button>
-          <button class="chip" type="button" data-goods-cat="테마">테마</button>
-          <button class="chip" type="button" data-goods-cat="잡화">잡화</button>
+        <div class="goods-bar-row">
+          <div class="chips" id="goods-filters" role="group" aria-label="물품 분류">
+            <button class="chip is-on" type="button" data-goods-cat="전체">전체 <b id="goods-count">0</b></button>
+            <button class="chip" type="button" data-goods-cat="굿즈">굿즈</button>
+            <button class="chip" type="button" data-goods-cat="디지털">디지털</button>
+            <button class="chip" type="button" data-goods-cat="테마">테마</button>
+            <button class="chip" type="button" data-goods-cat="잡화">잡화</button>
+          </div>
+          <button class="btn btn-ghost goods-share" id="btn-share-store" type="button" aria-label="스토어 공유하기">
+            <svg class="goods-share-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4M8 7.6 12 3.6l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 14.4V19a1.4 1.4 0 0 0 1.4 1.4h12A1.4 1.4 0 0 0 19.4 19v-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            스토어 공유하기
+          </button>
         </div>
         <p class="goods-hint">사진은 갤러리에서 고르면 480px JPEG로 줄여 저장합니다.</p>
       </div>
@@ -1506,10 +1520,12 @@ figcaption.portrait-cap{
     {
       id: "shop", no: 19, kind: "App", cat: "office", emblem: "SO", tone: "sage",
       name: "스위트서누 스토어",
-      tag: "장바구니 · 주문서 · 판매자 등록",
-      desc: "쇼핑몰 앱입니다. 장바구니와 주문서, 판매자 상품 등록까지 한 앱에 담았고 사업자 정보 350-34-00458을 표기합니다.",
-      features: ["장바구니 · 주문서", "판매자 상품 등록", "사업자 정보 표기"],
-      apk: "SweetSeonu_Shop.apk", ver: "1.0.3", url: ""
+      tag: "장바구니 · 주문서 · 판매자 등록 · 공유",
+      desc: "쇼핑몰 앱입니다. 장바구니와 주문서, 판매자 상품 등록까지 한 앱에 담았고 사업자 정보 350-34-00458을 표기합니다. 스토어와 상품을 공유 버튼으로 바로 보낼 수 있습니다.",
+      features: ["장바구니 · 주문서", "판매자 상품 등록", "스토어 · 상품 공유 버튼"],
+      apk: "SweetSeonu_Shop.apk", ver: "1.0.4",
+      url: "https://drive.google.com/file/d/1xWWtlYA-U3Vte8oOn-HXgbXbA8YFtJhH/view",
+      dl: "https://drive.usercontent.google.com/download?id=1xWWtlYA-U3Vte8oOn-HXgbXbA8YFtJhH&export=download&confirm=t"
     },
     {
       id: "office", no: 20, kind: "App", cat: "office", emblem: "OF", tone: "plum",
@@ -1972,6 +1988,68 @@ figcaption.portrait-cap{
     goodsStatus.classList.toggle("is-ok", !isError && !!text);
   }
 
+  /* ── 스토어 공유 ──────────────────────────────────── */
+  var STORE_SHARE_URL = "https://sweetseoun.github.io/#goods";
+  var STORE_NAME = "스위트서누 스토어";
+
+  function copyPlain(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall through */ }
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /** navigator.share가 있으면 공유 시트를, 없으면 클립보드 복사 후 안내한다. */
+  function shareStore(title, text, doneMsg) {
+    var t = title || STORE_NAME;
+    var body = text || ("주식회사 스위트서누 공식 스토어\n" + STORE_SHARE_URL);
+    if (navigator.share) {
+      try {
+        navigator.share({ title: t, text: body }).then(function () {
+          goodsSay(doneMsg || "스토어를 공유했습니다.", false);
+        }, function () { /* 사용자가 취소함 */ });
+        return;
+      } catch (e) { /* 클립보드로 */ }
+    }
+    var copied = copyPlain(body);
+    goodsSay(copied
+      ? (doneMsg || "스토어 링크를 복사했습니다. 붙여넣어 보내 주세요.")
+      : "공유를 열지 못했어요. 주소창의 링크를 복사해 보내 주세요.", !copied);
+  }
+
+  function shareGoodsItem(item) {
+    if (!item) { shareStore(); return; }
+    var lines = ["[" + STORE_NAME + "]", String(item.name || "")];
+    var meta = [];
+    var price = wonText(item.price);
+    if (price !== "가격 미정") meta.push(price);
+    if (item.cat) meta.push(String(item.cat));
+    if (item.status === "품절") meta.push("품절");
+    if (meta.length) lines.push(meta.join(" · "));
+    if (item.desc) lines.push(String(item.desc));
+    lines.push("");
+    lines.push(STORE_SHARE_URL);
+    shareStore(String(item.name || STORE_NAME) + " · " + STORE_NAME, lines.join("\n"),
+      "「" + String(item.name || "물품") + "」을 공유할 수 있게 준비했습니다.");
+  }
+
   function newGoodsKey(at) {
     return GOODS_PREFIX + Number(at || Date.now()).toString(36) + "-" +
       Math.random().toString(36).slice(2, 7);
@@ -2109,12 +2187,20 @@ figcaption.portrait-cap{
     toggle.setAttribute("data-goods-act", "toggle");
     toggle.textContent = item.status === "품절" ? "판매중으로" : "품절로 바꾸기";
 
+    var share = document.createElement("button");
+    share.type = "button";
+    share.className = "gcard-btn";
+    share.setAttribute("data-goods-act", "share");
+    share.setAttribute("aria-label", String(item.name || "물품") + " 공유");
+    share.textContent = "공유";
+
     var remove = document.createElement("button");
     remove.type = "button";
     remove.className = "gcard-btn is-danger";
     remove.setAttribute("data-goods-act", "remove");
     remove.textContent = "삭제";
 
+    actions.appendChild(share);
     actions.appendChild(toggle);
     actions.appendChild(remove);
     body.appendChild(actions);
@@ -2185,6 +2271,7 @@ figcaption.portrait-cap{
       if (!card) return;
       var key = card.getAttribute("data-goods-key");
       var act = btn.getAttribute("data-goods-act");
+      if (act === "share") { shareGoodsItem(findGoods(key)); return; }
       if (act === "toggle") { toggleGoods(key); return; }
       if (act === "remove") { armRemove(btn, key); }
     });
@@ -2201,6 +2288,11 @@ figcaption.portrait-cap{
       }
       renderGoods();
     });
+  }
+
+  var storeShareBtn = document.getElementById("btn-share-store");
+  if (storeShareBtn) {
+    storeShareBtn.addEventListener("click", function () { shareStore(); });
   }
 
   /** 고른 사진을 긴 쪽 480px JPEG로 줄인다. 실패하면 done(null, true). */
