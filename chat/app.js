@@ -419,7 +419,7 @@
   };
 
   var RULES = [
-    ['miss', /(보고\s*싶|그리워|그립|생각났|생각나서)/],
+    ['miss', /(보고\s*싶|그리워|그립|생각났|생각나|생각하)/],
     ['love', /(사랑|좋아해|좋아한다|좋아하|설레|심쿵|반했|안아|뽀뽀|키스|애정|헤어지|같이 있고)/],
     ['tired', /(힘들|지쳐|지친|피곤|우울|슬퍼|슬프|눈물|외로|멘탈|번아웃|버겁|포기하)/],
     ['angry', /(화나|화가 나|짜증|싫어|미워|서운|열받|빡쳐|억울|화났)/],
@@ -874,18 +874,21 @@
   }
 
   function paintCard(g, W, H, group, c, id) {
-    // scrims
-    var top = g.createLinearGradient(0, 0, 0, H * 0.5);
-    top.addColorStop(0, 'rgba(8,8,10,.88)');
-    top.addColorStop(0.45, 'rgba(8,8,10,.35)');
-    top.addColorStop(1, 'rgba(8,8,10,0)');
-    g.fillStyle = top; g.fillRect(0, 0, W, H * 0.5);
+    // veil + scrims: the whole photo dims so dialogue stays crisp
+    g.fillStyle = 'rgba(8,8,10,.38)';
+    g.fillRect(0, 0, W, H);
 
-    var bot = g.createLinearGradient(0, H * 0.35, 0, H);
+    var top = g.createLinearGradient(0, 0, 0, H * 0.46);
+    top.addColorStop(0, 'rgba(8,8,10,.92)');
+    top.addColorStop(0.42, 'rgba(8,8,10,.45)');
+    top.addColorStop(1, 'rgba(8,8,10,0)');
+    g.fillStyle = top; g.fillRect(0, 0, W, H * 0.46);
+
+    var bot = g.createLinearGradient(0, H * 0.42, 0, H);
     bot.addColorStop(0, 'rgba(8,8,10,0)');
-    bot.addColorStop(0.45, 'rgba(8,8,10,.72)');
+    bot.addColorStop(0.42, 'rgba(8,8,10,.55)');
     bot.addColorStop(1, 'rgba(8,8,10,.97)');
-    g.fillStyle = bot; g.fillRect(0, H * 0.35, W, H * 0.65);
+    g.fillStyle = bot; g.fillRect(0, H * 0.42, W, H * 0.58);
 
     // header
     g.fillStyle = '#D8C39A';
@@ -899,19 +902,20 @@
     g.fillText('COUPLE TALK · BLACK SUIT', 68, 126);
 
     // title
+    g.shadowColor = 'rgba(0,0,0,.7)';
+    g.shadowBlur = 22;
     g.fillStyle = '#F3EEE7';
     g.font = '700 54px ' + FONT;
-    g.fillText(group ? '우리 셋의 대화' : c.name + '와의 대화', 68, 214);
-    g.fillStyle = 'rgba(243,238,231,.62)';
+    g.fillText(group ? '우리 셋의 대화' : c.name + withJosa(c.name) + ' 대화', 68, 214);
+    g.fillStyle = 'rgba(243,238,231,.72)';
     g.font = '400 22px ' + FONT;
     var who = group ? groupNames() : (c.tagline || '');
     g.fillText(who.length > 30 ? who.slice(0, 30) + '…' : who, 68, 252);
+    g.shadowBlur = 0;
+    g.shadowColor = 'transparent';
 
-    // messages panel
+    // messages live straight on the photo, no hard panel edge
     var px = 52, py = 300, pw = W - 104, ph = 720;
-    g.fillStyle = 'rgba(9,9,12,.62)';
-    rrect(g, px, py, pw, ph, 34);
-    g.fill();
 
     var msgs = room(id).msgs.slice(-14);
     if (!msgs.length) {
@@ -929,12 +933,13 @@
         var hh = lines.length * 40 + 34;
         var ww = 0;
         lines.forEach(function (l) { ww = Math.max(ww, g.measureText(l).width); });
-        sizes.push({ m: m, lines: lines, h: hh, w: Math.min(maxBubbleW, ww + 56) });
+        var label = (group && m.by !== 'me') ? 34 : 0;
+        sizes.push({ m: m, lines: lines, h: hh, label: label, w: Math.min(maxBubbleW, ww + 56) });
       });
       // 마지막 메시지부터 위로 채워 넣기
       var total = 0, start = sizes.length;
       for (var i = sizes.length - 1; i >= 0; i--) {
-        var need = sizes[i].h + 26;
+        var need = sizes[i].h + sizes[i].label + 26;
         if (total + need > ph - 48) break;
         total += need; start = i;
       }
@@ -943,16 +948,24 @@
         var s = sizes[k];
         var mine = s.m.by === 'me';
         var bx = mine ? (px + pw - 34 - s.w) : (px + 34);
+        if (s.label) {
+          var by = charById(s.m.by);
+          g.fillStyle = 'rgba(243,238,231,.62)';
+          g.font = '500 20px ' + FONT;
+          g.textAlign = 'left';
+          g.fillText(by ? by.name : '', bx + 6, y + 22);
+        }
+        var by2 = y + s.label;
         g.fillStyle = mine ? '#EFE9E0' : 'rgba(40,40,50,.95)';
-        rrect(g, bx, y, s.w, s.h, 22);
+        rrect(g, bx, by2, s.w, s.h, 22);
         g.fill();
         g.fillStyle = mine ? '#141419' : '#EDE8E1';
         g.font = '400 28px ' + FONT;
         g.textAlign = 'left';
         for (var li = 0; li < s.lines.length; li++) {
-          g.fillText(s.lines[li], bx + 28, y + 34 + li * 40 + 14);
+          g.fillText(s.lines[li], bx + 28, by2 + 34 + li * 40 + 14);
         }
-        y += s.h + 26;
+        y = by2 + s.h + 26;
       }
     }
 
@@ -971,15 +984,24 @@
     g.font = '400 17px ' + FONT;
     g.fillText('주식회사 스위트서누 · 사업자등록번호 350-34-00458', 68, H - 92);
 
-    // 하트 마크
-    g.fillStyle = 'rgba(196,121,127,.85)';
-    g.font = '600 26px ' + FONT;
+    // 하트 마크 — 서명 줄 오른쪽
+    g.fillStyle = 'rgba(196,121,127,.9)';
+    g.font = '600 22px ' + FONT;
     g.textAlign = 'right';
-    g.fillText('♥', W - 70, H - 150);
+    g.fillText('♥', W - 70, H - 130);
     g.textAlign = 'left';
   }
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  /** 받침에 따라 '와의' / '과의' */
+  function withJosa(name) {
+    var t = String(name || '');
+    if (!t.length) return '와의';
+    var c = t.charCodeAt(t.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return '와의';
+    return ((c - 0xAC00) % 28 === 0) ? '와의' : '과의';
+  }
 
   /* ─────────────────────────────── 공유 ─────────────────────────────── */
 
@@ -987,7 +1009,7 @@
     var id = cardSource();
     var group = id === GROUP;
     var c = group ? null : charById(id);
-    var head = group ? '우리 셋의 대화' : c.name + '와의 대화';
+    var head = group ? '우리 셋의 대화' : c.name + withJosa(c.name) + ' 대화';
     var lines = ['🖤 ' + head + ' · 스위트서누 커플톡', ''];
     room(id).msgs.slice(-10).forEach(function (m) {
       var who = m.by === 'me' ? meName() : ((charById(m.by) || {}).name || '');
