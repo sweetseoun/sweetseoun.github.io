@@ -1002,7 +1002,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 22종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 24종 보기</a>
           </div>
         </div>
 
@@ -1020,8 +1020,8 @@ figcaption.portrait-cap{
 
       <dl class="facts">
         <div><dt>2026</dt><dd>설립</dd></div>
-        <div><dt>08</dt><dd>캐릭터 IP</dd></div>
-        <div><dt>22</dt><dd>앱 · 테마</dd></div>
+        <div><dt>10</dt><dd>캐릭터 IP</dd></div>
+        <div><dt>24</dt><dd>앱 · 테마</dd></div>
         <div><dt>Yangcheon</dt><dd>서울 양천구</dd></div>
       </dl>
     </div>
@@ -1202,17 +1202,17 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 22종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 24종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
-        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>22</b></button>
-        <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>10</b></button>
+        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>24</b></button>
+        <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>11</b></button>
         <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>5</b></button>
-        <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>4</b></button>
+        <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">22종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">24종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1340,7 +1340,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 22종 ─────────────────────── */
+  /* ── app showcase data — 24종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1392,9 +1392,9 @@ figcaption.portrait-cap{
       id: "homepage", no: 5, kind: "App", cat: "studio", emblem: "HM", tone: "",
       name: "스위트서누 홈페이지",
       tag: "지금 보고 있는 이 홈페이지를 그대로 담은 앱",
-      desc: "이 홈페이지를 통째로 담은 안드로이드 앱입니다. 인터넷 없이도 열리고, 방명록과 물품 등록이 앱 안에 남습니다. v1.0.2에서 커플 톡·실버 허브 웹 버전과 앱 22종 목록을 담았습니다.",
-      features: ["오프라인으로 열리는 공식 홈페이지", "방명록 · 물품 등록 저장", "앱 22종 소개와 다운로드"],
-      apk: "SweetSeonu_Homepage.apk", ver: "1.0.2",
+      desc: "이 홈페이지를 통째로 담은 안드로이드 앱입니다. 인터넷 없이도 열리고, 방명록과 물품 등록이 앱 안에 남습니다. v1.0.3에서 캐릭터 도감과 CD 커플 카카오톡 테마를 더해 앱 · 테마 24종 목록을 담았습니다.",
+      features: ["오프라인으로 열리는 공식 홈페이지", "방명록 · 물품 등록 저장", "앱 · 테마 24종 소개와 다운로드"],
+      apk: "SweetSeonu_Homepage.apk", ver: "1.0.3",
       url: "https://drive.google.com/file/d/1ebQ9aBPqyGBk7DDC1FJ2387TjwHRcydZ/view"
     },
     {
@@ -1537,12 +1537,30 @@ figcaption.portrait-cap{
       url: "https://drive.google.com/file/d/15v-NCP3F5iatlH3X0OlzOshEeZ7AKoIj/view",
       dl: "https://drive.usercontent.google.com/download?id=15v-NCP3F5iatlH3X0OlzOshEeZ7AKoIj&export=download&confirm=t",
       web: "https://sweetseoun.github.io/chat/"
+    },
+    {
+      id: "dex", no: 23, kind: "Web", cat: "character", emblem: "DX", tone: "sand",
+      name: "스위트서누 캐릭터 도감",
+      tag: "음반북처럼 넘기는 캐릭터 도감 · 포토카드",
+      desc: "CD 모양 커플 일러스트를 표지로 삼은 음반북 스타일 캐릭터 도감입니다. 서누 · 실버 서누 · 지혁 · 지수 · 혜리 · 강혁 · 작은 악마 · 작은 악몽 · 다크 나이트 · 실버 문 10명의 프로필과 대표 대사를 한눈에 보고, 갤러리 사진으로 새 캐릭터를 자유롭게 더하고 1080×1350 포토카드 4종을 만들어 저장합니다. 앱을 깔지 않고 브라우저에서 바로 엽니다.",
+      features: ["음반북 CD 커플 커버", "10명 캐릭터 · 자유 추가", "1080×1350 포토카드 4종"],
+      web: "https://sweetseoun.github.io/dex/"
+    },
+    {
+      id: "cdcouple", no: 24, kind: "Theme", cat: "theme", emblem: "CD", tone: "plum",
+      name: "스위트서누 CD 커플 카카오톡 테마",
+      tag: "CD 커플 일러스트 · 아이보리와 더스티 로즈",
+      desc: "CD 모양 커플 일러스트를 그대로 살린 카카오톡 테마입니다. 흰 배경을 오려 CD 원형만 남기고 아이보리 종이 바탕과 더스티 로즈 팔레트에 얹어 스플래시 · 친구목록 · 채팅방을 차분하게 바꿉니다.",
+      features: ["CD 커플 일러스트 커버", "아이보리 · 더스티 로즈 팔레트", "카카오톡 설정 → 테마에서 적용"],
+      apk: "SweetSeonu_CDCouple_KakaoTheme.apk", ver: "1.0.0",
+      url: "https://drive.google.com/file/d/1-KRXvD09GsEvYR_BDpRe3nTvjRCATF6_/view",
+      dl: "https://drive.usercontent.google.com/download?id=1-KRXvD09GsEvYR_BDpRe3nTvjRCATF6_&export=download&confirm=t"
     }
   ];
 
   function appLabel(app) {
     var n = Number(app.no) || 0;
-    return (app.kind === "Theme" ? "Theme " : "App ") + (n < 10 ? "0" + n : String(n));
+    return (app.kind || "App") + " " + (n < 10 ? "0" + n : String(n));
   }
 
   function findApp(id) {
@@ -1701,7 +1719,9 @@ figcaption.portrait-cap{
     } else {
       mLink.hidden = true;
       mLink.removeAttribute("href");
-      if (mNote) mNote.textContent = "다운로드 링크는 아직 열지 않았습니다. 필요하면 010-5477-3758로 연락 주세요.";
+      if (mNote) mNote.textContent = app.web
+        ? "설치 없이 열리고, 만든 포토카드는 그 자리에서 저장됩니다."
+        : "다운로드 링크는 아직 열지 않았습니다. 필요하면 010-5477-3758로 연락 주세요.";
     }
 
     if (mWeb) {
