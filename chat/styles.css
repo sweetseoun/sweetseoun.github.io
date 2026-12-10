@@ -374,3 +374,75 @@ img{display:block;max-width:100%}
   overflow:hidden;text-overflow:ellipsis;box-shadow:0 12px 30px -14px #000;
 }
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ══════════════ 사진 꾸미기 · 캐릭터 추가 (v1.0.1) ══════════════ */
+.hero__edit{
+  position:absolute;right:14px;top:14px;z-index:3;
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  color:#F3EEE7;background:rgba(8,8,10,.55);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.hero__edit svg{width:19px;height:19px}
+.hero__edit:active{transform:scale(.93)}
+
+.panel--deco .panel__head span{font-size:10px;color:var(--mute)}
+.deco-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.deco-btn{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+  padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);text-align:left;
+}
+.deco-btn b{font-size:12.5px;font-weight:600}
+.deco-btn small{font-size:10.5px;color:var(--mute)}
+.deco-btn:active{background:rgba(255,255,255,.1)}
+
+.add-char{
+  width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;border-radius:14px;font-size:12.5px;color:var(--sub);
+  border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.02);
+}
+.add-char span{font-size:15px;color:var(--rose)}
+.add-char:active{background:rgba(255,255,255,.06)}
+
+/* 대화방 배경 */
+.chat-bg,.chat-dim{position:absolute;inset:0;pointer-events:none;z-index:1}
+.chat-bg{background:#08080A center/cover no-repeat;opacity:0;transition:opacity .3s}
+.chat-dim{background:#08080A;opacity:.55;transition:opacity .25s}
+.screen--chat::before{opacity:.35}
+
+/* 사진 말풍선 */
+.bubble--photo{padding:4px;background:rgba(34,34,42,.92);overflow:hidden}
+.msg--me .bubble--photo{background:rgba(240,234,225,.9)}
+.bubble--photo img{max-width:210px;max-height:260px;border-radius:15px;object-fit:cover;display:block}
+
+/* 사진 첨부 버튼 */
+.composer__photo{
+  width:42px;height:42px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  color:var(--sub);background:rgba(255,255,255,.055);border:1px solid var(--line);
+}
+.composer__photo svg{width:20px;height:20px}
+.composer__photo:active{transform:scale(.94)}
+
+/* 대화방 꾸미기 시트 */
+.bg-preview{
+  width:100%;height:120px;border-radius:16px;border:1px solid var(--line);
+  background:#111116 center/cover no-repeat;display:grid;place-items:center;
+  color:var(--mute);font-size:11px;margin-bottom:10px;overflow:hidden;
+}
+.row-2btn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.row-2btn .btn{height:44px;font-size:12.5px}
+.photo-label{cursor:pointer}
+.slider{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;font-size:11.5px;color:var(--sub)}
+.slider span{display:flex;justify-content:space-between;align-items:center}
+.slider b{color:var(--ivory);font-weight:500;font-size:11.5px}
+.slider input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:99px;
+  background:rgba(255,255,255,.14);outline:none;
+}
+.slider input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(180deg,#F5F0E9,#DED7CD);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+.slider input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:#F0EAE1;border:0;
+}
