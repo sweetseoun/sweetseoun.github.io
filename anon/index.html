@@ -1706,7 +1706,9 @@ input,textarea{font:inherit;color:inherit}
     publish({ t: 'hi', room: code, uid: S.me.uid, nick: S.me.nick, av: S.me.av, name: r ? r.name : '', ts: Date.now() });
     backfill();
     paintMeta();
-    history.replaceState && history.replaceState(null, '', location.pathname + (code === LOUNGE ? '' : '?room=' + encodeURIComponent(code)));
+    try {
+      if (history.replaceState) history.replaceState(null, '', location.pathname + (code === LOUNGE ? '' : '?room=' + encodeURIComponent(code)));
+    } catch (e) { /* file:// 화면에서는 주소를 못 바꿀 수 있다 */ }
   }
 
   function leaveRoom() {
@@ -1715,7 +1717,7 @@ input,textarea{font:inherit;color:inherit}
     el('chat').hidden = true;
     el('lobby').hidden = false;
     paintMeta();
-    if (history.replaceState) history.replaceState(null, '', location.pathname);
+    try { if (history.replaceState) history.replaceState(null, '', location.pathname); } catch (e) {}
   }
 
   /* ══════════════════════════════════════════════════════════
