@@ -1002,7 +1002,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 21종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 22종 보기</a>
           </div>
         </div>
 
@@ -1021,7 +1021,7 @@ figcaption.portrait-cap{
       <dl class="facts">
         <div><dt>2026</dt><dd>설립</dd></div>
         <div><dt>08</dt><dd>캐릭터 IP</dd></div>
-        <div><dt>21</dt><dd>앱 · 테마</dd></div>
+        <div><dt>22</dt><dd>앱 · 테마</dd></div>
         <div><dt>Yangcheon</dt><dd>서울 양천구</dd></div>
       </dl>
     </div>
@@ -1202,17 +1202,17 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 21종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 22종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
-        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>21</b></button>
-        <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>9</b></button>
+        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>22</b></button>
+        <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>10</b></button>
         <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>4</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">21종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">22종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1330,6 +1330,7 @@ figcaption.portrait-cap{
     <ul class="modal-features" id="modal-features"></ul>
     <div class="modal-actions">
       <a class="btn btn-primary" id="modal-download" href="#" target="_blank" rel="noopener">다운로드 열기 <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" id="modal-web" href="#" target="_blank" rel="noopener" hidden>웹에서 바로 열기 <span class="arw" aria-hidden="true">→</span></a>
       <p class="modal-note" id="modal-note">Google Drive 링크로 열립니다.</p>
     </div>
   </div>
@@ -1339,7 +1340,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 21종 ─────────────────────── */
+  /* ── app showcase data — 22종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1353,10 +1354,12 @@ figcaption.portrait-cap{
       id: "silver", no: 1, kind: "App", cat: "studio", emblem: "SH", tone: "",
       name: "실버 허브",
       tag: "은발 서누와 대화하고 포토카드를 만드는 허브",
-      desc: "새 은발 일러스트로 다시 그린 캐릭터 허브입니다. 서누와 이야기하고, 1080×1350 포토카드를 만들고, 사업자 정보가 담긴 브랜드 보드까지 한 앱에서 정리합니다.",
-      features: ["캐릭터 대화", "1080×1350 포토카드 스튜디오", "브랜드 보드 · 사업자 정보"],
-      apk: "SweetSeonu_SilverHub.apk", ver: "1.0.0",
-      url: "https://drive.google.com/file/d/1HSa3GbKYDQMJSJr7NgLUHSu5mlIOBjKy/view"
+      desc: "새 은발 일러스트로 다시 그린 캐릭터 허브입니다. v1.1.0에서 갤러리 사진으로 프로필·홈 커버·대화 배경·포토카드를 바꾸고, 이름·말투·테마 색까지 내 뜻대로 꾸밀 수 있게 했습니다.",
+      features: ["사진 자유 꾸미기", "1080×1350 포토카드 스튜디오", "브랜드 보드 · 사업자 정보"],
+      apk: "SweetSeonu_SilverHub.apk", ver: "1.1.0",
+      url: "https://drive.google.com/file/d/1HSa3GbKYDQMJSJr7NgLUHSu5mlIOBjKy/view",
+      dl: "https://drive.usercontent.google.com/download?id=1HSa3GbKYDQMJSJr7NgLUHSu5mlIOBjKy&export=download&confirm=t",
+      web: "https://sweetseoun.github.io/silver/"
     },
     {
       id: "animal", no: 2, kind: "App", cat: "character", emblem: "AF", tone: "sage",
@@ -1389,9 +1392,9 @@ figcaption.portrait-cap{
       id: "homepage", no: 5, kind: "App", cat: "studio", emblem: "HM", tone: "",
       name: "스위트서누 홈페이지",
       tag: "지금 보고 있는 이 홈페이지를 그대로 담은 앱",
-      desc: "이 홈페이지를 통째로 담은 안드로이드 앱입니다. 인터넷 없이도 열리고, 방명록과 물품 등록이 앱 안에 남습니다. v1.0.1에서 안녕하세요 인사말과 물품 등록, 앱 21종 목록을 담았습니다.",
-      features: ["오프라인으로 열리는 공식 홈페이지", "방명록 · 물품 등록 저장", "앱 21종 소개와 다운로드"],
-      apk: "SweetSeonu_Homepage.apk", ver: "1.0.1",
+      desc: "이 홈페이지를 통째로 담은 안드로이드 앱입니다. 인터넷 없이도 열리고, 방명록과 물품 등록이 앱 안에 남습니다. v1.0.2에서 커플 톡·실버 허브 웹 버전과 앱 22종 목록을 담았습니다.",
+      features: ["오프라인으로 열리는 공식 홈페이지", "방명록 · 물품 등록 저장", "앱 22종 소개와 다운로드"],
+      apk: "SweetSeonu_Homepage.apk", ver: "1.0.2",
       url: "https://drive.google.com/file/d/1ebQ9aBPqyGBk7DDC1FJ2387TjwHRcydZ/view"
     },
     {
@@ -1521,6 +1524,17 @@ figcaption.portrait-cap{
       desc: "60fps 2D 사무실에서 서누와 지혁이 걷고 터치에 반응합니다. 함께 만든 가상오피스 빌드에서는 네 구역에서 다섯 캐릭터가 일하고 전체 회의를 엽니다.",
       features: ["움직이는 2D 사무실", "가상오피스 5명 · 4구역", "오피스 기능 포함"],
       apk: "SweetSeonu_LiveOffice.apk · SweetSeonu_VirtualOffice.apk", ver: "1.0.0", url: ""
+    },
+    {
+      id: "coupletalk", no: 22, kind: "App", cat: "character", emblem: "CT", tone: "sand",
+      name: "블랙 수트 커플 톡",
+      tag: "블랙 수트 커플과 대화하고 카드로 공유",
+      desc: "블랙 수트 커플 일러스트로 만든 대화 앱입니다. 서누·지혁과 1:1로, 또는 두 사람이 함께 있는 단체방에서 이야기하고, 그 대화를 카드 이미지로 만들어 보냅니다. 내 사진과 캐릭터도 바꿀 수 있습니다.",
+      features: ["커플 캐릭터 1:1 · 단체방", "대화 카드 이미지 공유", "사진 꾸미기 · 캐릭터 추가"],
+      apk: "SweetSeonu_CoupleTalk.apk", ver: "1.0.1",
+      url: "https://drive.google.com/file/d/15v-NCP3F5iatlH3X0OlzOshEeZ7AKoIj/view",
+      dl: "https://drive.usercontent.google.com/download?id=15v-NCP3F5iatlH3X0OlzOshEeZ7AKoIj&export=download&confirm=t",
+      web: "https://sweetseoun.github.io/chat/"
     }
   ];
 
@@ -1641,6 +1655,7 @@ figcaption.portrait-cap{
   var mMeta = document.getElementById("modal-meta");
   var mFeat = document.getElementById("modal-features");
   var mLink = document.getElementById("modal-download");
+  var mWeb = document.getElementById("modal-web");
   var mNote = document.getElementById("modal-note");
   var lastFocus = null;
 
@@ -1673,15 +1688,29 @@ figcaption.portrait-cap{
       mFeat.appendChild(li);
     }
 
-    if (app.url) {
+    var dlUrl = app.dl || app.url;
+    if (dlUrl) {
       mLink.hidden = false;
-      mLink.setAttribute("href", app.url);
+      mLink.setAttribute("href", dlUrl);
       mLink.setAttribute("target", "_blank");
-      if (mNote) mNote.textContent = "Google Drive 링크로 열립니다.";
+      if (mNote) mNote.textContent = app.dl
+        ? "APK는 Google Drive에서 바로 내려받습니다."
+        : "Google Drive 링크로 열립니다.";
     } else {
       mLink.hidden = true;
       mLink.removeAttribute("href");
       if (mNote) mNote.textContent = "다운로드 링크는 아직 열지 않았습니다. 필요하면 010-5477-3758로 연락 주세요.";
+    }
+
+    if (mWeb) {
+      if (app.web) {
+        mWeb.hidden = false;
+        mWeb.setAttribute("href", app.web);
+        mWeb.setAttribute("target", "_blank");
+      } else {
+        mWeb.hidden = true;
+        mWeb.removeAttribute("href");
+      }
     }
 
     modal.hidden = false;

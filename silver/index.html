@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D11">
+<title>스위트서누</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- opening -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__art"></div>
+    <div class="intro__word">
+      <span class="intro__eyebrow">SWEET SEONU</span>
+      <strong class="intro__name" id="intro-name">실버 서누</strong>
+      <span class="intro__line"></span>
+    </div>
+  </div>
+
+  <main class="screens" id="screens">
+
+    <!-- ══════════ HOME ══════════ -->
+    <section class="screen is-active" id="screen-home" data-screen="home">
+      <div class="scroll">
+        <header class="topbar">
+          <div class="wordmark"><i></i>SWEET SEONU<span class="wordmark__sub">실버 허브</span></div>
+          <div class="topbar__btns">
+            <button class="icon-btn" id="btn-home-edit" aria-label="꾸미기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.2-1.1L19 8.1a2.1 2.1 0 00-3-3L5.1 15.9 4 20z"/><path d="M14.5 5.6l3 3"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-home-info" aria-label="앱 정보">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 8v.9"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <figure class="hero">
+          <img class="hero__img" src="art/hero.jpg" alt="실버 서누 일러스트">
+          <figcaption class="hero__cap">
+            <span class="eyebrow">SILVER EDITION · v1.1.0</span>
+            <h1 class="hero__title" id="hero-title">실버 서누</h1>
+            <p class="hero__sub" id="hero-sub">은빛 머리카락 아래,
+조용히 너를 기다리는 캐릭터.</p>
+          </figcaption>
+        </figure>
+
+        <div class="quick">
+          <button class="quick__card" data-go="chat">
+            <span class="quick__ico ico-chat"></span>
+            <b>대화 시작</b>
+            <small>실버 서누와 1:1</small>
+          </button>
+          <button class="quick__card" data-go="studio">
+            <span class="quick__ico ico-card"></span>
+            <b>포토카드</b>
+            <small>PNG로 저장·공유</small>
+          </button>
+        </div>
+
+        <section class="panel panel--quote">
+          <div class="panel__head"><h2>오늘의 한마디</h2>
+            <button class="mini-btn" id="btn-line-refresh">다른 대사</button>
+          </div>
+          <p class="quote" id="quote">…</p>
+          <p class="quote__by">— <span id="quote-name">실버 서누</span>, <span id="quote-mood">다정</span></p>
+        </section>
+
+        <section class="panel profile">
+          <img class="profile__avatar" src="art/avatar.jpg" alt="">
+          <div class="profile__body">
+            <div class="profile__name"><span id="profile-name">실버 서누</span> <span class="chip">NEW</span></div>
+            <p class="profile__desc" id="profile-desc">말수는 적은데, 네 이야기는 다 기억해. 오늘은 어떤 하루였어?</p>
+            <div class="tags" id="profile-tags"><span>#은발</span><span>#무심다정</span><span>#스위트서누</span></div>
+          </div>
+        </section>
+
+        <section class="panel panel--recent" id="recent-panel" hidden>
+          <div class="panel__head"><h2>최근 만든 카드</h2>
+            <button class="mini-btn" data-go="studio">스튜디오</button>
+          </div>
+          <img class="recent__img" id="recent-img" alt="최근 포토카드">
+        </section>
+
+        <section class="panel family">
+          <div class="panel__head"><h2>스위트서누 패밀리</h2></div>
+          <div class="family__row" id="family-row"></div>
+        </section>
+
+        <footer class="foot">
+          주식회사 스위트서누 · 사업자등록번호 350-34-00458<br>
+          서울특별시 양천구 목동서로 236, 102동 502호
+        </footer>
+        <div class="tab-space"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ CHAT ══════════ -->
+    <section class="screen screen--chat" id="screen-chat" data-screen="chat">
+      <header class="chat-top">
+        <button class="icon-btn" id="btn-chat-back" aria-label="홈으로">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <img class="chat-top__avatar" src="art/avatar.jpg" alt="">
+        <div class="chat-top__who">
+          <div class="chat-top__name" id="chat-name">실버 서누</div>
+          <div class="chat-top__status"><i class="pulse"></i><span id="chat-status">온라인 · 다정함</span></div>
+        </div>
+        <button class="icon-btn" id="btn-chat-set" aria-label="대화 설정">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        </button>
+      </header>
+
+      <div class="chat-body" id="chat-body">
+        <div class="chat-intro" id="chat-intro">
+          <img src="art/avatar.jpg" alt="">
+          <strong id="chat-intro-name">실버 서누</strong>
+          <p id="chat-intro-text">여기 왔네. 오늘은 어떤 얼굴이야.</p>
+          <span class="chat-day" id="chat-day">오늘</span>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="typing" id="typing" hidden>
+          <img src="art/avatar_sm.jpg" alt="">
+          <span class="typing__dots"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="quick-strip" id="quick-strip"></div>
+
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="메시지를 입력해" enterkeyhint="send"
+                  autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+        <button class="send-btn" id="btn-send" aria-label="보내기" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l17.2-8.4L3.6 3.6l0 6.2 11.6 2.2-11.6 2.2z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════ STUDIO ══════════ -->
+    <section class="screen" id="screen-studio" data-screen="studio">
+      <div class="scroll">
+        <header class="topbar">
+          <div class="wordmark"><i></i>포토카드 스튜디오</div>
+          <button class="icon-btn" id="btn-studio-export" aria-label="저장">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 18h14"/></svg>
+          </button>
+        </header>
+
+        <div class="stage">
+          <canvas id="card-canvas" width="1080" height="1350" aria-label="포토카드 미리보기"></canvas>
+          <div class="stage__badge" id="stage-badge">1080 × 1350</div>
+        </div>
+
+        <div class="row row--scroll" id="template-row"></div>
+
+        <div class="row row--split row--tight">
+          <div class="seg" id="seg-font">
+            <button data-font="sans" class="is-on">고딕</button>
+            <button data-font="serif">명조</button>
+            <button data-font="mono">모노</button>
+          </div>
+          <label class="colorpick">배경 <input type="color" id="f-bg" value="#161A22"></label>
+          <button class="mini-btn" id="btn-bg-reset">배경 기본</button>
+        </div>
+        <div class="row row--scroll row--stickers" id="sticker-row"></div>
+
+        <section class="panel panel--form">
+          <label class="field">
+            <span>이름</span>
+            <input class="input" id="f-title" maxlength="20" placeholder="실버 서누">
+          </label>
+          <label class="field">
+            <span>한 줄 소개</span>
+            <input class="input" id="f-tag" maxlength="60" placeholder="은빛처럼 조용한, 나의 서누">
+          </label>
+          <label class="field">
+            <span>해시태그</span>
+            <input class="input" id="f-tags" maxlength="60" placeholder="#스위트서누 #SILVER">
+          </label>
+        </section>
+
+        <div class="row row--split">
+          <div class="seg" id="seg-frame">
+            <button data-frame="circle" class="is-on">원형</button>
+            <button data-frame="square">사각</button>
+          </div>
+          <button class="btn btn--ghost" id="btn-pick-photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-5 4 4 2-2 3 3"/></svg>
+            갤러리 사진
+          </button>
+        </div>
+        <input type="file" id="file-photo" accept="image/*" hidden>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="btn-save">PNG로 저장</button>
+          <button class="btn btn--ghost" id="btn-share">공유하기</button>
+        </div>
+        <p class="hint">저장하면 갤러리 <b>Pictures/스위트서누</b> 폴더에 들어가요. 카카오톡·인스타에 그대로 보낼 수 있어요. 글자·배경·스티커·폰트는 위에서 자유롭게 바꿔요.</p>
+        <div class="tab-space"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ BRAND ══════════ -->
+    <section class="screen" id="screen-brand" data-screen="brand">
+      <div class="scroll">
+        <header class="topbar">
+          <div class="wordmark"><i></i>브랜드 보드</div>
+        </header>
+
+        <section class="panel brandcard">
+          <div class="brandcard__top">
+            <img src="art/avatar_sm.jpg" alt="">
+            <div>
+              <strong>주식회사 스위트서누</strong>
+              <small>SWEET SEONU Inc.</small>
+            </div>
+          </div>
+          <dl class="brandcard__list">
+            <div><dt>사업자등록번호</dt><dd id="biz-no">350-34-00458</dd>
+              <button class="copy-btn" data-copy="350-34-00458">복사</button></div>
+            <div><dt>사업장 주소</dt><dd id="biz-addr">서울특별시 양천구 목동서로 236, 102동 502호</dd>
+              <button class="copy-btn" data-copy="서울특별시 양천구 목동서로 236, 102동 502호">복사</button></div>
+            <div><dt>대표 캐릭터</dt><dd>서누 · 실버 서누</dd></div>
+            <div><dt>앱 버전</dt><dd id="biz-ver">1.1.0 (build 2)</dd></div>
+          </dl>
+          <button class="btn btn--primary btn--wide" id="btn-copy-all">회사 정보 전체 복사</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head"><h2>브랜드 컬러</h2></div>
+          <div class="swatches" id="swatches"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head"><h2>캐릭터 라인업</h2></div>
+          <ul class="lineup" id="lineup"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head"><h2>이 앱으로 할 수 있는 것</h2></div>
+          <ul class="feats">
+            <li><b>캐릭터 대화</b><span>감정 5종 · 호칭 설정 · 대사 커스텀</span></li>
+            <li><b>꾸미기</b><span>내 사진 · 이름 · 말투 · 테마 색 · 어둡기 · 글자 크기</span></li>
+            <li><b>포토카드</b><span>5가지 템플릿 · 갤러리 사진 · 문구·스티커·배경·폰트</span></li>
+            <li><b>브랜드 보드</b><span>사업자 정보·컬러를 한 번에 복사</span></li>
+          </ul>
+        </section>
+
+        <footer class="foot">
+          주식회사 스위트서누 · 사업자등록번호 350-34-00458<br>
+          서울특별시 양천구 목동서로 236, 102동 502호
+        </footer>
+        <div class="tab-space"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- tab bar -->
+  <nav class="tabbar" id="tabbar">
+    <button data-go="home" class="is-on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-8z"/></svg>
+      <span>홈</span>
+    </button>
+    <button data-go="chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H9l-5 4v-15z"/></svg>
+      <span>대화</span>
+    </button>
+    <button data-go="studio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="15.5" cy="9" r="1.7"/><path d="M4 17l5.5-5 4 3.6 2.5-2.1L20 17"/></svg>
+      <span>스튜디오</span>
+    </button>
+    <button data-go="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4v13H6z"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>브랜드</span>
+    </button>
+  </nav>
+
+  <!-- sheets -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <section class="sheet" id="sheet-persona" aria-hidden="true">
+    <header class="sheet__top">
+      <h2>대화 설정</h2>
+      <button class="icon-btn" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body">
+      <div class="field">
+        <span>내 이름</span>
+        <input class="input" id="set-user-name" maxlength="12" placeholder="예: 서누">
+      </div>
+      <div class="field">
+        <span>서누가 나를 부르는 말</span>
+        <div class="chips chips--wrap" id="set-call"></div>
+      </div>
+      <div class="field">
+        <span>오늘의 감정</span>
+        <div class="moods" id="set-mood"></div>
+      </div>
+      <div class="field">
+        <span>대사 커스텀</span>
+        <button class="btn btn--ghost btn--wide" id="btn-open-lines">상황별 대사 편집</button>
+        <small class="field__hint">상황마다 서누의 대사를 직접 채울 수 있어요. 비우면 기본 대사로 돌아가요.</small>
+      </div>
+      <div class="field">
+        <span>꾸미기</span>
+        <button class="btn btn--ghost btn--wide" id="btn-open-custom">사진 · 이름 · 테마 바꾸기</button>
+      </div>
+      <div class="sheet__actions">
+        <button class="btn btn--ghost" id="btn-chat-card">대화 카드로 저장</button>
+        <button class="btn btn--ghost btn--danger" id="btn-chat-reset">대화 지우기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet sheet--tall" id="sheet-lines" aria-hidden="true">
+    <header class="sheet__top">
+      <h2>상황별 대사</h2>
+      <button class="icon-btn" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body" id="lines-body"></div>
+  </section>
+
+  <section class="sheet sheet--tall" id="sheet-custom" aria-hidden="true">
+    <header class="sheet__top">
+      <h2>꾸미기</h2>
+      <button class="icon-btn" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body">
+
+      <div class="field">
+        <span>사진</span>
+        <div class="photo-grid" id="photo-grid"></div>
+        <small class="field__hint">갤러리 사진으로 프로필·홈 커버·대화 배경·포토카드를 바꿔요. ‘기본’을 누르면 원래 그림으로 돌아가요.</small>
+      </div>
+
+      <div class="field">
+        <span>캐릭터 이름</span>
+        <input class="input" id="look-name" maxlength="14" placeholder="실버 서누" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <span>한 줄 소개</span>
+        <textarea class="input input--area" id="look-tagline" rows="2" maxlength="90" placeholder="은빛 머리카락 아래, 조용히 너를 기다리는 캐릭터."></textarea>
+      </div>
+
+      <div class="field">
+        <span>성격 · 말투</span>
+        <textarea class="input input--area" id="look-persona" rows="2" maxlength="160" placeholder="예: 말수는 적은데 챙길 건 다 챙기는 무심다정"></textarea>
+        <div class="moods" id="look-mood"></div>
+        <small class="field__hint">기본 감정을 고르면 서누의 대사가 그 말투로 나와요.</small>
+      </div>
+
+      <div class="field">
+        <span>인사말</span>
+        <input class="input" id="look-greeting" maxlength="60" placeholder="여기 왔네. 오늘은 어떤 얼굴이야." autocomplete="off">
+      </div>
+
+      <div class="field">
+        <span>해시태그</span>
+        <input class="input" id="look-tags" maxlength="60" placeholder="#은발 #무심다정 #스위트서누" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <span>서누가 나를 부르는 말</span>
+        <div class="chips chips--wrap" id="look-call"></div>
+        <input class="input input--inline" id="look-call-custom" maxlength="12" placeholder="직접 입력 (예: 서누)" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <span>테마 색상</span>
+        <div class="chips chips--wrap" id="look-accent"></div>
+        <label class="colorpick colorpick--wide">직접 고르기 <input type="color" id="look-accent-pick" value="#E9A2B8"></label>
+      </div>
+
+      <div class="field">
+        <span>어둡기 <b class="val" id="look-dark-val">0%</b></span>
+        <input class="range" type="range" id="look-dark" min="0" max="60" step="5" value="0">
+      </div>
+
+      <div class="field">
+        <span>글자 크기 <b class="val" id="look-font-val">100%</b></span>
+        <input class="range" type="range" id="look-font" min="85" max="125" step="5" value="100">
+      </div>
+
+      <div class="sheet__actions">
+        <button class="btn btn--ghost" id="btn-look-reset">기본값으로</button>
+        <button class="btn btn--primary" id="btn-look-done" data-close>완료</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-info" aria-hidden="true">
+    <header class="sheet__top">
+      <h2>앱 정보</h2>
+      <button class="icon-btn" data-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="sheet__body">
+      <img class="info__avatar" src="art/avatar.jpg" alt="">
+      <dl class="brandcard__list">
+        <div><dt>앱 이름</dt><dd>스위트서누</dd></div>
+        <div><dt>버전</dt><dd>1.1.0 (versionCode 2)</dd></div>
+        <div><dt>패키지</dt><dd>com.seuwiteuseonu.silverhub</dd></div>
+        <div><dt>만든 곳</dt><dd>주식회사 스위트서누</dd></div>
+        <div><dt>사업자등록번호</dt><dd>350-34-00458</dd></div>
+      </dl>
+      <p class="info__note">이 앱은 기기 안에서만 동작해요. 대화와 카드 설정은 폰에만 저장되고 어디로도 전송되지 않아요.</p>
+    </div>
+  </section>
+
+  <div class="dim" id="dim" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
