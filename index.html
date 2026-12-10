@@ -1033,7 +1033,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 24종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 25종 보기</a>
           </div>
         </div>
 
@@ -1245,7 +1245,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 24종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 25종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1255,7 +1255,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">24종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">25종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1383,7 +1383,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 24종 ─────────────────────── */
+  /* ── app showcase data — 25종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1595,6 +1595,17 @@ figcaption.portrait-cap{
       web: "https://sweetseoun.github.io/dex/"
     },
     {
+      id: "anonchat", no: 25, kind: "App", cat: "character", emblem: "AC", tone: "rose",
+      name: "스위트서누 익명 캐릭터 채팅",
+      tag: "로그인 없이 가면만 쓰고 들어오는 익명 채팅",
+      desc: "링크만 열면 랜덤 익명 별명과 스위트서누 캐릭터 가면이 자동으로 붙어 바로 대화합니다. 공개 라운지와 내가 만든 방에서 실시간으로 이어지고, 서누 · 지혁 · 지수 · 혜리 · 강혁 · 작은 악마 · 작은 악몽 · 강진아에게 말을 걸면 각자의 성격대로 답해요. 방 링크 공유와 1080×1350 대화 카드 저장까지 한 화면에서 됩니다.",
+      features: ["익명 가면 자동 배정", "방 링크로 실시간 초대", "AI 캐릭터 8명 · 대화 카드"],
+      apk: "SweetSeonu_AnonChat.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_AnonChat.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/anon/"
+    },
+    {
       id: "cdcouple", no: 24, kind: "Theme", cat: "theme", emblem: "CD", tone: "plum",
       name: "스위트서누 CD 커플 카카오톡 테마",
       tag: "CD 커플 일러스트 · 아이보리와 더스티 로즈",
@@ -1761,9 +1772,9 @@ figcaption.portrait-cap{
       mLink.hidden = false;
       mLink.setAttribute("href", dlUrl);
       mLink.setAttribute("target", "_blank");
-      if (mNote) mNote.textContent = app.dl
-        ? "APK는 Google Drive에서 바로 내려받습니다."
-        : "Google Drive 링크로 열립니다.";
+      if (mNote) mNote.textContent = app.dlNote
+        ? app.dlNote
+        : (app.dl ? "APK는 Google Drive에서 바로 내려받습니다." : "Google Drive 링크로 열립니다.");
     } else {
       mLink.hidden = true;
       mLink.removeAttribute("href");
