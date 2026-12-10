@@ -142,6 +142,21 @@ input,textarea{font:inherit;color:inherit}
   width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
   display:grid;place-items:center;color:var(--ink-3);font-size:13px;font-weight:700;
 }
+.brand-share{
+  display:inline-flex;align-items:center;gap:4px;flex:none;
+  height:30px;padding:0 11px;border-radius:999px;
+  border:1px solid color-mix(in srgb, var(--plum) 26%, transparent);
+  background:color-mix(in srgb, var(--plum-wash) 90%, transparent);
+  color:var(--plum);font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+  white-space:nowrap;transition:transform .12s ease;
+}
+.brand-share .ic{font-size:12px;line-height:1;margin-top:-1px}
+.brand-share:active{transform:scale(.95)}
+@media (max-width:344px){
+  .brand{padding:16px 14px 10px;gap:8px}
+  .brand-share{padding:0 9px;font-size:11px}
+  .wordmark span{letter-spacing:.02em}
+}
 
 /* 가면 명패 */
 .idcard{
@@ -436,6 +451,7 @@ input,textarea{font:inherit;color:inherit}
 }
 .ava-grid button .ring{width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--card)}
 .ava-grid button .ring svg,.ava-grid button .ring img{width:100%;height:100%;display:block;object-fit:cover}
+.ava-grid button .ring .auto{font-size:20px;line-height:1}
 .ava-grid button em{font-style:normal;font-size:10px;color:var(--ink-3);letter-spacing:-.01em}
 .ava-grid button.on{border-color:var(--plum);background:var(--plum-wash)}
 .ava-grid button.on::after{
@@ -449,6 +465,26 @@ input,textarea{font:inherit;color:inherit}
 }
 .swatches button.on{border-color:var(--ink);transform:scale(1.06)}
 .swatches button span{display:block;width:100%;height:100%;border-radius:50%}
+
+/* 자유 캐릭터 */
+.ch-preview{display:flex;align-items:center;gap:12px;padding:2px 2px 4px}
+.ch-preview .ava-ring{width:64px;height:64px}
+.ch-preview b{display:block;font-size:15px;letter-spacing:-.01em}
+.ch-preview small{display:block;margin-top:4px;font-size:11.5px;color:var(--ink-3)}
+.tone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:6px}
+.tone-grid button{
+  padding:9px 4px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card-2);font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:-.01em;
+}
+.tone-grid button.on{border-color:var(--plum);background:var(--plum-wash);color:var(--plum)}
+.ava-grid button.pf-add{border-style:dashed;background:transparent;justify-content:center}
+.ava-grid button.pf-add .ring{display:grid;place-items:center;background:var(--plum-wash);color:var(--plum);font-size:19px;font-weight:800}
+.ava-grid button .xedit{
+  position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font-size:10px;color:var(--ink-3);
+  background:color-mix(in srgb, var(--card) 90%, transparent);border:1px solid var(--line);
+}
+.btn.warn{color:var(--warn);border-color:color-mix(in srgb, var(--warn) 32%, var(--line))}
 
 /* 새 방 */
 .hint{font-size:11px;color:var(--ink-3);margin:6px 2px 0;line-height:1.5}
@@ -540,6 +576,7 @@ input,textarea{font:inherit;color:inherit}
         <span>익명 캐릭터 라운지</span>
       </div>
       <span class="spacer"></span>
+      <button class="brand-share" id="btn-lobby-share" aria-label="라운지 공유"><span class="ic" aria-hidden="true">↗</span>공유</button>
       <button class="brand-help" id="btn-help" aria-label="이용 안내">?</button>
     </header>
 
@@ -650,6 +687,40 @@ input,textarea{font:inherit;color:inherit}
   </div>
 </div>
 
+<div class="sheet" id="sh-char" hidden>
+  <div class="grab"></div>
+  <h3 id="ch-title">새 캐릭터</h3>
+  <p class="sub">이름·사진·말투를 정하면 내 가면으로 쓰거나, 방에서 <b>@이름</b>으로 불러 대화할 수 있어요.</p>
+  <div class="ch-preview">
+    <span class="ava-ring"><span class="ava" id="ch-ava"></span></span>
+    <div>
+      <b id="ch-pv-name">새 캐릭터</b>
+      <small id="ch-pv-tone">다정함 · 코코아</small>
+    </div>
+    <button class="dice" id="ch-pick">사진 고르기</button>
+  </div>
+  <label for="ch-name">캐릭터 이름</label>
+  <input type="text" id="ch-name" maxlength="12" placeholder="예: 은발 여우">
+  <label>말투 · 성격</label>
+  <div class="tone-grid" id="ch-tones"></div>
+  <label>대표 색상</label>
+  <div class="swatches" id="ch-colors"></div>
+  <p class="hint">사진은 256px 정사각으로 줄여 저장해요. 사진이 없으면 이름 첫 글자로 가면을 만들어요.</p>
+  <div class="row">
+    <button class="btn warn" id="ch-del" hidden>삭제</button>
+    <button class="btn" id="ch-cancel">취소</button>
+    <button class="btn primary" id="ch-save">저장</button>
+  </div>
+</div>
+
+<div class="sheet" id="sh-aipick" hidden>
+  <div class="grab"></div>
+  <h3>AI 대화 상대</h3>
+  <p class="sub">@이름 없이 말할 때 답할 캐릭터를 정할 수 있어요. 직접 만든 캐릭터도 함께 나옵니다.</p>
+  <div class="ava-grid" id="ap-grid"></div>
+  <div class="row"><button class="btn" id="ap-close">닫기</button></div>
+</div>
+
 <div class="sheet" id="sh-new" hidden>
   <div class="grab"></div>
   <h3>새 익명 방 만들기</h3>
@@ -731,6 +802,7 @@ input,textarea{font:inherit;color:inherit}
   <p class="sub" id="mn-code">#lounge</p>
   <div class="act-list">
     <button id="mn-share"><span class="ic">↗</span>방 링크 공유</button>
+    <button id="mn-aipick"><span class="ic">🎭</span><span id="mn-aipick-label">AI 상대 · 자동</span></button>
     <button id="mn-card"><span class="ic">🃏</span>대화 카드 저장</button>
     <button id="mn-leave"><span class="ic">←</span>방 나가기</button>
   </div>
@@ -740,6 +812,7 @@ input,textarea{font:inherit;color:inherit}
 <div class="toast" id="toast" hidden></div>
 <input type="file" id="file-photo" accept="image/*" hidden>
 <input type="file" id="file-ava" accept="image/*" hidden>
+<input type="file" id="file-char" accept="image/*" hidden>
 <canvas id="card-canvas" width="1080" height="1350" hidden></canvas>
 
 <script>
@@ -775,6 +848,8 @@ input,textarea{font:inherit;color:inherit}
     if (!out.hidden || typeof out.hidden !== 'object') out.hidden = {};
     if (!out.reacts || typeof out.reacts !== 'object') out.reacts = {};
     if (!out.reports || typeof out.reports !== 'object') out.reports = {};
+    if (!Array.isArray(out.custom)) out.custom = [];
+    if (typeof out.aiPick !== 'string') out.aiPick = '';
     return out;
   }
 
@@ -787,7 +862,7 @@ input,textarea{font:inherit;color:inherit}
     clearTimeout(saveTimer);
     saveTimer = null;
     var slim = {
-      v: 1, me: S.me, rooms: S.rooms, ai: S.ai,
+      v: 1, me: S.me, rooms: S.rooms, ai: S.ai, custom: S.custom, aiPick: S.aiPick,
       msgs: {}, hidden: S.hidden, reacts: S.reacts, reports: S.reports,
       seenAt: S.seenAt
     };
@@ -875,11 +950,45 @@ input,textarea{font:inherit;color:inherit}
   var AVA_ORDER = ['seonu', 'jihyeok', 'jisu', 'hyeri', 'kanghyuk', 'devil', 'nightmare', 'gangjin'];
   var seq = 0;
 
+  /* 직접 만든 캐릭터 — localStorage(S.custom)에 쌓인다 */
+  function customList() {
+    if (!Array.isArray(S.custom)) S.custom = [];
+    return S.custom;
+  }
+  function customOf(id) {
+    var l = customList();
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return null;
+  }
+  function allAvatars() {
+    return AVA_ORDER.concat(customList().map(function (c) { return c.id; }));
+  }
+  function avaName(id) {
+    var d = AVA[id] || customOf(id);
+    return d ? d.name : '서누';
+  }
+
+  // 사진 없는 커스텀 캐릭터 — 대표 색 + 이름 첫 글자
+  function letterAva(name, colorId) {
+    var c = colorOf(colorId);
+    var letter = String(name || '?').trim().charAt(0) || '?';
+    return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(name || '캐릭터') + '">' +
+      '<circle cx="50" cy="50" r="50" fill="' + c.bg + '"/>' +
+      '<circle cx="50" cy="18" r="36" fill="#ffffff" opacity=".10"/>' +
+      '<circle cx="50" cy="50" r="47" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1"/>' +
+      '<text x="50" y="52" text-anchor="middle" dominant-baseline="middle" ' +
+      'font-family="Jua, Pretendard, system-ui, sans-serif" font-size="40" fill="' + c.fg + '">' +
+      esc(letter) + '</text></svg>';
+  }
+
   function avaSVG(id) {
-    var c = AVA[id] || AVA.seonu;
+    var builtin = AVA[id];
+    var custom = builtin ? null : customOf(id);
+    var c = builtin || custom || AVA.seonu;
     if (c.img) {
       return '<img src="' + esc(c.img) + '" alt="' + esc(c.name) + '" loading="lazy">';
     }
+    if (custom) return letterAva(custom.name, custom.color);
     var g = 'g' + (++seq);
     var back = '', front = '', extra = '';
     var rim = ' stroke="rgba(255,255,255,.18)" stroke-width="1"';
@@ -952,6 +1061,10 @@ input,textarea{font:inherit;color:inherit}
   }
 
   function avaHTML(who) {
+    if (who && who.avt && !AVA[who.av]) {
+      // 다른 기기에서 온 사진 캐릭터 — 작은 사진을 그대로 보여 준다.
+      return '<img src="' + esc(who.avt) + '" alt="">';
+    }
     if (who && who.av === 'photo' && who.avt) {
       return '<img src="' + esc(who.avt) + '" alt="">';
     }
@@ -1446,6 +1559,92 @@ input,textarea{font:inherit;color:inherit}
       any: ['…그래.', '듣고 있어.', '말 없어도 알겠어.', '조금 더 있어도 돼.']
     }
   };
+
+  /* 직접 만든 캐릭터의 말투 프리셋 */
+  var TONES = {
+    warm: {
+      label: '다정함',
+      lines: {
+        greet: ['어서 와. 오늘 하루는 어땠어?', '왔구나. 천천히 말해도 돼.', '기다리고 있었어. 편하게 앉아.'],
+        sad: ['그런 날도 있어. 여기선 아무도 재촉하지 않아.', '말해 줘서 고마워. 조금씩 가면 돼.', '지금은 아무것도 안 해도 괜찮아. 내가 옆에 있을게.'],
+        ask: ['네가 이미 답을 알고 있는 것 같아.', '조금 쉬어 가도 괜찮을 것 같아.', '같이 생각해 보자. 서두르지 않아도 돼.'],
+        thanks: ['고마울 것까지야. 다음에도 불러.', '그 한마디면 충분해.'],
+        praise: ['그렇게 말해 주면 기분이 좋아져.', '칭찬은 잘 못 받겠는데, 고마워.'],
+        night: ['이 시간엔 다들 조금 솔직해지지.', '안 자고 있었어? 나도 잠이 안 와서.'],
+        food: ['먹었어? 굶으면 마음도 같이 비어.', '따뜻한 거 한 잔이라도 마셔.'],
+        room: ['링크 보내 줘. 가면 쓰고 올게.', '아는 사람에게만 조용히 초대해.'],
+        any: ['듣고 있어. 계속해도 돼.', '그 얘기, 더 듣고 싶네.', '그런 생각을 하고 있었구나.']
+      }
+    },
+    chic: {
+      label: '시크·차분',
+      lines: {
+        greet: ['…왔어.', '앉아. 말은 천천히 해.', '왔네. 별일은 없었고?'],
+        sad: ['힘들면 힘들다고 말해. 짐작으로 넘기지 마.', '지금은 가만히 있어도 돼. 대신 혼자는 아니야.', '울고 싶으면 울어. 난 그냥 있을게.'],
+        ask: ['답은 하나야. 네가 후회하지 않을 쪽.', '결론을 서두르지 마.', '그건 네가 정할 문제야.'],
+        thanks: ['…됐어.', '그런 말은 필요 없어.'],
+        praise: ['그런 거 몰라.', '…나쁘지 않네.'],
+        night: ['늦었어. 자.', '새벽엔 다 정리되지 않아. 내일 생각해.'],
+        food: ['밥 먹었어.', '배고프면 말해. 뭐라도 시키자.'],
+        room: ['코드만 줘. 들어갈게.', '링크는 조용히 보내.'],
+        any: ['그래.', '듣고 있어.', '…그건 나도 그렇게 생각해.']
+      }
+    },
+    playful: {
+      label: '장난꾸러기',
+      lines: {
+        greet: ['왔당! 오늘 뭐 하고 놀까 ㅎㅎ', '어어 왔구나~ 하루 어땠어??', '드디어 왔네! 기다렸잖아 ㅋㅋ'],
+        sad: ['에이, 그런 날엔 달달한 거 먹자.', '괜찮은 척 안 해도 돼. 내가 눈치 빨라.', '힘들면 말해. 같이 있어 줄게, 진짜로.'],
+        ask: ['음~ 하고 싶은 게 정답이야!', '어렵게 생각하지 말고 제일 재밌는 걸 골라 봐.', '내 생각엔 그거 해보자!'],
+        thanks: ['고마워~ 나 진짜 힘나 ㅋㅋ', '땡큐! 이거면 충분해~'],
+        praise: ['헐 칭찬이다!! 오늘 좋은 날이네 ✧', '그렇게 말하면 나 신나는데?'],
+        night: ['안 자?! 나도 안 자 ㅋㅋ', '야식 먹을 시간이다!!'],
+        food: ['떡볶이? 치킨? 솔직히 다 좋아.', '배고프면 무조건 먹어. 다이어트는 내일!'],
+        room: ['초대 링크 보내면 반응 좋을걸? 가면 쓰고 오라 해 ㅎㅎ', '같이 놀 사람 불러 와!'],
+        any: ['완전 공감이야 ㅋㅋ', '그거 나도 궁금했어!', '오 그거 좀 있어 보인다.']
+      }
+    },
+    sassy: {
+      label: '반존대',
+      lines: {
+        greet: ['왔어요? 생각보다 일찍 왔네.', '어, 왔네요. 오늘은 무슨 일이죠?', '앉으세요. 기다렸다는 말은 안 할게요.'],
+        sad: ['그 정도면 괜찮은 척하지 마요.', '힘든 거면 힘들다고 하세요. 어차피 다 티 나요.', '말해 봐요. 들어는 줄게요.'],
+        ask: ['정답을 제가 왜 알려줘야 하죠?', '그건 본인이 정하세요. 책임은 본인 거니까.', '하고 싶은 거 하세요. 말리지는 않을게요.'],
+        thanks: ['고맙긴요. 다음에 잘하면 되죠.', '별말씀을. 기대는 안 했어요.'],
+        praise: ['그런 말 들으려고 한 건 아니에요.', '흠, 나쁘지 않네요.'],
+        night: ['이 시간에 안 자요? 내일 후회할 텐데.', '새벽엔 다들 약해지죠. 뭐.'],
+        food: ['밥은 먹었어요? 안 먹었으면 시키세요.', '야식은 본인 몫이에요. 난 안 먹어요.'],
+        room: ['링크나 주세요. 가서 볼게요.', '초대는 아는 사람만 하세요.'],
+        any: ['그래서요?', '듣고는 있어요.', '흠, 그럴 수도 있겠네요.']
+      }
+    },
+    dark: {
+      label: '다크',
+      lines: {
+        greet: ['이 시간에 혼자 왔네.', '가면을 쓰고 왔군. 잘 어울려.', '앉아. 어차피 여기엔 너뿐이야.'],
+        sad: ['그 마음, 반쯤은 내가 먹어 줄게.', '아픈 마음은 빨리 사라지지 않아. 천천히 가.', '그 무거운 거, 여기 두고 가.'],
+        ask: ['정답은 안 알려 줘. 재미없잖아.', '네가 이미 정했겠지. 나한테 그렇게 들리니까.', '답이 안 보여도 괜찮아. 안개는 언젠가 걷혀.'],
+        thanks: ['고맙다는 말은 잊어. 대신 다시 와.', '…그런 말은 잘 안 하는데.'],
+        praise: ['그런 말 들으면 내가 무서워질 것 같아.', '칭찬은 계약이 아니니 부담 갖지 마.'],
+        night: ['밤은 내 시간이야. 넌 왜 안 잤어?', '이 시간까지 깨어 있는 사람은 마음이 바쁜 거지.'],
+        food: ['야식? 나는 패스. 대신 너는 먹어.', '배고픈 마음은 쉽게 채워지지 않지.'],
+        room: ['그 방, 링크만 있으면 누구든 들어와. 정말 그래도 돼?', '초대는 조용히. 아는 사람만.'],
+        any: ['후후, 재밌는 얘기네.', '가면 안쪽은 다들 비슷해.', '그래서, 넌 어떻게 하고 싶어?']
+      }
+    }
+  };
+  var TONE_ORDER = ['warm', 'chic', 'playful', 'sassy', 'dark'];
+
+  function tonePool(who) {
+    var c = customOf(who);
+    if (!c) return null;
+    var t = TONES[c.tone] || TONES.warm;
+    return t.lines;
+  }
+  function aiUsable() {
+    return allAvatars().filter(function (k) { return !!(T[k] || customOf(k)); });
+  }
+
   var lastPick = {};
 
   function intentOf(text) {
@@ -1462,7 +1661,7 @@ input,textarea{font:inherit;color:inherit}
   }
 
   function aiLine(who, text) {
-    var pool = T[who] || T.seonu;
+    var pool = T[who] || tonePool(who) || T.seonu;
     var it = intentOf(text);
     var arr = pool[it] || pool.any;
     var key = who + '|' + it;
@@ -1484,26 +1683,35 @@ input,textarea{font:inherit;color:inherit}
       if (t.indexOf('@' + n) >= 0) hits.push(n);
     });
     var map = { '서누': 'seonu', '지혁': 'jihyeok', '지수': 'jisu', '혜리': 'hyeri', '강혁': 'kanghyuk', '작은악마': 'devil', '작은악몽': 'nightmare', '강진아': 'gangjin' };
-    return hits.map(function (n) { return map[n]; });
+    var out = hits.map(function (n) { return map[n]; });
+    customList().forEach(function (c) {
+      if (c && c.name && t.indexOf('@' + c.name) >= 0 && out.indexOf(c.id) < 0) out.push(c.id);
+    });
+    return out;
   }
 
   var aiTimers = [];
   function scheduleAI(pkt) {
     if (!pkt || pkt.uid !== S.me.uid) return;
-    var who = mentioned(pkt.text).filter(function (w) { return !!T[w]; });
+    var who = mentioned(pkt.text).filter(function (w) { return !!(T[w] || customOf(w)); });
     if (!who.length) {
       if (!S.ai) return;
-      if (Math.random() > 0.62) return;
-      who = [pick(AVA_ORDER.filter(function (k) { return !!T[k]; }))];
+      // 방 메뉴에서 AI 상대를 골랐으면 그 캐릭터가 답한다.
+      if (S.aiPick && (T[S.aiPick] || customOf(S.aiPick))) who = [S.aiPick];
+      else {
+        if (Math.random() > 0.62) return;
+        who = [pick(aiUsable())];
+      }
     }
     who.slice(0, 1).forEach(function (w) {
       var delay = 900 + Math.floor(Math.random() * 1300);
       showTyping(w);
       var t = setTimeout(function () {
         hideTyping();
+        var cc = customOf(w);
         var reply = {
           t: 'ai', id: 'a' + rid(), room: CUR.code,
-          uid: 'ai:' + w, nick: AVA[w].name, av: w, color: S.me.color,
+          uid: 'ai:' + w, nick: avaName(w), av: w, avt: cc ? (cc.avt || '') : '', color: S.me.color,
           ai: w, text: aiLine(w, pkt.text), ts: Date.now()
         };
         addLocal(reply);
@@ -1555,7 +1763,7 @@ input,textarea{font:inherit;color:inherit}
     var l = el('my-line');
     if (l) {
       var c = colorOf(S.me.color);
-      l.textContent = (S.me.av === 'photo' ? '내 사진 가면' : (AVA[S.me.av] || AVA.seonu).name + ' 가면') + ' · ' + (c.label || c.id);
+      l.textContent = (S.me.av === 'photo' ? '내 사진 가면' : avaName(S.me.av) + ' 가면') + ' · ' + (c.label || c.id);
     }
   }
 
@@ -1658,8 +1866,8 @@ input,textarea{font:inherit;color:inherit}
       '<div class="txt"><b>' + esc(roomName(CUR.code)) + '</b><span>' + hint + '</span></div></div>';
     html += list.map(msgHTML).join('');
     if (typing) {
-      html += '<div class="msg ai typing"><span class="av" aria-hidden="true">' + avaHTML({ av: typing }) + '</span>' +
-        '<div class="col"><div class="head"><b>' + esc(AVA[typing].name) + '</b><span class="badge-ai">AI</span></div>' +
+      html += '<div class="msg ai typing"><span class="av" aria-hidden="true">' + avaHTML({ av: typing, avt: (customOf(typing) || {}).avt || '' }) + '</span>' +
+        '<div class="col"><div class="head"><b>' + esc(avaName(typing)) + '</b><span class="badge-ai">AI</span></div>' +
         '<div class="bubble"><span class="dots"><i></i><i></i><i></i></span></div></div></div>';
     }
     box.innerHTML = html;
@@ -1731,7 +1939,7 @@ input,textarea{font:inherit;color:inherit}
     var pkt = {
       t: 'msg', id: 'm' + rid(), room: CUR.code,
       uid: S.me.uid, nick: S.me.nick, av: S.me.av, color: S.me.color,
-      avt: S.me.av === 'photo' ? (S.me.avt || '') : '',
+      avt: S.me.av === 'photo' ? (S.me.avt || '') : ((customOf(S.me.av) || {}).avt || ''),
       text: text, img: img || '', ts: Date.now()
     };
     addLocal(pkt);
@@ -1798,7 +2006,7 @@ input,textarea{font:inherit;color:inherit}
     openSheetId = id;
   }
   function closeSheets() {
-    ['sh-profile', 'sh-new', 'sh-share', 'sh-acts', 'sh-menu', 'sh-pass'].forEach(function (id) {
+    ['sh-profile', 'sh-new', 'sh-share', 'sh-acts', 'sh-menu', 'sh-pass', 'sh-char', 'sh-aipick'].forEach(function (id) {
       el(id).hidden = true;
     });
     el('scrim').hidden = true;
@@ -1820,7 +2028,7 @@ input,textarea{font:inherit;color:inherit}
       : avaSVG(pf.av);
     el('pf-nick').textContent = pf.name || '익명';
     var c = colorOf(pf.color);
-    el('pf-char').textContent = (pf.av === 'photo' ? '내 사진 가면' : (AVA[pf.av] || AVA.seonu).name + ' 가면') + ' · ' + (c.label || c.id);
+    el('pf-char').textContent = (pf.av === 'photo' ? '내 사진 가면' : avaName(pf.av) + ' 가면') + ' · ' + (c.label || c.id);
     var grid = el('pf-grid');
     grid.innerHTML = '';
     AVA_ORDER.forEach(function (k) {
@@ -1840,6 +2048,33 @@ input,textarea{font:inherit;color:inherit}
     p.addEventListener('click', function () { el('file-ava').click(); });
     grid.appendChild(p);
 
+    // 직접 만든 캐릭터
+    customList().forEach(function (cc) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-av', cc.id);
+      if (pf.av === cc.id) b.className = 'on';
+      b.innerHTML = '<span class="ring">' + avaSVG(cc.id) + '</span><em>' + esc(cc.name) + '</em>' +
+        '<span class="xedit" data-edit="' + esc(cc.id) + '" role="button" aria-label="캐릭터 수정">✎</span>';
+      b.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-edit')) { openCharEditor(cc.id); return; }
+        pf.av = cc.id;
+        if (cc.color) pf.color = cc.color;
+        paintProfile();
+      });
+      grid.appendChild(b);
+    });
+
+    // + 새 캐릭터
+    var add = document.createElement('button');
+    add.type = 'button';
+    add.id = 'pf-add-char';
+    add.className = 'pf-add';
+    add.innerHTML = '<span class="ring" aria-hidden="true">＋</span><em>새 캐릭터</em>';
+    add.addEventListener('click', function () { openCharEditor(''); });
+    grid.appendChild(add);
+
     var sw = el('pf-colors');
     sw.innerHTML = '';
     COLORS.forEach(function (c2) {
@@ -1851,6 +2086,177 @@ input,textarea{font:inherit;color:inherit}
       b.addEventListener('click', function () { pf.color = c2.id; paintProfile(); });
       sw.appendChild(b);
     });
+  }
+
+  /* ── 직접 만든 캐릭터 ──────────────────────────────── */
+  var ch = { id: '', name: '', tone: 'warm', color: 'cocoa', img: '', avt: '' };
+  var chDelArmed = false;
+
+  function paintChar() {
+    el('ch-ava').innerHTML = ch.img
+      ? '<img src="' + esc(ch.img) + '" alt="">'
+      : letterAva(ch.name || '새', ch.color);
+    el('ch-pv-name').textContent = ch.name || '새 캐릭터';
+    var t = TONES[ch.tone] || TONES.warm;
+    var c = colorOf(ch.color);
+    el('ch-pv-tone').textContent = t.label + ' · ' + (c.label || c.id);
+
+    var tones = el('ch-tones');
+    tones.innerHTML = '';
+    TONE_ORDER.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-tone', k);
+      if (ch.tone === k) b.className = 'on';
+      b.textContent = TONES[k].label;
+      b.addEventListener('click', function () { ch.tone = k; paintChar(); });
+      tones.appendChild(b);
+    });
+
+    var sw = el('ch-colors');
+    sw.innerHTML = '';
+    COLORS.forEach(function (c2) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      if (ch.color === c2.id) b.className = 'on';
+      b.innerHTML = '<span style="background:' + c2.bg + '"></span>';
+      b.setAttribute('aria-label', c2.label || c2.id);
+      b.addEventListener('click', function () { ch.color = c2.id; paintChar(); });
+      sw.appendChild(b);
+    });
+  }
+
+  function openCharEditor(id) {
+    var c = id ? customOf(id) : null;
+    ch = c
+      ? { id: c.id, name: c.name, tone: c.tone || 'warm', color: c.color || 'cocoa', img: c.img || '', avt: c.avt || '' }
+      : { id: '', name: '', tone: 'warm', color: pick(COLORS).id, img: '', avt: '' };
+    chDelArmed = false;
+    el('ch-title').textContent = c ? '캐릭터 수정' : '새 캐릭터';
+    el('ch-name').value = ch.name;
+    el('ch-del').hidden = !c;
+    el('ch-del').textContent = '삭제';
+    el('ch-del').classList.remove('warn-on');
+    paintChar();
+    openSheet('sh-char');
+    setTimeout(function () { try { el('ch-name').focus(); } catch (e) {} }, 180);
+  }
+
+  function backToProfile() {
+    paintProfile();
+    openSheet('sh-profile');
+  }
+
+  function saveChar() {
+    var name = String(el('ch-name').value || '').trim().slice(0, 12);
+    if (!name) { toast('캐릭터 이름을 적어 주세요'); try { el('ch-name').focus(); } catch (e) {} return; }
+    var dup = customList().some(function (c) { return c.name === name && c.id !== ch.id; });
+    if (dup) { toast('같은 이름의 캐릭터가 이미 있어요'); return; }
+    if (ch.id && customOf(ch.id)) {
+      var c = customOf(ch.id);
+      c.name = name;
+      c.tone = ch.tone;
+      c.color = ch.color;
+      c.img = ch.img;
+      c.avt = ch.avt;
+      c.at = Date.now();
+    } else {
+      ch.id = 'cc' + rid();
+      customList().push({ id: ch.id, name: name, tone: ch.tone, color: ch.color, img: ch.img, avt: ch.avt, at: Date.now() });
+    }
+    pf.av = ch.id;
+    pf.color = ch.color;
+    save(true);
+    paintMeta();
+    paintAIPick();
+    backToProfile();
+    toast('캐릭터 「' + name + '」을 저장했어요');
+  }
+
+  function deleteChar() {
+    var c = customOf(ch.id);
+    if (!c) return;
+    if (!chDelArmed) {
+      chDelArmed = true;
+      el('ch-del').textContent = '정말 삭제할까요?';
+      el('ch-del').classList.add('warn-on');
+      return;
+    }
+    var gone = c.name;
+    S.custom = customList().filter(function (x) { return x.id !== ch.id; });
+    if (S.me.av === ch.id) { S.me.av = 'seonu'; S.me.avt = ''; }
+    if (pf.av === ch.id) pf.av = 'seonu';
+    if (S.aiPick === ch.id) S.aiPick = '';
+    save(true);
+    paintMeta();
+    paintAIPick();
+    backToProfile();
+    toast('캐릭터 「' + gone + '」을 삭제했어요');
+  }
+
+  /* ── AI 대화 상대 고르기 ──────────────────────────── */
+  function paintAIPick() {
+    var grid = el('ap-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    var items = [{ id: '', name: '자동' }].concat(allAvatars().map(function (k) { return { id: k, name: avaName(k) }; }));
+    items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-pick', it.id);
+      if ((S.aiPick || '') === it.id) b.className = 'on';
+      b.innerHTML = '<span class="ring">' + (it.id ? avaSVG(it.id) : '<span class="auto">🎲</span>') + '</span><em>' + esc(it.name) + '</em>';
+      b.addEventListener('click', function () { setAIPick(it.id); });
+      grid.appendChild(b);
+    });
+    var label = el('mn-aipick-label');
+    if (label) label.textContent = 'AI 상대 · ' + (S.aiPick ? avaName(S.aiPick) : '자동');
+  }
+
+  function setAIPick(id) {
+    S.aiPick = id || '';
+    saveSoon();
+    paintAIPick();
+    closeSheets();
+    toast(S.aiPick ? 'AI 대화 상대: ' + avaName(S.aiPick) : 'AI 대화 상대를 자동으로 되돌렸어요');
+  }
+
+  /* ── 로비 공유 ─────────────────────────────────────── */
+  function lobbyShareLines() {
+    var title = '스위트서누 익명 캐릭터 라운지';
+    var text = '🎭 스위트서누 익명 캐릭터 라운지 초대\n가면만 쓰면 돼요. 로그인 없이 바로 들어옵니다.\n' + WEB;
+    return { url: WEB, title: title, text: text };
+  }
+
+  function showShareText(s) {
+    el('sh-room-name').textContent = '스위트서누 익명 라운지';
+    el('sh-room-code').textContent = '#lounge';
+    el('sh-room-url').textContent = s.url;
+    el('sh-text').value = s.text;
+    el('sh-fallback').hidden = false;
+    el('sh-share-sub').textContent = '공유 창이 없는 화면이에요. 아래 문구를 복사해 보내 주세요.';
+    shareRoom._s = s;
+    openSheet('sh-share');
+    try { var ta = el('sh-text'); ta.focus(); ta.select(); } catch (e) {}
+  }
+
+  function shareLobby() {
+    var s = lobbyShareLines();
+    vibrate(8);
+    if (window.AndroidBridge && window.AndroidBridge.share) {
+      try { window.AndroidBridge.share(s.title, s.text); toast('공유 창을 열었어요'); return; } catch (e) {}
+    }
+    if (navigator.share) {
+      navigator.share({ title: s.title, text: s.text, url: s.url }).then(function () {}, function () { showShareText(s); });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(s.text).then(function () {
+        toast('공유 문구를 복사했어요 · 붙여넣어 보내세요');
+      }, function () { showShareText(s); });
+      return;
+    }
+    showShareText(s);
   }
 
   /* 공유 */
@@ -2155,6 +2561,7 @@ input,textarea{font:inherit;color:inherit}
      ══════════════════════════════════════════════════════════ */
   function bind() {
     el('btn-shift').addEventListener('click', openProfile);
+    el('btn-lobby-share').addEventListener('click', shareLobby);
     el('btn-help').addEventListener('click', function () {
       toast('가면만 쓰면 바로 대화할 수 있어요. 방 코드를 아는 사람은 누구나 볼 수 있으니 개인정보는 적지 마세요.');
     });
@@ -2209,6 +2616,31 @@ input,textarea{font:inherit;color:inherit}
         });
       });
       el('file-ava').value = '';
+    });
+
+    // 직접 만든 캐릭터
+    el('ch-cancel').addEventListener('click', backToProfile);
+    el('ch-save').addEventListener('click', saveChar);
+    el('ch-del').addEventListener('click', deleteChar);
+    el('ch-pick').addEventListener('click', function () { el('file-char').click(); });
+    el('ch-name').addEventListener('input', function () {
+      ch.name = String(el('ch-name').value || '').slice(0, 12);
+      paintChar();
+    });
+    el('file-char').addEventListener('change', function () {
+      var f = el('file-char').files && el('file-char').files[0];
+      if (!f) return;
+      toast('사진을 줄이는 중');
+      squareImage(f, 256, 0.8, function (big) {
+        squareImage(f, 56, 0.6, function (tiny) {
+          if (!big) { toast('사진을 읽지 못했어요'); return; }
+          ch.img = big;
+          ch.avt = tiny || '';
+          paintChar();
+          toast('캐릭터 사진을 넣었어요 · 저장을 눌러 주세요');
+        });
+      });
+      el('file-char').value = '';
     });
 
     // 새 방
@@ -2283,6 +2715,8 @@ input,textarea{font:inherit;color:inherit}
     });
     el('mn-close').addEventListener('click', closeSheets);
     el('mn-share').addEventListener('click', function () { closeSheets(); setTimeout(shareRoom, 120); });
+    el('mn-aipick').addEventListener('click', function () { paintAIPick(); openSheet('sh-aipick'); });
+    el('ap-close').addEventListener('click', closeSheets);
     el('mn-card').addEventListener('click', function () { closeSheets(); setTimeout(saveCard, 120); });
     el('mn-leave').addEventListener('click', function () { closeSheets(); leaveRoom(); });
 
@@ -2389,6 +2823,7 @@ input,textarea{font:inherit;color:inherit}
     loadCardImg();
     paintIdentity();
     paintRooms();
+    paintAIPick();
     bind();
 
     el('splash-line').textContent = '오늘의 가면: ' + callName(S.me.nick);
@@ -2430,7 +2865,11 @@ input,textarea{font:inherit;color:inherit}
     openActions: openActions, toggleAI: toggleAI, live: live, presence: presence,
     parseNdjson: parseNdjson, handleEnvelope: handleEnvelope, ingest: ingest, publish: publish,
     CUR: CUR,
-    roomName: roomName, shareLines: shareLines, addLocal: addLocal
+    roomName: roomName, shareLines: shareLines, addLocal: addLocal,
+    custom: customList, avaName: avaName, letterAva: letterAva, TONES: TONES, TONE_ORDER: TONE_ORDER,
+    openCharEditor: openCharEditor, saveChar: saveChar, deleteChar: deleteChar,
+    setAIPick: setAIPick, paintAIPick: paintAIPick,
+    shareLobby: shareLobby, lobbyShareLines: lobbyShareLines, showShareText: showShareText
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
