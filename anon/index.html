@@ -2167,6 +2167,9 @@ input,textarea{font:inherit;color:inherit}
     pf.av = ch.id;
     pf.color = ch.color;
     save(true);
+    var kept = true;
+    try { kept = (localStorage.getItem(KEY) || '').indexOf(ch.id) >= 0; } catch (e) { kept = false; }
+    if (!kept) toast('저장 공간이 부족해요 · 사진을 줄이거나 안 쓰는 캐릭터를 지워 주세요');
     paintMeta();
     paintAIPick();
     backToProfile();
