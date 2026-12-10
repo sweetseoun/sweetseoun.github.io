@@ -257,6 +257,23 @@
     </div>
   </div>
 
+  <!-- ══════════ SHEET · COPY ══════════ -->
+  <div class="sheet" id="sheet-copy" hidden>
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h3>복사할 내용</h3>
+        <button class="icon-btn" data-close="sheet-copy" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <p class="sheet__lead">아래 글을 길게 눌러 전체 선택한 뒤 복사해줘.</p>
+      <textarea class="copybox" id="copy-text" readonly rows="8"></textarea>
+      <div class="sheet__acts">
+        <button class="btn btn--ghost" id="btn-copy-try">한 번 더 복사 시도</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ══════════ SHEET · INFO ══════════ -->
   <div class="sheet" id="sheet-info" hidden>
     <div class="sheet__panel">

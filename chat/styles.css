@@ -351,6 +351,13 @@ img{display:block;max-width:100%}
   box-shadow:0 22px 50px -26px #000;
 }
 
+.copybox{
+  width:100%;border-radius:14px;border:1px solid var(--line);
+  background:rgba(255,255,255,.045);color:var(--ivory);
+  padding:13px 14px;font-family:inherit;font-size:12.5px;line-height:1.7;
+  resize:none;outline:none;-webkit-user-select:text;user-select:text;
+}
+
 .about{text-align:center;padding:4px 4px 0}
 .about__icon{width:76px;height:76px;border-radius:22px;object-fit:cover;margin:0 auto 12px;border:1px solid rgba(255,255,255,.14)}
 .about b{display:block;font-size:15px}

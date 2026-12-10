@@ -1002,19 +1002,33 @@
     var b = bridge();
     if (b && b.copyText) { b.copyText(text); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('복사했어'); }, function () { fallbackCopy(text); });
-    } else fallbackCopy(text);
+      navigator.clipboard.writeText(text).then(function () { toast('복사했어'); }, function () { showCopySheet(text); });
+    } else {
+      showCopySheet(text);
+    }
   }
 
-  function fallbackCopy(text) {
+  /** 클립보드가 없는 화면(앱 미니앱 뷰)에서는 직접 고를 수 있게 보여준다. */
+  var lastCopyText = '';
+  function showCopySheet(text) {
+    lastCopyText = text;
+    var ta = $('#copy-text');
+    ta.value = text;
+    openSheet('sheet-copy');
+    setTimeout(function () { try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) {} }, 260);
+  }
+
+  function legacyCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); toast('복사했어'); } catch (e) { toast('복사가 안 됐어'); }
+    var done = false;
+    try { done = document.execCommand('copy'); } catch (e) { done = false; }
     document.body.removeChild(ta);
+    if (done) { toast('복사했어'); closeSheets(); } else { toast('길게 눌러 복사해줘'); }
   }
 
   function shareText(title, text) {
@@ -1228,6 +1242,10 @@
       shareText('스위트서누 커플톡', '🖤 블랙 수트 커플 지혁·서누와 대화하는 앱\n대화를 포토카드로 만들어 공유할 수 있어.\n' + APP_URL);
     });
 
+    // copy sheet
+    var tryBtn = $('#btn-copy-try');
+    if (tryBtn) tryBtn.addEventListener('click', function () { legacyCopy(lastCopyText); });
+
     // me editor
     $('#me-photo').addEventListener('change', function () {
       readPhoto(this, function (url) { $('#me-edit-avatar').src = url; $('#me-edit-avatar').dataset.pending = url; });
@@ -1311,11 +1329,6 @@
       }
     }, 1500);
 
-    // 첫 인사: 각 방에 대화가 없으면 캐릭터가 먼저 말을 건다 (앱을 열 때 한 번)
-    if (!state.rooms._greeted) {
-      state.rooms._greeted = true;
-      save();
-    }
   }
 
   window.__app = {
