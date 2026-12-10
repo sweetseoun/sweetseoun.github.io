@@ -9,7 +9,7 @@
 | `index.html` | 공식 홈페이지 (앱·테마 24종 쇼케이스, 물품, 방명록). 원본은 `homepage_site/index.html` |
 | `chat/` | 블랙 수트 커플 톡 웹 버전 https://sweetseoun.github.io/chat/ — 원본은 `couple_talk_app/assets/` |
 | `silver/` | 실버 허브 웹 버전 https://sweetseoun.github.io/silver/ — 원본은 `seonu_silver_app/assets/` (웹 사본에만 앱 정보 시트의 APK 내려받기 안내 한 줄이 더 있습니다) |
-| `dex/` | 스위트서누 캐릭터 도감 웹 버전 https://sweetseoun.github.io/dex/ — 원본은 `character_dex_app/` (CD 커버 히어로, 캐릭터 10명, 자유 등록·편집, 1080×1350 포토카드) |
+| `dex/` | 스위트서누 캐릭터 도감 웹 버전 https://sweetseoun.github.io/dex/ — 원본은 `character_dex_app/` (CD 커버 히어로, 캐릭터 10명, 자유 등록·편집, 1080×1350 포토카드). 설치형 앱은 `SweetSeonu_CharacterDex.apk` v1.0.0 (23번 카드에서 내려받기) |
 
 `index.html`은 `homepage_site/index.html`, `silver/`는 `seonu_silver_app/assets/`, `dex/`는 `character_dex_app/`을 복사해 올립니다.
 GitHub Pages(`main` 브랜치 루트)로 배포됩니다.
