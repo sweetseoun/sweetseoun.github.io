@@ -1001,11 +1001,7 @@
   function copyText(text) {
     var b = bridge();
     if (b && b.copyText) { b.copyText(text); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('복사했어'); }, function () { showCopySheet(text); });
-    } else {
-      showCopySheet(text);
-    }
+    legacyCopy(text);
   }
 
   /** 클립보드가 없는 화면(앱 미니앱 뷰)에서는 직접 고를 수 있게 보여준다. */
@@ -1028,7 +1024,7 @@
     var done = false;
     try { done = document.execCommand('copy'); } catch (e) { done = false; }
     document.body.removeChild(ta);
-    if (done) { toast('복사했어'); closeSheets(); } else { toast('길게 눌러 복사해줘'); }
+    if (done) { toast('복사했어'); closeSheets(); } else { showCopySheet(text); }
   }
 
   function shareText(title, text) {
