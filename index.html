@@ -576,6 +576,29 @@ figcaption.portrait-cap{
   font-size:12.5px;font-weight:600;white-space:nowrap;
 }
 .goods-share-ic{width:15px;height:15px;flex:none}
+.share-fallback{
+  margin-top:14px;
+  padding:14px 16px 12px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+}
+.share-fallback-title{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
+.share-fallback-text{
+  display:block;width:100%;min-height:96px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:var(--paper-2);
+  color:var(--ink);
+  font:inherit;font-size:13px;line-height:1.65;
+  resize:vertical;
+  -webkit-user-select:text;user-select:text;
+}
+.share-fallback-close{
+  width:auto;min-height:34px;margin-top:10px;padding:0 14px;
+  font-size:12.5px;
+}
 .goods-hint{font-size:12.5px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
 .goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .gcard{
@@ -1152,6 +1175,12 @@ figcaption.portrait-cap{
           </button>
         </div>
         <p class="goods-hint">사진은 갤러리에서 고르면 480px JPEG로 줄여 저장합니다.</p>
+      </div>
+
+      <div class="share-fallback" id="share-fallback" hidden>
+        <p class="share-fallback-title" id="share-fallback-title">공유 문구 — 길게 눌러 복사해 보내 주세요</p>
+        <textarea class="share-fallback-text" id="share-fallback-text" readonly rows="4" aria-labelledby="share-fallback-title"></textarea>
+        <button class="btn btn-ghost share-fallback-close" id="share-fallback-close" type="button">닫기</button>
       </div>
 
       <ul class="goods" id="goods-grid"></ul>
@@ -1992,10 +2021,11 @@ figcaption.portrait-cap{
   var STORE_SHARE_URL = "https://sweetseoun.github.io/#goods";
   var STORE_NAME = "스위트서누 스토어";
 
-  function copyPlain(text) {
+  function copyPlain(text, onFail) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text);
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then && onFail) { p.then(null, onFail); }
         return true;
       }
     } catch (e) { /* fall through */ }
@@ -2010,10 +2040,25 @@ figcaption.portrait-cap{
       ta.select();
       var ok = document.execCommand("copy");
       document.body.removeChild(ta);
-      return ok;
+      return !!ok;
     } catch (e) {
       return false;
     }
+  }
+
+  /** 클립보드도 안 되면 공유 문구를 직접 고를 수 있게 펼친다. */
+  function showShareText(text, title) {
+    var box = document.getElementById("share-fallback");
+    var area = document.getElementById("share-fallback-text");
+    var head = document.getElementById("share-fallback-title");
+    if (!box || !area) return false;
+    if (head) {
+      head.textContent = (title || "공유 문구") + " — 길게 눌러 복사해 보내 주세요";
+    }
+    area.value = text;
+    box.hidden = false;
+    try { area.focus(); area.select(); } catch (e) { /* 선택은 사용자가 */ }
+    return true;
   }
 
   /** navigator.share가 있으면 공유 시트를, 없으면 클립보드 복사 후 안내한다. */
@@ -2028,10 +2073,19 @@ figcaption.portrait-cap{
         return;
       } catch (e) { /* 클립보드로 */ }
     }
-    var copied = copyPlain(body);
-    goodsSay(copied
-      ? (doneMsg || "스토어 링크를 복사했습니다. 붙여넣어 보내 주세요.")
-      : "공유를 열지 못했어요. 주소창의 링크를 복사해 보내 주세요.", !copied);
+    if (copyPlain(body, function () {
+      if (showShareText(body, t)) {
+        goodsSay("공유 문구를 화면에 열었습니다. 길게 눌러 복사해 보내 주세요.", false);
+      }
+    })) {
+      goodsSay(doneMsg || "스토어 링크를 복사했습니다. 붙여넣어 보내 주세요.", false);
+      return;
+    }
+    if (showShareText(body, t)) {
+      goodsSay("공유 문구를 화면에 열었습니다. 길게 눌러 복사해 보내 주세요.", false);
+      return;
+    }
+    goodsSay("공유를 열지 못했어요. 주소창의 링크를 복사해 보내 주세요.", true);
   }
 
   function shareGoodsItem(item) {
@@ -2293,6 +2347,14 @@ figcaption.portrait-cap{
   var storeShareBtn = document.getElementById("btn-share-store");
   if (storeShareBtn) {
     storeShareBtn.addEventListener("click", function () { shareStore(); });
+  }
+
+  var shareFallbackClose = document.getElementById("share-fallback-close");
+  if (shareFallbackClose) {
+    shareFallbackClose.addEventListener("click", function () {
+      var box = document.getElementById("share-fallback");
+      if (box) box.hidden = true;
+    });
   }
 
   /** 고른 사진을 긴 쪽 480px JPEG로 줄인다. 실패하면 done(null, true). */
