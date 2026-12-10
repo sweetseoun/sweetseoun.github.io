@@ -693,8 +693,14 @@ h1.title sup{
   }
 
   /* 사진이 없으면 이름 첫 글자로 만든 자리표시자 */
+  function artSrc(p) {
+    // 앱(WebView)은 file:// 이미지가 캔버스를 오염시키지 않도록 data URL 표를 함께 넣는다.
+    var m = window.__DEX_ART;
+    return (m && m[p]) ? m[p] : p;
+  }
+
   function artOf(c) {
-    if (c && c.art) return c.art;
+    if (c && c.art) return artSrc(c.art);
     var ch = (c && c.name ? c.name.charAt(0) : '?');
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'>" +
       "<rect width='600' height='600' fill='#E7DDCB'/>" +
@@ -1233,7 +1239,7 @@ h1.title sup{
     state.cardChar = c.id;
     var cvs = $('#card-canvas');
     var g = cvs.getContext('2d');
-    return Promise.all([loadImg(artOf(c)), loadImg('art/cover.jpg')]).then(function (res) {
+    return Promise.all([loadImg(artOf(c)), loadImg(artSrc('art/cover.jpg'))]).then(function (res) {
       paintCard(g, cvs.width, cvs.height, c, res[0], res[1], state.cardTpl);
       var url = '';
       try { url = cvs.toDataURL('image/png'); } catch (e) { url = ''; }
@@ -1242,11 +1248,17 @@ h1.title sup{
     });
   }
 
+  function nativeBridge() {
+    return (window.AndroidBridge && typeof window.AndroidBridge.saveImage === 'function') ? window.AndroidBridge : null;
+  }
+
   function updateDownload(c, url) {
     var a = $('#btn-download');
     var name = 'seonu-dex-' + c.id + '-' + state.cardTpl + '.png';
     a.setAttribute('download', name);
     a.dataset.filename = name;
+    // 앱(WebView)은 data: 주소를 직접 풀어 갤러리에 저장한다.
+    a.__data = url || '';
     var cvs = $('#card-canvas');
     if (a.__obj) { try { URL.revokeObjectURL(a.__obj); } catch (e) {} a.__obj = null; }
     // 긴 data: 주소는 브라우저 상태 표시줄에 그대로 드러나므로 blob 주소를 쓴다.
@@ -1285,12 +1297,20 @@ h1.title sup{
 
   function initShare() {
     var btn = $('#btn-share');
-    if (!navigator.share || !window.File || !window.URL || !URL.createObjectURL) return;
+    var nat = nativeBridge() && typeof window.AndroidBridge.shareImage === 'function' ? window.AndroidBridge : null;
+    if (!nat && (!navigator.share || !window.File || !window.URL || !URL.createObjectURL)) return;
     btn.hidden = false;
     btn.addEventListener('click', function () {
       var cvs = $('#card-canvas');
       var c = byId(state.cardChar);
       var name = 'seonu-dex-' + (c ? c.id : 'card') + '-' + state.cardTpl + '.png';
+      if (nat) {
+        renderCard().then(function (url) {
+          if (!url) { toast('이미지를 만들지 못했어요'); return; }
+          nat.shareImage(url, name, '스위트서누 캐릭터 도감 · 포토카드');
+        });
+        return;
+      }
       try {
         cvs.toBlob(function (blob) {
           if (!blob) { toast('이미지를 만들지 못했어요'); return; }
@@ -1361,6 +1381,14 @@ h1.title sup{
     $('#edit-form').addEventListener('submit', function (e) { e.preventDefault(); saveEditor(); });
 
     $('#btn-download').addEventListener('click', function (e) {
+      var nat = nativeBridge();
+      if (nat) {
+        e.preventDefault();
+        var url = this.__data || '';
+        if (!url) { toast('카드를 만드는 중이에요'); return; }
+        nat.saveImage(url, this.dataset.filename || 'seonu-dex-card.png');
+        return;
+      }
       if (!this.getAttribute('href')) { e.preventDefault(); toast('카드를 만드는 중이에요'); }
     });
 
