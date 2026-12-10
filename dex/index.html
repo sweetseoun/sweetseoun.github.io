@@ -1161,7 +1161,13 @@ h1.title sup{
 
     /* noir (기본) */
     g.fillStyle = '#08080A'; g.fillRect(0, 0, W, H);
-    portraitDraw(g, portrait, 0, 0, W, H, c.name, 0.34);
+    // 얼굴이 잘리지 않도록 폭에 맞춰 그리고, 아래는 그라디언트가 덮는다.
+    if (portrait && portrait.width) {
+      var ps = W / portrait.width;
+      g.drawImage(portrait, 0, 0, portrait.width * ps, portrait.height * ps);
+    } else {
+      portraitDraw(g, portrait, 0, 0, W, H, c.name);
+    }
     var grad = g.createLinearGradient(0, 380, 0, H);
     grad.addColorStop(0, 'rgba(8,8,10,0)');
     grad.addColorStop(.4, 'rgba(8,8,10,.55)');
