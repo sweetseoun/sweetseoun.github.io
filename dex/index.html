@@ -109,7 +109,7 @@ h1.title em{
   display:block; font-style:normal; color:var(--accent);
 }
 h1.title sup{
-  position:absolute; right:0; top:.1em;
+  position:absolute; right:0; bottom:.22em;
   font-family:var(--latin); font-size:.16em; font-weight:500; letter-spacing:.16em;
   color:var(--muted);
 }
@@ -369,7 +369,8 @@ h1.title sup{
 @media (min-width:1024px){
   .roster{grid-template-columns:repeat(4,minmax(0,1fr))}
   .disc{width:440px}
-  .detail-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .sheet-inner{max-width:880px}
+  .detail-top{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:38px;align-items:start}
 }
 @media (max-width:719px){
   .hero{padding-top:26px}
@@ -1241,8 +1242,21 @@ h1.title sup{
     var a = $('#btn-download');
     var name = 'seonu-dex-' + c.id + '-' + state.cardTpl + '.png';
     a.setAttribute('download', name);
-    if (url) a.setAttribute('href', url);
     a.dataset.filename = name;
+    var cvs = $('#card-canvas');
+    if (a.__obj) { try { URL.revokeObjectURL(a.__obj); } catch (e) {} a.__obj = null; }
+    // 긴 data: 주소는 브라우저 상태 표시줄에 그대로 드러나므로 blob 주소를 쓴다.
+    if (typeof cvs.toBlob === 'function' && window.URL && URL.createObjectURL) {
+      try {
+        cvs.toBlob(function (blob) {
+          if (!blob) { if (url) a.setAttribute('href', url); return; }
+          a.__obj = URL.createObjectURL(blob);
+          a.setAttribute('href', a.__obj);
+        }, 'image/png');
+        return;
+      } catch (e) {}
+    }
+    if (url) a.setAttribute('href', url);
   }
 
   function openCard(id) {
