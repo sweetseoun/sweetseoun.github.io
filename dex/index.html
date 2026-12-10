@@ -101,7 +101,6 @@ body.is-locked{overflow:hidden}
   text-transform:uppercase; color:var(--accent); margin:0 0 14px;
 }
 h1.title{
-  position:relative; width:-moz-fit-content; width:fit-content;
   margin:0; font-family:var(--display); font-weight:600;
   font-size:clamp(54px,15vw,92px); line-height:.92; letter-spacing:-.03em;
 }
@@ -109,9 +108,8 @@ h1.title em{
   display:block; font-style:normal; color:var(--accent);
 }
 h1.title sup{
-  position:absolute; right:0; bottom:.22em;
-  font-family:var(--latin); font-size:.16em; font-weight:500; letter-spacing:.16em;
-  color:var(--muted);
+  font-family:var(--latin); font-size:.155em; font-weight:500; letter-spacing:.18em;
+  vertical-align:super; color:var(--muted); margin-left:.72em;
 }
 .hero-sub{
   margin:16px 0 0; font-family:var(--display); font-size:16.5px;
@@ -394,7 +392,7 @@ h1.title sup{
     </div>
     <div class="hero-copy">
       <p class="kicker">Catalogue · Vol. 1</p>
-      <h1 class="title">캐릭터<em>도감</em><sup>2026</sup></h1>
+      <h1 class="title">캐릭터<em>도감<sup>2026</sup></em></h1>
       <p class="hero-sub">스위트서누의 얼굴들을 한 장씩 넘겨 보는 음반북. 열 개의 초상, 열 개의 목소리.</p>
       <div class="hero-meta"><i></i><span id="hero-count">10명 수록</span><i></i></div>
       <div class="hero-actions">
