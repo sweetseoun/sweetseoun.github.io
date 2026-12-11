@@ -1887,12 +1887,17 @@ svg{display:block}
       fade.addColorStop(1, 'rgba(10,13,9,1)');
       c.fillStyle = fade;
       c.fillRect(0, 300, W, 460);
-      var side = c.createLinearGradient(0, 0, 720, 0);
-      side.addColorStop(0, 'rgba(10,13,9,.82)');
-      side.addColorStop(0.55, 'rgba(10,13,9,.42)');
+      var side = c.createLinearGradient(0, 0, 820, 0);
+      side.addColorStop(0, 'rgba(10,13,9,.88)');
+      side.addColorStop(0.5, 'rgba(10,13,9,.52)');
       side.addColorStop(1, 'rgba(10,13,9,0)');
       c.fillStyle = side;
-      c.fillRect(0, 0, 720, 760);
+      c.fillRect(0, 0, 820, 760);
+      var topg = c.createLinearGradient(0, 0, 0, 200);
+      topg.addColorStop(0, 'rgba(8,11,7,.78)');
+      topg.addColorStop(1, 'rgba(8,11,7,0)');
+      c.fillStyle = topg;
+      c.fillRect(0, 0, W, 200);
     }
 
     /* grid */
