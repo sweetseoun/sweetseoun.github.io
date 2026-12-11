@@ -830,6 +830,7 @@ svg{display:block}
     for (var i = 0; i < COACHES.length; i++) if (COACHES[i].id === id) return COACHES[i];
     return COACHES[0];
   }
+  function coachTitle(c) { return c.id === 'me' ? '내가 코치' : c.name + ' 코치'; }
 
   function loadRoutines() {
     var ids = store.get('routines', []);
@@ -1119,7 +1120,7 @@ svg{display:block}
             '<div class="plate__val"><b>' + p.pct + '%</b><span>DONE</span></div>' +
           '</div>' +
           '<div class="hero__coach"><div class="coach">' + avatarHTML(coach, '') +
-            '<div class="coach__txt"><div class="coach__name">' + esc(coach.name) + ' 코치</div>' +
+            '<div class="coach__txt"><div class="coach__name">' + esc(coachTitle(coach)) + '</div>' +
             '<div class="coach__line">' + esc(greeting(coach)) + '</div></div>' +
           '</div></div>' +
         '</div>' +
@@ -1221,10 +1222,10 @@ svg{display:block}
   function renderCoachCard(coach) {
     $('#coach-card').innerHTML =
       '<div class="cheer"><img src="' + esc(S.cover || COVER) + '" alt="스위트서누 커플 일러스트" loading="lazy">' +
-        '<div class="cheer__ov"><span>오늘의 응원</span><b>' + esc(coach.name) + ' 코치</b></div></div>' +
+        '<div class="cheer__ov"><span>오늘의 응원</span><b>' + esc(coachTitle(coach)) + '</b></div></div>' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
         '<div class="coach">' + avatarHTML(coach, 'avatar--lg') +
-          '<div class="coach__txt"><div style="font-size:14px;font-weight:700">' + esc(coach.name) + ' 코치</div>' +
+          '<div class="coach__txt"><div style="font-size:14px;font-weight:700">' + esc(coachTitle(coach)) + '</div>' +
           '<div style="font-size:11.5px;color:var(--soft)">' + esc(coach.tag) + ' · ' + esc(coach.part) + '</div></div></div>' +
         '<button class="mini" data-act="open-settings">코치 바꾸기</button>' +
       '</div>' +
@@ -1662,7 +1663,10 @@ svg{display:block}
       isNew: !mine,
       copyOf: mine ? null : r.id,
       ex: r.ex.map(function (e, i) {
-        return { id: e.id, name: e.name, part: e.part || '전신', sets: e.sets, reps: e.reps, kg: e.kg || 0, unit: e.unit || '회' };
+        return {
+          id: mine ? e.id : 'cx' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 4),
+          name: e.name, part: e.part || '전신', sets: e.sets, reps: e.reps, kg: e.kg || 0, unit: e.unit || '회'
+        };
       })
     };
     renderEditor();
@@ -1682,8 +1686,11 @@ svg{display:block}
       part: r.part || '전신',
       isNew: !mine,
       copyOf: mine ? null : r.id,
-      ex: r.ex.map(function (e) {
-        return { id: e.id, name: e.name, part: e.part || '전신', sets: e.sets, reps: e.reps, kg: e.kg || 0, unit: e.unit || '회' };
+      ex: r.ex.map(function (e, i) {
+        return {
+          id: mine ? e.id : 'cx' + Date.now().toString(36) + i + Math.random().toString(36).slice(2, 4),
+          name: e.name, part: e.part || '전신', sets: e.sets, reps: e.reps, kg: e.kg || 0, unit: e.unit || '회'
+        };
       })
     };
     renderEditor();
@@ -1757,6 +1764,14 @@ svg{display:block}
       })
     };
     store.set('routine.' + routine.id, routine);
+    // 세트 수를 줄였으면 아직 체크하지 않은 여분 세트를 정리
+    for (var ei = 0; ei < routine.ex.length; ei++) {
+      var rex = routine.ex[ei];
+      var arr = S.log[rex.id];
+      if (!arr) continue;
+      while (arr.length > rex.sets && !arr[arr.length - 1].done) arr.pop();
+    }
+    saveLog();
     var ids = store.get('routines', []);
     if (ids.indexOf(routine.id) < 0) { ids.push(routine.id); store.set('routines', ids); }
     loadRoutines();
@@ -2020,7 +2035,7 @@ svg{display:block}
 
     c.fillStyle = 'rgba(239,243,232,.8)';
     c.font = '600 25px Pretendard, sans-serif';
-    c.fillText(coach.name + ' 코치', 182, 1128);
+    c.fillText(coachTitle(coach), 182, 1128);
     c.fillStyle = 'rgba(239,243,232,.5)';
     c.font = '500 22px Pretendard, sans-serif';
     c.fillText('함께한 기록 · 스위트서누 피트니스', 182, 1162);
@@ -2260,18 +2275,13 @@ svg{display:block}
     }
     if (t.hasAttribute('data-tb')) {
       var k = t.getAttribute('data-tb');
-      var v = clamp(num(t.value), k === 'rounds' ? 1 : 5, k === 'rounds' ? 30 : 300);
-      T[k] = v;
-      if (!T.running) {
-        T.mode = 'tabata';
-        T.total = T.work; T.remaining = T.work; T.round = 1;
-        renderTimer();
-      }
+      T[k] = clamp(num(t.value), k === 'rounds' ? 1 : 5, k === 'rounds' ? 30 : 300);
       return;
     }
     if (t.hasAttribute('data-set')) {
       var sk = t.getAttribute('data-set');
       if (sk === 'goal') setSetting('goal', num(t.value));
+      else if (sk === 'name') { S.settings.name = t.value; store.set('settings', S.settings); }
       else setSetting(sk, t.value);
       return;
     }
