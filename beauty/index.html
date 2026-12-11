@@ -1309,14 +1309,9 @@ window.__COVER_CARD = COVER_CARD;
   function copyText(text, doneMsg) {
     var b = bridge();
     if (b && typeof b.copyText === 'function') { b.copyText(text); toast(doneMsg || '복사했어요'); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        toast(doneMsg || '복사했어요');
-      }).catch(function () { openFallback('공유 문구', text); });
-      return;
-    }
-    if (legacyCopy(text)) toast(doneMsg || '복사했어요');
-    else openFallback('공유 문구', text);
+    /* 미니앱 화면에는 브라우저 복사 API가 없으므로 execCommand → 문구 상자 순서 */
+    if (legacyCopy(text)) { toast(doneMsg || '복사했어요'); return; }
+    openFallback('공유 문구', text);
   }
   function shareText(title, text) {
     var b = bridge();
