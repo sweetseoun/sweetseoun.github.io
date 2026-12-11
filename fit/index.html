@@ -1989,10 +1989,16 @@ svg{display:block}
     }
 
     /* caption + coach */
-    var capY = Math.max(ly + 26, 1020);
+    var capY = Math.min(Math.max(ly + 26, 1000), 1072);
+    var caption = S.cardCaption || '오늘도 해냈다.';
+    var capSize = 30;
+    c.font = 'italic 500 ' + capSize + 'px Pretendard, sans-serif';
+    while (capSize > 18 && c.measureText('"' + caption + '"').width > 900) {
+      capSize -= 2;
+      c.font = 'italic 500 ' + capSize + 'px Pretendard, sans-serif';
+    }
     c.fillStyle = 'rgba(201,247,90,.9)';
-    c.font = 'italic 500 30px Pretendard, sans-serif';
-    c.fillText('"' + (S.cardCaption || '오늘도 해냈다.') + '"', 80, capY);
+    c.fillText('"' + caption + '"', 80, capY);
 
     /* coach badge */
     c.save();
@@ -2268,7 +2274,8 @@ svg{display:block}
       S.cardCaption = t.value;
       S.settings.caption = t.value;
       store.set('settings', S.settings);
-      drawCard();
+      clearTimeout(S._cardTimer);
+      S._cardTimer = setTimeout(drawCard, 140);
       return;
     }
     if (t.hasAttribute('data-body')) {
