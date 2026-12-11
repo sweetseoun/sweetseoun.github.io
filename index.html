@@ -497,6 +497,7 @@ figcaption.portrait-cap{
 .app[data-tone="sage"]{--tint:#6d8464}
 .app[data-tone="plum"]{--tint:#8a6280}
 .app[data-tone="sand"]{--tint:#a68a4e}
+.app[data-tone="chrome"]{--tint:#8b8f99}
 .app-no{
   font-family:var(--label);
   font-size:11px;
@@ -1033,7 +1034,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 25종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 27종 보기</a>
           </div>
         </div>
 
@@ -1245,7 +1246,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 25종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 27종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1255,7 +1256,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">25종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">27종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1383,7 +1384,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 25종 ─────────────────────── */
+  /* ── app showcase data — 27종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1625,6 +1626,17 @@ figcaption.portrait-cap{
       dl: "https://sweetseoun.github.io/apk/SweetSeonu_Fitness.apk",
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/fit/"
+    },
+    {
+      id: "style", no: 27, kind: "App", cat: "studio", emblem: "ST", tone: "chrome",
+      name: "스위트서누 스타일",
+      tag: "내 옷장 · 오늘의 코디 · 무드 테스트 · 룩북 카드",
+      desc: "커플 일러스트를 표지로 삼은 스타일 다이어리 앱입니다. 상의 · 하의 · 아우터 · 신발 · 가방·액세서리 27벌의 기본 옷장에 내 옷 사진을 올려 이름 · 브랜드 · 컬러 · 메모와 함께 담고, 오늘의 코디 보드에 골라 담아 다크 누아르 · 실버 시크 · 크림 데일리 · 스트릿 레더 네 가지 무드로 저장합니다. 4문항 무드 테스트가 어울리는 컬러 팔레트와 옷장 속 조합을 골라 주고, 내 프사와 이름을 넣은 1080×1350 룩북 카드를 만들어 저장 · 공유할 수 있습니다.",
+      features: ["내 옷 사진 옷장 · 27벌 기본", "OOTD 보드 · 무드 4종", "1080×1350 룩북 카드 · 프사"],
+      apk: "SweetSeonu_Style.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_Style.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/style/"
     }
   ];
 
