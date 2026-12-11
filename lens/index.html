@@ -1078,6 +1078,12 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       fit.ly = clamp(num(f.ly) || 54.6, 20, 76);
       fit.rx = clamp(num(f.rx) || 84.2, 48, 92);
       fit.ry = clamp(num(f.ry) || 54.6, 20, 76);
+      /* v1.0.1 기본값(15/52·84/52)은 기본 프리뷰 눈동자와 어긋나 있어 새 기본값으로 옮깁니다.
+         사용자가 직접 맞춘 값이면 건드리지 않습니다. */
+      if (f.size == null && num(f.lx) === 15 && num(f.ly) === 52 && num(f.rx) === 84 && num(f.ry) === 52) {
+        fit.lx = 15.6; fit.ly = 54.6; fit.rx = 84.2; fit.ry = 54.6;
+        sset('fit', fit);
+      }
     }
 
     var cd = sget('cardDraft', null);
