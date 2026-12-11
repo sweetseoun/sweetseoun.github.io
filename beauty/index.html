@@ -691,12 +691,14 @@ textarea.inp{min-height:64px;resize:vertical;line-height:1.5}
 .cover__title{text-shadow:0 2px 18px rgba(20,12,9,.35)}
 
 /* ─────────────── 주간 루틴 막대 ─────────────── */
-.streak{display:flex;gap:6px;align-items:flex-end;height:48px;margin-top:8px}
-.streak i{flex:1;min-height:5px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#E9C7B8,#CB9787);opacity:.92}
-.streak i.today{background:linear-gradient(180deg,#C58A7C,#7A4B3A)}
-.streak-labels{display:flex;gap:6px;margin-top:5px}
-.streak-labels span{flex:1;text-align:center;font-family:var(--label);font-size:9px;letter-spacing:.04em;color:var(--soft)}
-.streak-labels span.today{color:var(--ink);font-weight:700}
+.week{display:flex;gap:6px;margin-top:9px}
+.wk{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.wk__track{width:100%;height:46px;border-radius:6px;background:var(--line2);display:flex;align-items:flex-end;overflow:hidden}
+.wk__track i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#E9C7B8,#CB9787)}
+.wk.is-today .wk__track{background:#EFD9CE}
+.wk.is-today .wk__track i{background:linear-gradient(180deg,#C58A7C,#7A4B3A)}
+.wk__d{font-family:var(--label);font-size:9px;letter-spacing:.04em;color:var(--soft)}
+.wk.is-today .wk__d{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -1089,6 +1091,10 @@ window.__COVER_CARD = COVER_CARD;
   function toneById(id) {
     return TONES.filter(function (t) { return t.id === id; })[0] || null;
   }
+  /* 진단을 마쳤을 때만 내 톤으로 인정한다 (기본 보드 색과 구분) */
+  function activeTone() {
+    return S.tone ? toneById(S.tone.id) : null;
+  }
   function sget(k, def) {
     try {
       var v = localStorage.getItem(PREFIX + k);
@@ -1394,7 +1400,7 @@ window.__COVER_CARD = COVER_CARD;
 
   function renderHome() {
     var hero = $('#home-hero');
-    var tone = toneById(S.compose.tone) || toneById(S.tone ? S.tone.id : '') || null;
+    var tone = activeTone();
     var r = getDay(todayKey());
     var pct = routinePct(r);
     if (hero) {
@@ -1427,22 +1433,22 @@ window.__COVER_CARD = COVER_CARD;
 
     var colB = $('#home-col-b');
     if (colB) {
-      var recs = recommendFor(S.compose.tone || (S.tone && S.tone.id) || 'summer');
+      var recs = recommendFor(tone ? tone.id : 'summer');
       colB.innerHTML =
-        '<div class="card" data-tone="' + esc(S.compose.tone || 'summer') + '">' +
+        '<div class="card" data-tone="' + esc(tone ? tone.id : 'summer') + '">' +
           '<div class="card__head"><h2>오늘의 톤</h2><span class="note">' + esc(tone ? tone.en : 'PICK A TONE') + '</span></div>' +
           '<div class="palette">' + (tone ? tone.palette : ['#F7E6EA', '#EBC3CD', '#D79AAD', '#B26F8B', '#6E4257']).map(function (h) {
             return '<i style="background:' + h + '"></i>';
           }).join('') + '</div>' +
           '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:10px">' +
-            '<b style="font-family:var(--heavy);font-size:17px">' + esc(tone ? tone.name : '톤을 골라 주세요') + '</b>' +
-            '<span class="eyebrow">' + (S.tone ? esc(S.tone.no || '') : '—') + '</span>' +
+            '<b style="font-family:var(--heavy);font-size:17px">' + esc(tone ? tone.name : '톤 진단 전') + '</b>' +
+            '<span class="eyebrow">' + (tone ? esc(tone.no) : '—') + '</span>' +
           '</div>' +
-          '<p class="hint" style="margin-top:4px">' + esc(tone ? tone.line : '4문항이면 내 톤과 어울리는 색을 찾아 드려요.') + '</p>' +
-          '<button class="btn btn-line btn-sm btn-block" data-act="go-tone" style="margin-top:10px">' + (S.tone ? '톤 다시 보기' : '톤 진단하기') + '</button>' +
+          '<p class="hint" style="margin-top:4px">' + esc(tone ? tone.line : '4문항이면 내 톤과 어울리는 색과 파우치 조합을 찾아 드려요.') + '</p>' +
+          '<button class="btn btn-line btn-sm btn-block" data-act="go-tone" style="margin-top:10px">' + (tone ? '톤 다시 보기' : '톤 진단하기') + '</button>' +
         '</div>' +
         '<div class="card">' +
-          '<div class="card__head"><h2>파우치 추천</h2><span class="note">' + esc(tone ? tone.name : '') + '</span></div>' +
+          '<div class="card__head"><h2>파우치 추천</h2><span class="note">' + esc(tone ? tone.name : '기본 추천') + '</span></div>' +
           '<div class="mini-list">' + recs.map(function (it) {
             return '<button class="mini-row" data-act="add-rec" data-id="' + esc(it.id) + '">' +
               '<span class="mini-row__art">' + artHTML(it) + '</span>' +
@@ -1526,12 +1532,12 @@ window.__COVER_CARD = COVER_CARD;
       '<div style="margin-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px">' +
         '<span class="hint">이번 주 루틴</span><span class="note" style="font-size:10px">7 DAYS</span>' +
       '</div>' +
-      '<div class="streak">' + bars.map(function (b) {
+      '<div class="week">' + bars.map(function (b) {
         var today = b.k === todayKey();
-        return '<i class="' + (today ? 'today' : '') + '" style="height:' + (5 + Math.round(b.pct * 0.40)) + 'px" title="' + b.label + ' ' + b.pct + '%"></i>';
-      }).join('') + '</div>' +
-      '<div class="streak-labels">' + bars.map(function (b) {
-        return '<span class="' + (b.k === todayKey() ? 'today' : '') + '">' + b.label + '</span>';
+        return '<div class="wk' + (today ? ' is-today' : '') + '" title="' + b.label + ' ' + b.pct + '%">' +
+          '<span class="wk__track"><i style="height:' + b.pct + '%"></i></span>' +
+          '<span class="wk__d">' + b.label + '</span>' +
+        '</div>';
       }).join('') + '</div>' +
     '</div>';
   }
@@ -1588,7 +1594,8 @@ window.__COVER_CARD = COVER_CARD;
   }
 
   function renderToday() {
-    var tone = toneById(S.compose.tone) || toneById('summer');
+    var diag = activeTone();
+    var tone = diag || toneById('summer');
     var slots = slotItems();
     var n = filledCount();
     var host = $('#board-host');
@@ -1597,7 +1604,7 @@ window.__COVER_CARD = COVER_CARD;
         '<div class="board" data-tone="' + esc(tone.id) + '">' +
           '<div class="board__head">' +
             '<div><span class="eyebrow">TODAY\'S BEAUTY</span>' +
-              '<div class="bmood">' + esc(tone.name) + '</div></div>' +
+              '<div class="bmood">' + esc(diag ? diag.name : '오늘의 뷰티') + '</div></div>' +
             '<span class="eyebrow">' + n + '/5</span>' +
           '</div>' +
           '<div class="board__grid">' + SLOTS.map(function (s) { return slotHTML(s, slots[s]); }).join('') + '</div>' +
@@ -1614,10 +1621,10 @@ window.__COVER_CARD = COVER_CARD;
     if (tc) {
       tc.setAttribute('data-tone', tone.id);
       tc.innerHTML =
-        '<div class="card__head"><h2>오늘의 톤</h2><span class="note">' + esc(tone.en) + '</span></div>' +
+        '<div class="card__head"><h2>오늘의 톤</h2><span class="note">' + esc(diag ? diag.en : 'PICK A TONE') + '</span></div>' +
         '<div class="palette">' + tone.palette.map(function (h) { return '<i style="background:' + h + '"></i>'; }).join('') + '</div>' +
-        '<p class="hint" style="margin-top:8px">' + esc(tone.line) + '</p>' +
-        '<button class="btn btn-line btn-sm btn-block" data-act="go-tone" style="margin-top:9px">톤 바꾸기</button>';
+        '<p class="hint" style="margin-top:8px">' + esc(diag ? diag.line : '톤 진단을 하면 어울리는 팔레트와 파우치 조합이 여기에 담겨요.') + '</p>' +
+        '<button class="btn btn-line btn-sm btn-block" data-act="go-tone" style="margin-top:9px">' + (diag ? '톤 바꾸기' : '톤 진단하기') + '</button>';
     }
 
     var memo = $('#t-memo');
@@ -2087,6 +2094,8 @@ window.__COVER_CARD = COVER_CARD;
     if (meSub) meSub.textContent = '오늘 루틴 ' + (r.am.length + r.pm.length) + '/' + (AM_STEPS.length + PM_STEPS.length) + ' · 파우치 ' + pouch().length + '개';
     var hb = $('#hero-routine');
     if (hb) hb.textContent = pct + '%';
+    var wk = $('#cond-card .wk.is-today .wk__track i');
+    if (wk) wk.style.height = pct + '%';
   }
 
   function toggleRoutine(phase, i) {
@@ -2302,7 +2311,8 @@ window.__COVER_CARD = COVER_CARD;
     if (!c) return;
 
     var W = 1080, H = 1350, P = 72;
-    var tone = toneById(S.compose.tone) || toneById('summer');
+    var diag = activeTone();
+    var tone = diag || toneById('summer');
     var slots = slotItems();
     var filled = SLOTS.filter(function (s) { return slots[s]; });
     var dateStr = fmtFull(S.compose.date || todayKey());
@@ -2365,7 +2375,7 @@ window.__COVER_CARD = COVER_CARD;
 
     c.fillStyle = '#FCF6EC';
     c.font = '900 66px "Black Han Sans", Pretendard, sans-serif';
-    c.fillText(tone.name, P - 2, 588);
+    c.fillText(diag ? diag.name : '오늘의 뷰티', P - 2, 588);
 
 
     /* ── 프사 ── */
@@ -2488,13 +2498,14 @@ window.__COVER_CARD = COVER_CARD;
   function renderCardSheet() {
     var body = $('#card-body');
     if (!body) return;
-    var tone = toneById(S.compose.tone) || toneById('summer');
+    var diag = activeTone();
+    var tone = diag || toneById('summer');
     body.innerHTML =
       '<div class="card-canvas-wrap"><canvas id="card-canvas" width="1080" height="1350" aria-label="뷰티 카드 미리보기"></canvas></div>' +
       '<div class="field" style="margin-top:12px"><label for="card-caption">카드 문구</label>' +
         '<input class="inp" id="card-caption" data-card-caption maxlength="40" placeholder="예: 오늘은 로지" value="' + esc(S.compose.caption || '') + '"></div>' +
       '<p class="sheet-note" data-tone="' + esc(tone.id) + '" style="padding:6px 10px;border-radius:9px;background:var(--panel2);color:var(--mood-ink,#2A211C)">' +
-        esc(tone.name) + ' · ' + esc(tone.en) + ' 팔레트로 만들어요.</p>' +
+        esc(diag ? tone.name : '기본 로즈') + ' 팔레트로 만들어요.</p>' +
       '<div class="sheet-actions">' +
         '<button class="btn btn-chrome" data-act="save-card">저장</button>' +
         '<button class="btn btn-dark" data-act="share-card">공유</button>' +
