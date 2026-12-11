@@ -294,6 +294,47 @@ svg{display:block}
 .cheer__ov span{font-family:var(--num);font-size:10px;letter-spacing:.2em;color:var(--lime);font-weight:700}
 .cheer__ov b{font-size:12.5px;color:var(--hero-ink);font-weight:700}
 
+/* ─────────────── my profile ─────────────── */
+.me-wrap{margin:12px 0 0}
+#me-log.me-wrap{margin:0 0 14px}
+.me{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
+}
+.me__top{display:flex;align-items:center;gap:11px;min-width:0}
+.me__ava{
+  position:relative;width:54px;height:54px;border-radius:50%;flex:none;overflow:hidden;
+  display:grid;place-items:center;background:linear-gradient(145deg,#2A3620,#151C11);
+  border:1px solid #3B4A2C;color:var(--lime);font-family:var(--display);font-size:21px;line-height:1;
+}
+.me__ava img{width:100%;height:100%;object-fit:cover;display:block}
+.me__ava .me__cam{
+  position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:50%;
+  background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;border:2px solid var(--panel);
+}
+.me__ava .me__cam svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.me__txt{flex:1;min-width:0}
+.me__name{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:750;letter-spacing:-.01em;min-width:0}
+.me__name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me__name em{
+  font-style:normal;font-family:var(--num);font-size:9.5px;letter-spacing:.14em;font-weight:700;
+  color:var(--lime-ink);background:var(--lime);border-radius:5px;padding:1px 5px;flex:none;
+}
+.me__goal{font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me__acts{display:flex;gap:6px;flex-wrap:wrap}
+.me__acts .btn{flex:1 1 auto;min-width:0;white-space:nowrap;font-size:12.5px;padding:0 10px}
+.pf{display:flex;align-items:center;gap:14px;padding:4px 2px 2px}
+.pf .me__ava{width:76px;height:76px;font-size:28px}
+.pf .me__ava .me__cam{display:none}
+.pf__meta{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pf__meta b{font-size:17px;font-weight:750;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf__meta span{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn:disabled{opacity:.42}
+@media (max-width:380px){
+  .me__ava{width:50px;height:50px;font-size:19px}
+  .me__acts .btn{flex:1 1 46%}
+}
+
 /* ─────────────── routines ─────────────── */
 .routine-grid{display:grid;gap:12px}
 @media (min-width:700px){.routine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -539,6 +580,7 @@ svg{display:block}
   <main>
     <!-- ───────────────── TODAY ───────────────── -->
     <section class="screen is-active" data-screen="today" id="scr-today">
+      <div class="me-wrap" id="me-home"></div>
       <div class="page-head">
         <div>
           <p class="eyebrow" id="today-date">오늘</p>
@@ -606,6 +648,7 @@ svg{display:block}
         </div>
         <button class="btn btn-lime btn-sm" data-act="open-card">오운완 카드</button>
       </div>
+      <div class="me-wrap" id="me-log"></div>
       <div class="log-grid">
         <div class="col">
           <div class="card" id="week-card"></div>
@@ -626,7 +669,7 @@ svg{display:block}
     <span>사업자등록번호 350-34-00458</span>
     <span>서울특별시 양천구 목동서로 236, 102동 502호</span>
     <a href="https://sweetseoun.github.io/" target="_blank" rel="noopener">sweetseoun.github.io</a>
-    <span style="margin-top:4px">기록은 이 기기 안에만 저장됩니다 · v1.0.0</span>
+    <span style="margin-top:4px">기록은 이 기기 안에만 저장됩니다 · v1.0.1</span>
   </footer>
 
   <nav id="tabbar" aria-label="주요 화면">
@@ -670,6 +713,13 @@ svg{display:block}
   <div class="sheet__grip"></div>
   <div class="sheet__head"><h2>설정</h2><button class="sheet__close" data-act="close-sheet" aria-label="닫기">✕</button></div>
   <div class="sheet__body" id="settings-body"></div>
+</section>
+
+<!-- 내 프로필 · 프사 -->
+<section class="sheet" id="sheet-profile" hidden aria-modal="true" aria-label="내 프로필">
+  <div class="sheet__grip"></div>
+  <div class="sheet__head"><h2>내 프로필</h2><button class="sheet__close" data-act="close-sheet" aria-label="닫기">✕</button></div>
+  <div class="sheet__body" id="profile-body"></div>
 </section>
 
 <!-- 공유 문구 폴백 -->
@@ -817,7 +867,7 @@ svg{display:block}
     cardCaption: ''
   };
   S.settings = Object.assign(
-    { coach: 'seonu', name: '', goal: 8, theme: 'auto', sound: true, cards: 0 },
+    { coach: 'seonu', name: '', line: '', goal: 8, theme: 'auto', sound: true, cards: 0 },
     S.settings || {}
   );
   S.cardCaption = S.settings.caption || '오늘도 해냈다.';
@@ -831,6 +881,111 @@ svg{display:block}
     return COACHES[0];
   }
   function coachTitle(c) { return c.id === 'me' ? '내가 코치' : c.name + ' 코치'; }
+
+  /* ───────────────────────── my profile · 프사 ───────────────────────── */
+  var DEFAULT_NAME = '스위트서누';
+  var DEFAULT_LINE = '오늘도 한 세트 더.';
+  var lastCardProfile = { name: DEFAULT_NAME, line: DEFAULT_LINE };
+
+  function myName() {
+    var n = String(S.settings.name == null ? '' : S.settings.name).trim();
+    return n || DEFAULT_NAME;
+  }
+  function myGoal() {
+    var l = String(S.settings.line == null ? '' : S.settings.line).trim();
+    return l || DEFAULT_LINE;
+  }
+  function myMark() { return myName().charAt(0) || '서'; }
+
+  function meAvaHTML(cls, label) {
+    var inner = S.photo ? '<img src="' + S.photo + '" alt="내 프로필 사진">' : esc(myMark());
+    return '<button type="button" class="me__ava ' + (cls || '') + '" data-act="profile" aria-label="' + esc(label || '내 프로필 열기') + '">' +
+      inner + '<i class="me__cam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5h3.2L8.8 6h6.4l1.6 2.5H20V19H4z"/><circle cx="12" cy="13.2" r="3.1"/></svg></i></button>';
+  }
+
+  function meCardHTML(mode) {
+    var acts = mode === 'home'
+      ? '<div class="me__acts">' +
+          '<button class="btn btn-lime btn-sm" data-act="profile-photo">프사 변경</button>' +
+          '<button class="btn btn-line btn-sm" data-act="profile">프로필</button>' +
+        '</div>'
+      : '<div class="me__acts">' +
+          '<button class="btn btn-line btn-sm" data-act="profile-photo">내 프사 변경</button>' +
+          '<button class="btn btn-line btn-sm" data-act="profile-name">내 이름 변경</button>' +
+          '<button class="btn btn-line btn-sm" data-act="profile-reset">기본으로 되돌리기</button>' +
+        '</div>';
+    return '<div class="me__top">' + meAvaHTML('', '내 프사 변경') +
+        '<div class="me__txt">' +
+          '<div class="me__name"><span data-me-name>' + esc(myName()) + '</span><em>ME</em></div>' +
+          '<div class="me__goal" data-me-goal>' + esc(myGoal()) + '</div>' +
+        '</div>' +
+      '</div>' + acts;
+  }
+
+  function renderMe() {
+    var h = $('#me-home');
+    if (h) h.innerHTML = '<div class="me">' + meCardHTML('home') + '</div>';
+    var l = $('#me-log');
+    if (l) l.innerHTML = '<div class="me">' + meCardHTML('log') + '</div>';
+  }
+
+  function syncMeText() {
+    $$('[data-me-name]').forEach(function (el) { el.textContent = myName(); });
+    $$('[data-me-goal]').forEach(function (el) { el.textContent = myGoal(); });
+    var pn = $('[data-pf-name]'); if (pn) pn.textContent = myName();
+    var pl = $('[data-pf-line]'); if (pl) pl.textContent = myGoal();
+  }
+
+  function renderProfileSheet() {
+    var body = $('#profile-body');
+    if (!body) return;
+    body.innerHTML =
+      '<div class="pf">' + meAvaHTML('', '내 프사 변경') +
+        '<div class="pf__meta"><b data-pf-name>' + esc(myName()) + '</b><span data-pf-line>' + esc(myGoal()) + '</span></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px">' +
+        '<button class="btn btn-lime btn-sm btn-grow" data-act="profile-photo">내 프사 변경</button>' +
+        '<button class="btn btn-line btn-sm btn-grow" data-act="profile-photo-clear"' + (S.photo ? '' : ' disabled') + '>기본 프사로</button>' +
+      '</div>' +
+      '<div class="field"><label for="pf-name">내 이름</label><input id="pf-name" data-set="name" value="' + esc(S.settings.name || '') + '" placeholder="' + esc(DEFAULT_NAME) + '" maxlength="20"></div>' +
+      '<div class="field"><label for="pf-line">한 줄 목표</label><input id="pf-line" data-set="line" value="' + esc(S.settings.line || '') + '" placeholder="' + esc(DEFAULT_LINE) + '" maxlength="40"></div>' +
+      '<button class="btn btn-line" data-act="profile-reset">기본으로 되돌리기</button>' +
+      '<p class="hint">사진은 320px JPEG로 줄여 이 기기 브라우저에만 저장해요. 이름 · 목표 · 사진 모두 기본값으로 되돌릴 수 있어요.</p>';
+  }
+
+  function openProfile(focusName) {
+    renderProfileSheet();
+    openSheet('sheet-profile');
+    if (focusName) setTimeout(function () { var f = $('#pf-name'); if (f) { f.focus(); if (f.select) f.select(); } }, 260);
+  }
+
+  function refreshProfileViews() {
+    renderToday();
+    renderLog();
+    if (!$('#sheet-settings').hidden) renderSettings();
+    if (!$('#sheet-profile').hidden) renderProfileSheet();
+    if (!$('#sheet-card').hidden) setTimeout(drawCard, 20);
+  }
+
+  function setMyPhoto(url) {
+    S.photo = url || '';
+    if (url) store.set('photo', url); else store.del('photo');
+    imgs.photo = null;
+    loadImg('photo');
+    refreshProfileViews();
+  }
+
+  function resetProfile() {
+    S.photo = '';
+    store.del('photo');
+    S.settings.name = '';
+    S.settings.line = '';
+    store.set('settings', S.settings);
+    imgs.photo = null;
+    loadImg('photo');
+    refreshProfileViews();
+    toast('프로필을 기본으로 되돌렸어요');
+  }
 
   function loadRoutines() {
     var ids = store.get('routines', []);
@@ -1098,6 +1253,7 @@ svg{display:block}
     var p = progressOf(r);
     var coach = coachById(S.settings.coach);
     var st = streakDays();
+    renderMe();
 
     $('#today-date').textContent = fmtDate(S.today);
     var doneToday = S.done || p.pct === 100;
@@ -1423,6 +1579,7 @@ svg{display:block}
   }
 
   function renderLog() {
+    renderMe();
     /* week */
     var days = weekDays().map(function (d) {
       return '<div class="day' + (d.complete ? ' is-done' : '') + (d.isToday ? ' is-today' : '') + (d.future ? ' is-future' : '') + '">' +
@@ -1865,6 +2022,13 @@ svg{display:block}
     try { c.drawImage(img, sx, sy, sw, sh, x, y, w, h); } catch (e) {}
   }
 
+  function ellipsize(c, text, maxW) {
+    var s = String(text == null ? '' : text);
+    if (!s || c.measureText(s).width <= maxW) return s;
+    while (s.length > 1 && c.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
   function drawCard() {
     var cv = document.getElementById('card-canvas');
     if (!cv || !cv.getContext) return;
@@ -1874,6 +2038,8 @@ svg{display:block}
     if (!c) return;
     var st = cardStats();
     var coach = coachById(S.settings.coach);
+    var me = { name: myName(), line: myGoal() };
+    lastCardProfile = me;
     var d = parseKey(S.today);
     var min = st.mins;
 
@@ -2016,25 +2182,54 @@ svg{display:block}
     c.fillStyle = 'rgba(201,247,90,.9)';
     c.fillText('"' + caption + '"', 80, capY);
 
-    /* coach badge */
+    /* 내 프로필 (프사 · 이름 · 한 줄 목표) */
+    var PR = 42, PCX = 126, PCY = 1132;
     c.save();
     c.beginPath();
-    c.arc(126, 1132, 40, 0, Math.PI * 2);
+    c.arc(PCX, PCY, PR, 0, Math.PI * 2);
     c.fillStyle = '#1A2213'; c.fill();
-    c.strokeStyle = 'rgba(201,247,90,.5)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = '#C9F75A';
-    c.font = '800 34px "Black Han Sans", Pretendard, sans-serif';
-    c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(coach.mark || '서', 126, 1134);
+    if (imgs.photo && imgs.photo.width) {
+      c.save();
+      c.clip();
+      drawCover(c, imgs.photo, PCX - PR, PCY - PR, PR * 2, PR * 2);
+      c.restore();
+    }
+    c.strokeStyle = 'rgba(201,247,90,.55)'; c.lineWidth = 2.5; c.stroke();
+    if (!(imgs.photo && imgs.photo.width)) {
+      c.fillStyle = '#C9F75A';
+      c.font = '800 34px "Black Han Sans", Pretendard, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(myMark(), PCX, PCY + 1);
+    }
     c.restore();
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
 
-    c.fillStyle = 'rgba(239,243,232,.8)';
-    c.font = '600 25px Pretendard, sans-serif';
-    c.fillText(coachTitle(coach), 182, 1128);
-    c.fillStyle = 'rgba(239,243,232,.5)';
+    c.fillStyle = 'rgba(201,247,90,.7)';
+    c.font = '700 19px "Barlow Condensed", Pretendard, sans-serif';
+    if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
+    c.fillText('MY PROFILE', 182, 1104);
+    if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
+    c.fillStyle = '#F0F4E9';
+    c.font = '700 29px Pretendard, sans-serif';
+    c.fillText(ellipsize(c, me.name, 430), 182, 1140);
+    c.fillStyle = 'rgba(239,243,232,.58)';
     c.font = '500 22px Pretendard, sans-serif';
-    c.fillText('함께한 기록 · 스위트서누 피트니스', 182, 1162);
+    c.fillText(ellipsize(c, me.line, 430), 182, 1174);
+
+    /* 코치 (오른쪽) */
+    c.textAlign = 'right';
+    c.fillStyle = 'rgba(201,247,90,.6)';
+    c.font = '700 19px "Barlow Condensed", Pretendard, sans-serif';
+    if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
+    c.fillText('COACH', W - 80, 1104);
+    if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
+    c.fillStyle = 'rgba(239,243,232,.78)';
+    c.font = '600 25px Pretendard, sans-serif';
+    c.fillText(coachTitle(coach), W - 80, 1140);
+    c.fillStyle = 'rgba(239,243,232,.45)';
+    c.font = '500 21px Pretendard, sans-serif';
+    c.fillText('함께한 기록 · 스위트서누 피트니스', W - 80, 1172);
+    c.textAlign = 'left';
 
     /* footer strip */
     c.fillStyle = '#C9F75A';
@@ -2113,11 +2308,12 @@ svg{display:block}
       return '<button class="swatch' + (c.id === S.settings.coach ? ' is-on' : '') + '" data-act="set-coach" data-id="' + c.id + '"><i>' + esc(c.mark) + '</i>' + esc(c.name) + '</button>';
     }).join('');
     $('#settings-body').innerHTML =
-      '<div class="field"><label for="set-name">내 이름 (인사에 써요)</label><input id="set-name" data-set="name" value="' + esc(S.settings.name) + '" placeholder="예: 서누"></div>' +
+      '<div class="section-head" style="margin:0 0 2px"><h2 style="font-size:17px">내 프로필</h2><span class="note">사진 · 이름 · 목표</span></div>' +
+      '<div class="me">' + meCardHTML('log') + '</div>' +
+      '<div class="field"><label for="set-name">내 이름</label><input id="set-name" data-set="name" value="' + esc(S.settings.name) + '" placeholder="' + esc(DEFAULT_NAME) + '" maxlength="20"></div>' +
+      '<div class="field"><label for="set-line">한 줄 목표</label><input id="set-line" data-set="line" value="' + esc(S.settings.line || '') + '" placeholder="' + esc(DEFAULT_LINE) + '" maxlength="40"></div>' +
       '<div><div class="field" style="margin-bottom:6px"><label>코치</label></div><div class="swatches">' + chips + '</div></div>' +
-      '<div class="field"><label>내 사진 (코치를 "내 사진"으로 고를 때)</label><div style="display:flex;gap:8px">' +
-        '<button class="btn btn-line btn-sm btn-grow" data-act="card-photo-me">내 사진 넣기</button>' +
-        '<button class="btn btn-line btn-sm" data-act="card-photo-me-clear">빼기</button></div></div>' +
+      '<p class="hint">코치를 "내 사진"으로 고르면 내 프사가 코치 자리에 함께 보여요.</p>' +
       '<div class="field"><label for="set-goal">물 목표 (잔)</label><select id="set-goal" data-set="goal">' +
         [4, 6, 8, 10, 12, 16].map(function (n) { return '<option value="' + n + '"' + (num(S.settings.goal) === n ? ' selected' : '') + '>' + n + '잔</option>'; }).join('') + '</select></div>' +
       '<div class="field"><label for="set-theme">테마</label><select id="set-theme" data-set="theme">' +
@@ -2131,7 +2327,7 @@ svg{display:block}
         '<button class="btn btn-sm btn-line" data-act="open-card">열기</button></div>' +
       '<p class="hint">모든 기록은 이 기기 브라우저 저장소에만 남고 어디로도 보내지 않아요. 인터넷 권한도 쓰지 않습니다.</p>' +
       '<div class="foot" style="border-top:1px solid var(--line2);margin-top:6px;padding-top:14px">' +
-        '<b>주식회사 스위트서누</b><span>사업자등록번호 ' + BIZ_NO + '</span><span>스위트서누 피트니스 v1.0.0</span></div>';
+        '<b>주식회사 스위트서누</b><span>사업자등록번호 ' + BIZ_NO + '</span><span>스위트서누 피트니스 v1.0.1</span></div>';
   }
 
   function setSetting(key, val) {
@@ -2203,6 +2399,12 @@ svg{display:block}
       case 'open-card': openCard(); break;
       case 'save-card': saveCard(); break;
       case 'share-card': shareCard(); break;
+      case 'profile': openProfile(false); break;
+      case 'profile-name': openProfile(true); break;
+      case 'profile-photo': pickPhoto('avatar'); break;
+      case 'profile-photo-clear':
+        setMyPhoto(''); toast('기본 프사로 되돌렸어요'); break;
+      case 'profile-reset': resetProfile(); break;
       case 'card-photo': pickPhoto('cover'); break;
       case 'card-photo-clear':
         S.cover = ''; store.del('cover'); imgs.cover = null; loadImg('cover');
@@ -2277,7 +2479,11 @@ svg{display:block}
     if (t.hasAttribute('data-set')) {
       var sk = t.getAttribute('data-set');
       if (sk === 'goal') setSetting('goal', num(t.value));
-      else if (sk === 'name') { S.settings.name = t.value; store.set('settings', S.settings); }
+      else if (sk === 'name' || sk === 'line') {
+        S.settings[sk] = t.value;
+        store.set('settings', S.settings);
+        syncMeText();
+      }
       else setSetting(sk, t.value);
       return;
     }
@@ -2313,13 +2519,19 @@ svg{display:block}
     fileInput.addEventListener('change', function () {
       var f = fileInput.files && fileInput.files[0];
       if (!f) return;
+      var target = photoTarget;
       var fr = new FileReader();
       fr.onload = function () {
-        resizeDataUrl(String(fr.result), 1400, function (url) {
-          if (photoTarget === 'me') {
+        resizeDataUrl(String(fr.result), target === 'cover' ? 1400 : 320, function (url) {
+          if (target === 'avatar') {
+            setMyPhoto(url);
+            toast('내 프사를 바꿨어요');
+            return;
+          }
+          if (target === 'me') {
             S.photo = url; store.set('photo', url); loadImg('photo');
             if (S.settings.coach !== 'me') { S.settings.coach = 'me'; store.set('settings', S.settings); }
-            renderToday(); renderSettings();
+            refreshProfileViews();
           } else {
             S.cover = url; store.set('cover', url); loadImg('cover');
             renderToday();
@@ -2385,6 +2597,10 @@ svg{display:block}
     appShareText: appShareText, openSheet: openSheet, closeSheet: closeSheets,
     setSetting: setSetting, renderAll: function () { renderToday(); renderRoutines(); renderTimer(); renderLog(); },
     renderLog: renderLog, chartSVG: chartSVG, toast: toast,
+    myProfile: function () { return { name: myName(), line: myGoal(), photo: S.photo || '' }; },
+    cardProfile: function () { return lastCardProfile; },
+    setMyPhoto: setMyPhoto, resetProfile: resetProfile, openProfile: openProfile,
+    photoTarget: function () { return photoTarget; }, renderProfileSheet: renderProfileSheet,
     openFallback: openFallback, copyText: copyText
   };
 
