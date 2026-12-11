@@ -677,7 +677,7 @@ svg{display:block}
   <div class="sheet__grip"></div>
   <div class="sheet__head"><h2 id="fb-title">공유 문구</h2><button class="sheet__close" data-act="close-sheet" aria-label="닫기">✕</button></div>
   <div class="sheet__body">
-    <p class="hint">아래 문구를 복사해서 보내 주세요.</p>
+    <p class="hint">아래 문구를 길게 눌러 복사해 보내 주세요.</p>
     <textarea class="fb-text" id="fb-text" readonly></textarea>
     <button class="btn btn-lime" data-act="fb-copy">문구 복사</button>
   </div>
@@ -1580,6 +1580,7 @@ svg{display:block}
     if (!arr || !arr[i]) return;
     arr[i].done = !arr[i].done;
     saveLog();
+    store.set('day.' + S.today, Object.assign(store.get('day.' + S.today, {}), { routine: S.active }));
     if (arr[i].done) { vibrate(14); beep(760, 0.08); }
     var r = activeRoutine();
     var p = progressOf(r);
@@ -2207,7 +2208,14 @@ svg{display:block}
       case 'close-sheet': closeSheets(); break;
       case 'set-coach': setSetting('coach', id); toast(coachById(id).name + ' 코치로 바꿨어요'); break;
       case 'toggle-sound': setSetting('sound', !S.settings.sound); break;
-      case 'fb-copy': var tx = $('#fb-text'); if (tx) { tx.focus(); tx.select(); legacyCopy(tx.value); toast('복사했어요'); } break;
+      case 'fb-copy':
+        var tx = $('#fb-text');
+        if (tx) {
+          tx.focus(); tx.select();
+          var okCopy = legacyCopy(tx.value);
+          toast(okCopy ? '복사했어요' : '문구를 길게 눌러 복사해 주세요');
+        }
+        break;
     }
   });
 
