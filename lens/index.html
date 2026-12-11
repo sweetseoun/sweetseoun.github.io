@@ -230,20 +230,34 @@ img{display:block}
 .home-grid{display:grid;grid-template-columns:1fr;gap:14px}
 .home-grid .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 
-/* lens swatch */
+/* lens swatch — 실제 렌즈 사진처럼: 뚫린 동공 · 페더링된 서클링 · 섬유질 · 광택 */
 .lensball{
   display:block;width:100%;height:100%;aspect-ratio:1;border-radius:50%;
+  position:relative;overflow:hidden;
   background:
     radial-gradient(circle at 50% 50%,
-      transparent 0 20%,
-      var(--inner, #C9B79B) 20.5% 44%,
-      var(--outer, #6E747C) 44.5% 71%,
-      var(--ring, #2C2F35) 71.5% 76%,
-      transparent 76.5%),
-    radial-gradient(circle at 34% 26%, rgba(255,255,255,.72), transparent 34%),
-    radial-gradient(circle at 70% 78%, rgba(255,255,255,.28), transparent 30%);
-  filter:saturate(1.02);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+      rgba(0,0,0,0) 0 21%,
+      var(--inner, #C9B79B) 30% 47%,
+      var(--outer, #6E747C) 72%,
+      var(--ring, #2C2F35) 90%,
+      rgba(0,0,0,0) 99.5%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.lensball::before{ /* 방사형 섬유질 */
+  content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,
+    rgba(255,255,255,.12) 0deg 1.8deg, rgba(255,255,255,0) 1.8deg 5.2deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0 24%, #000 40% 86%, rgba(0,0,0,0) 99%);
+  mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0 24%, #000 40% 86%, rgba(0,0,0,0) 99%);
+  opacity:.62;
+}
+.lensball::after{ /* 각막 광택 */
+  content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(ellipse 56% 24% at 34% 23%, rgba(255,255,255,.56), rgba(255,255,255,0) 72%),
+    radial-gradient(circle at 38% 27%, rgba(255,255,255,.72), rgba(255,255,255,0) 11%),
+    radial-gradient(circle at 68% 80%, rgba(255,255,255,.20), rgba(255,255,255,0) 34%),
+    radial-gradient(circle at 50% 88%, rgba(0,0,0,.14), rgba(0,0,0,0) 30%);
 }
 .lensball--flat{aspect-ratio:auto;border-radius:50%}
 
@@ -699,18 +713,22 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             </div>
           </div>
           <div class="card">
-            <div class="card__head"><h2>눈 위치 미세 조절</h2><span class="note">DRAG-FREE</span></div>
+            <div class="card__head"><h2>눈 위치 · 크기 조절</h2><span class="note">DRAG-FREE</span></div>
+            <div class="field" style="margin:0 0 2px">
+              <label>렌즈 크기 <b id="size-val">100%</b></label>
+              <input type="range" id="size-range" min="55" max="175" step="1" value="100" data-fit-range="size" aria-label="렌즈 크기">
+            </div>
             <div class="range-row">
-              <div class="range"><label>왼눈 X <b id="lx-val">15%</b></label>
-                <input type="range" id="lx-range" min="8" max="52" step="1" value="15" data-fit-range="lx" aria-label="왼눈 가로"></div>
-              <div class="range"><label>왼눈 Y <b id="ly-val">52%</b></label>
-                <input type="range" id="ly-range" min="20" max="76" step="1" value="52" data-fit-range="ly" aria-label="왼눈 세로"></div>
+              <div class="range"><label>왼눈 X <b id="lx-val">16%</b></label>
+                <input type="range" id="lx-range" min="8" max="52" step="1" value="16" data-fit-range="lx" aria-label="왼눈 가로"></div>
+              <div class="range"><label>왼눈 Y <b id="ly-val">55%</b></label>
+                <input type="range" id="ly-range" min="20" max="76" step="1" value="55" data-fit-range="ly" aria-label="왼눈 세로"></div>
               <div class="range"><label>오른눈 X <b id="rx-val">84%</b></label>
                 <input type="range" id="rx-range" min="48" max="92" step="1" value="84" data-fit-range="rx" aria-label="오른눈 가로"></div>
-              <div class="range"><label>오른눈 Y <b id="ry-val">52%</b></label>
-                <input type="range" id="ry-range" min="20" max="76" step="1" value="52" data-fit-range="ry" aria-label="오른눈 세로"></div>
+              <div class="range"><label>오른눈 Y <b id="ry-val">55%</b></label>
+                <input type="range" id="ry-range" min="20" max="76" step="1" value="55" data-fit-range="ry" aria-label="오른눈 세로"></div>
             </div>
-            <p class="hint" style="margin-top:8px">기본 프리뷰에서 내 사진으로 바꾸면 실제 눈에 맞춰 조절할 수 있어요.</p>
+            <p class="hint" style="margin-top:8px">내 사진으로 바꾸면 눈 크기에 맞춰 <b>렌즈 크기</b>부터 맞춰 보세요. 슬라이더는 손떨림 없이 1%씩 움직여요.</p>
           </div>
           <div class="sheet-actions" style="gap:7px">
             <button class="btn btn-line btn-sm" data-act="fit-photo-clear">사진 빼기</button>
@@ -776,7 +794,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <span>사업자등록번호 350-34-00458</span>
     <span>서울특별시 양천구 목동서로 236, 102동 502호</span>
     <a href="https://sweetseoun.github.io/" target="_blank" rel="noopener">sweetseoun.github.io</a>
-    <span style="margin-top:3px">사진과 기록은 이 기기 안에만 저장됩니다 · v1.0.1</span>
+    <span style="margin-top:3px">사진과 기록은 이 기기 안에만 저장됩니다 · v1.0.2</span>
   </footer>
 
   <nav id="tabbar" aria-label="주요 화면">
@@ -867,7 +885,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 
   var APP_URL = 'https://sweetseoun.github.io/lens/';
   var APK_URL = 'https://sweetseoun.github.io/apk/SweetSeonu_Lens.apk';
-  var VERSION = '1.0.1';
+  var VERSION = '1.0.2';
   var PREFIX = 'lens.';
   var COVER_SRC = (typeof window !== 'undefined' && window.__COVER_CARD) ? window.__COVER_CARD : 'cover.jpg';
   var FIT_SRC = (typeof window !== 'undefined' && window.__FIT_PREVIEW) ? window.__FIT_PREVIEW : 'cover.jpg';
@@ -1023,7 +1041,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     settings: { theme: 'auto' }
   };
   var today = { lensId: '', cond: { dry: 0, red: 0, fatigue: 0 } };
-  var fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, lx: 15, ly: 52, rx: 84, ry: 52 };
+  var fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, size: 100, lx: 16, ly: 55, rx: 84, ry: 55 };
   var cardDraft = { lensId: '', memo: '', date: '' };
   var viewCycle = 'all';
   var lensDraft = null;
@@ -1048,17 +1066,18 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     }
 
     var f = sget('fit', null);
-    fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, lx: 15, ly: 52, rx: 84, ry: 52 };
+    fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, size: 100, lx: 16, ly: 55, rx: 84, ry: 55 };
     if (f && typeof f === 'object') {
       fit.photo = typeof f.photo === 'string' ? f.photo : '';
       fit.lensId = typeof f.lensId === 'string' ? f.lensId : '';
       fit.preset = typeof f.preset === 'string' ? f.preset : '';
       fit.gdia = clamp(num(f.gdia) || 14.0, 12.6, 14.4);
       fit.opacity = clamp(num(f.opacity) || 92, 35, 100);
-      fit.lx = clamp(num(f.lx) || 15, 8, 52);
-      fit.ly = clamp(num(f.ly) || 52, 20, 76);
+      fit.size = clamp(num(f.size) || 100, 55, 175);
+      fit.lx = clamp(num(f.lx) || 16, 8, 52);
+      fit.ly = clamp(num(f.ly) || 55, 20, 76);
       fit.rx = clamp(num(f.rx) || 84, 48, 92);
-      fit.ry = clamp(num(f.ry) || 52, 20, 76);
+      fit.ry = clamp(num(f.ry) || 55, 20, 76);
     }
 
     var cd = sget('cardDraft', null);
@@ -1372,6 +1391,10 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     if (o) o.value = String(fit.opacity);
     var olabel = $('#opacity-val');
     if (olabel) olabel.textContent = fit.opacity + '%';
+    var sz = $('#size-range');
+    if (sz) sz.value = String(fit.size);
+    var szl = $('#size-val');
+    if (szl) szl.textContent = Math.round(fit.size) + '%';
     [['lx', 'lx-val'], ['ly', 'ly-val'], ['rx', 'rx-val'], ['ry', 'ry-val']].forEach(function (pair) {
       var el = document.getElementById(pair[0] + '-range');
       if (el) el.value = String(fit[pair[0]]);
@@ -2391,191 +2414,335 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     c.fillRect(0, 0, W, H);
   }
 
-  /* ── 렌즈 드로잉 — 시그니처 프리셋 + 나만의 렌즈 패턴 5종 ─────── */
-  function lensAnnulus(c, x, y, r, fill) {
-    c.beginPath();
-    c.arc(x, y, r * 0.86, 0, Math.PI * 2);
-    c.arc(x, y, r * 0.21, 0, Math.PI * 2, true);
-    c.fillStyle = fill;
-    c.fill('evenodd');
-  }
-  function lensInnerClip(c, x, y, r) {
-    c.beginPath();
-    c.arc(x, y, r * 0.83, 0, Math.PI * 2);
-    c.arc(x, y, r * 0.22, 0, Math.PI * 2, true);
-    c.clip();
+  /* ── 실사 렌즈 렌더링 엔진 ──────────────────────────────────────
+     실제 컬러렌즈(하이드로겔 그래픽 렌즈) 사진처럼 그립니다.
+     · 중심은 뚫린 투명 구멍 — 원래 동공이 그대로 비칩니다
+     · 미세 도트 · 방사형 홍채 결 · 다층 그라데이션
+     · 가우시안으로 부드럽게 페더링한 서클링과 젤 가장자리
+     · 곡면 하이라이트 · 각막 광택 · 젤 림
+     · 눈 사진 위(wear)에서는 multiply + over 로 얹어 자연스럽게 섞습니다
+  ─────────────────────────────────────────────────────────────── */
+  var TAU = Math.PI * 2;
+
+  function lensSeed(p) {
+    var s = 2166136261;
+    var str = [p.pattern, p.inner, p.outer, p.ring, p.glow].join('|');
+    for (var i = 0; i < str.length; i++) {
+      s ^= str.charCodeAt(i);
+      s = Math.imul(s, 16777619) >>> 0;
+    }
+    return s || 7;
   }
 
-  function drawLens(c, x, y, r, p, alpha, clip) {
+  function lensRand(seed) {
+    var s = (seed >>> 0) || 7;
+    return function () {
+      s ^= s << 13; s >>>= 0;
+      s ^= s >>> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  function lensGauss(v, mu, sig) {
+    var d = (v - mu) / sig;
+    return Math.exp(-0.5 * d * d);
+  }
+
+  var _lensCv = null;
+  function lensCanvas(size) {
+    if (typeof document === 'undefined' || !document.createElement) return null;
+    if (!_lensCv) _lensCv = document.createElement('canvas');
+    if (_lensCv.width !== size || _lensCv.height !== size) {
+      _lensCv.width = size;
+      _lensCv.height = size;
+    }
+    var g = _lensCv.getContext('2d');
+    if (!g) return null;
+    if (g.setTransform) g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, size, size);
+    return g;
+  }
+
+  /* 가운데가 뚫린 고리 채우기 */
+  function lensRingFill(g, r0, r1, style) {
+    g.beginPath();
+    g.arc(0, 0, r1, 0, TAU);
+    g.arc(0, 0, r0, 0, TAU, true);
+    g.fillStyle = style;
+    g.fill('evenodd');
+  }
+
+  /**
+   * drawLens(c, x, y, r, p, alpha, opts)
+   *   r     그래픽 직경(G.DIA)의 반지름(px)
+   *   opts  { wear:true } — 눈 사진 위에 얹는 모드 (multiply + over)
+   */
+  function drawLens(c, x, y, r, p, alpha, opts) {
     p = p || {};
+    opts = opts || {};
+    var wear = !!opts.wear;
     var pat = p.pattern || 'soft';
-    var ringW = p.ringW == null ? 1 : p.ringW;
-    var ringA = p.ringA == null ? 0.86 : p.ringA;
+    var ringW = p.ringW == null ? 1 : (Number(p.ringW) || 1);
+    var ringA = p.ringA == null ? 0.86 : clamp(Number(p.ringA), 0, 1);
+    var a = clamp(alpha, 0, 1);
+    if (a <= 0.02 || r < 2.5) return;
+    var bm = opts.blend || null;          /* { mult, over } — 기본값은 아래 */
 
-    c.save();
-    if (clip) {
-      eyeShape(c, x, y, clip.w, clip.h);
-      c.clip();
-    }
-    c.globalAlpha = clamp(alpha, 0, 1);
+    var R = r;
+    var pad = Math.ceil(R * 0.14) + 5;
+    var size = Math.ceil((R + pad) * 2);
+    var g = lensCanvas(size);
+    if (!g) return;
+    var q = size / 2;
+    var px = R / 60;                       /* 60px 기준 굵기 배율 */
+    var pupilR = R * 0.252;                /* 뚫린 중심 = 동공 자리 */
+    var deep = darken(p.outer, 0.66);
+    var mid = mix(p.inner, p.outer, 0.55);
+    var rand = lensRand(lensSeed(p));
+    var i, ang, rr, rad, al, col;
 
-    // soft shadow under the lens
-    if (!clip) {
-      c.save();
-      c.globalAlpha = 0.30 * clamp(alpha, 0, 1);
-      c.fillStyle = '#000000';
-      c.beginPath(); c.arc(x + r * 0.04, y + r * 0.08, r * 0.78, 0, Math.PI * 2); c.fill();
-      c.restore();
-    }
+    g.save();
+    g.translate(q, q);
 
-    // ── iris body (annulus — pupil stays clear) ──
+    /* 1) 하이드로겔 베이스 — 렌즈 전체에 얇게 깔리는 젤 톤 */
+    var gel = g.createRadialGradient(-R * 0.20, -R * 0.26, R * 0.04, 0, 0, R);
+    gel.addColorStop(0.00, rgba(mix(p.inner, p.glow, 0.55), 0.04));
+    gel.addColorStop(0.30, rgba(mix(p.inner, p.glow, 0.32), 0.10));
+    gel.addColorStop(0.62, rgba(p.inner, 0.26));
+    gel.addColorStop(0.88, rgba(mid, 0.40));
+    gel.addColorStop(1.00, rgba(p.outer, 0.14));
+    lensRingFill(g, pupilR * 0.92, R, gel);
+
+    /* 2) 홍채 본색 — 동공 언저리는 어둡고 가운데가 맑게 */
+    var iris = g.createRadialGradient(-R * 0.10, -R * 0.14, R * 0.04, 0, 0, R);
+    iris.addColorStop(0.00, rgba(deep, 0.60));
+    iris.addColorStop(0.30, rgba(mix(p.inner, deep, 0.32), 0.56));
+    iris.addColorStop(0.48, rgba(mix(p.inner, p.glow, 0.16), 0.58));
+    iris.addColorStop(0.70, rgba(mix(p.inner, p.outer, 0.40), 0.54));
+    iris.addColorStop(0.88, rgba(mix(p.inner, p.outer, 0.70), 0.58));
+    iris.addColorStop(1.00, rgba(p.outer, 0.58));
+    lensRingFill(g, pupilR * 0.92, R, iris);
+
+    /* 2b) 패턴별 베이스 변형 */
     if (pat === 'twotone') {
-      var lg = c.createLinearGradient(x - r * 0.78, y - r * 0.78, x + r * 0.78, y + r * 0.78);
-      lg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.34), 1));
-      lg.addColorStop(0.46, rgba(p.inner, 1));
-      lg.addColorStop(0.80, rgba(mix(p.inner, p.outer, 0.62), 1));
-      lg.addColorStop(1, rgba(p.outer, 1));
-      lensAnnulus(c, x, y, r, lg);
-      c.save();
-      c.beginPath(); c.arc(x, y, r * 0.86, 0, Math.PI * 2); c.arc(x, y, r * 0.21, 0, Math.PI * 2, true); c.clip();
-      var og = c.createRadialGradient(x, y, r * 0.48, x, y, r * 0.86);
-      og.addColorStop(0, 'rgba(0,0,0,0)');
-      og.addColorStop(1, rgba(p.outer, 0.42));
-      c.fillStyle = og;
-      c.beginPath(); c.arc(x, y, r * 0.86, 0, Math.PI * 2); c.fill();
-      c.restore();
+      var lg = g.createLinearGradient(-R * 0.70, -R * 0.70, R * 0.70, R * 0.70);
+      lg.addColorStop(0.00, rgba(mix(p.glow, p.inner, 0.30), 0.42));
+      lg.addColorStop(0.44, rgba(mix(p.inner, p.glow, 0.18), 0.18));
+      lg.addColorStop(0.66, rgba(p.inner, 0.06));
+      lg.addColorStop(1.00, rgba(p.outer, 0.42));
+      lensRingFill(g, pupilR * 0.92, R, lg);
     } else if (pat === 'ring') {
-      var rg = c.createRadialGradient(x - r * 0.08, y - r * 0.16, r * 0.16, x, y, r * 0.86);
-      rg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.30), 1));
-      rg.addColorStop(0.52, rgba(p.inner, 1));
-      rg.addColorStop(0.88, rgba(mix(p.inner, p.outer, 0.70), 1));
-      rg.addColorStop(1, rgba(p.outer, 1));
-      lensAnnulus(c, x, y, r, rg);
-    } else {
-      var g = c.createRadialGradient(x - r * 0.18, y - r * 0.26, r * 0.10, x, y, r * 0.80);
-      g.addColorStop(0, rgba(p.inner, 1));
-      g.addColorStop(0.30, rgba(mix(p.inner, p.glow, 0.10), 1));
-      g.addColorStop(0.58, rgba(mix(p.inner, p.outer, 0.55), 1));
-      g.addColorStop(0.84, rgba(p.outer, 1));
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      lensAnnulus(c, x, y, r, g);
-    }
-
-    // ── limbal ring (서클링) ──
-    c.strokeStyle = rgba(p.ring, ringA);
-    c.lineWidth = Math.max(1.4, r * 0.075 * ringW);
-    c.beginPath(); c.arc(x, y, r * 0.835, 0, Math.PI * 2); c.stroke();
-    if (pat === 'ring') {
-      c.strokeStyle = rgba(p.ring, ringA * 0.55);
-      c.lineWidth = Math.max(1, r * 0.042 * ringW);
-      c.beginPath(); c.arc(x, y, r * 0.64, 0, Math.PI * 2); c.stroke();
-    }
-
-    // ── pattern internals ──
-    c.save();
-    lensInnerClip(c, x, y, r);
-    var i, a, r1, r2;
-    if (pat === 'radial') {
-      for (i = 0; i < 64; i++) {
-        a = (i / 64) * Math.PI * 2 + 0.07;
-        r1 = r * (0.23 + (i % 3) * 0.02);
-        r2 = r * (0.72 + (i % 5) * 0.018);
-        c.strokeStyle = i % 2 ? rgba(p.glow, 0.30) : rgba(p.outer, 0.32);
-        c.lineWidth = i % 2 ? 2.2 : 1.2;
-        c.beginPath();
-        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
-        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
-        c.stroke();
-      }
-    } else if (pat === 'ring') {
-      for (i = 0; i < 48; i++) {
-        a = (i / 48) * Math.PI * 2 + 0.11;
-        r1 = r * 0.78;
-        r2 = r * (0.86 + (i % 2) * 0.01);
-        c.strokeStyle = i % 2 ? rgba(p.glow, 0.18) : rgba(p.ring, 0.22);
-        c.lineWidth = 1.6;
-        c.beginPath();
-        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
-        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
-        c.stroke();
-      }
-    } else if (pat === 'twotone') {
-      for (i = 0; i < 12; i++) {
-        a = (i / 12) * Math.PI * 2 + 0.3;
-        r1 = r * 0.24;
-        r2 = r * 0.82;
-        c.strokeStyle = rgba(p.glow, 0.12);
-        c.lineWidth = 2.4;
-        c.beginPath();
-        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
-        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
-        c.stroke();
-      }
+      var rg = g.createRadialGradient(0, 0, R * 0.42, 0, 0, R * 0.86);
+      rg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.25), 0));
+      rg.addColorStop(0.62, rgba(mix(p.inner, p.outer, 0.30), 0.16));
+      rg.addColorStop(1, rgba(p.outer, 0.28));
+      lensRingFill(g, pupilR * 0.92, R, rg);
+    } else if (pat === 'radial') {
+      var dg = g.createRadialGradient(0, 0, R * 0.26, 0, 0, R * 0.66);
+      dg.addColorStop(0, rgba(mix(p.glow, p.inner, 0.40), 0.26));
+      dg.addColorStop(0.55, rgba(mix(p.inner, p.glow, 0.28), 0.11));
+      dg.addColorStop(1, rgba(p.inner, 0));
+      lensRingFill(g, pupilR * 0.92, R, dg);
     } else if (pat === 'sparkle') {
-      for (i = 0; i < 22; i++) {
-        a = (i / 22) * Math.PI * 2 + 0.19;
-        r1 = r * (0.24 + (i % 3) * 0.03);
-        r2 = r * (0.60 + (i % 4) * 0.02);
-        c.strokeStyle = rgba(p.glow, 0.18);
-        c.lineWidth = i % 2 ? 2 : 1.2;
-        c.beginPath();
-        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
-        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
-        c.stroke();
-      }
+      var sg = g.createRadialGradient(-R * 0.2, -R * 0.3, R * 0.05, 0, 0, R * 0.9);
+      sg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.55), 0.24));
+      sg.addColorStop(0.6, rgba(mix(p.inner, p.glow, 0.20), 0.09));
+      sg.addColorStop(1, rgba(p.glow, 0.05));
+      lensRingFill(g, pupilR * 0.92, R, sg);
     } else {
-      for (i = 0; i < 34; i++) {
-        a = (i / 34) * Math.PI * 2 + 0.13;
-        r1 = r * (0.24 + (i % 3) * 0.035);
-        r2 = r * (0.68 + (i % 4) * 0.012);
-        c.strokeStyle = i % 2 ? rgba(p.glow, 0.20) : rgba(p.ring, 0.18);
-        c.lineWidth = i % 2 ? 2.6 : 1.4;
-        c.beginPath();
-        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
-        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
-        c.stroke();
-      }
+      var fg = g.createRadialGradient(-R * 0.18, -R * 0.24, R * 0.04, 0, 0, R * 0.88);
+      fg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.40), 0.20));
+      fg.addColorStop(0.55, rgba(mix(p.inner, p.glow, 0.20), 0.07));
+      fg.addColorStop(1, rgba(p.inner, 0));
+      lensRingFill(g, pupilR * 0.92, R, fg);
     }
-    // soft inner glow
-    var ig = c.createRadialGradient(x, y, r * 0.20, x, y, r * 0.52);
-    ig.addColorStop(0, rgba(p.glow, 0.20));
-    ig.addColorStop(1, rgba(p.glow, 0));
-    c.fillStyle = ig;
-    c.beginPath(); c.arc(x, y, r * 0.60, 0, Math.PI * 2); c.fill();
-    c.restore();
 
-    // ── sparkle dots ──
+    /* 3) 콜라렛 — 동공 둘레의 은은한 빛 고리 */
+    var col2 = g.createRadialGradient(0, 0, R * 0.22, 0, 0, R * 0.62);
+    col2.addColorStop(0.00, rgba(p.glow, 0));
+    col2.addColorStop(0.42, rgba(mix(p.inner, p.glow, 0.55), 0.14));
+    col2.addColorStop(0.74, rgba(mix(p.inner, p.glow, 0.30), 0.06));
+    col2.addColorStop(1.00, rgba(p.inner, 0));
+    lensRingFill(g, pupilR * 0.92, R, col2);
+
+    /* 3b) 동공 언저리 음영 — 구멍이 떠 보이지 않게 */
+    var psh = g.createRadialGradient(0, 0, pupilR * 0.92, 0, 0, pupilR * 1.9);
+    psh.addColorStop(0.00, rgba(deep, 0.26));
+    psh.addColorStop(0.42, rgba(p.outer, 0.14));
+    psh.addColorStop(1.00, rgba(p.outer, 0));
+    lensRingFill(g, pupilR * 0.90, R, psh);
+
+    /* 4) 방사형 홍채 결 — 짧고 잔잔한 섬유 다발 */
+    var fibers = Math.round(clamp(R * 1.7, 50, 230) * (pat === 'radial' ? 1.3 : pat === 'ring' ? 0.85 : 1));
+    for (i = 0; i < fibers; i++) {
+      var t = (i / fibers) * TAU + (rand() - 0.5) * 0.26;
+      var r0 = R * (0.30 + rand() * 0.34);
+      var r1 = R * (0.50 + rand() * 0.30);
+      var bend = (rand() - 0.5) * 0.36;
+      var pick = rand();
+      if (pick < 0.34) { col = mix(p.inner, p.glow, 0.50); al = 0.03 + rand() * 0.055; }
+      else if (pick < 0.74) { col = mix(p.inner, p.outer, 0.60); al = 0.03 + rand() * 0.055; }
+      else { col = deep; al = 0.025 + rand() * 0.045; }
+      if (rand() < 0.035) { col = mix(p.glow, '#ffffff', 0.30); al = 0.06 + rand() * 0.05; r1 = R * (0.62 + rand() * 0.18); }
+      if (pat === 'radial') al *= 1.7;
+      if (pat === 'soft' || pat === 'sparkle') al *= 1.05;
+      g.beginPath();
+      g.moveTo(Math.cos(t) * r0, Math.sin(t) * r0);
+      var rm = (r0 + r1) * 0.55;
+      g.quadraticCurveTo(Math.cos(t + bend * 0.5) * rm, Math.sin(t + bend * 0.5) * rm,
+                         Math.cos(t + bend) * r1, Math.sin(t + bend) * r1);
+      g.strokeStyle = rgba(col, Math.min(0.9, al));
+      g.lineWidth = (0.35 + rand() * 1.05) * px;
+      g.lineCap = 'round';
+      g.stroke();
+    }
+
+    /* 5) 미세 도트 — 인쇄 그래픽 렌즈의 스티플 질감 */
+    var dots = Math.round(clamp(R * 5.2, 120, 760));
+    for (i = 0; i < dots; i++) {
+      ang = rand() * TAU;
+      rr = R * (0.26 + Math.pow(rand(), 0.68) * 0.72);
+      rad = (0.10 + rand() * 0.34) * px;
+      var dpick = rand();
+      if (dpick < 0.50) { col = mix(p.glow, p.inner, 0.45); al = 0.10 + rand() * 0.22; }
+      else if (dpick < 0.80) { col = mix(p.inner, p.glow, 0.45); al = 0.08 + rand() * 0.16; }
+      else { col = deep; al = 0.07 + rand() * 0.16; }
+      g.fillStyle = rgba(col, al);
+      g.beginPath();
+      g.arc(Math.cos(ang) * rr, Math.sin(ang) * rr, rad, 0, TAU);
+      g.fill();
+    }
+    /* 5b) 서클링 도트 — 링 안쪽에 촘촘한 점 */
+    var nd = Math.round(clamp(R * 2.4, 60, 320));
+    for (i = 0; i < nd; i++) {
+      ang = rand() * TAU;
+      rr = R * (0.80 + rand() * 0.19);
+      rad = (0.12 + rand() * 0.42) * px;
+      g.fillStyle = rgba(rand() < 0.42 ? mix(p.ring, p.glow, 0.30) : deep, 0.10 + rand() * 0.24);
+      g.beginPath();
+      g.arc(Math.cos(ang) * rr, Math.sin(ang) * rr, rad, 0, TAU);
+      g.fill();
+    }
+
+    /* 6) 서클링 — 가우시안으로 부드럽게 퍼지는 링 */
+    var mu = 0.902;
+    var sig = 0.030 * ringW;
+    var lim = g.createRadialGradient(0, 0, R * 0.55, 0, 0, R * 1.004);
+    for (i = 0; i <= 54; i++) {
+      var f = 0.55 + 0.454 * (i / 54);
+      var v = 1.30 * lensGauss(f, mu, sig) + 0.52 * lensGauss(f, 0.876, 0.030) + 0.30 * lensGauss(f, 0.770, 0.080);
+      if (pat === 'ring') v += 0.36 * lensGauss(f, 0.850, 0.030);
+      if (f >= 0.890) v = Math.max(v, 1.02);              /* 인쇄 링은 그래픽 가장자리까지 이어짐 */
+      if (f > 0.982) v *= (1.004 - f) / 0.022;            /* 마지막 2%만 컷 */
+      lim.addColorStop(i / 54, rgba(p.ring, Math.min(0.97, ringA * v)));
+    }
+    lensRingFill(g, pupilR * 0.90, R, lim);
+
+    /* 7) 곡면 음영 — 위는 밝고 아래는 가라앉는 구면 느낌 */
+    var curve = g.createLinearGradient(0, -R, 0, R);
+    curve.addColorStop(0.00, 'rgba(255,255,255,.07)');
+    curve.addColorStop(0.34, 'rgba(255,255,255,0)');
+    curve.addColorStop(0.70, 'rgba(0,0,0,0)');
+    curve.addColorStop(1.00, 'rgba(0,0,0,.07)');
+    lensRingFill(g, pupilR * 0.90, R, curve);
+
+    /* 8) 스파클 — 별 모양 반짝임 */
     if (pat === 'sparkle') {
-      c.save();
-      lensInnerClip(c, x, y, r);
-      for (i = 0; i < 16; i++) {
-        a = (i / 16) * Math.PI * 2 + 0.41;
-        var rr = r * (0.30 + ((i * 7) % 9) / 9 * 0.48);
-        var rad = r * (i % 3 === 0 ? 0.036 : 0.017);
-        c.fillStyle = i % 2 ? 'rgba(255,255,255,.92)' : rgba(p.glow, 0.95);
-        c.beginPath();
-        c.arc(x + Math.cos(a) * rr, y + Math.sin(a) * rr, rad, 0, Math.PI * 2);
-        c.fill();
+      var sp = 9 + Math.round(R / 40);
+      for (i = 0; i < sp; i++) {
+        ang = (i / sp) * TAU + rand() * 0.5;
+        rr = R * (0.30 + rand() * 0.54);
+        rad = R * (0.018 + rand() * 0.030);
+        var sx = Math.cos(ang) * rr, sy = Math.sin(ang) * rr;
+        g.save();
+        g.translate(sx, sy);
+        g.fillStyle = i % 2 ? rgba(p.glow, 0.75) : 'rgba(255,255,255,.8)';
+        g.beginPath();
+        g.moveTo(0, -rad * 2.2);
+        g.quadraticCurveTo(rad * 0.22, -rad * 0.22, rad * 2.2, 0);
+        g.quadraticCurveTo(rad * 0.22, rad * 0.22, 0, rad * 2.2);
+        g.quadraticCurveTo(-rad * 0.22, rad * 0.22, -rad * 2.2, 0);
+        g.quadraticCurveTo(-rad * 0.22, -rad * 0.22, 0, -rad * 2.2);
+        g.fill();
+        g.restore();
       }
-      c.restore();
     }
 
-    // highlight
-    c.save();
-    c.beginPath();
-    c.arc(x, y, r * 0.77, 0, Math.PI * 2);
-    c.arc(x, y, r * 0.21, 0, Math.PI * 2, true);
-    c.clip();
-    c.fillStyle = pat === 'sparkle' ? 'rgba(255,255,255,.44)' : 'rgba(255,255,255,.34)';
-    c.beginPath();
-    c.ellipse(x - r * 0.30, y - r * 0.36, r * 0.19, r * 0.10, -0.62, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = 'rgba(255,255,255,.22)';
-    c.beginPath();
-    c.ellipse(x + r * 0.33, y + r * 0.30, r * 0.13, r * 0.07, -0.5, 0, Math.PI * 2);
-    c.fill();
-    c.restore();
+    /* 9) 곡면 하이라이트 — 넓게 번지는 광택 + 작은 캐치라이트 */
+    g.save();
+    g.translate(-R * 0.22, -R * 0.30);
+    g.rotate(-0.58);
+    g.scale(1, 0.46);
+    var hg = g.createRadialGradient(0, 0, 0, 0, 0, R * 0.52);
+    hg.addColorStop(0.00, 'rgba(255,255,255,.22)');
+    hg.addColorStop(0.40, 'rgba(255,255,255,.09)');
+    hg.addColorStop(0.75, 'rgba(255,255,255,.02)');
+    hg.addColorStop(1.00, 'rgba(255,255,255,0)');
+    g.fillStyle = hg;
+    g.beginPath();
+    g.arc(0, 0, R * 0.52, 0, TAU);
+    g.fill();
+    g.restore();
 
+    var cg = g.createRadialGradient(-R * 0.20, -R * 0.36, 0, -R * 0.20, -R * 0.36, R * 0.10);
+    cg.addColorStop(0.00, 'rgba(255,255,255,.34)');
+    cg.addColorStop(0.55, 'rgba(255,255,255,.12)');
+    cg.addColorStop(1.00, 'rgba(255,255,255,0)');
+    g.fillStyle = cg;
+    g.beginPath();
+    g.arc(-R * 0.20, -R * 0.36, R * 0.10, 0, TAU);
+    g.fill();
+
+    /* 11) 가장자리 페더링 — 원판이 딱 떨어지지 않게 */
+    g.globalCompositeOperation = 'destination-in';
+    var mk = g.createRadialGradient(0, 0, R * 0.95, 0, 0, R * 1.005);
+    mk.addColorStop(0.00, 'rgba(0,0,0,1)');
+    mk.addColorStop(0.55, 'rgba(0,0,0,.99)');
+    mk.addColorStop(0.86, 'rgba(0,0,0,.86)');
+    mk.addColorStop(1.00, 'rgba(0,0,0,0)');
+    g.fillStyle = mk;
+    g.beginPath();
+    g.arc(0, 0, R * 1.012, 0, TAU);
+    g.fill();
+
+    /* 11b) 눈 위에서는 위·아래 눈꺼풀 쪽을 부드럽게 지움 */
+    if (wear) {
+      var lf = g.createLinearGradient(0, -R * 1.02, 0, R * 1.02);
+      lf.addColorStop(0.00, 'rgba(0,0,0,0)');
+      lf.addColorStop(0.12, 'rgba(0,0,0,.22)');
+      lf.addColorStop(0.22, 'rgba(0,0,0,.62)');
+      lf.addColorStop(0.40, 'rgba(0,0,0,1)');
+      lf.addColorStop(0.74, 'rgba(0,0,0,1)');
+      lf.addColorStop(0.90, 'rgba(0,0,0,.80)');
+      lf.addColorStop(1.00, 'rgba(0,0,0,.20)');
+      g.fillStyle = lf;
+      g.fillRect(-R * 1.1, -R * 1.1, R * 2.2, R * 2.2);
+    }
+    g.globalCompositeOperation = 'source-over';
+    g.restore();
+
+    /* 12) 합성 — 단품은 그대로, 눈 위에서는 곱하기 + 얹기 */
+    var src = _lensCv && _lensCv.__nc ? _lensCv.__nc : _lensCv;  /* jsdom 테스트 캔버스 대응 */
+    if (!src) { return; }
+    c.save();
+    if (wear) {
+      var mult = bm && bm.mult != null ? bm.mult : 0.62;
+      var over = bm && bm.over != null ? bm.over : 0.62;
+      if (mult > 0.01) {
+        c.globalCompositeOperation = 'multiply';
+        c.globalAlpha = clamp(a * mult, 0, 1);
+        c.drawImage(src, x - q, y - q);
+      }
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = clamp(a * over, 0, 1);
+      c.drawImage(src, x - q, y - q);
+    } else {
+      c.globalAlpha = a;
+      c.drawImage(src, x - q, y - q);
+    }
     c.restore();
   }
 
@@ -2607,7 +2774,8 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     var W = cv.width || 900, H = cv.height || 1100;
     var l = lensById(fit.lensId);
     var p = l ? specOf(l) : specOf({ preset: fit.preset });
-    var r = clamp(Number(fit.gdia) || 14, 12.6, 14.4) * 3.2;
+    /* 실제 눈동자 크기에 맞춘 배율: 12.6mm ≈ 눈동자 지름, 렌즈 크기 슬라이더로 보정 */
+    var r = W * clamp(Number(fit.gdia) || 14, 12.6, 14.4) / 189 * (clamp(Number(fit.size) || 100, 55, 175) / 100);
 
     c.clearRect(0, 0, W, H);
 
@@ -2622,8 +2790,8 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     var ly = H * clamp(num(fit.ly), 8, 92) / 100;
     var rx = W * clamp(num(fit.rx), 10, 90) / 100;
     var ry = H * clamp(num(fit.ry), 8, 92) / 100;
-    drawLens(c, lx, ly, r, p, num(fit.opacity) / 100, null);
-    drawLens(c, rx, ry, r, p, num(fit.opacity) / 100, null);
+    drawLens(c, lx, ly, r, p, num(fit.opacity) / 100, { wear: true });
+    drawLens(c, rx, ry, r, p, num(fit.opacity) / 100, { wear: true });
 
     drawVignette(c, W, H);
     drawTicks(c, W, H, 'rgba(245,242,236,.42)');
@@ -3065,7 +3233,9 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       case 'fit-photo': pickFitPhoto(); break;
       case 'fit-photo-clear':
         if (!fit.photo) { toast('기본 프리뷰를 쓰고 있어요'); break; }
-        fit.photo = ''; saveFit(); renderFit(); toast('기본 프리뷰로 돌아갔어요'); break;
+        fit.photo = '';
+        fit.lx = 16; fit.ly = 55; fit.rx = 84; fit.ry = 55; fit.size = 100;
+        saveFit(); renderFit(); toast('기본 프리뷰로 돌아갔어요'); break;
       case 'fit-save': saveFitShot(); break;
 
       case 'card-save': saveCard(); break;
@@ -3095,6 +3265,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       var v = Number(t.value);
       if (key === 'gdia') fit.gdia = clamp(v, 12.6, 14.4);
       else if (key === 'opacity') fit.opacity = clamp(Math.round(v), 35, 100);
+      else if (key === 'size') fit.size = clamp(Math.round(v), 55, 175);
       else fit[key] = clamp(Math.round(v), 10, 92);
       saveFit();
       syncFitControls();
@@ -3209,7 +3380,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       fr.onload = function () {
         resizePhoto(String(fr.result), 1400, function (url) {
           fit.photo = url;
-          fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44;
+          fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44; fit.size = 72;
           preload(url);
           saveFit();
           renderFit();
@@ -3239,7 +3410,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     } else if (slot === 'fit') {
       resizePhoto(dataUrl, 1400, function (url) {
         fit.photo = url;
-        fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44;
+        fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44; fit.size = 72;
         preload(url); saveFit(); renderFit();
       });
     } else if (lensDraft) {
@@ -3300,6 +3471,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     deleteStudioLens: deleteStudioLens,
     paintStudio: paintStudio,
     studioDataUrl: studioDataUrl,
+    drawLens: drawLens,
     renderStudio: renderStudio,
     setFitLens: setFitLens,
     setFitPreset: setFitPreset,
@@ -3308,13 +3480,15 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     setFitValue: function (k, v) {
       if (k === 'gdia') fit.gdia = clamp(Number(v), 12.6, 14.4);
       else if (k === 'opacity') fit.opacity = clamp(Number(v), 35, 100);
+      else if (k === 'size') fit.size = clamp(Number(v), 55, 175);
       else fit[k] = clamp(Number(v), 0, 100);
       saveFit();
     },
     openStudio: openStudio,
     setFitPhotoDataUrl: function (url) {
       fit.photo = url || '';
-      if (fit.photo) { fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44; preload(fit.photo); }
+      if (fit.photo) { fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44; fit.size = 72; preload(fit.photo); }
+      else { fit.lx = 16; fit.ly = 55; fit.rx = 84; fit.ry = 55; fit.size = 100; }
       saveFit(); renderFit();
     },
     paintFit: paintFit,
