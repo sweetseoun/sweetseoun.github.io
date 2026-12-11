@@ -166,7 +166,7 @@ svg{display:block}
 .avatar--lg{width:52px;height:52px;font-size:22px}
 .coach__txt{min-width:0}
 .coach__name{font-size:14px;font-weight:700;color:var(--hero-ink)}
-.coach__line{font-size:12px;color:var(--hero-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coach__line{font-size:12px;color:var(--hero-mute);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 .hero__act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .hero .btn-lime{background:var(--lime);color:var(--lime-ink);border-color:transparent}
 .hero .btn-line{border-color:rgba(233,239,228,.22);color:var(--hero-ink);background:rgba(233,239,228,.06)}
@@ -1149,11 +1149,7 @@ svg{display:block}
   }
 
   function greeting(coach) {
-    var h = new Date().getHours();
-    var base = coach.line;
-    if (h < 11) return '아침부터 좋아. ' + base;
-    if (h < 17) return base;
-    return '늦게까지 왔으니 끝내자. ' + base;
+    return coach.line;
   }
 
   function avatarHTML(coach, cls) {
