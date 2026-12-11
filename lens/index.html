@@ -719,16 +719,16 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <input type="range" id="size-range" min="55" max="175" step="1" value="100" data-fit-range="size" aria-label="렌즈 크기">
             </div>
             <div class="range-row">
-              <div class="range"><label>왼눈 X <b id="lx-val">16%</b></label>
-                <input type="range" id="lx-range" min="8" max="52" step="1" value="16" data-fit-range="lx" aria-label="왼눈 가로"></div>
-              <div class="range"><label>왼눈 Y <b id="ly-val">55%</b></label>
-                <input type="range" id="ly-range" min="20" max="76" step="1" value="55" data-fit-range="ly" aria-label="왼눈 세로"></div>
-              <div class="range"><label>오른눈 X <b id="rx-val">84%</b></label>
-                <input type="range" id="rx-range" min="48" max="92" step="1" value="84" data-fit-range="rx" aria-label="오른눈 가로"></div>
-              <div class="range"><label>오른눈 Y <b id="ry-val">55%</b></label>
-                <input type="range" id="ry-range" min="20" max="76" step="1" value="55" data-fit-range="ry" aria-label="오른눈 세로"></div>
+              <div class="range"><label>왼눈 X <b id="lx-val">15.6%</b></label>
+                <input type="range" id="lx-range" min="8" max="52" step="0.1" value="15.6" data-fit-range="lx" aria-label="왼눈 가로"></div>
+              <div class="range"><label>왼눈 Y <b id="ly-val">54.6%</b></label>
+                <input type="range" id="ly-range" min="20" max="76" step="0.1" value="54.6" data-fit-range="ly" aria-label="왼눈 세로"></div>
+              <div class="range"><label>오른눈 X <b id="rx-val">84.2%</b></label>
+                <input type="range" id="rx-range" min="48" max="92" step="0.1" value="84.2" data-fit-range="rx" aria-label="오른눈 가로"></div>
+              <div class="range"><label>오른눈 Y <b id="ry-val">54.6%</b></label>
+                <input type="range" id="ry-range" min="20" max="76" step="0.1" value="54.6" data-fit-range="ry" aria-label="오른눈 세로"></div>
             </div>
-            <p class="hint" style="margin-top:8px">내 사진으로 바꾸면 눈 크기에 맞춰 <b>렌즈 크기</b>부터 맞춰 보세요. 슬라이더는 손떨림 없이 1%씩 움직여요.</p>
+            <p class="hint" style="margin-top:8px">내 사진으로 바꾸면 눈 크기에 맞춰 <b>렌즈 크기</b>부터 맞춰 보세요. 슬라이더는 0.1%씩 움직여요.</p>
           </div>
           <div class="sheet-actions" style="gap:7px">
             <button class="btn btn-line btn-sm" data-act="fit-photo-clear">사진 빼기</button>
@@ -1041,7 +1041,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     settings: { theme: 'auto' }
   };
   var today = { lensId: '', cond: { dry: 0, red: 0, fatigue: 0 } };
-  var fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, size: 100, lx: 16, ly: 55, rx: 84, ry: 55 };
+  var fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, size: 100, lx: 15.6, ly: 54.6, rx: 84.2, ry: 54.6 };
   var cardDraft = { lensId: '', memo: '', date: '' };
   var viewCycle = 'all';
   var lensDraft = null;
@@ -1066,7 +1066,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     }
 
     var f = sget('fit', null);
-    fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, size: 100, lx: 16, ly: 55, rx: 84, ry: 55 };
+    fit = { photo: '', lensId: '', preset: '', gdia: 14.0, opacity: 92, size: 100, lx: 15.6, ly: 54.6, rx: 84.2, ry: 54.6 };
     if (f && typeof f === 'object') {
       fit.photo = typeof f.photo === 'string' ? f.photo : '';
       fit.lensId = typeof f.lensId === 'string' ? f.lensId : '';
@@ -1074,10 +1074,10 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       fit.gdia = clamp(num(f.gdia) || 14.0, 12.6, 14.4);
       fit.opacity = clamp(num(f.opacity) || 92, 35, 100);
       fit.size = clamp(num(f.size) || 100, 55, 175);
-      fit.lx = clamp(num(f.lx) || 16, 8, 52);
-      fit.ly = clamp(num(f.ly) || 55, 20, 76);
-      fit.rx = clamp(num(f.rx) || 84, 48, 92);
-      fit.ry = clamp(num(f.ry) || 55, 20, 76);
+      fit.lx = clamp(num(f.lx) || 15.6, 8, 52);
+      fit.ly = clamp(num(f.ly) || 54.6, 20, 76);
+      fit.rx = clamp(num(f.rx) || 84.2, 48, 92);
+      fit.ry = clamp(num(f.ry) || 54.6, 20, 76);
     }
 
     var cd = sget('cardDraft', null);
@@ -1399,7 +1399,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       var el = document.getElementById(pair[0] + '-range');
       if (el) el.value = String(fit[pair[0]]);
       var lab = document.getElementById(pair[1]);
-      if (lab) lab.textContent = fit[pair[0]] + '%';
+      if (lab) lab.textContent = Math.round(num(fit[pair[0]]) * 10) / 10 + '%';
     });
     var cap = $('#fit-caption');
     if (cap) cap.textContent = fit.photo ? '내 사진 위에 얹은 미리보기 · 슬라이더로 눈을 맞춰 보세요' : '기본 프리뷰 · 왼눈과 오른눈 위치를 맞춰 보세요';
@@ -3234,7 +3234,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       case 'fit-photo-clear':
         if (!fit.photo) { toast('기본 프리뷰를 쓰고 있어요'); break; }
         fit.photo = '';
-        fit.lx = 16; fit.ly = 55; fit.rx = 84; fit.ry = 55; fit.size = 100;
+        fit.lx = 15.6; fit.ly = 54.6; fit.rx = 84.2; fit.ry = 54.6; fit.size = 100;
         saveFit(); renderFit(); toast('기본 프리뷰로 돌아갔어요'); break;
       case 'fit-save': saveFitShot(); break;
 
@@ -3266,7 +3266,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       if (key === 'gdia') fit.gdia = clamp(v, 12.6, 14.4);
       else if (key === 'opacity') fit.opacity = clamp(Math.round(v), 35, 100);
       else if (key === 'size') fit.size = clamp(Math.round(v), 55, 175);
-      else fit[key] = clamp(Math.round(v), 10, 92);
+      else fit[key] = clamp(Math.round(v * 10) / 10, 8, 92);
       saveFit();
       syncFitControls();
       paintFit();
@@ -3488,7 +3488,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     setFitPhotoDataUrl: function (url) {
       fit.photo = url || '';
       if (fit.photo) { fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44; fit.size = 72; preload(fit.photo); }
-      else { fit.lx = 16; fit.ly = 55; fit.rx = 84; fit.ry = 55; fit.size = 100; }
+      else { fit.lx = 15.6; fit.ly = 54.6; fit.rx = 84.2; fit.ry = 54.6; fit.size = 100; }
       saveFit(); renderFit();
     },
     paintFit: paintFit,
