@@ -1608,7 +1608,7 @@ window.__COVER_CARD = COVER_CARD;
             '<span class="eyebrow">' + n + '/5</span>' +
           '</div>' +
           '<div class="board__grid">' + SLOTS.map(function (s) { return slotHTML(s, slots[s]); }).join('') + '</div>' +
-          '<div class="board__memo" id="board-memo">' + esc(S.compose.memo || tone.line) + '</div>' +
+          '<div class="board__memo" id="board-memo">' + esc(S.compose.memo || (diag ? diag.line : '파우치에서 오늘의 조합을 골라 보세요')) + '</div>' +
           '<div class="board__foot">' +
             '<span class="eyebrow">' + esc(fmtShort(S.compose.date || todayKey())) + ' · ' + esc(S.profile.name) + '</span>' +
             '<span class="board__dots">' + tone.palette.map(function (h) { return '<i style="background:' + h + '"></i>'; }).join('') + '</span>' +
