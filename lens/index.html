@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F0EFEC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141418'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23D9DBE1' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23B08A92'/%3E%3C/svg%3E">
-<meta name="description" content="스위트서누 렌즈 — 컬러렌즈 가상 착용 스튜디오, 내 렌즈 파우치와 교체 D-day, 1080×1350 렌즈 카드까지 한 화면에서.">
+<meta name="description" content="스위트서누 렌즈 — 나만의 렌즈를 직접 디자인하는 스튜디오, 컬러렌즈 가상 착용, 내 렌즈 파우치와 교체 D-day, 1080×1350 렌즈 카드까지 한 화면에서.">
 <title>스위트서누 렌즈</title>
 <style>
 /* ─────────────── tokens : silver · ash · espresso ─────────────── */
@@ -247,6 +247,64 @@ img{display:block}
 }
 .lensball--flat{aspect-ratio:auto;border-radius:50%}
 
+/* ─────────────── 나만의 렌즈 스튜디오 ─────────────── */
+.studio-top{display:flex;gap:13px;align-items:center;margin:4px 0 13px}
+.studio-prev{
+  position:relative;width:132px;height:132px;flex:none;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 24%,#2A2830,#151419 62%,#0C0B0F);
+  box-shadow:var(--shadow);
+}
+.studio-prev canvas{width:120px;height:120px;border-radius:50%}
+.studio-prev__tag{
+  position:absolute;bottom:5px;left:0;right:0;text-align:center;
+  font-family:var(--label);font-size:8px;letter-spacing:.2em;color:rgba(246,243,237,.55);
+}
+.studio-top__b{flex:1;min-width:0}
+.color-row{
+  display:grid;grid-template-columns:56px minmax(0,1fr) 36px;gap:8px;align-items:center;
+  padding:7px 0;border-bottom:1px solid var(--line2);
+}
+.color-row:last-of-type{border-bottom:0}
+.color-row__t{font-size:11.5px;font-weight:700;line-height:1.25}
+.color-row__t b{display:block;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:0;color:var(--soft)}
+.swatches{display:flex;gap:5px;overflow-x:auto;padding:2px 1px;scrollbar-width:none;min-width:0}
+.swatches::-webkit-scrollbar{display:none}
+.swatch{
+  width:22px;height:22px;flex:none;border-radius:50%;border:1px solid rgba(16,16,18,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+.swatch.is-on{outline:2px solid var(--ink);outline-offset:1px}
+.cpick{
+  -webkit-appearance:none;appearance:none;width:34px;height:30px;flex:none;
+  border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:2px;cursor:pointer;
+}
+.cpick::-webkit-color-swatch-wrapper{padding:0}
+.cpick::-webkit-color-swatch{border:0;border-radius:7px}
+.cpick::-moz-color-swatch{border:0;border-radius:7px}
+.pat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pat{
+  display:flex;align-items:center;gap:6px;padding:8px 7px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel2);font-size:10.5px;font-weight:700;letter-spacing:-.02em;color:var(--mute);min-width:0;
+}
+.pat span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pat.is-on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.pat__dot{position:relative;width:20px;height:20px;flex:none;border-radius:50%;background:#151417;overflow:hidden}
+.pat__dot::before{content:"";position:absolute;inset:34%;border-radius:50%;background:#151417;z-index:2}
+.pat__dot[data-pattern="soft"]{background:radial-gradient(circle,transparent 20%,var(--c1,#C9B79B) 24% 52%,var(--c2,#6E747C) 56% 84%,#2C2F35 86%)}
+.pat__dot[data-pattern="ring"]{background:radial-gradient(circle,transparent 24%,var(--c1,#C9B79B) 28% 60%,#2C2F35 61% 64%,var(--c2,#6E747C) 66% 82%,#2C2F35 84%)}
+.pat__dot[data-pattern="radial"]{background:repeating-conic-gradient(from 0deg,var(--c1,#C9B79B) 0 7deg,var(--c2,#6E747C) 7deg 16deg)}
+.pat__dot[data-pattern="twotone"]{background:linear-gradient(140deg,var(--c1,#C9B79B) 8%,var(--c2,#6E747C) 92%)}
+.pat__dot[data-pattern="sparkle"]{background:radial-gradient(circle,transparent 22%,var(--c1,#C9B79B) 26% 58%,var(--c2,#6E747C) 62% 80%,#F6F1E6 82% 85%,#2C2F35 87%)}
+.studio-list{display:flex;flex-direction:column;gap:6px}
+.studio-row{display:flex;align-items:center;gap:7px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0}
+.studio-row__art{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:#151417;display:grid;place-items:center}
+.studio-row__art .lensball{width:30px;height:30px}
+.studio-row__b{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.studio-row__b b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-row__b span{font-family:var(--label);font-size:9.5px;letter-spacing:.04em;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-row .btn{flex:none;padding:5px 9px;font-size:11px}
+
 /* signature presets */
 .preset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .preset{
@@ -383,7 +441,7 @@ img{display:block}
 .lens-pick b{font-size:9.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
 .field>label{font-family:var(--label);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:700;display:flex;justify-content:space-between;gap:8px}
-.field>label b{font-family:var(--mono);font-size:10.5px;letter-spacing:0;color:var(--mute);font-weight:500}
+.field>label b{font-family:var(--mono);font-size:10.5px;letter-spacing:0;color:var(--mute);font-weight:500;text-transform:none}
 .inp{
   width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);
   background:var(--panel);font-size:14px;color:var(--ink);
@@ -595,9 +653,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
           <p class="muted" id="pouch-sub" style="padding-bottom:0">0개 · 사진은 폰 안에만</p>
-          <button class="btn btn-dark btn-sm" data-act="new-lens">＋ 렌즈 추가</button>
+          <button class="btn btn-line btn-sm" data-act="new-lens">＋ 렌즈 추가</button>
         </div>
       </div>
+      <button class="btn btn-chrome btn-block btn-sm" data-act="open-studio" style="margin-top:10px">✦ 나만의 렌즈 만들기 — 색 · 패턴 · 직경</button>
       <div class="chips" id="pouch-chips"></div>
       <div class="item-grid" id="pouch-grid"></div>
       <div id="pouch-empty"></div>
@@ -629,9 +688,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           <div class="card">
             <div class="card__head"><h2>렌즈 고르기</h2><span class="note" id="fit-lens-count">0</span></div>
             <div class="lens-rail" id="fit-lenses"></div>
+            <button class="btn btn-line btn-block btn-sm" data-act="open-studio" style="margin-top:8px">✦ 나만의 렌즈 만들기</button>
             <div class="field" style="margin:10px 0 0">
               <label>직경 G.DIA <b id="gdia-val">14.0mm</b></label>
-              <input type="range" id="gdia-range" min="12.6" max="14.2" step="0.1" value="14.0" data-fit-range="gdia" aria-label="그래픽 직경">
+              <input type="range" id="gdia-range" min="12.6" max="14.4" step="0.1" value="14.0" data-fit-range="gdia" aria-label="그래픽 직경">
             </div>
             <div class="field" style="margin:0">
               <label>투명도 <b id="opacity-val">92%</b></label>
@@ -716,7 +776,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <span>사업자등록번호 350-34-00458</span>
     <span>서울특별시 양천구 목동서로 236, 102동 502호</span>
     <a href="https://sweetseoun.github.io/" target="_blank" rel="noopener">sweetseoun.github.io</a>
-    <span style="margin-top:3px">사진과 기록은 이 기기 안에만 저장됩니다 · v1.0.0</span>
+    <span style="margin-top:3px">사진과 기록은 이 기기 안에만 저장됩니다 · v1.0.1</span>
   </footer>
 
   <nav id="tabbar" aria-label="주요 화면">
@@ -764,6 +824,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   <div class="sheet__body" id="lens-body"></div>
 </section>
 
+<!-- 나만의 렌즈 만들기 -->
+<section class="sheet" id="sheet-studio" hidden aria-modal="true" aria-label="나만의 렌즈 만들기">
+  <div class="sheet__grip"></div>
+  <div class="sheet__head"><h2 id="studio-title">나만의 렌즈 만들기</h2><button class="sheet__close" data-act="close-sheet" aria-label="닫기">✕</button></div>
+  <div class="sheet__body" id="studio-body"></div>
+</section>
+
 <!-- 오늘 착용 렌즈 고르기 -->
 <section class="sheet" id="sheet-pick" hidden aria-modal="true" aria-label="오늘 착용 렌즈">
   <div class="sheet__grip"></div>
@@ -800,7 +867,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 
   var APP_URL = 'https://sweetseoun.github.io/lens/';
   var APK_URL = 'https://sweetseoun.github.io/apk/SweetSeonu_Lens.apk';
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var PREFIX = 'lens.';
   var COVER_SRC = (typeof window !== 'undefined' && window.__COVER_CARD) ? window.__COVER_CARD : 'cover.jpg';
   var FIT_SRC = (typeof window !== 'undefined' && window.__FIT_PREVIEW) ? window.__FIT_PREVIEW : 'cover.jpg';
@@ -821,6 +888,15 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     { id: 'black', name: '글래시 블랙', en: 'GLOSSY BLACK', outer: '#22242A', inner: '#4A4C55', ring: '#0C0D10', glow: '#9BA6B4', gdia: '13.2' },
     { id: 'honey', name: '허니 베이지', en: 'HONEY BEIGE', outer: '#8C6238', inner: '#C79A5E', ring: '#3B2614', glow: '#F0D6A8', gdia: '13.9' },
     { id: 'dusty', name: '더스티 로즈', en: 'DUSTY ROSE', outer: '#7C5560', inner: '#B98C94', ring: '#38232A', glow: '#EBC9CE', gdia: '13.4' }
+  ];
+
+  /* 나만의 렌즈 만들기 — 패턴 5종 */
+  var PATTERNS = [
+    { id: 'soft', name: '글로우 은은', en: 'SOFT GLOW' },
+    { id: 'ring', name: '선명한 서클링', en: 'CLEAR RING' },
+    { id: 'radial', name: '방사형 홍채 결', en: 'RADIAL FIBER' },
+    { id: 'twotone', name: '투톤 그라데이션', en: 'TWO TONE' },
+    { id: 'sparkle', name: '스파클 하이라이트', en: 'SPARKLE' }
   ];
 
   var COND = [
@@ -898,6 +974,30 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
   function presetOf(id) {
     return LENSES.filter(function (l) { return l.id === id; })[0] || LENSES[0];
   }
+  function patternOf(id) {
+    return PATTERNS.filter(function (p) { return p.id === id; })[0] || PATTERNS[0];
+  }
+  /* 렌즈 한 개의 그래픽 사양 — 나만의 렌즈는 저장한 색·패턴, 기본 렌즈는 시그니처 프리셋 */
+  function specOf(item) {
+    if (item && item.design && item.inner && item.outer) {
+      var pt = patternOf(item.pattern);
+      return {
+        design: true, id: item.id || '', name: item.name || '나의 렌즈', en: 'CUSTOM',
+        inner: item.inner, outer: item.outer,
+        ring: item.ring || darken(item.outer, 0.5), glow: item.glow || '#F0E7D6',
+        pattern: pt.id, patternName: pt.name,
+        ringW: item.ringW == null ? 1 : num(item.ringW),
+        ringA: item.ringA == null ? 0.86 : num(item.ringA),
+        gdia: item.gdia || '13.8'
+      };
+    }
+    var p = presetOf(item && item.preset);
+    return {
+      design: false, id: p.id, name: p.name, en: p.en,
+      inner: p.inner, outer: p.outer, ring: p.ring, glow: p.glow,
+      pattern: 'soft', patternName: PATTERNS[0].name, ringW: 1, ringA: 0.86, gdia: p.gdia
+    };
+  }
   function condOf(id) {
     return COND.filter(function (c) { return c.id === id; })[0] || COND[0];
   }
@@ -927,6 +1027,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
   var cardDraft = { lensId: '', memo: '', date: '' };
   var viewCycle = 'all';
   var lensDraft = null;
+  var studioDraft = null;
   var toastTimer = null;
 
   function loadState() {
@@ -952,7 +1053,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       fit.photo = typeof f.photo === 'string' ? f.photo : '';
       fit.lensId = typeof f.lensId === 'string' ? f.lensId : '';
       fit.preset = typeof f.preset === 'string' ? f.preset : '';
-      fit.gdia = clamp(num(f.gdia) || 14.0, 12.6, 14.2);
+      fit.gdia = clamp(num(f.gdia) || 14.0, 12.6, 14.4);
       fit.opacity = clamp(num(f.opacity) || 92, 35, 100);
       fit.lx = clamp(num(f.lx) || 15, 8, 52);
       fit.ly = clamp(num(f.ly) || 52, 20, 76);
@@ -1053,8 +1154,8 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     return '<span>' + esc(profileInitial()) + '</span>';
   }
   function ballHTML(item, cls) {
-    var p = presetOf(item && item.preset);
-    return '<span class="lensball ' + (cls || '') + '" style="--inner:' + p.inner + ';--outer:' + p.outer + ';--ring:' + p.ring + '" aria-hidden="true"></span>';
+    var p = specOf(item);
+    return '<span class="lensball ' + (cls || '') + '" style="--inner:' + p.inner + ';--outer:' + p.outer + ';--ring:' + p.ring + ';--glow:' + p.glow + '" aria-hidden="true"></span>';
   }
   function artHTML(item) {
     if (item && item.photo) return '<img src="' + esc(item.photo) + '" alt="">';
@@ -1106,7 +1207,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
             '<p class="cover__kicker">COLOR LENS · POUCH · D-DAY</p>' +
             '<h1 class="cover__title">오늘의 눈에<br><em>한 겹의 빛</em></h1>' +
             '<div class="cover__meta">' +
-              '<span class="mood-badge"><i style="background:' + (tl ? presetOf(tl.preset).inner : '#E7C9CD') + '"></i> ' +
+              '<span class="mood-badge"><i style="background:' + (tl ? specOf(tl).inner : '#E7C9CD') + '"></i> ' +
                 esc(tl ? tl.name : '렌즈 고르기 전') + '</span>' +
               '<span class="cover__sub">' + esc(fmtFull(todayKey())) + '</span>' +
             '</div>' +
@@ -1245,7 +1346,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
             (worn ? '<span class="wear">착용 중</span>' : '') +
           '</span>' +
           '<span class="item__body">' +
-            '<span class="item__cat">' + esc(presetOf(it.preset).en) + ' · ' + esc(cycleOf(it.cycle).en) + '</span>' +
+            '<span class="item__cat">' + esc(specOf(it).en) + ' · ' + esc(cycleOf(it.cycle).en) + '</span>' +
             '<span class="item__name">' + esc(it.name) + '</span>' +
             '<span class="item__brand">' + esc(it.brand || '') + ' · G.DIA ' + esc(it.gdia || '') + '</span>' +
           '</span>' +
@@ -1517,7 +1618,9 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       id: it.id, preset: it.preset || 'ash', name: it.name || '', brand: it.brand || '',
       colorName: it.colorName || '', gdia: it.gdia || '14.0', sphL: it.sphL || '0.00', sphR: it.sphR || '0.00',
       cycle: it.cycle || 'month', opened: it.opened || '', memo: it.memo || '',
-      photo: it.photo || '', builtin: builtin
+      photo: it.photo || '', builtin: builtin, design: !!it.design,
+      inner: it.inner || '', outer: it.outer || '', ring: it.ring || '', glow: it.glow || '',
+      pattern: it.pattern || 'soft', ringW: it.ringW, ringA: it.ringA
     };
     closeSheets();
     renderLensSheet();
@@ -1545,10 +1648,20 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
         '</div>' +
       '</div>' +
       '<div class="field"><label>렌즈 컬러</label>' +
-        '<div class="preset-grid">' + LENSES.map(function (p) {
-          return '<button class="preset' + (d.preset === p.id ? ' is-on' : '') + '" data-act="lens-preset" data-preset="' + p.id + '">' +
-            '<span class="preset__ball">' + ballHTML({ preset: p.id }) + '</span><b>' + esc(p.name) + '</b></button>';
-        }).join('') + '</div>' +
+        (d.design
+          ? '<div class="row-item" style="margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">' +
+              '<span style="width:46px;height:46px;flex:none;border-radius:50%;overflow:hidden;background:#151417;display:grid;place-items:center">' + ballHTML({
+                design: true, inner: d.inner, outer: d.outer, ring: d.ring, glow: d.glow,
+                pattern: d.pattern, ringW: d.ringW, ringA: d.ringA
+              }) + '</span>' +
+              '<div style="flex:1;min-width:0"><div class="row-item__t">나만의 렌즈 · ' + esc(patternOf(d.pattern).name) + '</div>' +
+                '<div class="row-item__s">G.DIA ' + esc(String(d.gdia)) + ' · 내가 만든 디자인</div></div>' +
+              '<button class="btn btn-xs btn-chrome" data-act="studio-edit" data-id="' + esc(d.id) + '">디자인 수정</button>' +
+            '</div>'
+          : '<div class="preset-grid">' + LENSES.map(function (p) {
+              return '<button class="preset' + (d.preset === p.id ? ' is-on' : '') + '" data-act="lens-preset" data-preset="' + p.id + '">' +
+                '<span class="preset__ball">' + ballHTML({ preset: p.id }) + '</span><b>' + esc(p.name) + '</b></button>';
+            }).join('') + '</div>') +
       '</div>' +
       '<div class="field"><label for="ln-name">제품명</label>' +
         '<input class="inp" id="ln-name" data-lens-field="name" maxlength="34" placeholder="예: 실버 애쉬" value="' + esc(d.name) + '"></div>' +
@@ -1604,7 +1717,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       preset: d.preset || 'ash',
       name: String(d.name).trim(),
       brand: String(d.brand || '').trim(),
-      colorName: String(d.colorName || '').trim() || presetOf(d.preset).name,
+      colorName: d.design ? String(d.name).trim() : (String(d.colorName || '').trim() || presetOf(d.preset).name),
       gdia: Number(g).toFixed(1),
       sphL: String(d.sphL || '0.00').trim() || '0.00',
       sphR: String(d.sphR || '0.00').trim() || '0.00',
@@ -1668,11 +1781,258 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     toast(msg);
   }
 
+  /* ── 나만의 렌즈 만들기 스튜디오 ───────────────────────────── */
+  function myDesigns() {
+    return S.custom.filter(function (c) { return c && c.design; });
+  }
+
+  function openStudio(id) {
+    var it = id ? lensById(id) : null;
+    var n = myDesigns().length + 1;
+    if (it && it.design) {
+      studioDraft = {
+        id: it.id, name: it.name || '', inner: it.inner || '#C9B79B', outer: it.outer || '#6E747C',
+        glow: it.glow || '#EDE3CE', pattern: it.pattern || 'soft', gdia: num(it.gdia) || 13.8,
+        ringW: it.ringW == null ? 1 : num(it.ringW), ringA: it.ringA == null ? 0.86 : num(it.ringA),
+        cycle: it.cycle || 'month', opened: it.opened || todayKey(), memo: it.memo || ''
+      };
+    } else {
+      studioDraft = {
+        id: '', name: '나의 렌즈 ' + n, inner: '#C9B79B', outer: '#6E747C', glow: '#EDE3CE',
+        pattern: 'soft', gdia: 13.8, ringW: 1, ringA: 0.86,
+        cycle: 'month', opened: todayKey(), memo: ''
+      };
+    }
+    closeSheets();
+    renderStudio();
+    openSheet('sheet-studio');
+  }
+
+  function studioColorRow(key, label) {
+    var d = studioDraft;
+    var val = String(d[key] || '').toUpperCase();
+    var sw = LENSES.map(function (p) {
+      var c = p[key];
+      return '<button class="swatch' + (String(c).toLowerCase() === String(d[key]).toLowerCase() ? ' is-on' : '') +
+        '" data-act="st-color" data-key="' + key + '" data-c="' + c + '" style="background:' + c + '" aria-label="' + esc(p.name) + ' ' + label + '"></button>';
+    }).join('');
+    return '<div class="color-row">' +
+      '<span class="color-row__t">' + label + '<b data-hex="' + key + '">' + val + '</b></span>' +
+      '<span class="swatches">' + sw + '</span>' +
+      '<input class="cpick" type="color" data-st-color="' + key + '" value="' + d[key] + '" aria-label="' + label + ' 색 직접 고르기">' +
+    '</div>';
+  }
+
+  function studioListHTML() {
+    var mine = myDesigns();
+    var head = '<div class="section-head" style="margin:16px 0 7px"><h2 style="font-size:15px">내가 만든 렌즈</h2>' +
+      '<span class="note">' + mine.length + ' DESIGN' + (mine.length === 1 ? '' : 'S') + '</span></div>';
+    if (!mine.length) return head + '<p class="hint">아직 만든 렌즈가 없어요. 위에서 저장하면 여기에 모여요.</p>';
+    return head + '<div class="studio-list">' + mine.map(function (it) {
+      var p = specOf(it);
+      return '<div class="studio-row">' +
+        '<span class="studio-row__art">' + ballHTML(it) + '</span>' +
+        '<span class="studio-row__b"><b>' + esc(it.name) + '</b><span>' + esc(p.patternName) + ' · G.DIA ' + esc(it.gdia) + ' · ' + esc(cycleOf(it.cycle).name) + '</span></span>' +
+        '<button class="btn btn-xs btn-line" data-act="studio-edit" data-id="' + esc(it.id) + '">수정</button>' +
+        '<button class="btn btn-xs btn-danger" data-act="studio-del" data-id="' + esc(it.id) + '" aria-label="삭제">✕</button>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function renderStudio() {
+    var body = $('#studio-body');
+    if (!body || !studioDraft) return;
+    var d = studioDraft;
+    var title = $('#studio-title');
+    if (title) title.textContent = d.id ? '나만의 렌즈 수정' : '나만의 렌즈 만들기';
+    var pat = patternOf(d.pattern);
+    body.innerHTML =
+      '<div class="studio-top">' +
+        '<div class="studio-prev"><canvas id="studio-canvas" width="300" height="300" aria-label="내 렌즈 실시간 미리보기"></canvas><span class="studio-prev__tag">LIVE PREVIEW</span></div>' +
+        '<div class="studio-top__b">' +
+          '<div class="field" style="margin:0 0 7px"><label for="st-name">렌즈 이름</label>' +
+            '<input class="inp" id="st-name" data-st-field="name" maxlength="24" placeholder="예: 서누 실버 글로우" value="' + esc(d.name) + '"></div>' +
+          '<p class="hint" style="font-size:11px">색 · 패턴 · 직경을 바꾸면 미리보기가 바로 바뀝니다.</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="field" style="margin-top:2px"><label>컬러 <b>스와치 / 직접 고르기</b></label>' +
+        studioColorRow('inner', '홍채') +
+        studioColorRow('outer', '바깥 링') +
+        studioColorRow('glow', '하이라이트') +
+      '</div>' +
+      '<div class="field"><label>패턴 스타일 <b id="st-pattern-name">' + esc(pat.name) + '</b></label>' +
+        '<div class="pat-grid">' + PATTERNS.map(function (pt) {
+          return '<button class="pat' + (d.pattern === pt.id ? ' is-on' : '') + '" data-act="st-pattern" data-p="' + pt.id + '" style="--c1:' + d.inner + ';--c2:' + d.outer + '">' +
+            '<span class="pat__dot" data-pattern="' + pt.id + '"></span><span>' + esc(pt.name) + '</span></button>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="field" style="margin-bottom:8px"><label>그래픽 직경 G.DIA <b id="st-gdia-val">' + Number(d.gdia).toFixed(1) + 'mm</b></label>' +
+        '<input type="range" id="st-gdia" min="12.6" max="14.4" step="0.1" value="' + Number(d.gdia).toFixed(1) + '" data-st-range="gdia" aria-label="그래픽 직경">' +
+      '</div>' +
+      '<div class="range-row">' +
+        '<div class="range"><label>서클링 두께 <b id="st-ringW-val">' + Number(d.ringW).toFixed(1) + '×</b></label>' +
+          '<input type="range" id="st-ringW" min="0.4" max="2.4" step="0.1" value="' + Number(d.ringW).toFixed(1) + '" data-st-range="ringW" aria-label="서클링 두께"></div>' +
+        '<div class="range"><label>서클링 진하기 <b id="st-ringA-val">' + Math.round(num(d.ringA) * 100) + '%</b></label>' +
+          '<input type="range" id="st-ringA" min="30" max="100" step="1" value="' + Math.round(num(d.ringA) * 100) + '" data-st-range="ringA" aria-label="서클링 진하기"></div>' +
+      '</div>' +
+      '<div class="field" style="margin-top:10px"><label>착용 주기</label>' +
+        '<div class="chips" style="margin:0;padding:0">' + CYCLES.map(function (c) {
+          return '<button class="chip' + (d.cycle === c.id ? ' is-on' : '') + '" data-act="st-cycle" data-cycle="' + c.id + '">' + esc(c.name) + '</button>';
+        }).join('') + '</div>' +
+      '</div>' +
+      '<div class="sheet-actions">' +
+        '<button class="btn btn-dark" data-act="save-studio">' + (d.id ? '수정 저장' : '내 파우치에 담기') + '</button>' +
+        (d.id ? '<button class="btn btn-danger" data-act="del-studio">삭제</button>' : '') +
+      '</div>' +
+      '<p class="hint" style="margin-top:9px">저장하면 파우치 · 가상 착용 · 렌즈 카드에 그대로 들어갑니다. 이 기기에만 남아요.</p>' +
+      studioListHTML();
+    paintStudio();
+  }
+
+  function paintStudio() {
+    var cv = document.getElementById('studio-canvas');
+    if (!cv || !studioDraft) return;
+    var c = null;
+    try { c = cv.getContext('2d'); } catch (e) { return; }
+    if (!c) return;
+    var W = cv.width || 300, H = cv.height || 300;
+    var p = specOf({
+      design: true, name: studioDraft.name, inner: studioDraft.inner, outer: studioDraft.outer,
+      glow: studioDraft.glow, pattern: studioDraft.pattern, ringW: studioDraft.ringW, ringA: studioDraft.ringA
+    });
+    c.clearRect(0, 0, W, H);
+    var bg = c.createRadialGradient(W * 0.36, H * 0.24, 8, W * 0.5, H * 0.56, H * 0.76);
+    bg.addColorStop(0, '#26242B');
+    bg.addColorStop(0.6, '#151419');
+    bg.addColorStop(1, '#0B0A0E');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+    c.save();
+    c.strokeStyle = 'rgba(245,242,236,.12)';
+    c.lineWidth = 1.4;
+    if (c.setLineDash) c.setLineDash([4, 7]);
+    c.beginPath(); c.arc(W / 2, H / 2, W * 0.425, 0, Math.PI * 2); c.stroke();
+    c.restore();
+    var r = W * 0.0285 * clamp(num(studioDraft.gdia) || 13.8, 12.6, 14.4);
+    drawLens(c, W / 2, H / 2, r, p, 1, null);
+  }
+
+  function studioDataUrl() {
+    paintStudio();
+    var cv = document.getElementById('studio-canvas');
+    return cv ? cv.toDataURL('image/png') : '';
+  }
+
+  function setStudioColor(key, val) {
+    if (!studioDraft || ['inner', 'outer', 'glow'].indexOf(key) < 0 || !val) return;
+    studioDraft[key] = String(val);
+    var hex = $('[data-hex="' + key + '"]');
+    if (hex) hex.textContent = String(val).toUpperCase();
+    $$('.swatch[data-key="' + key + '"]').forEach(function (el) {
+      el.classList.toggle('is-on', String(el.getAttribute('data-c')).toLowerCase() === String(val).toLowerCase());
+    });
+    var inp = $('input[data-st-color="' + key + '"]');
+    if (inp && String(inp.value).toLowerCase() !== String(val).toLowerCase()) inp.value = val;
+    $$('.pat').forEach(function (el) {
+      el.style.setProperty('--c1', studioDraft.inner);
+      el.style.setProperty('--c2', studioDraft.outer);
+    });
+    paintStudio();
+  }
+
+  function setStudioPattern(id) {
+    if (!studioDraft) return;
+    studioDraft.pattern = patternOf(id).id;
+    var lab = $('#st-pattern-name');
+    if (lab) lab.textContent = patternOf(id).name;
+    $$('.pat').forEach(function (el) {
+      el.classList.toggle('is-on', el.getAttribute('data-p') === studioDraft.pattern);
+    });
+    paintStudio();
+  }
+
+  function saveStudioLens() {
+    if (!studioDraft) return;
+    var d = studioDraft;
+    var name = String(d.name || '').trim();
+    if (!name) { toast('렌즈 이름을 적어 주세요'); var f = $('#st-name'); if (f) f.focus(); return; }
+    var g = clamp(Number(d.gdia) || 13.8, 12.6, 14.4);
+    var outer = String(d.outer || '#6E747C');
+    var fields = {
+      design: true,
+      preset: 'studio',
+      name: name,
+      brand: '나만의 렌즈',
+      colorName: name,
+      gdia: g.toFixed(1),
+      sphL: '0.00',
+      sphR: '0.00',
+      cycle: d.cycle || 'month',
+      opened: d.opened || todayKey(),
+      memo: String(d.memo || '').trim(),
+      photo: '',
+      inner: String(d.inner || '#C9B79B'),
+      outer: outer,
+      ring: darken(outer, 0.5),
+      glow: String(d.glow || '#EDE3CE'),
+      pattern: patternOf(d.pattern).id,
+      ringW: clamp(d.ringW == null ? 1 : Number(d.ringW), 0.4, 2.4),
+      ringA: clamp(d.ringA == null ? 0.86 : Number(d.ringA), 0.3, 1)
+    };
+    var savedId = d.id;
+    if (d.id) {
+      var idx = -1;
+      S.custom.forEach(function (c, i) { if (c.id === d.id) idx = i; });
+      if (idx >= 0) Object.keys(fields).forEach(function (k) { S.custom[idx][k] = fields[k]; });
+      else { fields.id = d.id; S.custom.push(fields); }
+    } else {
+      fields.id = uid('cl-');
+      savedId = fields.id;
+      S.custom.push(fields);
+    }
+    sset('custom', S.custom);
+    if (!fit.lensId) { fit.lensId = savedId; saveFit(); }
+    if (!cardDraft.lensId) { cardDraft.lensId = savedId; saveCardDraft(); }
+    studioDraft = null;
+    closeSheets();
+    renderAll();
+    toast('내 파우치에 담았어요 · ' + name);
+    vibrate(14);
+  }
+
+  function deleteStudioLens(id) {
+    var it = lensById(id);
+    if (!it) return;
+    confirmTwice('studio-' + id, '한 번 더 누르면 이 렌즈를 지워요', function () {
+      S.custom = S.custom.filter(function (c) { return c.id !== id; });
+      sset('custom', S.custom);
+      if (today.lensId === id) { today.lensId = ''; saveDay(); }
+      if (fit.lensId === id) { fit.lensId = ''; saveFit(); }
+      if (cardDraft.lensId === id) { cardDraft.lensId = ''; saveCardDraft(); }
+      if (lensDraft && lensDraft.id === id) lensDraft = null;
+      stdResetAfterDelete(id);
+      renderAll();
+      toast('파우치에서 지웠어요');
+    });
+  }
+
+  function stdResetAfterDelete(id) {
+    if (studioDraft && studioDraft.id === id) {
+      studioDraft.id = '';
+      studioDraft.name = '나의 렌즈 ' + (myDesigns().length + 1);
+      if ($('#sheet-studio') && !$('#sheet-studio').hidden) renderStudio();
+    } else if (studioDraft && $('#sheet-studio') && !$('#sheet-studio').hidden) {
+      renderStudio();
+    }
+  }
+
   /* ── 가상 착용 ──────────────────────────────────────────────── */
   function setFitLens(id) {
-    if (!lensById(id)) return;
+    var it = lensById(id);
+    if (!it) return;
     fit.lensId = id;
     fit.preset = '';
+    if (it.gdia) fit.gdia = clamp(Number(it.gdia) || 14, 12.6, 14.4);
     saveFit();
     renderFit();
     vibrate(6);
@@ -1691,8 +2051,8 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 
   function fitPreset() {
     var l = lensById(fit.lensId);
-    if (l) return presetOf(l.preset);
-    return presetOf(fit.preset);
+    if (l) return specOf(l);
+    return specOf({ preset: fit.preset });
   }
 
   function fitDataUrl() {
@@ -2031,8 +2391,27 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     c.fillRect(0, 0, W, H);
   }
 
-  /* ── 렌즈 드로잉 ───────────────────────────────────────────── */
+  /* ── 렌즈 드로잉 — 시그니처 프리셋 + 나만의 렌즈 패턴 5종 ─────── */
+  function lensAnnulus(c, x, y, r, fill) {
+    c.beginPath();
+    c.arc(x, y, r * 0.86, 0, Math.PI * 2);
+    c.arc(x, y, r * 0.21, 0, Math.PI * 2, true);
+    c.fillStyle = fill;
+    c.fill('evenodd');
+  }
+  function lensInnerClip(c, x, y, r) {
+    c.beginPath();
+    c.arc(x, y, r * 0.83, 0, Math.PI * 2);
+    c.arc(x, y, r * 0.22, 0, Math.PI * 2, true);
+    c.clip();
+  }
+
   function drawLens(c, x, y, r, p, alpha, clip) {
+    p = p || {};
+    var pat = p.pattern || 'soft';
+    var ringW = p.ringW == null ? 1 : p.ringW;
+    var ringA = p.ringA == null ? 0.86 : p.ringA;
+
     c.save();
     if (clip) {
       eyeShape(c, x, y, clip.w, clip.h);
@@ -2049,40 +2428,113 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       c.restore();
     }
 
-    // iris color annulus (pupil stays transparent)
-    var g = c.createRadialGradient(x - r * 0.18, y - r * 0.26, r * 0.10, x, y, r * 0.80);
-    g.addColorStop(0, rgba(p.inner, 1));
-    g.addColorStop(0.30, rgba(mix(p.inner, p.glow, 0.10), 1));
-    g.addColorStop(0.58, rgba(mix(p.inner, p.outer, 0.55), 1));
-    g.addColorStop(0.84, rgba(p.outer, 1));
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    c.beginPath();
-    c.arc(x, y, r * 0.86, 0, Math.PI * 2);
-    c.arc(x, y, r * 0.21, 0, Math.PI * 2, true);
-    c.fillStyle = g;
-    c.fill('evenodd');
+    // ── iris body (annulus — pupil stays clear) ──
+    if (pat === 'twotone') {
+      var lg = c.createLinearGradient(x - r * 0.78, y - r * 0.78, x + r * 0.78, y + r * 0.78);
+      lg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.34), 1));
+      lg.addColorStop(0.46, rgba(p.inner, 1));
+      lg.addColorStop(0.80, rgba(mix(p.inner, p.outer, 0.62), 1));
+      lg.addColorStop(1, rgba(p.outer, 1));
+      lensAnnulus(c, x, y, r, lg);
+      c.save();
+      c.beginPath(); c.arc(x, y, r * 0.86, 0, Math.PI * 2); c.arc(x, y, r * 0.21, 0, Math.PI * 2, true); c.clip();
+      var og = c.createRadialGradient(x, y, r * 0.48, x, y, r * 0.86);
+      og.addColorStop(0, 'rgba(0,0,0,0)');
+      og.addColorStop(1, rgba(p.outer, 0.42));
+      c.fillStyle = og;
+      c.beginPath(); c.arc(x, y, r * 0.86, 0, Math.PI * 2); c.fill();
+      c.restore();
+    } else if (pat === 'ring') {
+      var rg = c.createRadialGradient(x - r * 0.08, y - r * 0.16, r * 0.16, x, y, r * 0.86);
+      rg.addColorStop(0, rgba(mix(p.inner, p.glow, 0.30), 1));
+      rg.addColorStop(0.52, rgba(p.inner, 1));
+      rg.addColorStop(0.88, rgba(mix(p.inner, p.outer, 0.70), 1));
+      rg.addColorStop(1, rgba(p.outer, 1));
+      lensAnnulus(c, x, y, r, rg);
+    } else {
+      var g = c.createRadialGradient(x - r * 0.18, y - r * 0.26, r * 0.10, x, y, r * 0.80);
+      g.addColorStop(0, rgba(p.inner, 1));
+      g.addColorStop(0.30, rgba(mix(p.inner, p.glow, 0.10), 1));
+      g.addColorStop(0.58, rgba(mix(p.inner, p.outer, 0.55), 1));
+      g.addColorStop(0.84, rgba(p.outer, 1));
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      lensAnnulus(c, x, y, r, g);
+    }
 
-    // limbal ring
-    c.strokeStyle = rgba(p.ring, 0.86);
-    c.lineWidth = Math.max(1.6, r * 0.075);
+    // ── limbal ring (서클링) ──
+    c.strokeStyle = rgba(p.ring, ringA);
+    c.lineWidth = Math.max(1.4, r * 0.075 * ringW);
     c.beginPath(); c.arc(x, y, r * 0.835, 0, Math.PI * 2); c.stroke();
+    if (pat === 'ring') {
+      c.strokeStyle = rgba(p.ring, ringA * 0.55);
+      c.lineWidth = Math.max(1, r * 0.042 * ringW);
+      c.beginPath(); c.arc(x, y, r * 0.64, 0, Math.PI * 2); c.stroke();
+    }
 
-    // pattern : fine radial spokes inside the annulus
+    // ── pattern internals ──
     c.save();
-    c.beginPath();
-    c.arc(x, y, r * 0.82, 0, Math.PI * 2);
-    c.arc(x, y, r * 0.22, 0, Math.PI * 2, true);
-    c.clip();
-    for (var i = 0; i < 34; i++) {
-      var a = (i / 34) * Math.PI * 2 + 0.13;
-      var r1 = r * (0.24 + (i % 3) * 0.035);
-      var r2 = r * (0.68 + (i % 4) * 0.012);
-      c.strokeStyle = i % 2 ? rgba(p.glow, 0.20) : rgba(p.ring, 0.18);
-      c.lineWidth = i % 2 ? 2.6 : 1.4;
-      c.beginPath();
-      c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
-      c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
-      c.stroke();
+    lensInnerClip(c, x, y, r);
+    var i, a, r1, r2;
+    if (pat === 'radial') {
+      for (i = 0; i < 64; i++) {
+        a = (i / 64) * Math.PI * 2 + 0.07;
+        r1 = r * (0.23 + (i % 3) * 0.02);
+        r2 = r * (0.72 + (i % 5) * 0.018);
+        c.strokeStyle = i % 2 ? rgba(p.glow, 0.30) : rgba(p.outer, 0.32);
+        c.lineWidth = i % 2 ? 2.2 : 1.2;
+        c.beginPath();
+        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+        c.stroke();
+      }
+    } else if (pat === 'ring') {
+      for (i = 0; i < 48; i++) {
+        a = (i / 48) * Math.PI * 2 + 0.11;
+        r1 = r * 0.78;
+        r2 = r * (0.86 + (i % 2) * 0.01);
+        c.strokeStyle = i % 2 ? rgba(p.glow, 0.18) : rgba(p.ring, 0.22);
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+        c.stroke();
+      }
+    } else if (pat === 'twotone') {
+      for (i = 0; i < 12; i++) {
+        a = (i / 12) * Math.PI * 2 + 0.3;
+        r1 = r * 0.24;
+        r2 = r * 0.82;
+        c.strokeStyle = rgba(p.glow, 0.12);
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+        c.stroke();
+      }
+    } else if (pat === 'sparkle') {
+      for (i = 0; i < 22; i++) {
+        a = (i / 22) * Math.PI * 2 + 0.19;
+        r1 = r * (0.24 + (i % 3) * 0.03);
+        r2 = r * (0.60 + (i % 4) * 0.02);
+        c.strokeStyle = rgba(p.glow, 0.18);
+        c.lineWidth = i % 2 ? 2 : 1.2;
+        c.beginPath();
+        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+        c.stroke();
+      }
+    } else {
+      for (i = 0; i < 34; i++) {
+        a = (i / 34) * Math.PI * 2 + 0.13;
+        r1 = r * (0.24 + (i % 3) * 0.035);
+        r2 = r * (0.68 + (i % 4) * 0.012);
+        c.strokeStyle = i % 2 ? rgba(p.glow, 0.20) : rgba(p.ring, 0.18);
+        c.lineWidth = i % 2 ? 2.6 : 1.4;
+        c.beginPath();
+        c.moveTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1);
+        c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2);
+        c.stroke();
+      }
     }
     // soft inner glow
     var ig = c.createRadialGradient(x, y, r * 0.20, x, y, r * 0.52);
@@ -2092,13 +2544,29 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     c.beginPath(); c.arc(x, y, r * 0.60, 0, Math.PI * 2); c.fill();
     c.restore();
 
+    // ── sparkle dots ──
+    if (pat === 'sparkle') {
+      c.save();
+      lensInnerClip(c, x, y, r);
+      for (i = 0; i < 16; i++) {
+        a = (i / 16) * Math.PI * 2 + 0.41;
+        var rr = r * (0.30 + ((i * 7) % 9) / 9 * 0.48);
+        var rad = r * (i % 3 === 0 ? 0.036 : 0.017);
+        c.fillStyle = i % 2 ? 'rgba(255,255,255,.92)' : rgba(p.glow, 0.95);
+        c.beginPath();
+        c.arc(x + Math.cos(a) * rr, y + Math.sin(a) * rr, rad, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    }
+
     // highlight
     c.save();
     c.beginPath();
     c.arc(x, y, r * 0.77, 0, Math.PI * 2);
     c.arc(x, y, r * 0.21, 0, Math.PI * 2, true);
     c.clip();
-    c.fillStyle = 'rgba(255,255,255,.34)';
+    c.fillStyle = pat === 'sparkle' ? 'rgba(255,255,255,.44)' : 'rgba(255,255,255,.34)';
     c.beginPath();
     c.ellipse(x - r * 0.30, y - r * 0.36, r * 0.19, r * 0.10, -0.62, 0, Math.PI * 2);
     c.fill();
@@ -2138,8 +2606,8 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     if (!c) return;
     var W = cv.width || 900, H = cv.height || 1100;
     var l = lensById(fit.lensId);
-    var p = (l ? presetOf(l.preset) : presetOf(fit.preset));
-    var r = clamp(Number(fit.gdia) || 14, 12.6, 14.2) * 3.2;
+    var p = l ? specOf(l) : specOf({ preset: fit.preset });
+    var r = clamp(Number(fit.gdia) || 14, 12.6, 14.4) * 3.2;
 
     c.clearRect(0, 0, W, H);
 
@@ -2189,7 +2657,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     var PAPER = '#F4F1E9', INK = '#1B191D', SOFT = '#7C756E', LINE = 'rgba(27,25,29,.16)';
     var img = getImg(COVER_SRC);
     var l = cardLens();
-    var p = presetOf(l ? l.preset : cardDraft.preset);
+    var p = l ? specOf(l) : specOf({ preset: cardDraft.preset });
     var name = String(S.profile.name || '서누');
     var dateStr = fmtFull(cardDraft.date || todayKey());
     var dd = l ? dday(l) : { text: '—', cls: '' };
@@ -2260,7 +2728,7 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     c.fillStyle = 'rgba(248,245,238,.76)';
     c.font = '600 21px "Barlow Condensed", Pretendard, sans-serif';
     if (c.letterSpacing !== undefined) c.letterSpacing = '3px';
-    c.fillText((p.en) + '  ·  G.DIA ' + (l ? l.gdia : p.gdia) + '  ·  ' + cycleOf(l ? l.cycle : 'month').en, P, 608);
+    c.fillText((p.en || 'CUSTOM') + '  ·  G.DIA ' + (l ? l.gdia : p.gdia) + '  ·  ' + cycleOf(l ? l.cycle : 'month').en, P, 608);
     if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
     c.restore();
 
@@ -2569,6 +3037,22 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
       case 'save-lens': saveLens(); break;
       case 'del-lens': delLens(); break;
 
+      case 'open-studio': openStudio(); break;
+      case 'studio-edit': openStudio(id); break;
+      case 'studio-del': deleteStudioLens(id); break;
+      case 'del-studio': deleteStudioLens(studioDraft && studioDraft.id); break;
+      case 'st-color': setStudioColor(el.getAttribute('data-key'), el.getAttribute('data-c')); break;
+      case 'st-pattern': setStudioPattern(el.getAttribute('data-p')); break;
+      case 'st-cycle':
+        if (studioDraft) {
+          studioDraft.cycle = el.getAttribute('data-cycle');
+          $$('#studio-body [data-act="st-cycle"]').forEach(function (b) {
+            b.classList.toggle('is-on', b.getAttribute('data-cycle') === studioDraft.cycle);
+          });
+        }
+        break;
+      case 'save-studio': saveStudioLens(); break;
+
       case 'pick-today': openPick(); break;
       case 'choose-today':
         chooseToday(id);
@@ -2609,12 +3093,37 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     if (t.hasAttribute('data-fit-range')) {
       var key = t.getAttribute('data-fit-range');
       var v = Number(t.value);
-      if (key === 'gdia') fit.gdia = clamp(v, 12.6, 14.2);
+      if (key === 'gdia') fit.gdia = clamp(v, 12.6, 14.4);
       else if (key === 'opacity') fit.opacity = clamp(Math.round(v), 35, 100);
       else fit[key] = clamp(Math.round(v), 10, 92);
       saveFit();
       syncFitControls();
       paintFit();
+      return;
+    }
+
+    if (t.hasAttribute('data-st-field') && studioDraft) {
+      studioDraft[t.getAttribute('data-st-field')] = t.value;
+      return;
+    }
+
+    if (t.hasAttribute('data-st-range') && studioDraft) {
+      var sk = t.getAttribute('data-st-range');
+      if (sk === 'gdia') studioDraft.gdia = clamp(Number(t.value), 12.6, 14.4);
+      else if (sk === 'ringW') studioDraft.ringW = clamp(Number(t.value), 0.4, 2.4);
+      else if (sk === 'ringA') studioDraft.ringA = clamp(Number(t.value) / 100, 0.3, 1);
+      var sl = document.getElementById('st-' + sk + '-val');
+      if (sl) {
+        sl.textContent = sk === 'gdia' ? Number(studioDraft.gdia).toFixed(1) + 'mm'
+          : sk === 'ringW' ? Number(studioDraft.ringW).toFixed(1) + '×'
+          : Math.round(studioDraft.ringA * 100) + '%';
+      }
+      paintStudio();
+      return;
+    }
+
+    if (t.hasAttribute('data-st-color') && studioDraft) {
+      setStudioColor(t.getAttribute('data-st-color'), t.value);
       return;
     }
 
@@ -2780,16 +3289,29 @@ window.__FIT_PREVIEW = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
     setLensPhotoDataUrl: function (url) { if (lensDraft) { lensDraft.photo = url; renderLensSheet(); } },
     saveLens: saveLens,
     deleteLens: delLens,
+    openStudio: openStudio,
+    studioDraft: function () { return studioDraft; },
+    studioPatterns: PATTERNS,
+    specOf: specOf,
+    setStudioColor: setStudioColor,
+    setStudioPattern: setStudioPattern,
+    setStudioField: function (k, v) { if (studioDraft) studioDraft[k] = v; },
+    saveStudioLens: saveStudioLens,
+    deleteStudioLens: deleteStudioLens,
+    paintStudio: paintStudio,
+    studioDataUrl: studioDataUrl,
+    renderStudio: renderStudio,
     setFitLens: setFitLens,
     setFitPreset: setFitPreset,
     fitLens: fitLens,
     fitPreset: fitPreset,
     setFitValue: function (k, v) {
-      if (k === 'gdia') fit.gdia = clamp(Number(v), 12.6, 14.2);
+      if (k === 'gdia') fit.gdia = clamp(Number(v), 12.6, 14.4);
       else if (k === 'opacity') fit.opacity = clamp(Number(v), 35, 100);
       else fit[k] = clamp(Number(v), 0, 100);
       saveFit();
     },
+    openStudio: openStudio,
     setFitPhotoDataUrl: function (url) {
       fit.photo = url || '';
       if (fit.photo) { fit.lx = 33; fit.ly = 44; fit.rx = 67; fit.ry = 44; preload(fit.photo); }
