@@ -202,7 +202,9 @@ img{display:block}
 }
 .hero__seal img{width:100%;height:100%;object-fit:cover}
 .hero__seal span{font-family:var(--heavy);font-size:17px;color:#241D33;background:var(--chrome);width:100%;height:100%;display:grid;place-items:center}
-.hero__mast{flex:1;min-width:0}
+.hero__mast{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.hero__mast b{white-space:nowrap}
+@media (max-width:430px){.hero__mast i{display:none}}
 .hero__mast{display:flex;align-items:baseline;gap:7px;color:var(--hero-ink)}
 .hero__mast b{font-family:var(--label);font-weight:700;font-size:11.5px;letter-spacing:.34em}
 .hero__mast i{font-family:var(--display);font-style:italic;font-size:13px;letter-spacing:.16em;opacity:.8}
@@ -214,7 +216,7 @@ img{display:block}
 .dday-pill i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
 .hero__bottom{position:relative;padding:0 18px 18px;width:100%}
 .hero__kicker{
-  display:flex;align-items:center;gap:8px;
+  display:flex;align-items:center;gap:8px;text-shadow:0 2px 12px rgba(9,6,16,.6);
   font-family:var(--label);font-size:10.5px;letter-spacing:.32em;color:var(--hero-mute);font-weight:700;
   text-transform:uppercase;
 }
@@ -222,12 +224,14 @@ img{display:block}
 .hero__name{
   font-family:var(--heavy);font-size:clamp(46px,13.5vw,92px);line-height:.96;letter-spacing:-.035em;
   color:var(--hero-ink);margin-top:8px;text-wrap:balance;
+  text-shadow:0 4px 22px rgba(9,6,16,.5);
 }
 .hero__en{
   font-family:var(--display);font-style:italic;font-size:clamp(15px,4.2vw,22px);letter-spacing:.24em;
   color:var(--accent-soft);margin-top:6px;text-transform:uppercase;
+  text-shadow:0 2px 12px rgba(9,6,16,.6);
 }
-.hero__tag{color:rgba(248,244,236,.84);font-size:14.5px;line-height:1.5;margin-top:10px;max-width:24em}
+.hero__tag{color:rgba(248,244,236,.88);font-size:14.5px;line-height:1.5;margin-top:10px;max-width:24em;text-shadow:0 2px 12px rgba(9,6,16,.55)}
 .hero__meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:13px}
 .hero__meta span{
   font-family:var(--label);font-size:11px;letter-spacing:.13em;color:rgba(248,244,236,.7);
