@@ -1034,7 +1034,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 29종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 30종 보기</a>
           </div>
         </div>
 
@@ -1246,7 +1246,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 29종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 30종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1256,7 +1256,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">29종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">30종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1384,7 +1384,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 29종 ─────────────────────── */
+  /* ── app showcase data — 30종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1659,6 +1659,17 @@ figcaption.portrait-cap{
       dl: "https://sweetseoun.github.io/apk/SweetSeonu_Lens.apk",
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/lens/"
+    },
+    {
+      id: "profile", no: 30, kind: "App", cat: "studio", emblem: "PF", tone: "chrome",
+      name: "스위트서누 프로필 메이커",
+      tag: "데뷔일 D-day · 소속·포지션·키워드 · 4종 프로필 카드",
+      desc: "인물 일러스트를 표지로 삼은 프로필 아틀리에입니다. 데뷔일 2015.05.20과 주식회사 스위트서누 · 대표 · 아티스트, 키워드 · 링크 · 활동 연대기 · TMI가 채워진 프로필로 첫 화면이 시작되고, D-day(D+4,224일 · 11년차)가 오늘 날짜로 자동 계산됩니다. 활동명 · 영문명 · 데뷔일 · 소속 · 포지션 · 한 줄 소개 · 해시태그 · SNS 링크 · 연대기 · 문답을 자유롭게 고치고, 갤러리 사진으로 프사와 4:5 표지를 바꿀 수 있습니다. 프로필은 여러 개 만들어 전환 · 복제 · 삭제할 수 있고, 공식 프로필 · 매거진 커버 · 포토 ID · 데뷔 기념 4종 템플릿과 포인트 컬러 6색으로 1080×1350 프로필 카드를 그려 저장 · 공유합니다.",
+      features: ["데뷔일 D-day 자동 · 기본 프로필 완성", "사진·키워드·연대기·TMI 자유 편집", "4종 템플릿 · 1080×1350 프로필 카드"],
+      apk: "SweetSeonu_Profile.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_Profile.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/profile/"
     }
   ];
 
