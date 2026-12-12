@@ -1034,7 +1034,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 30종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 31종 보기</a>
           </div>
         </div>
 
@@ -1246,7 +1246,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 30종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 31종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1256,7 +1256,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">30종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">31종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1384,7 +1384,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 30종 ─────────────────────── */
+  /* ── app showcase data — 31종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1670,6 +1670,17 @@ figcaption.portrait-cap{
       dl: "https://sweetseoun.github.io/apk/SweetSeonu_Profile.apk",
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/profile/"
+    },
+    {
+      id: "photos", no: 31, kind: "App", cat: "studio", emblem: "PV", tone: "sand",
+      name: "스위트서누 포토 보관함",
+      tag: "삭제 잠금 · 안전 휴지통 · 지워지지 않는 사진 보관함",
+      desc: "실수로 지워지지 않는 사진 보관함입니다. 올린 사진은 전부 삭제 잠금이 켜진 채로 들어와 잘못 눌러도 지워지지 않고, 잠금을 풀고 지워도 안전 휴지통에 남아 한 번에 되살릴 수 있습니다. 사진은 브라우저·WebView의 IndexedDB에 고화질 그대로, 여러 장을 한 번에 담고, 일러스트·일상 앨범과 태그·즐겨찾기·날짜·메모로 찾습니다. 사진마다 1080×1350 포토 메모 카드를 만들어 저장·공유할 수 있고, 보관함 전체를 .json 백업 파일로 내보내 폰을 바꿔도 그대로 되살립니다. 사진은 서버로 보내지 않고 기기 안에만 저장합니다.",
+      features: ["삭제 잠금 기본 · 안전 휴지통 복원", "다중 업로드 · 앨범·태그·검색", "1080×1350 포토 메모 카드 · .json 백업"],
+      apk: "SweetSeonu_PhotoVault.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_PhotoVault.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/photos/"
     }
   ];
 
