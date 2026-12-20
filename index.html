@@ -1034,7 +1034,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 31종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 32종 보기</a>
           </div>
         </div>
 
@@ -1053,7 +1053,7 @@ figcaption.portrait-cap{
       <dl class="facts">
         <div><dt>2026</dt><dd>설립</dd></div>
         <div><dt>10</dt><dd>캐릭터 IP</dd></div>
-        <div><dt>31</dt><dd>앱 · 테마</dd></div>
+        <div><dt>32</dt><dd>앱 · 테마</dd></div>
         <div><dt>Yangcheon</dt><dd>서울 양천구</dd></div>
       </dl>
     </div>
@@ -1246,7 +1246,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 31종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 32종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1256,7 +1256,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">31종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">32종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1384,7 +1384,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 31종 ─────────────────────── */
+  /* ── app showcase data — 32종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1681,6 +1681,17 @@ figcaption.portrait-cap{
       dl: "https://sweetseoun.github.io/apk/SweetSeonu_PhotoVault.apk",
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/photos/"
+    },
+    {
+      id: "group", no: 32, kind: "App", cat: "character", emblem: "GT", tone: "chrome",
+      name: "스위트서누 단체톡",
+      tag: "여러 단체톡 방 · 캐릭터 멤버 · @멘션·투표 · 초대 카드",
+      desc: "여러 단체톡 방을 만들고 스위트서누 캐릭터 친구들과 함께 대화하는 그룹 채팅 앱입니다. 서누·실버 서누·지혁·지수·강진아·혜리·강혁·작은악마·작은악몽이 방마다 함께 있고, @이름으로 부르거나 자동 응답을 켜 두면 단체톡 안에서 자연스럽게 대화에 끼어듭니다. 이름·프로필 사진·말투·테마 색을 정해 새 캐릭터 멤버를 만들고 원하는 방에 초대할 수 있으며, 사진 첨부·답장(인용)·이모지 반응·공지 고정·실시간 투표·방 배경과 말풍선 색 커스텀을 지원합니다. ntfy 공개 중계로 여러 기기가 실시간 동기화되고, 오프라인이나 연결이 막힌 곳에서는 이 기기 안의 단체톡으로 매끄럽게 이어집니다. 방마다 ?room=코드 초대 링크와 1080×1350 초대·대화 캡처 카드 PNG를 만들 수 있습니다.",
+      features: ["캐릭터 멤버 · @멘션 · 자동 응답", "사진·답장·반응·공지·실시간 투표", "초대 링크 ?room= · 1080×1350 카드 PNG"],
+      apk: "SweetSeonu_GroupTalk.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_GroupTalk.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/group/"
     }
   ];
 
