@@ -2000,8 +2000,14 @@ window.__GT_ART = {"cover": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     if (window.AndroidBridge && window.AndroidBridge.copyText) {
       try { window.AndroidBridge.copyText(text); toast('복사했어요'); return; } catch (e) {}
     }
+    /* Pickle 미니앱 화면에는 navigator.clipboard 가 없다 — 선택 가능한 문구 상자로 바로 보여 준다 */
+    if (isMiniApp()) { copyFallback(text, '복사할 문구'); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('복사했어요'); }, function () { copyFallback(text, '복사할 문구'); });
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; copyFallback(text, '복사할 문구'); } }, 1500);
+      navigator.clipboard.writeText(text).then(function () {
+        if (done) return; done = true; clearTimeout(timer); toast('복사했어요');
+      }, function () { if (done) return; done = true; clearTimeout(timer); copyFallback(text, '복사할 문구'); });
       return;
     }
     copyFallback(text, '복사할 문구');
@@ -3408,6 +3414,7 @@ window.__GT_ART = {"cover": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       var ta = el('fb-text');
       try { ta.focus(); ta.select(); } catch (e) {}
       if (window.AndroidBridge && window.AndroidBridge.copyText) { try { window.AndroidBridge.copyText(ta.value); return; } catch (e) {} }
+      if (G.isMiniApp()) { toast('문구를 길게 눌러 복사해 주세요'); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(function(){ toast('복사했어요'); }, function(){ try{ document.execCommand('copy'); toast('복사했어요'); }catch(e){} }); }
       else { try { document.execCommand('copy'); toast('복사했어요'); } catch (e) {} }
     });
