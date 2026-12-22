@@ -261,8 +261,9 @@ input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:va
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--panel)}
 
 /* editor tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--panel-2);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
-.tab-btn{height:40px;border-radius:12px;font-weight:800;font-size:12.5px;color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s;min-width:0;padding:0 4px;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--panel-2);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex:1 0 auto;height:40px;border-radius:12px;font-weight:800;font-size:12.5px;color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s;min-width:62px;padding:0 11px;scroll-snap-align:center}
 .tab-btn.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-sm)}
 .tab-panel{display:none}
 .tab-panel.on{display:block;animation:fadeIn .18s ease}
@@ -412,6 +413,38 @@ textarea.text-input{height:auto;min-height:74px;padding:10px 12px;resize:vertica
 @media (prefers-color-scheme: dark){ html[data-theme="auto"] .upload-card{color:var(--accent)} }
 html[data-theme="dark"] .upload-card{color:var(--accent)}
 
+/* 경로 · 표정 · 그리기 · 소리 */
+.seg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.seg-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-opt{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:12px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 5px;line-height:1.2;text-align:center;transition:transform .12s,border-color .15s}
+.seg-opt:active{transform:scale(.95)}
+.seg-opt.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+.path-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.path-tools .mini-btn{flex:1 1 30%;justify-content:center}
+.mini-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.slider-stack{display:flex;flex-direction:column;gap:7px;margin-bottom:9px}
+.stage-wrap.path-mode #stage,.stage-wrap.draw-mode #stage{cursor:crosshair}
+.draw-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.swatch-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px;align-items:center}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);flex:none;transition:transform .12s}
+.swatch:active{transform:scale(.9)}
+.swatch.on{outline:2.5px solid var(--accent);outline-offset:2px}
+.swatch-input{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);padding:2px;background:var(--panel);flex:none}
+.bgm-grid,.sfx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.bgm-opt,.sfx-opt{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:12px;color:var(--ink-2);display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px;text-align:center;line-height:1.2;transition:transform .12s,border-color .15s}
+.bgm-opt:active,.sfx-opt:active{transform:scale(.95)}
+.bgm-opt.on,.sfx-opt.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+.sound-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.sound-row .mini-btn{flex:1 1 auto;justify-content:center}
+.bgm-upload-chip{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel-2);margin-top:8px;font-size:12px;font-weight:700}
+.bgm-upload-chip[hidden]{display:none}
+.bgm-upload-chip .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bgm-upload-chip.on{border-color:var(--accent);background:var(--accent-soft)}
+.audio-note{margin-top:8px;padding:9px 11px;border-radius:12px;background:var(--bg-2);border:1px dashed var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.45}
+.audio-note[hidden]{display:none}
+.cut .cut-sfx{position:absolute;left:8px;top:8px;padding:1px 5px;border-radius:999px;background:rgba(255,106,114,.88);color:#fff;font-size:9.5px;font-weight:800;pointer-events:none}
+.cut .cut-draw{position:absolute;right:8px;bottom:24px;padding:1px 5px;border-radius:999px;background:rgba(92,190,255,.9);color:#0b1730;font-size:9.5px;font-weight:800;pointer-events:none}
+
 /* export result modal */
 #export-preview{width:100%;border-radius:14px;background:var(--navy);display:block;margin-bottom:9px;max-height:52svh;object-fit:contain}
 .export-meta{font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:9px;line-height:1.5}
@@ -444,7 +477,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
   .brand-sub{font-size:6.5px;letter-spacing:.08em}
   .brand-mark{width:34px;height:34px}
   .share-btn{padding:0 11px}
-  .tab-btn{font-size:11.5px}
+  .tab-btn{font-size:11.5px;padding:0 9px}
   .motion-opt{font-size:10.5px}
   .p-actions .mini-btn{padding:0 10px;font-size:12px}
   .export-grid{grid-template-columns:1fr}
@@ -554,6 +587,9 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
         <div class="tabs" role="tablist">
           <button class="tab-btn on" data-tab="chars" role="tab" type="button">캐릭터</button>
           <button class="tab-btn" data-tab="stage" role="tab" type="button">무대</button>
+          <button class="tab-btn" data-tab="path" role="tab" type="button">경로·표정</button>
+          <button class="tab-btn" data-tab="draw" role="tab" type="button">그리기</button>
+          <button class="tab-btn" data-tab="sound" role="tab" type="button">소리</button>
           <button class="tab-btn" data-tab="fx" role="tab" type="button">이펙트·대사</button>
           <button class="tab-btn" data-tab="export" role="tab" type="button">저장·공유</button>
         </div>
@@ -605,6 +641,82 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
           </button>
         </div>
 
+        <!-- 경로·표정 탭 -->
+        <div class="tab-panel" id="tab-path">
+          <div class="sec-title"><span>이동 경로 (선택한 캐릭터)</span><b id="path-current">경로 없음</b></div>
+          <p class="hint-line" id="path-layer-hint" style="margin-bottom:8px">캐릭터 레이어를 선택하면 컷 진행(0→1)에 따라 웨이포인트를 따라 이동시킬 수 있어요.</p>
+          <div class="path-tools">
+            <button class="mini-btn accent" id="path-edit-btn" type="button" aria-pressed="false">📍 경로 찍기 시작</button>
+            <button class="mini-btn" id="path-undo-btn" type="button">마지막 점 취소</button>
+            <button class="mini-btn danger" id="path-clear-btn" type="button">경로 초기화</button>
+          </div>
+          <p class="hint-line" id="path-points-info" style="margin-bottom:9px">웨이포인트 0 / 6 · 경로를 찍는 동안 무대를 탭하세요.</p>
+          <label class="field-label">이동 곡선</label>
+          <div class="seg-grid" id="path-curve-grid">
+            <button class="seg-opt on" data-curve="linear" type="button">직선</button>
+            <button class="seg-opt" data-curve="ease" type="button">부드럽게 ease</button>
+            <button class="seg-opt" data-curve="bounce" type="button">통통 bounce</button>
+          </div>
+          <div class="sec-title" style="margin-top:14px"><span>표정 오버레이 (선택한 캐릭터)</span><b id="face-current">눈 없음 · 입 없음</b></div>
+          <p class="hint-line" id="face-layer-hint" style="margin-bottom:8px">눈·입을 그림 얼굴 위에 얹어 깜빡임과 립싱크를 만들어요.</p>
+          <label class="field-label">눈</label>
+          <div class="seg-grid" id="eyes-grid">
+            <button class="seg-opt on" data-eyes="none" type="button">없음</button>
+            <button class="seg-opt" data-eyes="auto" type="button">자동 깜빡임</button>
+            <button class="seg-opt" data-eyes="wink" type="button">윙크</button>
+            <button class="seg-opt" data-eyes="sparkle" type="button">반짝</button>
+            <button class="seg-opt" data-eyes="closed" type="button">감은 눈</button>
+          </div>
+          <label class="field-label">입</label>
+          <div class="seg-grid" id="mouth-grid">
+            <button class="seg-opt on" data-mouth="none" type="button">없음</button>
+            <button class="seg-opt" data-mouth="talk" type="button">말하기</button>
+            <button class="seg-opt" data-mouth="smile" type="button">미소</button>
+            <button class="seg-opt" data-mouth="open" type="button">활짝</button>
+            <button class="seg-opt" data-mouth="surprise" type="button">놀람</button>
+            <button class="seg-opt" data-mouth="heart" type="button">하트</button>
+          </div>
+          <div class="slider-stack">
+            <label class="slider-row"><span>표정 가로</span><input type="range" id="face-x" min="0" max="100" value="50"><output id="face-x-out">50%</output></label>
+            <label class="slider-row"><span>표정 세로</span><input type="range" id="face-y" min="0" max="100" value="38"><output id="face-y-out">38%</output></label>
+            <label class="slider-row"><span>표정 크기</span><input type="range" id="face-size" min="40" max="220" value="100"><output id="face-size-out">100%</output></label>
+            <label class="slider-row"><span>깜빡임 주기</span><input type="range" id="face-blink" min="8" max="60" value="24"><output id="face-blink-out">2.4초</output></label>
+          </div>
+          <div class="row-btns">
+            <button class="mini-btn accent" id="face-preview-btn" type="button">👀 표정 미리 보기(재생)</button>
+          </div>
+          <p class="hint-line" style="margin-top:8px">표정은 이 레이어에만 붙고, 복제한 컷에도 함께 복사돼요. 위치·크기 슬라이더로 어떤 그림 얼굴에도 맞출 수 있어요.</p>
+        </div>
+
+        <!-- 그리기 탭 -->
+        <div class="tab-panel" id="tab-draw">
+          <div class="sec-title"><span>손그림 레이어 (이 컷)</span><b id="draw-current">빈 그림</b></div>
+          <button class="mini-btn accent" id="draw-mode-btn" type="button" aria-pressed="false" style="width:100%;justify-content:center;margin-bottom:9px">✏️ 무대 위에 직접 그리기 켜기</button>
+          <div class="draw-tools">
+            <button class="seg-opt on" data-drawtool="pen" type="button">🖊️ 펜</button>
+            <button class="seg-opt" data-drawtool="eraser" type="button">🧽 지우개</button>
+          </div>
+          <label class="field-label">색상 (스와치 8종 + 컬러피커)</label>
+          <div class="swatch-row" id="draw-swatches">
+            <button class="swatch on" data-color="#ff4d6d" style="background:#ff4d6d" type="button" aria-label="빨강"></button>
+            <button class="swatch" data-color="#ff9a3d" style="background:#ff9a3d" type="button" aria-label="주황"></button>
+            <button class="swatch" data-color="#ffd93d" style="background:#ffd93d" type="button" aria-label="노랑"></button>
+            <button class="swatch" data-color="#58d68d" style="background:#58d68d" type="button" aria-label="초록"></button>
+            <button class="swatch" data-color="#4dabf7" style="background:#4dabf7" type="button" aria-label="파랑"></button>
+            <button class="swatch" data-color="#9775fa" style="background:#9775fa" type="button" aria-label="보라"></button>
+            <button class="swatch" data-color="#ff8fd0" style="background:#ff8fd0" type="button" aria-label="분홍"></button>
+            <button class="swatch" data-color="#2a2233" style="background:#2a2233" type="button" aria-label="먹색"></button>
+            <input class="swatch-input" id="draw-color" type="color" value="#ff4d6d" aria-label="직접 색 고르기">
+            <output id="draw-color-out" style="font-size:11px;font-weight:700;color:var(--ink-2)">#ff4d6d</output>
+          </div>
+          <label class="slider-row" style="margin-bottom:9px"><span>굵기</span><input type="range" id="draw-size" min="2" max="60" value="12"><output id="draw-size-out">12</output></label>
+          <div class="row-btns" style="margin-bottom:8px">
+            <button class="mini-btn" id="draw-undo-btn" type="button">↩ 실행취소</button>
+            <button class="mini-btn danger" id="draw-clear-btn" type="button">전체 지우기</button>
+          </div>
+          <p class="hint-line" id="draw-info">그리기 모드를 켜면 무대에 손가락·마우스로 그림을 그릴 수 있어요. 컷을 넘기며 이전 컷 잔상(어니언 스킨)을 따라 그려 보세요.</p>
+        </div>
+
         <!-- 이펙트·대사 탭 -->
         <div class="tab-panel" id="tab-fx">
           <div class="sec-title"><span>이펙트 &amp; 스티커 (이 컷)</span><b id="fx-current">없음</b></div>
@@ -627,13 +739,57 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
           <p class="hint-line">대사는 이 컷에만 붙어요. 컷을 복제하면 대사도 함께 복사돼요.</p>
         </div>
 
+        <!-- 소리 탭 -->
+        <div class="tab-panel" id="tab-sound">
+          <div class="sec-title"><span>배경음악 (BGM)</span><b id="bgm-current">없음</b></div>
+          <div class="bgm-grid" id="bgm-grid">
+            <button class="bgm-opt on" data-bgm="none" type="button">없음</button>
+            <button class="bgm-opt" data-bgm="xmas" type="button">🎵 크리스마스 오르골</button>
+            <button class="bgm-opt" data-bgm="lofi" type="button">🌙 로파이 밤공기</button>
+            <button class="bgm-opt" data-bgm="citypop" type="button">🌆 달콤 시티팝</button>
+            <button class="bgm-opt" data-bgm="heartpop" type="button">💕 두근 팝</button>
+            <button class="bgm-opt" data-bgm="piano" type="button">🎹 피아노 발라드</button>
+          </div>
+          <div class="sound-row">
+            <button class="mini-btn accent" id="bgm-preview-btn" type="button" aria-pressed="false">▶ 미리 듣기</button>
+            <button class="mini-btn" id="bgm-mute-btn" type="button" aria-pressed="false">🔇 음소거</button>
+          </div>
+          <label class="slider-row" style="margin-bottom:10px"><span>볼륨</span><input type="range" id="bgm-volume" min="0" max="100" value="70"><output id="bgm-volume-out">70%</output></label>
+          <button class="upload-card" id="bgm-upload-btn" type="button" style="margin-top:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg>
+            <span>내 음원 올리기<small>MP3 · WAV · M4A — 이 기기 안에만 보관돼요</small></span>
+          </button>
+          <div class="bgm-upload-chip" id="bgm-upload-chip" hidden>
+            <span class="nm" id="bgm-upload-name">내 음원</span>
+            <button class="mini-btn accent" id="bgm-upload-use" type="button">사용</button>
+            <button class="mini-btn" id="bgm-upload-del" type="button">삭제</button>
+          </div>
+
+          <div class="sec-title" style="margin-top:14px"><span>이 컷 효과음 (SFX)</span><b id="sfx-current">없음</b></div>
+          <div class="sfx-grid" id="sfx-grid">
+            <button class="sfx-opt on" data-sfx="none" type="button">없음</button>
+            <button class="sfx-opt" data-sfx="sparkle" type="button">반짝 ✨</button>
+            <button class="sfx-opt" data-sfx="pop" type="button">뿅!</button>
+            <button class="sfx-opt" data-sfx="heartbeat" type="button">두근두근</button>
+            <button class="sfx-opt" data-sfx="bell" type="button">종소리 🔔</button>
+            <button class="sfx-opt" data-sfx="heartpop" type="button">하트 팝 💕</button>
+            <button class="sfx-opt" data-sfx="clap" type="button">박수</button>
+            <button class="sfx-opt" data-sfx="whoosh" type="button">바람 슝</button>
+          </div>
+          <div class="sound-row">
+            <button class="mini-btn accent" id="sfx-preview-btn" type="button">▶ 이 효과음 미리 듣기</button>
+          </div>
+          <p class="hint-line">재생할 때 각 컷이 시작되는 순간 효과음이 자동으로 울려요. WebM 저장 시 배경음악과 효과음도 함께 담겨요.</p>
+          <p class="audio-note" id="audio-note" hidden>이 환경은 소리 합성(AudioContext)을 지원하지 않아 재생은 조용히 진행돼요. 소리는 휴대폰 앱·Chrome 브라우저에서 들을 수 있어요.</p>
+        </div>
+
         <!-- 저장·공유 탭 -->
         <div class="tab-panel" id="tab-export">
           <div class="export-info" id="export-info"></div>
           <div class="export-grid">
             <button class="export-btn primary" id="export-webm" type="button">
               <span class="ex-title">WebM 영상 저장</span>
-              <span class="ex-sub">움직이는 애니메이션 클립</span>
+              <span class="ex-sub">영상 + 배경음악·효과음</span>
             </button>
             <button class="export-btn primary" id="export-gif" type="button">
               <span class="ex-title">움직이는 GIF 저장</span>
@@ -648,6 +804,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
               <span class="ex-sub">전체 컷 모아보기</span>
             </button>
           </div>
+          <p class="hint-line" id="webm-audio-hint" style="margin-bottom:8px">WebM 영상 저장 시 배경음악과 컷 효과음이 함께 담겨요 (지원 브라우저). 손그림·이동 경로·표정·GIF·포스터에도 모두 반영돼요.</p>
           <div class="export-status" id="export-status" role="status"></div>
           <label class="share-toggle"><span>내보낸 뒤 바로 공유 시트 열기</span><span class="tgl"><input type="checkbox" id="export-share-toggle"><span class="switch"></span></span></label>
         </div>
@@ -679,7 +836,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
   <footer class="site-footer">
     <strong>스위트서누 애니 스튜디오</strong>
     <p class="biz"><span>주식회사 스위트서누</span> · <span>대표 박선우</span> · <span>사업자등록번호 350-34-00458</span></p>
-    <p class="en">Sweetseonu Anime Studio · v1.0.0</p>
+    <p class="en">Sweetseonu Anime Studio · v1.1.0</p>
   </footer>
 </main>
 
@@ -698,6 +855,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
 <input type="file" id="cover-input" accept="image/*" hidden>
 <input type="file" id="layer-upload-input" accept="image/*" hidden>
 <input type="file" id="bg-upload-input" accept="image/*" hidden>
+<input type="file" id="bgm-upload-input" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" hidden>
 
 <!-- 모달 -->
 <div id="modal-root">
@@ -816,7 +974,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
   var LS = { me: 'anim.me', projects: 'anim.projects', settings: 'anim.settings', seeded: 'anim.seeded' };
   var IDB_NAME = 'SweetSeonuAnimDB', IDB_STORE = 'images';
   var APP_URL = 'https://sweetseoun.github.io/anim/';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
 
   var MOTIONS = [
     { id: 'breathe', label: '숨쉬기', short: '숨쉬기' },
@@ -842,6 +1000,46 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     { id: 'shout', label: '외침 버블' },
     { id: 'caption', label: '나레이션' }
   ];
+  var AUDIO_BGM = [
+    { id: 'none', label: '없음' },
+    { id: 'xmas', label: '크리스마스 오르골' },
+    { id: 'lofi', label: '로파이 밤공기' },
+    { id: 'citypop', label: '달콤 시티팝' },
+    { id: 'heartpop', label: '두근 팝' },
+    { id: 'piano', label: '피아노 발라드' }
+  ];
+  var AUDIO_SFX = [
+    { id: 'none', label: '없음' },
+    { id: 'sparkle', label: '반짝 ✨' },
+    { id: 'pop', label: '뿅!' },
+    { id: 'heartbeat', label: '두근두근' },
+    { id: 'bell', label: '종소리 🔔' },
+    { id: 'heartpop', label: '하트 팝 💕' },
+    { id: 'clap', label: '박수' },
+    { id: 'whoosh', label: '바람 슝' }
+  ];
+  var PATH_CURVES = [
+    { id: 'linear', label: '직선' },
+    { id: 'ease', label: '부드럽게 ease' },
+    { id: 'bounce', label: '통통 bounce' }
+  ];
+  var FACE_EYES = [
+    { id: 'none', label: '없음' },
+    { id: 'auto', label: '자동 깜빡임' },
+    { id: 'wink', label: '윙크' },
+    { id: 'sparkle', label: '반짝' },
+    { id: 'closed', label: '감은 눈' }
+  ];
+  var FACE_MOUTHS = [
+    { id: 'none', label: '없음' },
+    { id: 'talk', label: '말하기' },
+    { id: 'smile', label: '미소' },
+    { id: 'open', label: '활짝' },
+    { id: 'surprise', label: '놀람' },
+    { id: 'heart', label: '하트' }
+  ];
+  var DRAW_COLORS = ['#ff4d6d', '#ff9a3d', '#ffd93d', '#58d68d', '#4dabf7', '#9775fa', '#ff8fd0', '#2a2233'];
+  var SEED_SFX = { 'f-x1': 'bell', 'f-x2': 'heartbeat', 'f-x3': 'sparkle', 'f-c1': 'pop', 'f-c2': 'heartpop', 'f-c3': 'pop' };
   var CHARS = [
     { asset: 'cover.jpg', name: '크리스마스 커플', wide: true },
     { asset: 'chars/seonu.jpg', name: '서누' },
@@ -894,6 +1092,24 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     return '말풍선';
   }
   function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+  function bgmLabel(id) {
+    for (var i = 0; i < AUDIO_BGM.length; i++) if (AUDIO_BGM[i].id === id) return AUDIO_BGM[i].label;
+    return id === 'upload' ? '내 음원' : '없음';
+  }
+  function sfxLabel(id) {
+    for (var i = 0; i < AUDIO_SFX.length; i++) if (AUDIO_SFX[i].id === id) return AUDIO_SFX[i].label;
+    return '없음';
+  }
+  function eyesLabel(id) {
+    for (var i = 0; i < FACE_EYES.length; i++) if (FACE_EYES[i].id === id) return FACE_EYES[i].label;
+    return '없음';
+  }
+  function mouthLabel(id) {
+    for (var i = 0; i < FACE_MOUTHS.length; i++) if (FACE_MOUTHS[i].id === id) return FACE_MOUTHS[i].label;
+    return '없음';
+  }
+  function defaultFace() { return { eyes: 'none', mouth: 'none', x: 0.5, y: 0.38, size: 1, blink: 2.4 }; }
+  function defaultAudio() { return { bgm: 'none', volume: 70, muted: false, uploadAsset: '', uploadName: '' }; }
 
   /* ── 상태 ────────────────────────────────────────────────────── */
   var me = { name: '스위트서누', handle: '@sweetseoun', bio: '캐릭터에 움직임을 붙이는 애니 스튜디오', avatar: '', cover: '' };
@@ -913,6 +1129,21 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
   var pendingProjectMode = 'new'; // 'new' | 'rename'
   var delProjectArmedUntil = 0;
   var toastTimer = null;
+  var pathEditOn = false;
+  var drawMode = false;
+  var drawTool = 'pen';
+  var drawColor = '#ff4d6d';
+  var drawSize = 12;
+  var drawStroke = null;
+  var drawSurfaces = new Map();   // frame.id → 1080×1350 손그림 캔버스
+  var drawImgCache = new Map();   // dataURL → { img, ok }
+  var undoStacks = new Map();     // frame.id → [dataURL...]
+  var audioCtx = null;
+  var noiseCache = null;
+  var bgmSession = null;          // 재생(play) · 내보내기에 쓰는 BGM 세션
+  var previewSess = null;         // 미리 듣기 세션
+  var previewOn = false;
+  var lastPlayFrame = -1;
 
   /* ── IndexedDB (업로드 이미지) ───────────────────────────────── */
   var db = null;
@@ -1155,7 +1386,9 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     return {
       lid: newLayerId(), name: name || '캐릭터', asset: asset,
       x: 0.5, y: 0.5, size: defaultSize(asset), flip: false,
-      motion: 'breathe', intensity: 1, speed: 1, visible: true
+      motion: 'breathe', intensity: 1, speed: 1, visible: true,
+      path: { pts: [], curve: 'ease' },
+      face: defaultFace()
     };
   }
   function makeFrame(opt) {
@@ -1163,7 +1396,8 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     return {
       id: newFrameId(), dur: opt.dur || 1.6, effect: opt.effect || 'none',
       text: opt.text || '', textStyle: opt.textStyle || 'bubble', textSize: opt.textSize || 1,
-      layers: opt.layers || []
+      layers: opt.layers || [],
+      sfx: opt.sfx || 'none', drawing: opt.drawing || ''
     };
   }
   function seedProjects() {
@@ -1171,29 +1405,31 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     return [
       {
         id: 'seed-xmas', title: '크리스마스 커플', bg: { type: 'xmas', asset: '' }, fps: 12, updatedAt: now,
+        audio: { bgm: 'xmas', volume: 70, muted: false, uploadAsset: '', uploadName: '' },
         frames: [
-          { id: 'f-x1', dur: 1.6, effect: 'snow', text: '메리 크리스마스!', textStyle: 'bubble', textSize: 1.0,
+          { id: 'f-x1', dur: 1.6, effect: 'snow', text: '메리 크리스마스!', textStyle: 'bubble', textSize: 1.0, sfx: 'bell', drawing: '',
             layers: [{ lid: 'l-x1', name: '크리스마스 커플', asset: 'cover.jpg', x: 0.5, y: 0.5, size: 1.0, flip: false, motion: 'breathe', intensity: 1, speed: 1, visible: true }] },
-          { id: 'f-x2', dur: 1.6, effect: 'hearts', text: '함께라서 행복해', textStyle: 'bubble', textSize: 1.05,
+          { id: 'f-x2', dur: 1.6, effect: 'hearts', text: '함께라서 행복해', textStyle: 'bubble', textSize: 1.05, sfx: 'heartbeat', drawing: '',
             layers: [{ lid: 'l-x2', name: '크리스마스 커플', asset: 'cover.jpg', x: 0.5, y: 0.54, size: 1.06, flip: false, motion: 'zoom', intensity: 1.1, speed: 1, visible: true }] },
-          { id: 'f-x3', dur: 1.8, effect: 'spark', text: '2026 크리스마스도 같이', textStyle: 'shout', textSize: 0.95,
+          { id: 'f-x3', dur: 1.8, effect: 'spark', text: '2026 크리스마스도 같이', textStyle: 'shout', textSize: 0.95, sfx: 'sparkle', drawing: '',
             layers: [{ lid: 'l-x3', name: '크리스마스 커플', asset: 'cover.jpg', x: 0.5, y: 0.5, size: 1.0, flip: false, motion: 'jump', intensity: 0.9, speed: 1, visible: true }] }
         ]
       },
       {
         id: 'seed-characters', title: '스위트서누 캐릭터 데모', bg: { type: 'stars', asset: '' }, fps: 12, updatedAt: now,
+        audio: { bgm: 'heartpop', volume: 70, muted: false, uploadAsset: '', uploadName: '' },
         frames: [
-          { id: 'f-c1', dur: 1.5, effect: 'stars', text: '안녕! 우리 스위트서누야', textStyle: 'bubble', textSize: 1.0,
+          { id: 'f-c1', dur: 1.5, effect: 'stars', text: '안녕! 우리 스위트서누야', textStyle: 'bubble', textSize: 1.0, sfx: 'pop', drawing: '',
             layers: [
               { lid: 'l-c1a', name: '서누', asset: 'chars/seonu.jpg', x: 0.32, y: 0.52, size: 0.55, flip: false, motion: 'sway', intensity: 1, speed: 1, visible: true },
               { lid: 'l-c1b', name: '실버 서누', asset: 'chars/silver.jpg', x: 0.68, y: 0.54, size: 0.55, flip: false, motion: 'bounce', intensity: 1, speed: 1, visible: true }
             ] },
-          { id: 'f-c2', dur: 1.5, effect: 'hearts', text: '같이 춤춰 볼까?', textStyle: 'bubble', textSize: 1.0,
+          { id: 'f-c2', dur: 1.5, effect: 'hearts', text: '같이 춤춰 볼까?', textStyle: 'bubble', textSize: 1.0, sfx: 'heartpop', drawing: '',
             layers: [
               { lid: 'l-c2a', name: '서누', asset: 'chars/seonu.jpg', x: 0.3, y: 0.48, size: 0.58, flip: true, motion: 'jump', intensity: 1.1, speed: 1, visible: true },
               { lid: 'l-c2b', name: '실버 서누', asset: 'chars/silver.jpg', x: 0.7, y: 0.52, size: 0.58, flip: false, motion: 'spin', intensity: 1, speed: 1, visible: true }
             ] },
-          { id: 'f-c3', dur: 1.6, effect: 'petals', text: '스위트서누 애니 스튜디오', textStyle: 'caption', textSize: 1.0,
+          { id: 'f-c3', dur: 1.6, effect: 'petals', text: '스위트서누 애니 스튜디오', textStyle: 'caption', textSize: 1.0, sfx: 'pop', drawing: '',
             layers: [
               { lid: 'l-c3a', name: '지혁', asset: 'chars/jihyeok.jpg', x: 0.26, y: 0.52, size: 0.5, flip: false, motion: 'slide', intensity: 1, speed: 1, visible: true },
               { lid: 'l-c3b', name: '강진아', asset: 'chars/gangjin.jpg', x: 0.5, y: 0.5, size: 0.56, flip: false, motion: 'walk', intensity: 1, speed: 1, visible: true },
@@ -1203,12 +1439,52 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       }
     ];
   }
+  function sanitizeAudio(raw, pid) {
+    var a = defaultAudio();
+    var ids = AUDIO_BGM.map(function (x) { return x.id; }).concat(['upload']);
+    if (raw && typeof raw === 'object') {
+      a.bgm = ids.indexOf(raw.bgm) >= 0 ? raw.bgm : 'none';
+      a.volume = clamp(Math.round(num(raw.volume, 70)), 0, 100);
+      a.muted = !!raw.muted;
+      a.uploadAsset = raw.uploadAsset ? String(raw.uploadAsset) : '';
+      a.uploadName = raw.uploadName ? String(raw.uploadName).slice(0, 60) : '';
+    } else if (pid === 'seed-xmas') {
+      a.bgm = 'xmas';
+    } else if (pid === 'seed-characters') {
+      a.bgm = 'heartpop';
+    }
+    if (a.bgm === 'upload' && !a.uploadAsset) a.bgm = 'none';
+    return a;
+  }
+  function sanitizeFace(raw) {
+    var f = defaultFace();
+    if (!raw || typeof raw !== 'object') return f;
+    f.eyes = FACE_EYES.some(function (x) { return x.id === raw.eyes; }) ? raw.eyes : 'none';
+    f.mouth = FACE_MOUTHS.some(function (x) { return x.id === raw.mouth; }) ? raw.mouth : 'none';
+    f.x = clamp(num(raw.x, 0.5), 0, 1);
+    f.y = clamp(num(raw.y, 0.38), 0, 1);
+    f.size = clamp(num(raw.size, 1), 0.4, 2.2);
+    f.blink = clamp(num(raw.blink, 2.4), 0.8, 6);
+    return f;
+  }
+  function sanitizePath(raw) {
+    var p = { pts: [], curve: 'ease' };
+    if (!raw || typeof raw !== 'object') return p;
+    p.curve = PATH_CURVES.some(function (x) { return x.id === raw.curve; }) ? raw.curve : 'ease';
+    if (Array.isArray(raw.pts)) {
+      p.pts = raw.pts.slice(0, 6).map(function (pt) {
+        return { x: clamp(num(pt && pt.x, 0.5), 0, 1), y: clamp(num(pt && pt.y, 0.5), 0, 1) };
+      });
+    }
+    return p;
+  }
   function sanitizeProject(p) {
     if (!p || typeof p !== 'object') p = {};
     if (!p.id) p.id = newProjectId();
     if (!p.title) p.title = '애니메이션';
     if (!p.bg || !p.bg.type) p.bg = { type: 'xmas', asset: '' };
     p.fps = clamp(Math.round(num(p.fps, 12)), 1, 24);
+    p.audio = sanitizeAudio(p.audio, p.id);
     if (!Array.isArray(p.frames) || !p.frames.length) p.frames = [makeFrame()];
     p.frames.forEach(function (f) {
       if (!f.id) f.id = newFrameId();
@@ -1217,6 +1493,9 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       f.text = f.text || '';
       f.textStyle = f.textStyle || 'bubble';
       f.textSize = clamp(num(f.textSize, 1), 0.6, 1.6);
+      if (f.sfx === undefined || f.sfx === null) f.sfx = SEED_SFX[f.id] || 'none';
+      if (!AUDIO_SFX.some(function (x) { return x.id === f.sfx; })) f.sfx = 'none';
+      f.drawing = typeof f.drawing === 'string' ? f.drawing : '';
       if (!Array.isArray(f.layers)) f.layers = [];
       f.layers.forEach(function (l) {
         if (!l.lid) l.lid = newLayerId();
@@ -1229,6 +1508,8 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
         l.intensity = clamp(num(l.intensity, 1), 0.3, 2);
         l.speed = clamp(num(l.speed, 1), 0.3, 2.5);
         l.visible = l.visible !== false;
+        l.path = sanitizePath(l.path);
+        l.face = sanitizeFace(l.face);
       });
     });
     return p;
@@ -1284,6 +1565,86 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
 
   /* ── 모션 변환 ───────────────────────────────────────────────── */
   function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+  /* ── 이동 경로 (키프레임 웨이포인트) ─────────────────────────── */
+  function easeOutBounce(x) {
+    x = clamp(x, 0, 1);
+    var n1 = 7.5625, d1 = 2.75;
+    if (x < 1 / d1) return n1 * x * x;
+    if (x < 2 / d1) { x -= 1.5 / d1; return n1 * x * x + 0.75; }
+    if (x < 2.5 / d1) { x -= 2.25 / d1; return n1 * x * x + 0.9375; }
+    x -= 2.625 / d1; return n1 * x * x + 0.984375;
+  }
+  function pathProgress(t, dur) { return dur > 0 ? clamp(t / dur, 0, 1) : 0; }
+  function pathPosAt(layer, p) {
+    var pts = layer && layer.path && layer.path.pts;
+    if (!pts || pts.length < 2) return null;
+    var n = pts.length - 1;
+    var s = clamp(p, 0, 1) * n;
+    var i = Math.min(n - 1, Math.floor(s));
+    var f = s - i;
+    var c = layer.path.curve || 'ease';
+    var e = c === 'linear' ? f : (c === 'bounce' ? easeOutBounce(f) : (f * f * (3 - 2 * f)));
+    var a = pts[i], b = pts[i + 1];
+    return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e };
+  }
+  function layerCenterAt(layer, t, dur) {
+    var pp = pathPosAt(layer, pathProgress(t, dur));
+    return pp ? pp : { x: layer.x, y: layer.y };
+  }
+
+  /* ── 손그림 레이어 (컷별 캔버스) ──────────────────────────────── */
+  function makeDrawCanvas() {
+    var c = document.createElement('canvas'); c.width = SW; c.height = SH;
+    try { c.getContext('2d'); } catch (e) {}
+    return c;
+  }
+  function getDrawImg(dataUrl) {
+    if (!dataUrl) return null;
+    var rec = drawImgCache.get(dataUrl);
+    if (rec) return rec.ok ? rec.img : null;
+    var img = new Image();
+    rec = { img: img, ok: false };
+    drawImgCache.set(dataUrl, rec);
+    if (drawImgCache.size > 12) {
+      var firstKey = drawImgCache.keys().next().value;
+      if (firstKey !== dataUrl) drawImgCache.delete(firstKey);
+    }
+    img.onload = function () { rec.ok = true; scheduleRedraw(); scheduleThumbs(); };
+    img.onerror = function () { rec.ok = false; };
+    img.src = dataUrl;
+    return null;
+  }
+  function ensureDrawSurface(frame) {
+    // frame.drawing 과 동기화된 1080×1350 캔버스를 돌려준다 (없으면 생성, 있으면 비동기 로드)
+    var cur = drawSurfaces.get(frame.id);
+    if (cur && cur.__sig === (frame.drawing || '')) return cur;
+    var c = makeDrawCanvas();
+    c.__sig = frame.drawing || '';
+    c.__loaded = !frame.drawing;
+    drawSurfaces.set(frame.id, c);
+    if (frame.drawing) {
+      var img = new Image();
+      img.onload = function () {
+        if (drawSurfaces.get(frame.id) !== c || c.__sig !== (frame.drawing || '')) return;
+        try { c.getContext('2d').drawImage(img, 0, 0, SW, SH); } catch (e) {}
+        c.__loaded = true;
+        scheduleRedraw(); scheduleThumbs();
+      };
+      img.onerror = function () {};
+      img.src = frame.drawing;
+    }
+    return c;
+  }
+  function drawSurfaceFrame(ctx, W, H, frame) {
+    if (!frame) return;
+    var s = drawSurfaces.get(frame.id);
+    // 그리는 중인 라이브 서피스도 바로 보이도록 frame.drawing 이 비어 있어도 서피스가 있으면 그린다
+    if (s && s.__sig === (frame.drawing || '') && s.__loaded) { try { ctx.drawImage(s, 0, 0, W, H); } catch (e) {} return; }
+    if (!frame.drawing) return;
+    var img = getDrawImg(frame.drawing);
+    if (img) { try { ctx.drawImage(img, 0, 0, W, H); } catch (e2) {} }
+  }
   function motionTransform(layer, t, dur, W, H) {
     var k = layer.intensity || 1, sp = layer.speed || 1;
     var p = dur > 0 ? (((t % dur) + dur) % dur) / dur : 0;
@@ -1595,15 +1956,118 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     cardCache.set(key, c);
     return c;
   }
-  function drawLayer(ctx, W, H, layer, t, dur, ghost) {
+  /* ── 표정 오버레이 (눈 깜빡임 · 입 모양) ─────────────────────── */
+  function drawFace(ctx, layer, dw, dh, t, dur, talk) {
+    var f = layer.face;
+    if (!f) return;
+    var eyes = f.eyes || 'none', mouth = f.mouth || 'none';
+    if (eyes === 'none' && mouth === 'none') return;
+    var u = clamp(num(f.size, 1), 0.4, 2.2) * dw * 0.5; // 표정 기준 반폭
+    var cx = -dw / 2 + clamp(num(f.x, 0.5), 0, 1) * dw;
+    var cy = -dh / 2 + clamp(num(f.y, 0.38), 0, 1) * dh;
+    var ink = '#2a2233';
+    var lw = Math.max(2, 0.055 * u);
+    var sep = 0.24 * u, ew = 0.085 * u, eh = 0.125 * u;
+    var blinkSec = clamp(num(f.blink, 2.4), 0.8, 6);
+    var phase = ((t % blinkSec) + blinkSec) % blinkSec;
+    var blinking = phase > blinkSec - 0.14;
+    var open = 0.42;
+    if (mouth === 'talk') {
+      var wob = Math.abs(Math.sin(t * Math.PI * 5.2)) * (0.55 + 0.45 * Math.abs(Math.sin(t * Math.PI * 1.7 + 0.6)));
+      open = talk ? 0.16 + 0.84 * wob : 0.42;
+    }
+
+    function openEye(ex, big) {
+      ctx.save();
+      ctx.translate(ex, 0);
+      var w = ew * (big ? 1.14 : 1), h = eh * (big ? 1.14 : 1);
+      ctx.fillStyle = ink;
+      ctx.beginPath(); ctx.ellipse(0, 0, w, h, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(-w * 0.32, -h * 0.36, w * 0.34, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(w * 0.3, h * 0.34, w * 0.17, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    function closedEye(ex) {
+      ctx.save();
+      ctx.translate(ex, 0);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-ew * 1.25, -eh * 0.1);
+      ctx.quadraticCurveTo(0, eh * 0.72, ew * 1.25, -eh * 0.1);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // 눈
+    if (eyes === 'auto') {
+      if (blinking) { closedEye(-sep); closedEye(sep); }
+      else { openEye(-sep, false); openEye(sep, false); }
+    } else if (eyes === 'wink') {
+      openEye(-sep, true); closedEye(sep);
+      ctx.fillStyle = '#ffd93d';
+      drawSparkle(ctx, sep + ew * 1.6, -eh * 0.9, ew * 0.9, '#ffd93d', 0.95);
+    } else if (eyes === 'sparkle') {
+      openEye(-sep, true); openEye(sep, true);
+      var tw = 0.65 + 0.35 * Math.sin(t * 6.2);
+      drawSparkle(ctx, -sep - ew * 1.55, -eh * 1.05, ew * 1.0 * tw, '#ffe6a3', 0.95);
+      drawSparkle(ctx, sep + ew * 1.55, -eh * 1.2, ew * 0.8 * tw, '#ffe6a3', 0.9);
+    } else if (eyes === 'closed') {
+      closedEye(-sep); closedEye(sep);
+    }
+
+    // 입
+    if (mouth !== 'none') {
+      var my = 0.31 * u;
+      ctx.save();
+      ctx.translate(0, my);
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (mouth === 'smile') {
+        ctx.beginPath(); ctx.moveTo(-0.14 * u, -0.02 * u); ctx.quadraticCurveTo(0, 0.13 * u, 0.14 * u, -0.02 * u); ctx.stroke();
+      } else if (mouth === 'talk' || mouth === 'open') {
+        var mh = (mouth === 'talk' ? (0.035 + 0.17 * open) : 0.16) * u;
+        var mw = 0.15 * u;
+        ctx.fillStyle = '#7a2a3a';
+        ctx.beginPath(); ctx.moveTo(-mw, -0.01 * u);
+        ctx.quadraticCurveTo(0, -0.05 * u, mw, -0.01 * u);
+        ctx.quadraticCurveTo(mw * 0.9, mh, 0, mh);
+        ctx.quadraticCurveTo(-mw * 0.9, mh, -mw, -0.01 * u);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ff8fa3';
+        ctx.beginPath(); ctx.ellipse(0, mh * 0.62, mw * 0.55, mh * 0.3, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (mouth === 'surprise') {
+        ctx.fillStyle = '#7a2a3a';
+        ctx.beginPath(); ctx.ellipse(0, 0.06 * u, 0.075 * u, 0.095 * u, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (mouth === 'heart') {
+        ctx.fillStyle = '#ff5c8a';
+        drawHeartPath(ctx, 0, 0.05 * u, 0.26 * u);
+        ctx.fill();
+        ctx.strokeStyle = '#c8323f'; ctx.lineWidth = lw * 0.6; ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,.7)';
+        ctx.beginPath(); ctx.arc(-0.045 * u, 0.0, 0.025 * u, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawLayer(ctx, W, H, layer, t, dur, ghost, talk) {
     if (layer.visible === false) return;
     var tr = motionTransform(layer, t, dur, W, H);
     var dh = layer.size * H;
     var card = getLayerCard(layer, dh, W);
     if (!card) return;
+    var img = getImage(layer.asset);
+    var aspect = 1;
+    if (img) { var sz = imgSize(img); if (sz && sz.h) aspect = sz.w / sz.h; }
+    var dw = dh * aspect;
+    var ctr = layerCenterAt(layer, t, dur);
     var u = W / 1080;
     ctx.save();
-    ctx.translate(W * layer.x + tr.dx, H * layer.y + tr.dy);
+    ctx.translate(W * ctr.x + tr.dx, H * ctr.y + tr.dy);
     ctx.rotate(tr.rot);
     ctx.scale(tr.sx * (layer.flip ? -1 : 1), tr.sy);
     if (ghost) ctx.globalAlpha *= 0.85;
@@ -1616,6 +2080,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       ctx.beginPath(); ctx.arc(0, 0, gr, 0, Math.PI * 2); ctx.fill();
     }
     ctx.drawImage(card, -card.width / 2, -card.height / 2);
+    if (!ghost) drawFace(ctx, layer, dw, dh, t, dur, !!talk);
     if (tr.spark) {
       var R = Math.max(dh, dh * 1.1) * 0.62;
       for (var s = 0; s < 6; s++) {
@@ -1627,13 +2092,46 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     }
     ctx.restore();
   }
-  function drawLayerGuides(ctx, W, H, layer) {
+  function drawPathPreview(ctx, W, H, layer) {
+    var pts = layer.path && layer.path.pts;
+    if (!pts || !pts.length) return;
+    var u = W / 1080;
+    ctx.save();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (pts.length >= 2) {
+      ctx.setLineDash([16 * u, 12 * u]);
+      ctx.lineWidth = 6 * u;
+      ctx.strokeStyle = 'rgba(92,190,255,.95)';
+      ctx.beginPath();
+      var samples = 56;
+      for (var i = 0; i <= samples; i++) {
+        var q = pathPosAt(layer, i / samples);
+        var px = q.x * W, py = q.y * H;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    pts.forEach(function (pt, i) {
+      var x = pt.x * W, y = pt.y * H, r = 23 * u;
+      ctx.fillStyle = i === 0 ? 'rgba(88,214,141,.96)' : (i === pts.length - 1 ? 'rgba(255,106,114,.96)' : 'rgba(92,190,255,.96)');
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 5 * u; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 ' + Math.round(27 * u) + 'px Pretendard, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(i + 1), x, y + 1 * u);
+    });
+    ctx.restore();
+  }
+  function drawLayerGuides(ctx, W, H, layer, t, dur) {
     if (!layer || layer.visible === false) return;
     var img = getImage(layer.asset);
     var aspect = 1;
     if (img) { var sz = imgSize(img); aspect = sz.w / sz.h; }
     var dh = layer.size * H, dw = dh * aspect;
-    var x = W * layer.x - dw / 2, y = H * layer.y - dh / 2;
+    var ctr = layerCenterAt(layer, t === undefined ? (dur || 1.6) * 0.4 : t, dur || 1.6);
+    var x = W * ctr.x - dw / 2, y = H * ctr.y - dh / 2;
     var u = W / 1080;
     ctx.save();
     ctx.setLineDash([14 * u, 10 * u]);
@@ -1650,8 +2148,8 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     }
     ctx.restore();
   }
-  function drawFrameLayers(ctx, W, H, frame, t, ghost) {
-    (frame.layers || []).forEach(function (l) { drawLayer(ctx, W, H, l, t, frame.dur, ghost); });
+  function drawFrameLayers(ctx, W, H, frame, t, ghost, talk) {
+    (frame.layers || []).forEach(function (l) { drawLayer(ctx, W, H, l, t, frame.dur, ghost, talk); });
   }
 
   /* ── 그리기: 이펙트 ──────────────────────────────────────────── */
@@ -1853,14 +2351,19 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     if (opts.onion && opts.prevFrame) {
       ctx.save();
       ctx.globalAlpha = 0.24;
-      drawFrameLayers(ctx, W, H, opts.prevFrame, opts.prevFrame.dur * 0.4, true);
+      drawFrameLayers(ctx, W, H, opts.prevFrame, opts.prevFrame.dur * 0.4, true, false);
+      drawSurfaceFrame(ctx, W, H, opts.prevFrame);
       ctx.restore();
     }
-    drawFrameLayers(ctx, W, H, frame, t, false);
+    drawFrameLayers(ctx, W, H, frame, t, false, !!opts.talk);
+    drawSurfaceFrame(ctx, W, H, frame);
     var p = frame.dur > 0 ? t / frame.dur : 0;
     drawEffect(ctx, W, H, frame.effect, p);
     drawBubble(ctx, W, H, frame);
-    if (opts.selLayer) drawLayerGuides(ctx, W, H, opts.selLayer);
+    if (opts.selLayer) {
+      drawPathPreview(ctx, W, H, opts.selLayer);
+      drawLayerGuides(ctx, W, H, opts.selLayer, t, frame.dur);
+    }
     ctx.restore();
   }
   function paintAt(ctx, W, H, proj, t, opts) {
@@ -1885,7 +2388,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     if (!canvasEl) return;
     var proj = activeProject();
     var d = currentDisplay();
-    var opts = { onion: false };
+    var opts = { onion: false, talk: playing };
     if (!playing) {
       opts.onion = !!settings.onion && d.idx > 0;
       if (opts.onion) opts.prevFrame = proj.frames[d.idx - 1];
@@ -1895,9 +2398,11 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       }
       opts.selLayer = selectedLayer();
     }
+    if (d.frame && d.frame.drawing) ensureDrawSurface(d.frame);
+    if (opts.onion && opts.prevFrame && opts.prevFrame.drawing) ensureDrawSurface(opts.prevFrame);
     paint(ctx, SW, SH, proj, d.frame, d.t, opts);
     if (fsOpen && fsCtx) {
-      paint(fsCtx, SW, SH, proj, d.frame, d.t, { onion: false });
+      paint(fsCtx, SW, SH, proj, d.frame, d.t, { onion: false, talk: playing });
     }
   }
   var redrawPending = false;
@@ -1945,6 +2450,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       } else {
         playT = total;
         playing = false;
+        stopPlaybackAudio();
         var locEnd = locate(proj, total - 0.001);
         activeFrameIdx = locEnd.idx;
         selectedLayerId = activeFrame().layers.length ? activeFrame().layers[0].lid : null;
@@ -1953,6 +2459,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       }
     }
     var loc = locate(proj, playT);
+    if (loc.idx !== lastPlayFrame) { lastPlayFrame = loc.idx; triggerFrameSfx(loc.idx); }
     highlightTimeline(loc.idx);
     updatePlayUI();
     updateTimeLabel(loc.idx, loc.local);
@@ -1961,16 +2468,24 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
   }
   function play() {
     if (playing) return;
+    stopBgmPreview();
+    if (drawMode) setDrawMode(false);
+    if (pathEditOn) setPathEdit(false);
     var proj = activeProject();
     playing = true;
     playT = frameStart(proj, activeFrameIdx);
     lastTs = 0;
+    lastPlayFrame = activeFrameIdx;
+    startPlaybackAudio();
+    triggerFrameSfx(activeFrameIdx);
     updatePlayUI();
     if (typeof requestAnimationFrame === 'function') raf = requestAnimationFrame(loop);
   }
   function pause() {
     if (!playing) return;
     playing = false;
+    stopPlaybackAudio();
+    lastPlayFrame = -1;
     if (raf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(raf);
     raf = null;
     var proj = activeProject();
@@ -2043,6 +2558,8 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       b.setAttribute('aria-label', 'CUT ' + (i + 1) + ' 선택');
       var first = fr.layers.filter(function (l) { return l.visible !== false; })[0] || fr.layers[0];
       b.innerHTML = '<span class="cut-dur">' + fmt1(fr.dur) + '초</span>' +
+        (fr.sfx && fr.sfx !== 'none' ? '<span class="cut-sfx">♪</span>' : '') +
+        (fr.drawing ? '<span class="cut-draw">✏️</span>' : '') +
         '<canvas width="216" height="270"></canvas>' +
         '<span class="cut-meta"><span class="cut-no">CUT ' + (i + 1) + '</span><span class="cut-motion">' + esc(first ? motionShort(first.motion) : '빈 컷') + '</span></span>';
       b.addEventListener('click', function () { if (playing) pause(); selectFrame(i); });
@@ -2157,10 +2674,72 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     $$('#style-grid .style-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-style') === (fr.textStyle || 'bubble')); });
     $('#bubble-size').value = String(Math.round((fr.textSize || 1) * 100));
     $('#bubble-size-out').textContent = Math.round((fr.textSize || 1) * 100) + '%';
+    // path · face (선택한 레이어)
+    var pathCur = $('#path-current');
+    if (pathCur) {
+      if (sel) {
+        var pts = (sel.path && sel.path.pts) || [];
+        var cl = (sel.path && sel.path.curve) || 'ease';
+        pathCur.textContent = pts.length >= 2 ? pts.length + '개 점 · ' + cl : (pts.length === 1 ? '점 1개 (2개 이상 필요)' : '경로 없음');
+        $('#path-points-info').textContent = '웨이포인트 ' + pts.length + ' / 6 · ' + (pathEditOn ? '무대를 탭해 다음 점을 찍으세요' : '경로를 찍으려면 [경로 찍기 시작]을 누르세요');
+        $('#path-layer-hint').textContent = '지금 선택한 캐릭터: ' + sel.name + ' · 컷 진행(0→1)에 따라 웨이포인트를 따라 이동해요.';
+        $$('#path-curve-grid .seg-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-curve') === cl); });
+        var f = sel.face || defaultFace();
+        $('#face-current').textContent = '눈 ' + eyesLabel(f.eyes) + ' · 입 ' + mouthLabel(f.mouth);
+        $('#face-layer-hint').textContent = '지금 선택한 캐릭터: ' + sel.name + ' · 위치·크기 슬라이더로 얼굴에 맞춰 보세요.';
+        $$('#eyes-grid .seg-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-eyes') === f.eyes); });
+        $$('#mouth-grid .seg-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mouth') === f.mouth); });
+        $('#face-x').value = String(Math.round(f.x * 100)); $('#face-x-out').textContent = Math.round(f.x * 100) + '%';
+        $('#face-y').value = String(Math.round(f.y * 100)); $('#face-y-out').textContent = Math.round(f.y * 100) + '%';
+        $('#face-size').value = String(Math.round(f.size * 100)); $('#face-size-out').textContent = Math.round(f.size * 100) + '%';
+        $('#face-blink').value = String(Math.round(f.blink * 10)); $('#face-blink-out').textContent = fmt1(f.blink) + '초';
+      } else {
+        pathCur.textContent = '캐릭터 없음';
+        $('#path-points-info').textContent = '캐릭터를 먼저 추가하고 선택해 주세요.';
+        $('#face-current').textContent = '캐릭터 없음';
+      }
+    }
+    // drawing
+    var dc = $('#draw-current');
+    if (dc) {
+      dc.textContent = fr.drawing ? '그림 있음' : '빈 그림';
+      $$('.seg-opt[data-drawtool]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-drawtool') === drawTool); });
+      $$('#draw-swatches .swatch').forEach(function (b) { b.classList.toggle('on', String(b.getAttribute('data-color')).toLowerCase() === drawColor.toLowerCase()); });
+      var dci = $('#draw-color'); if (dci && String(dci.value).toLowerCase() !== drawColor.toLowerCase()) dci.value = drawColor;
+      var dco = $('#draw-color-out'); if (dco) dco.textContent = drawColor;
+      var ds = $('#draw-size'); if (ds) ds.value = String(drawSize);
+      var dso = $('#draw-size-out'); if (dso) dso.textContent = String(drawSize);
+      var dmb = $('#draw-mode-btn'); if (dmb) { dmb.classList.toggle('on', drawMode); dmb.setAttribute('aria-pressed', drawMode ? 'true' : 'false'); dmb.textContent = drawMode ? '✏️ 무대 위에 직접 그리기 끄기' : '✏️ 무대 위에 직접 그리기 켜기'; }
+      $('#draw-info').textContent = drawMode ? '그리기 모드 켬 — 무대에 손가락·마우스로 그려 보세요.' : '그리기 모드를 켜면 무대에 손가락·마우스로 그림을 그릴 수 있어요. 컷을 넘기며 이전 컷 잔상(어니언 스킨)을 따라 그려 보세요.';
+    }
+    // sound
+    var a = currentAudio();
+    var bc = $('#bgm-current');
+    if (bc) {
+      var bl = bgmLabel(a.bgm);
+      if (a.bgm === 'upload' && a.uploadName) bl = '내 음원 · ' + a.uploadName;
+      bc.textContent = bl + (a.bgm !== 'none' && a.muted ? ' (음소거)' : '');
+      $$('#bgm-grid .bgm-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-bgm') === a.bgm); });
+      var vol = $('#bgm-volume'); if (vol && document.activeElement !== vol) vol.value = String(a.volume);
+      var vo = $('#bgm-volume-out'); if (vo) vo.textContent = a.volume + '%';
+      var mb = $('#bgm-mute-btn');
+      if (mb) { mb.classList.toggle('on', !!a.muted); mb.setAttribute('aria-pressed', a.muted ? 'true' : 'false'); mb.textContent = a.muted ? '🔇 음소거 켜짐' : '🔇 음소거'; }
+      var chip = $('#bgm-upload-chip');
+      if (chip) {
+        chip.hidden = !a.uploadAsset;
+        chip.classList.toggle('on', a.bgm === 'upload');
+        $('#bgm-upload-name').textContent = a.uploadName || '내 음원';
+        $('#bgm-upload-use').textContent = a.bgm === 'upload' ? '사용 중' : '사용';
+      }
+      $('#sfx-current').textContent = sfxLabel(fr.sfx);
+      $$('#sfx-grid .sfx-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sfx') === fr.sfx); });
+      updatePreviewBtn();
+    }
     // export info
     var total = projectDuration(proj);
+    var sfxCount = proj.frames.filter(function (x) { return x.sfx && x.sfx !== 'none'; }).length;
     $('#export-info').innerHTML = '<b>' + esc(proj.title) + '</b> · 컷 ' + proj.frames.length + '개 · ' + fmt1(total) + '초 · ' + settings.fps + ' FPS' +
-      '<br>배경 ' + esc(BG_LABELS[bgType] || bgType) + ' · 내보내기는 이 기기에서 바로 만들어져요.';
+      '<br>배경 ' + esc(BG_LABELS[bgType] || bgType) + ' · BGM ' + esc(bgmLabel(a.bgm)) + ' · 효과음 ' + sfxCount + '컷' + (fr.drawing ? ' · 손그림' : '') + '<br>내보내기는 이 기기에서 바로 만들어져요.';
     // project rename/delete
     $('#project-tabs').setAttribute('data-active', proj.id);
   }
@@ -2181,6 +2760,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     activeFrameIdx = i;
     var fr = proj.frames[i];
     selectedLayerId = fr.layers.length ? fr.layers[0].lid : null;
+    if (fr.drawing) ensureDrawSurface(fr);
     highlightTimeline(i);
     renderLayerList();
     renderTimelineMeta();
@@ -2703,6 +3283,651 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     frame.layers.forEach(function (l) { var m = motionLabel(l.motion); if (seen.indexOf(m) < 0) seen.push(m); });
     return seen.length ? seen.join(' + ') : '빈 컷';
   }
+  /* ══ 오디오 스튜디오 (Web Audio 자체 합성 · BGM 5종 + SFX 7종) ═══ */
+  function audioSupported() {
+    return typeof window !== 'undefined' && typeof (window.AudioContext || window.webkitAudioContext) === 'function';
+  }
+  function getAudioCtx() {
+    if (audioCtx) return audioCtx;
+    if (!audioSupported()) return null;
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { audioCtx = null; }
+    return audioCtx;
+  }
+  function resumeCtx(c) {
+    try {
+      if (c && c.state === 'suspended' && typeof c.resume === 'function') {
+        var p = c.resume();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function aTone(ctx, dest, when, freq, dur, o) {
+    o = o || {};
+    try {
+      var osc = ctx.createOscillator();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(Math.max(20, freq), when);
+      if (o.to) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.to), when + dur);
+      if (o.detune) osc.detune.setValueAtTime(o.detune, when);
+      var peak = Math.max(0.0003, o.peak == null ? 0.2 : o.peak);
+      var atk = Math.min(o.attack == null ? 0.006 : o.attack, Math.max(0.004, dur * 0.6));
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(peak, when + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(dur, atk + 0.02));
+      osc.connect(g); g.connect(dest);
+      osc.start(when); osc.stop(when + dur + 0.03);
+      osc.onended = function () { try { g.disconnect(); } catch (e) {} };
+    } catch (e) {}
+  }
+  function aNoiseBuf(ctx) {
+    if (noiseCache && noiseCache.sampleRate === ctx.sampleRate) return noiseCache;
+    var len = Math.floor((ctx.sampleRate || 44100) * 1.2);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate || 44100);
+    var d = buf.getChannelData(0), seed = 20261223;
+    for (var i = 0; i < len; i++) { seed = (seed * 1103515245 + 12345) & 0x7fffffff; d[i] = (seed / 0x3fffffff) - 1; }
+    noiseCache = buf;
+    return buf;
+  }
+  function aNoise(ctx, dest, when, dur, o) {
+    o = o || {};
+    try {
+      var src = ctx.createBufferSource();
+      src.buffer = aNoiseBuf(ctx);
+      src.loop = true;
+      var flt = ctx.createBiquadFilter();
+      flt.type = o.filter || 'bandpass';
+      flt.frequency.setValueAtTime(Math.max(30, o.freq || 1200), when);
+      if (o.to) flt.frequency.exponentialRampToValueAtTime(Math.max(30, o.to), when + dur);
+      flt.Q.value = o.q == null ? 0.9 : o.q;
+      var g = ctx.createGain();
+      var pk = Math.max(0.0003, o.peak == null ? 0.1 : o.peak);
+      var atk = Math.min(o.attack == null ? 0.005 : o.attack, Math.max(0.004, dur * 0.7));
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(pk, when + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(dur, atk + 0.02));
+      src.connect(flt); flt.connect(g); g.connect(dest);
+      src.start(when, (o.offset || 0) % 1); src.stop(when + dur + 0.03);
+    } catch (e) {}
+  }
+  function aBell(ctx, dest, when, freq, dur, peak) {
+    var p = peak == null ? 0.16 : peak;
+    aTone(ctx, dest, when, freq, dur, { type: 'sine', peak: p, attack: 0.004 });
+    aTone(ctx, dest, when, freq * 2.01, dur * 0.55, { type: 'sine', peak: p * 0.32, attack: 0.003 });
+    aTone(ctx, dest, when, freq * 3.02, dur * 0.3, { type: 'sine', peak: p * 0.12, attack: 0.002 });
+  }
+  function aPad(ctx, dest, when, freq, dur, peak) {
+    aTone(ctx, dest, when, freq, dur, { type: 'triangle', peak: peak, attack: Math.min(0.35, dur * 0.3) });
+    aTone(ctx, dest, when, freq * 1.005, dur, { type: 'sine', peak: peak * 0.55, attack: Math.min(0.4, dur * 0.3), detune: 4 });
+  }
+  function aPluck(ctx, dest, when, freq, dur, peak) {
+    aTone(ctx, dest, when, freq, dur, { type: 'triangle', peak: peak, attack: 0.004 });
+    aTone(ctx, dest, when, freq * 2, dur * 0.45, { type: 'sine', peak: peak * 0.35, attack: 0.003 });
+  }
+  function aPiano(ctx, dest, when, freq, dur, peak) {
+    aTone(ctx, dest, when, freq, dur, { type: 'triangle', peak: peak, attack: 0.008 });
+    aTone(ctx, dest, when, freq, dur * 0.8, { type: 'sine', peak: peak * 0.7, attack: 0.006 });
+    aTone(ctx, dest, when, freq * 2, dur * 0.35, { type: 'sine', peak: peak * 0.2, attack: 0.004 });
+  }
+  function aKick(ctx, dest, when, peak) {
+    aTone(ctx, dest, when, 150, 0.16, { type: 'sine', to: 44, peak: peak == null ? 0.4 : peak, attack: 0.004 });
+  }
+  function aHat(ctx, dest, when, peak) {
+    aNoise(ctx, dest, when, 0.05, { filter: 'highpass', freq: 7000, q: 0.7, peak: peak == null ? 0.05 : peak });
+  }
+  function aSnare(ctx, dest, when, peak) {
+    aNoise(ctx, dest, when, 0.14, { filter: 'bandpass', freq: 1900, q: 0.8, peak: peak == null ? 0.1 : peak });
+  }
+
+  /* BGM은 한 마디씩 스트리밍 스케줄한다 (활성 노드 수 최소화 → 모바일 WebView도 가볍게) */
+  var BGM_DEFS = {
+    xmas: {
+      bars: 8, barSec: (60 / 100) * 3,
+      bar: function (ctx, dest, b, tb) {
+        var beat = 60 / 100;
+        var chords = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50], [48, 52, 55], [41, 45, 48], [43, 47, 50], [48, 52, 55]];
+        var mel = [
+          [72, 76, 79, 84, 79, 76],
+          [69, 72, 76, 81, 76, 72],
+          [65, 69, 72, 77, 72, 69],
+          [67, 71, 74, 79, 74, 71],
+          [72, 76, 79, 84, 88, 84],
+          [65, 69, 72, 77, 81, 77],
+          [67, 71, 74, 79, 83, 79],
+          [72, 76, 79, 84, 79, 84]
+        ];
+        aTone(ctx, dest, tb, midiHz(chords[b][0] - 12), beat * 2.4, { type: 'sine', peak: 0.2, attack: 0.02 });
+        for (var k = 1; k < 3; k++) {
+          for (var c = 0; c < 3; c++) aBell(ctx, dest, tb + k * beat, midiHz(chords[b][c] + 12), 0.5, 0.045);
+        }
+        for (var m = 0; m < 6; m++) aBell(ctx, dest, tb + m * (beat / 2), midiHz(mel[b][m]), 1.1, 0.15);
+        for (var s = 0; s < 3; s++) aNoise(ctx, dest, tb + s * beat, 0.09, { filter: 'highpass', freq: 6500, q: 0.8, peak: 0.018 });
+      }
+    },
+    lofi: {
+      bars: 4, barSec: (60 / 72) * 4,
+      bar: function (ctx, dest, b, tb) {
+        var beat = 60 / 72, bar = beat * 4;
+        var chords = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]];
+        aNoise(ctx, dest, tb, bar + 0.02, { filter: 'lowpass', freq: 1400, q: 0.5, peak: 0.014, attack: 0.04 });
+        for (var c = 0; c < 4; c++) aPad(ctx, dest, tb, midiHz(chords[b][c]), beat * 3.6, 0.05);
+        aTone(ctx, dest, tb, midiHz(chords[b][0] - 12), beat * 1.6, { type: 'sine', peak: 0.2, attack: 0.03 });
+        aTone(ctx, dest, tb + beat * 2.5, midiHz(chords[b][0] - 12), beat * 1.1, { type: 'sine', peak: 0.15, attack: 0.03 });
+        aKick(ctx, dest, tb, 0.16);
+        aKick(ctx, dest, tb + beat * 2, 0.14);
+        aNoise(ctx, dest, tb + beat, 0.08, { filter: 'bandpass', freq: 1800, q: 0.9, peak: 0.032 });
+        aNoise(ctx, dest, tb + beat * 3, 0.08, { filter: 'bandpass', freq: 1800, q: 0.9, peak: 0.032 });
+        var arp = [chords[b][2] + 12, chords[b][3] + 12, chords[b][1] + 12, chords[b][2] + 12];
+        for (var m = 0; m < 4; m++) {
+          aPluck(ctx, dest, tb + m * beat + (m % 2 === 1 ? 0.09 : 0), midiHz(arp[m]), 0.5, 0.055);
+        }
+        for (var h = 0; h < 8; h++) aHat(ctx, dest, tb + h * (beat / 2), 0.012);
+      }
+    },
+    citypop: {
+      bars: 4, barSec: (60 / 108) * 4,
+      bar: function (ctx, dest, b, tb) {
+        var beat = 60 / 108;
+        var chords = [[50, 53, 57, 60], [43, 47, 50, 53], [48, 52, 55, 59], [45, 48, 52, 55]];
+        var root = chords[b][0] - 12;
+        var bseq = [0, 0, 7, 0, 0, 10, 7, 12];
+        for (var s = 0; s < 8; s++) {
+          aTone(ctx, dest, tb + s * (beat / 2), midiHz(root + bseq[s]), beat * 0.42, { type: 'sawtooth', peak: 0.11, attack: 0.008 });
+          aTone(ctx, dest, tb + s * (beat / 2), midiHz(root + bseq[s]), beat * 0.42, { type: 'triangle', peak: 0.12, attack: 0.008 });
+        }
+        for (var c = 0; c < 4; c++) {
+          aPluck(ctx, dest, tb, midiHz(chords[b][c] + 12), beat * 1.3, 0.07);
+          aPluck(ctx, dest, tb + beat * 2.5, midiHz(chords[b][c] + 12), beat * 0.8, 0.055);
+        }
+        var arp = [chords[b][1] + 24, chords[b][2] + 24, chords[b][3] + 24, chords[b][2] + 24, chords[b][1] + 24, chords[b][2] + 24, chords[b][3] + 24, chords[b][2] + 24];
+        for (var m = 0; m < 8; m++) aPluck(ctx, dest, tb + m * (beat / 2), midiHz(arp[m]), 0.3, 0.04);
+        aKick(ctx, dest, tb, 0.3);
+        aKick(ctx, dest, tb + beat * 2, 0.26);
+        aSnare(ctx, dest, tb + beat, 0.09);
+        aSnare(ctx, dest, tb + beat * 3, 0.09);
+        for (var h = 0; h < 8; h++) aHat(ctx, dest, tb + h * (beat / 2), h % 2 === 1 ? 0.05 : 0.02);
+      }
+    },
+    heartpop: {
+      bars: 4, barSec: (60 / 126) * 4,
+      bar: function (ctx, dest, b, tb) {
+        var beat = 60 / 126;
+        var chords = [[48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48]];
+        var root = chords[b][0];
+        for (var k = 0; k < 4; k++) aKick(ctx, dest, tb + k * beat, k % 2 === 0 ? 0.32 : 0.26);
+        aSnare(ctx, dest, tb + beat, 0.11);
+        aSnare(ctx, dest, tb + beat * 3, 0.11);
+        for (var s = 0; s < 8; s++) {
+          var bn = root - 12 + (s % 4 === 2 ? 7 : (s % 4 === 3 ? 12 : 0));
+          aTone(ctx, dest, tb + s * (beat / 2), midiHz(bn), beat * 0.4, { type: 'triangle', peak: 0.18, attack: 0.006 });
+        }
+        var arp = [0, 1, 2, 1, 0, 2, 1, 2];
+        for (var m = 0; m < 8; m++) aPluck(ctx, dest, tb + m * (beat / 2), midiHz(chords[b][arp[m]] + 24), 0.32, 0.055);
+        var top = [chords[b][2] + 36, chords[b][1] + 36, chords[b][2] + 36, chords[b][0] + 36];
+        for (var tt = 0; tt < 4; tt++) aBell(ctx, dest, tb + tt * beat, midiHz(top[tt]), 0.6, 0.05);
+        for (var h = 0; h < 8; h++) aHat(ctx, dest, tb + h * (beat / 2), 0.03);
+      }
+    },
+    piano: {
+      bars: 4, barSec: (60 / 76) * 4,
+      bar: function (ctx, dest, b, tb) {
+        var beat = 60 / 76;
+        var chords = [[45, 52, 57, 60], [41, 48, 53, 57], [48, 52, 55, 60], [43, 50, 55, 59]];
+        var mel = [
+          [[0, 76], [1.5, 74], [2, 72], [3, 71]],
+          [[0, 72], [1, 69], [2, 72], [3, 74]],
+          [[0, 76], [1.5, 79], [2, 76], [3, 74]],
+          [[0, 71], [1, 74], [2, 71], [3, 67]]
+        ];
+        var seq = [chords[b][0], chords[b][1], chords[b][2], chords[b][3], chords[b][2], chords[b][1], chords[b][2], chords[b][3]];
+        for (var s = 0; s < 8; s++) aPiano(ctx, dest, tb + s * (beat / 2), midiHz(seq[s] + 12), beat * 1.4, 0.075);
+        aTone(ctx, dest, tb, midiHz(chords[b][0] - 12), beat * 3.6, { type: 'sine', peak: 0.12, attack: 0.03 });
+        for (var m = 0; m < mel[b].length; m++) {
+          aPiano(ctx, dest, tb + mel[b][m][0] * beat, midiHz(mel[b][m][1]), beat * 1.5, 0.15);
+        }
+      }
+    }
+  };
+  function synthBgm(ctx, dest, id, when) {
+    var def = BGM_DEFS[id];
+    if (!def) return 0;
+    try {
+      for (var i = 0; i < def.bars; i++) def.bar(ctx, dest, i, when + i * def.barSec);
+      return def.bars * def.barSec;
+    } catch (e) { return 0; }
+  }
+  function synthSfx(ctx, dest, id, when) {
+    try {
+      if (id === 'sparkle') {
+        var notes = [84, 88, 91, 96, 100, 103];
+        for (var i = 0; i < notes.length; i++) aBell(ctx, dest, when + i * 0.055, midiHz(notes[i]), 0.45, 0.11);
+      } else if (id === 'pop') {
+        aTone(ctx, dest, when, 620, 0.14, { type: 'sine', to: 120, peak: 0.34, attack: 0.004 });
+        aNoise(ctx, dest, when, 0.03, { filter: 'highpass', freq: 2500, q: 0.7, peak: 0.1 });
+      } else if (id === 'heartbeat') {
+        [0, 0.28, 0.86, 1.14].forEach(function (dt, k) {
+          aTone(ctx, dest, when + dt, k % 2 === 0 ? 96 : 78, 0.2, { type: 'sine', to: 42, peak: k % 2 === 0 ? 0.42 : 0.3, attack: 0.006 });
+          aNoise(ctx, dest, when + dt, 0.09, { filter: 'lowpass', freq: 220, q: 0.6, peak: 0.08 });
+        });
+      } else if (id === 'bell') {
+        aBell(ctx, dest, when, midiHz(84), 1.5, 0.17);
+        aBell(ctx, dest, when + 0.42, midiHz(88), 1.3, 0.11);
+      } else if (id === 'heartpop') {
+        aTone(ctx, dest, when, 700, 0.1, { type: 'triangle', to: 1400, peak: 0.2, attack: 0.004 });
+        aBell(ctx, dest, when + 0.1, midiHz(91), 0.6, 0.12);
+        aTone(ctx, dest, when, 110, 0.14, { type: 'sine', to: 60, peak: 0.22 });
+      } else if (id === 'clap') {
+        for (var c = 0; c < 5; c++) aNoise(ctx, dest, when + c * 0.022, 0.09, { filter: 'bandpass', freq: 1150, q: 0.9, peak: 0.16 });
+        aNoise(ctx, dest, when + 0.125, 0.3, { filter: 'bandpass', freq: 1400, q: 0.7, peak: 0.13 });
+      } else if (id === 'whoosh') {
+        aNoise(ctx, dest, when, 0.65, { filter: 'bandpass', freq: 380, to: 2800, q: 1.4, peak: 0.2, attack: 0.22 });
+        aNoise(ctx, dest, when + 0.4, 0.5, { filter: 'bandpass', freq: 2400, to: 300, q: 1.4, peak: 0.1, attack: 0.05 });
+      }
+    } catch (e) {}
+  }
+
+  function createBgmSession(targetDest, bgmId, asset, volume, muted) {
+    var ctx = getAudioCtx();
+    if (!ctx) return null;
+    resumeCtx(ctx);
+    if (!bgmId || bgmId === 'none') return null;
+    var gain;
+    try { gain = ctx.createGain(); } catch (e) { return null; }
+    gain.gain.value = muted ? 0.0001 : clamp(num(volume, 70) / 100, 0, 1);
+    gain.connect(targetDest || ctx.destination);
+    var sess = { ctx: ctx, gain: gain, bgm: bgmId, timer: null, el: null, srcNode: null, stopped: false };
+    try {
+      if (bgmId === 'upload') {
+        var url = resolveAssetUrl(asset);
+        if (!url || typeof window.Audio !== 'function') { try { gain.disconnect(); } catch (e2) {} return null; }
+        var el = new window.Audio(url);
+        el.loop = true;
+        try {
+          if (typeof ctx.createMediaElementSource === 'function') {
+            sess.srcNode = ctx.createMediaElementSource(el);
+            sess.srcNode.connect(gain);
+          } else { try { el.volume = gain.gain.value; gain.gain.value = 1; } catch (e4) {} }
+        } catch (e3) { try { el.volume = gain.gain.value; } catch (e4b) {} }
+        sess.el = el;
+        var pr = el.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      } else {
+        var def = BGM_DEFS[bgmId];
+        if (!def) { try { gain.disconnect(); } catch (e5) {} return null; }
+        sess.nextBar = ctx.currentTime + 0.08;
+        sess.barNo = 0;
+        var tick = function () {
+          if (sess.stopped) return;
+          var now = ctx.currentTime;
+          var guard = 0;
+          while (sess.nextBar < now + 0.7 && guard < 10) {
+            guard++;
+            try { def.bar(ctx, gain, sess.barNo % def.bars, Math.max(sess.nextBar, now + 0.02)); } catch (e6b) {}
+            sess.nextBar += def.barSec;
+            sess.barNo++;
+          }
+          sess.timer = setTimeout(tick, 120);
+        };
+        tick();
+      }
+    } catch (e6) {}
+    return sess;
+  }
+  function stopBgmSession(sess) {
+    if (!sess) return;
+    sess.stopped = true;
+    try { if (sess.timer) clearTimeout(sess.timer); } catch (e) {}
+    try { if (sess.el) { sess.el.pause(); try { sess.el.currentTime = 0; } catch (e2) {} } } catch (e3) {}
+    try { sess.gain.gain.setTargetAtTime(0.0001, sess.ctx.currentTime, 0.02); } catch (e4) {}
+    setTimeout(function () { try { sess.gain.disconnect(); } catch (e5) {} }, 140);
+  }
+  function currentAudio() {
+    var p = activeProject();
+    if (p && p.audio) return p.audio;
+    if (p) p.audio = defaultAudio();
+    return p ? p.audio : defaultAudio();
+  }
+  function showAudioNote(on) {
+    var el = $('#audio-note');
+    if (el) el.hidden = !on;
+  }
+  function startPlaybackAudio() {
+    stopPlaybackAudio();
+    var a = currentAudio();
+    var ctx = getAudioCtx();
+    if (!ctx) { showAudioNote(true); return; }
+    showAudioNote(false);
+    if (a.bgm && a.bgm !== 'none') {
+      bgmSession = createBgmSession(ctx.destination, a.bgm, a.uploadAsset, a.volume, a.muted);
+    }
+  }
+  function stopPlaybackAudio() {
+    if (bgmSession) { stopBgmSession(bgmSession); bgmSession = null; }
+  }
+  function applyVolumeLive() {
+    var a = currentAudio();
+    var ctx = audioCtx;
+    if (!ctx) return;
+    var v = a.muted ? 0.0001 : clamp(num(a.volume, 70) / 100, 0, 1);
+    [bgmSession, previewSess].forEach(function (s) {
+      if (!s) return;
+      try { s.gain.gain.setTargetAtTime(v, ctx.currentTime, 0.03); } catch (e) {}
+    });
+  }
+  function playSfxNow(id, dest) {
+    if (!id || id === 'none') return false;
+    var ctx = getAudioCtx();
+    if (!ctx) { showAudioNote(true); return false; }
+    showAudioNote(false);
+    resumeCtx(ctx);
+    try {
+      var g = ctx.createGain();
+      g.gain.value = 1;
+      g.connect(dest || ctx.destination);
+      synthSfx(ctx, g, id, ctx.currentTime + 0.02);
+      setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 3000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function triggerFrameSfx(idx) {
+    var p = activeProject();
+    var fr = p.frames[idx];
+    if (!fr || !fr.sfx || fr.sfx === 'none') return;
+    playSfxNow(fr.sfx);
+  }
+  function updatePreviewBtn() {
+    var b = $('#bgm-preview-btn');
+    if (!b) return;
+    b.textContent = previewOn ? '⏹ 미리 듣기 정지' : '▶ 미리 듣기';
+    b.setAttribute('aria-pressed', previewOn ? 'true' : 'false');
+    b.classList.toggle('on', previewOn);
+  }
+  function stopBgmPreview() {
+    if (previewSess) { stopBgmSession(previewSess); previewSess = null; }
+    previewOn = false;
+    updatePreviewBtn();
+  }
+  function toggleBgmPreview() {
+    if (previewOn) { stopBgmPreview(); return; }
+    var a = currentAudio();
+    if (!a.bgm || a.bgm === 'none') { toast('먼저 배경음악을 골라 주세요'); return; }
+    var ctx = getAudioCtx();
+    if (!ctx) { showAudioNote(true); toast('이 환경은 소리 미리 듣기를 지원하지 않아요'); return; }
+    showAudioNote(false);
+    if (playing) pause();
+    stopBgmPreview();
+    previewSess = createBgmSession(ctx.destination, a.bgm, a.uploadAsset, a.volume, a.muted);
+    if (!previewSess) { toast('미리 듣기를 시작하지 못했어요'); return; }
+    previewOn = true;
+    updatePreviewBtn();
+  }
+
+  /* ══ 경로 · 표정 · 그리기 · 소리 조작 ══════════════════════════ */
+  function setBgm(id) {
+    var a = currentAudio();
+    if (id === 'upload' && !a.uploadAsset) { toast('먼저 내 음원을 올려 주세요'); return; }
+    if (!AUDIO_BGM.some(function (x) { return x.id === id; }) && id !== 'upload') return;
+    a.bgm = id;
+    saveProjects();
+    if (previewOn) stopBgmPreview();
+    if (playing) startPlaybackAudio();
+    syncControls();
+    scheduleThumbs();
+    toast('배경음악: ' + bgmLabel(id));
+  }
+  function setBgmVolume(v) {
+    var a = currentAudio();
+    a.volume = clamp(Math.round(num(v, 70)), 0, 100);
+    if (a.muted && a.volume > 0) a.muted = false;
+    saveProjects();
+    applyVolumeLive();
+    syncControls();
+  }
+  function setBgmMuted(b) {
+    var a = currentAudio();
+    a.muted = !!b;
+    saveProjects();
+    applyVolumeLive();
+    syncControls();
+  }
+  function setFrameSfx(id) {
+    var fr = activeFrame();
+    fr.sfx = AUDIO_SFX.some(function (x) { return x.id === id; }) ? id : 'none';
+    saveProjects();
+    syncControls();
+    updateCutBadge(activeFrameIdx);
+    toast('효과음: ' + sfxLabel(fr.sfx));
+  }
+  async function handleBgmUpload(file) {
+    if (!file) return;
+    if (!/^audio\//.test(file.type || '') && !/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name || '')) { toast('MP3 · WAV · M4A 음원 파일을 골라 주세요'); return; }
+    if (file.size > 12 * 1024 * 1024) { toast('음원은 12MB 이하 파일을 올려 주세요'); return; }
+    toast('음원을 저장하는 중…');
+    var asset = '';
+    if (idbReady) {
+      var key = 'bgm_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1e6).toString(36);
+      try {
+        await idbPut(key, file);
+        asset = 'idb:' + key;
+        if (!mediaUrls.has(key)) mediaUrls.set(key, URL.createObjectURL(file));
+      } catch (e) { asset = ''; }
+    }
+    if (!asset) { try { asset = await blobToDataUrl(file); } catch (e2) { asset = ''; } }
+    if (!asset) { toast('음원을 저장하지 못했어요'); return; }
+    var a = currentAudio();
+    var old = a.uploadAsset;
+    a.uploadAsset = asset;
+    a.uploadName = String(file.name || '내 음원').slice(0, 60);
+    a.bgm = 'upload';
+    saveProjects();
+    if (old && old !== asset && old.indexOf('idb:') === 0) { try { idbDel(old.slice(4)); } catch (e3) {} }
+    if (previewOn) stopBgmPreview();
+    syncControls();
+    toast('내 음원을 배경음악으로 설정했어요');
+  }
+  function deleteBgmUpload() {
+    var a = currentAudio();
+    var old = a.uploadAsset;
+    a.uploadAsset = ''; a.uploadName = '';
+    if (a.bgm === 'upload') a.bgm = 'none';
+    saveProjects();
+    if (old && old.indexOf('idb:') === 0) { try { idbDel(old.slice(4)); } catch (e) {} }
+    if (previewOn) stopBgmPreview();
+    syncControls();
+    toast('업로드한 음원을 삭제했어요');
+  }
+
+  /* ── 경로 편집 ──────────────────────────────────────────────── */
+  function setPathEdit(on) {
+    pathEditOn = !!on;
+    if (pathEditOn) { if (drawMode) setDrawMode(false); if (playing) pause(); }
+    var wrap = $('#stage-wrap');
+    if (wrap) wrap.classList.toggle('path-mode', pathEditOn);
+    var b = $('#path-edit-btn');
+    if (b) {
+      b.classList.toggle('on', pathEditOn);
+      b.setAttribute('aria-pressed', pathEditOn ? 'true' : 'false');
+      b.textContent = pathEditOn ? '📍 경로 찍는 중… (눌러서 끄기)' : '📍 경로 찍기 시작';
+    }
+    var hint = $('#stage-hint');
+    if (hint) {
+      hint.textContent = pathEditOn ? '무대를 탭해 이동 경로(최대 6개)를 찍으세요' : '캐릭터를 끌어서 옮기거나 아래에서 편집하세요';
+      hint.classList.toggle('off', !pathEditOn);
+    }
+    syncControls();
+    renderNow();
+  }
+  function addPathPoint(pt) {
+    var sel = selectedLayer();
+    if (!sel) { toast('먼저 캐릭터 레이어를 선택해 주세요'); return; }
+    if (!sel.path || !Array.isArray(sel.path.pts)) sel.path = { pts: [], curve: 'ease' };
+    if (sel.path.pts.length >= 6) { toast('웨이포인트는 최대 6개까지 찍을 수 있어요'); return; }
+    sel.path.pts.push({ x: clamp(pt.x, 0, 1), y: clamp(pt.y, 0, 1) });
+    saveProjects();
+    syncControls();
+    renderNow();
+    updateThumbNow(activeFrameIdx);
+  }
+  function undoPathPoint() {
+    var sel = selectedLayer();
+    if (!sel || !sel.path || !sel.path.pts.length) { toast('취소할 웨이포인트가 없어요'); return; }
+    sel.path.pts.pop();
+    saveProjects(); syncControls(); renderNow(); updateThumbNow(activeFrameIdx);
+  }
+  function clearPath() {
+    var sel = selectedLayer();
+    if (!sel) return;
+    sel.path = { pts: [], curve: (sel.path && sel.path.curve) || 'ease' };
+    saveProjects(); syncControls(); renderNow(); updateThumbNow(activeFrameIdx);
+    toast('이동 경로를 지웠어요');
+  }
+  function setPathCurve(curve) {
+    var sel = selectedLayer();
+    if (!sel) return;
+    if (!sel.path) sel.path = { pts: [], curve: 'ease' };
+    sel.path.curve = PATH_CURVES.some(function (x) { return x.id === curve; }) ? curve : 'ease';
+    saveProjects(); syncControls(); renderNow(); updateThumbNow(activeFrameIdx);
+  }
+
+  /* ── 표정 ───────────────────────────────────────────────────── */
+  function setFace(patch) {
+    var sel = selectedLayer();
+    if (!sel) return;
+    if (!sel.face) sel.face = defaultFace();
+    Object.keys(patch || {}).forEach(function (k) {
+      if (k === 'eyes') { if (FACE_EYES.some(function (x) { return x.id === patch.eyes; })) sel.face.eyes = patch.eyes; }
+      else if (k === 'mouth') { if (FACE_MOUTHS.some(function (x) { return x.id === patch.mouth; })) sel.face.mouth = patch.mouth; }
+      else if (k === 'x' || k === 'y') sel.face[k] = clamp(num(patch[k], sel.face[k]), 0, 1);
+      else if (k === 'size') sel.face.size = clamp(num(patch.size, sel.face.size), 0.4, 2.2);
+      else if (k === 'blink') sel.face.blink = clamp(num(patch.blink, sel.face.blink), 0.8, 6);
+    });
+    saveProjects(); syncControls(); renderNow(); updateThumbNow(activeFrameIdx);
+  }
+
+  /* ── 손그림 ─────────────────────────────────────────────────── */
+  function setDrawMode(on) {
+    drawMode = !!on;
+    if (drawMode) { if (pathEditOn) setPathEdit(false); if (playing) pause(); }
+    var wrap = $('#stage-wrap');
+    if (wrap) wrap.classList.toggle('draw-mode', drawMode);
+    var b = $('#draw-mode-btn');
+    if (b) {
+      b.classList.toggle('on', drawMode);
+      b.setAttribute('aria-pressed', drawMode ? 'true' : 'false');
+      b.textContent = drawMode ? '✏️ 무대 위에 직접 그리기 끄기' : '✏️ 무대 위에 직접 그리기 켜기';
+    }
+    var hint = $('#stage-hint');
+    if (hint) {
+      hint.textContent = drawMode ? '무대에 손가락·마우스로 그림을 그려 보세요' : '캐릭터를 끌어서 옮기거나 아래에서 편집하세요';
+      hint.classList.toggle('off', !drawMode);
+    }
+    if (drawMode) ensureDrawSurface(activeFrame());
+    syncControls();
+    renderNow();
+  }
+  function setDrawTool(t) {
+    drawTool = t === 'eraser' ? 'eraser' : 'pen';
+    syncControls();
+  }
+  function setDrawColor(c) {
+    drawColor = /^#[0-9a-fA-F]{6}$/.test(String(c || '')) ? String(c) : '#ff4d6d';
+    syncControls();
+  }
+  function setDrawSize(n) {
+    drawSize = clamp(Math.round(num(n, 12)), 2, 60);
+    syncControls();
+  }
+  function drawLine(sctx, a, b) {
+    if (!sctx) return;
+    sctx.save();
+    sctx.globalCompositeOperation = drawTool === 'eraser' ? 'destination-out' : 'source-over';
+    sctx.strokeStyle = drawColor; sctx.fillStyle = drawColor;
+    sctx.lineWidth = drawSize; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+    sctx.beginPath(); sctx.moveTo(a.x, a.y); sctx.lineTo(b.x, b.y); sctx.stroke();
+    if (a.x === b.x && a.y === b.y) { sctx.beginPath(); sctx.arc(a.x, a.y, drawSize / 2, 0, Math.PI * 2); sctx.fill(); }
+    sctx.restore();
+  }
+  function startDrawStroke(e, pt) {
+    var fr = activeFrame();
+    var surf = ensureDrawSurface(fr);
+    var sctx = surf.getContext('2d');
+    var stack = undoStacks.get(fr.id) || [];
+    stack.push(fr.drawing || '');
+    if (stack.length > 16) stack.shift();
+    undoStacks.set(fr.id, stack);
+    var p0 = { x: clamp(pt.x, 0, 1) * SW, y: clamp(pt.y, 0, 1) * SH };
+    drawStroke = { fid: fr.id, surf: surf, sctx: sctx, last: p0 };
+    drawLine(sctx, p0, p0);
+    renderNow();
+    if (canvasEl.setPointerCapture && e.pointerId !== undefined) { try { canvasEl.setPointerCapture(e.pointerId); } catch (err2) {} }
+    if (e.preventDefault) e.preventDefault();
+  }
+  function moveDrawStroke(pt) {
+    if (!drawStroke) return;
+    var np = { x: clamp(pt.x, 0, 1) * SW, y: clamp(pt.y, 0, 1) * SH };
+    drawLine(drawStroke.sctx, drawStroke.last, np);
+    drawStroke.last = np;
+    renderNow();
+  }
+  function endDrawStroke() {
+    if (!drawStroke) return;
+    var st = drawStroke; drawStroke = null;
+    var p = activeProject(), fr = null;
+    for (var i = 0; i < p.frames.length; i++) if (p.frames[i].id === st.fid) fr = p.frames[i];
+    if (!fr) return;
+    var url = '';
+    try { url = st.surf.toDataURL('image/png'); } catch (err) { url = fr.drawing || ''; }
+    st.surf.__sig = url; st.surf.__loaded = true;
+    fr.drawing = url;
+    saveProjects();
+    syncControls();
+    updateCutBadge(activeFrameIdx);
+    updateThumbNow(activeFrameIdx);
+    scheduleThumbs();
+    renderNow();
+  }
+  function setFrameDrawing(fr, url) {
+    drawSurfaces.delete(fr.id);
+    fr.drawing = url || '';
+    ensureDrawSurface(fr);
+    saveProjects(); syncControls(); updateCutBadge(activeFrameIdx); renderNow(); updateThumbNow(activeFrameIdx); scheduleThumbs();
+  }
+  function undoDrawing() {
+    var fr = activeFrame();
+    var stack = undoStacks.get(fr.id) || [];
+    if (!stack.length) { toast('되돌릴 그림이 없어요'); return; }
+    var url = stack.pop();
+    setFrameDrawing(fr, url);
+    toast('그림을 되돌렸어요');
+  }
+  function clearDrawing() {
+    var fr = activeFrame();
+    if (fr.drawing) {
+      var stack = undoStacks.get(fr.id) || [];
+      stack.push(fr.drawing);
+      if (stack.length > 16) stack.shift();
+      undoStacks.set(fr.id, stack);
+    }
+    setFrameDrawing(fr, '');
+    toast('이 컷 그림을 지웠어요');
+  }
+  function updateCutBadge(i) {
+    var proj = activeProject();
+    var fr = proj.frames[i];
+    var el = $('#timeline .cut[data-frame-index="' + i + '"]');
+    if (!fr || !el) return;
+    var sfx = el.querySelector('.cut-sfx'), dr = el.querySelector('.cut-draw');
+    if (fr.sfx && fr.sfx !== 'none') {
+      if (!sfx) { sfx = document.createElement('span'); sfx.className = 'cut-sfx'; sfx.textContent = '♪'; el.appendChild(sfx); }
+    } else if (sfx) sfx.parentNode && sfx.parentNode.removeChild(sfx);
+    if (fr.drawing) {
+      if (!dr) { dr = document.createElement('span'); dr.className = 'cut-draw'; dr.textContent = '✏️'; el.appendChild(dr); }
+    } else if (dr) dr.parentNode && dr.parentNode.removeChild(dr);
+  }
+  function frameHasDrawing(fr) { return !!(fr && fr.drawing); }
+
   async function makePoster() {
     var proj = activeProject();
     await ensureAssetsLoaded(proj);
@@ -2869,7 +4094,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     var frames = [];
     for (var i = 0; i < count; i++) {
       var t = (i / count) * total;
-      paintAt(ctx, W, H, proj, t, { onion: false });
+      paintAt(ctx, W, H, proj, t, { onion: false, talk: true });
       var imgData = ctx.getImageData(0, 0, W, H).data;
       var q = new Uint8Array(W * H);
       quantizeImage(imgData, mapFn, q);
@@ -2884,9 +4109,11 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     return typeof MediaRecorder !== 'undefined' && typeof HTMLCanvasElement !== 'undefined' &&
       !!HTMLCanvasElement.prototype.captureStream;
   }
-  function pickWebmMime() {
+  function pickWebmMime(withAudio) {
     try {
-      var list = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      var list = withAudio
+        ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+        : ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
       for (var i = 0; i < list.length; i++) if (MediaRecorder.isTypeSupported(list[i])) return list[i];
     } catch (e) {}
     return '';
@@ -2900,34 +4127,66 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var stream = c.captureStream(fps);
-    var mime = pickWebmMime();
+    var total = projectDuration(proj);
+    // 오디오 트랙 연결 시도 — 지원 불가 환경은 기존 무음 WebM으로 안전 폴백
+    var aCtx = getAudioCtx();
+    var audioOn = false, mixGain = null, exportSess = null, sfxBus = null;
+    if (aCtx) {
+      try {
+        resumeCtx(aCtx);
+        if (typeof aCtx.createMediaStreamDestination === 'function') {
+          var dest = aCtx.createMediaStreamDestination();
+          mixGain = aCtx.createGain();
+          mixGain.gain.value = 1;
+          mixGain.connect(dest);
+          var at = dest.stream && dest.stream.getAudioTracks ? dest.stream.getAudioTracks() : [];
+          at.forEach(function (tk) { try { stream.addTrack(tk); } catch (e) {} });
+          audioOn = at.length > 0 && stream.getAudioTracks && stream.getAudioTracks().length > 0;
+        }
+      } catch (e) { audioOn = false; mixGain = null; }
+    }
+    var mime = pickWebmMime(audioOn);
     var rec;
-    try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2400000 } : undefined); }
+    try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2400000, audioBitsPerSecond: 128000 } : undefined); }
     catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { return null; } }
     var chunks = [];
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
-    var total = projectDuration(proj);
     var stopped = new Promise(function (resolve) {
       rec.onstop = function () { resolve(new Blob(chunks, { type: 'video/webm' })); };
     });
     rec.start();
+    var a = proj.audio || {};
+    if (audioOn) {
+      try {
+        sfxBus = aCtx.createGain(); sfxBus.gain.value = 1; sfxBus.connect(mixGain);
+        if (a.bgm && a.bgm !== 'none') exportSess = createBgmSession(mixGain, a.bgm, a.uploadAsset, a.volume, a.muted);
+      } catch (e) {}
+    }
+    var firedIdx = -1;
     await new Promise(function (resolve) {
       var t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
       function now() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
       function step() {
         var t = (now() - t0) / 1000;
-        if (t >= total) { paintAt(ctx, W, H, proj, Math.max(0, total - 0.001), { onion: false }); resolve(); return; }
-        paintAt(ctx, W, H, proj, t, { onion: false });
+        if (t >= total) { paintAt(ctx, W, H, proj, Math.max(0, total - 0.001), { onion: false, talk: true }); resolve(); return; }
+        var loc = locate(proj, t);
+        if (loc.idx !== firedIdx) {
+          firedIdx = loc.idx;
+          var sf = proj.frames[loc.idx] && proj.frames[loc.idx].sfx;
+          if (audioOn && sf && sf !== 'none') { try { synthSfx(aCtx, sfxBus, sf, aCtx.currentTime + 0.02); } catch (e2) {} }
+        }
+        paintAt(ctx, W, H, proj, t, { onion: false, talk: true });
         requestAnimationFrame(step);
       }
-      paintAt(ctx, W, H, proj, 0, { onion: false });
+      paintAt(ctx, W, H, proj, 0, { onion: false, talk: true });
       requestAnimationFrame(step);
     });
     await wait(140);
     try { rec.stop(); } catch (e) {}
     var blob = await stopped;
+    if (exportSess) stopBgmSession(exportSess);
     try { stream.getTracks().forEach(function (tk) { tk.stop(); }); } catch (e) {}
-    return { blob: blob, mime: 'video/webm', width: W, height: H, duration: total, bytes: blob.size };
+    return { blob: blob, mime: 'video/webm', width: W, height: H, duration: total, bytes: blob.size, audio: audioOn };
   }
 
   function exportFileName(kind, ext) { return 'SweetSeonu_Anim_' + kind + '.' + ext; }
@@ -3064,11 +4323,13 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
           setExportStatus('WebM 영상을 만들지 못했어요. GIF로 저장해 보세요.', 'err');
           return;
         }
+        var audioMeta = w.audio ? '오디오 포함 (BGM·효과음)' : '무음 (오디오 트랙 미연결)';
         await deliverExport({
           blob: w.blob, mime: 'video/webm', filename: exportFileName('clip', 'webm'),
           title: 'WebM 영상 완성!', sub: '움직이는 애니메이션 클립이에요',
-          meta: '<b>' + w.width + '×' + w.height + ' WebM</b> · ' + fmt1(w.duration) + '초 · ' + settings.fps + ' FPS · ' + Math.round(w.blob.size / 1024) + ' KB'
+          meta: '<b>' + w.width + '×' + w.height + ' WebM</b> · ' + fmt1(w.duration) + '초 · ' + settings.fps + ' FPS · ' + Math.round(w.blob.size / 1024) + ' KB · ' + audioMeta
         });
+        if (!w.audio) setExportStatus('이 환경은 오디오 트랙을 연결하지 못해 무음 WebM으로 저장했어요.', 'ok');
       }
     } catch (e) {
       setExportStatus('내보내기에 실패했어요: ' + ((e && e.message) || e), 'err');
@@ -3228,6 +4489,8 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       if (playing) pause();
       var pt = canvasPoint(e);
       if (!pt) return;
+      if (drawMode) { startDrawStroke(e, pt); return; }
+      if (pathEditOn) { addPathPoint(pt); e.preventDefault(); return; }
       var fr = activeFrame();
       var hit = null;
       // 위에 있는 레이어부터
@@ -3239,7 +4502,8 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
         if (img) { var sz = imgSize(img); aspect = sz.w / sz.h; }
         var dh = (l.size * SH) / SH; // normalized height == size
         var dw = dh * aspect * (SH / SW);
-        if (Math.abs(pt.x - l.x) <= dw / 2 + 0.01 && Math.abs(pt.y - l.y) <= dh / 2 + 0.01) { hit = l; break; }
+        var ctr = layerCenterAt(l, previewT(fr), fr.dur);
+        if (Math.abs(pt.x - ctr.x) <= dw / 2 + 0.01 && Math.abs(pt.y - ctr.y) <= dh / 2 + 0.01) { hit = l; break; }
       }
       if (!hit) return;
       selectedLayerId = hit.lid;
@@ -3255,6 +4519,11 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       e.preventDefault();
     });
     canvasEl.addEventListener('pointermove', function (e) {
+      if (drawStroke) {
+        var dpt = canvasPoint(e);
+        if (dpt) { moveDrawStroke(dpt); if (e.preventDefault) e.preventDefault(); }
+        return;
+      }
       if (!drag) return;
       var pt = canvasPoint(e);
       if (!pt) return;
@@ -3267,6 +4536,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
       e.preventDefault();
     });
     function endDrag() {
+      if (drawStroke) { endDrawStroke(); return; }
       if (!drag) return;
       drag = null;
       canvasEl.classList.remove('dragging');
@@ -3275,7 +4545,7 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     }
     canvasEl.addEventListener('pointerup', endDrag);
     canvasEl.addEventListener('pointercancel', endDrag);
-    canvasEl.addEventListener('pointerleave', function (e) { if (drag && e.buttons === 0) endDrag(); });
+    canvasEl.addEventListener('pointerleave', function (e) { if (drawStroke) { endDrawStroke(); return; } if (drag && e.buttons === 0) endDrag(); });
 
     // 타임라인
     $('#add-frame-btn').addEventListener('click', addFrame);
@@ -3292,8 +4562,72 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
         currentTab = b.getAttribute('data-tab');
         $$('.tab-btn').forEach(function (x) { x.classList.toggle('on', x === b); });
         $$('.tab-panel').forEach(function (p) { p.classList.toggle('on', p.id === 'tab-' + currentTab); });
+        if (currentTab !== 'draw' && drawMode) setDrawMode(false);
+        if (currentTab !== 'path' && pathEditOn) setPathEdit(false);
+        try { if (b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
       });
     });
+
+    // 경로 · 표정
+    $('#path-edit-btn').addEventListener('click', function () { setPathEdit(!pathEditOn); });
+    $('#path-undo-btn').addEventListener('click', undoPathPoint);
+    $('#path-clear-btn').addEventListener('click', clearPath);
+    $$('#path-curve-grid .seg-opt').forEach(function (b) {
+      b.addEventListener('click', function () { setPathCurve(b.getAttribute('data-curve')); });
+    });
+    $$('#eyes-grid .seg-opt').forEach(function (b) {
+      b.addEventListener('click', function () { setFace({ eyes: b.getAttribute('data-eyes') }); });
+    });
+    $$('#mouth-grid .seg-opt').forEach(function (b) {
+      b.addEventListener('click', function () { setFace({ mouth: b.getAttribute('data-mouth') }); });
+    });
+    $('#face-x').addEventListener('input', function (e) { setFace({ x: Number(e.target.value) / 100 }); });
+    $('#face-y').addEventListener('input', function (e) { setFace({ y: Number(e.target.value) / 100 }); });
+    $('#face-size').addEventListener('input', function (e) { setFace({ size: Number(e.target.value) / 100 }); });
+    $('#face-blink').addEventListener('input', function (e) { setFace({ blink: Number(e.target.value) / 10 }); });
+    $('#face-preview-btn').addEventListener('click', function () { if (playing) pause(); else play(); });
+
+    // 그리기
+    $('#draw-mode-btn').addEventListener('click', function () { setDrawMode(!drawMode); });
+    $$('.seg-opt[data-drawtool]').forEach(function (b) {
+      b.addEventListener('click', function () { setDrawTool(b.getAttribute('data-drawtool')); });
+    });
+    $$('#draw-swatches .swatch').forEach(function (b) {
+      b.addEventListener('click', function () { setDrawColor(b.getAttribute('data-color')); });
+    });
+    $('#draw-color').addEventListener('input', function (e) { setDrawColor(e.target.value); });
+    $('#draw-size').addEventListener('input', function (e) { setDrawSize(e.target.value); });
+    $('#draw-undo-btn').addEventListener('click', undoDrawing);
+    $('#draw-clear-btn').addEventListener('click', clearDrawing);
+
+    // 소리
+    $$('#bgm-grid .bgm-opt').forEach(function (b) {
+      b.addEventListener('click', function () { setBgm(b.getAttribute('data-bgm')); });
+    });
+    $('#bgm-preview-btn').addEventListener('click', toggleBgmPreview);
+    $('#bgm-mute-btn').addEventListener('click', function () { setBgmMuted(!currentAudio().muted); });
+    $('#bgm-volume').addEventListener('input', function (e) { setBgmVolume(e.target.value); });
+    $('#bgm-upload-btn').addEventListener('click', function () { $('#bgm-upload-input').click(); });
+    $('#bgm-upload-input').addEventListener('change', function (e) {
+      var f = e.target && e.target.files && e.target.files[0];
+      handleBgmUpload(f);
+      try { e.target.value = ''; } catch (err) {}
+    });
+    $('#bgm-upload-use').addEventListener('click', function () {
+      var a = currentAudio();
+      if (!a.uploadAsset) return;
+      a.bgm = 'upload'; saveProjects(); syncControls(); toast('내 음원을 배경음악으로 설정했어요');
+    });
+    $('#bgm-upload-del').addEventListener('click', deleteBgmUpload);
+    $$('#sfx-grid .sfx-opt').forEach(function (b) {
+      b.addEventListener('click', function () { setFrameSfx(b.getAttribute('data-sfx')); });
+    });
+    $('#sfx-preview-btn').addEventListener('click', function () {
+      var id = activeFrame().sfx;
+      if (!id || id === 'none') { toast('먼저 효과음을 골라 주세요'); return; }
+      if (!playSfxNow(id)) toast('이 환경은 소리 미리 듣기를 지원하지 않아요');
+    });
+    if (!audioSupported()) showAudioNote(true);
 
     // 레이어 에디터
     $('#add-layer-btn').addEventListener('click', function () { openModal('modal-chars'); });
@@ -3447,7 +4781,9 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     activeFrameIdx = 0;
     var fr = activeFrame();
     selectedLayerId = fr.layers.length ? fr.layers[0].lid : null;
+    if (fr.drawing) ensureDrawSurface(fr);
     fullRefresh();
+    if (!audioSupported()) showAudioNote(true);
     // 기본 이미지 미리 로드
     ensureAssetsLoaded(activeProject());
     ensureAssetsLoaded(projects[projects.length - 1]);
@@ -3529,6 +4865,50 @@ html[data-theme="dark"] .upload-card{color:var(--accent)}
     toast: toast,
     idb: { put: idbPut, get: idbGet, keys: idbKeys, del: idbDel },
     closeAllModals: closeAllModals,
+    // v1.1.0: 오디오 · 경로 · 표정 · 손그림
+    AUDIO_BGM: AUDIO_BGM,
+    AUDIO_SFX: AUDIO_SFX,
+    FACE_EYES: FACE_EYES,
+    FACE_MOUTHS: FACE_MOUTHS,
+    DRAW_COLORS: DRAW_COLORS,
+    audioSupported: audioSupported,
+    getAudioCtx: getAudioCtx,
+    synthBgm: synthBgm,
+    synthSfx: synthSfx,
+    playSfxNow: playSfxNow,
+    setBgm: setBgm,
+    setBgmVolume: setBgmVolume,
+    setBgmMuted: setBgmMuted,
+    toggleBgmPreview: toggleBgmPreview,
+    stopBgmPreview: stopBgmPreview,
+    bgmPreviewOn: function () { return previewOn; },
+    bgmSessionActive: function () { return !!bgmSession; },
+    setFrameSfx: setFrameSfx,
+    handleBgmUpload: handleBgmUpload,
+    deleteBgmUpload: deleteBgmUpload,
+    setPathEdit: setPathEdit,
+    pathEditOn: function () { return pathEditOn; },
+    addPathPoint: addPathPoint,
+    undoPathPoint: undoPathPoint,
+    clearPath: clearPath,
+    setPathCurve: setPathCurve,
+    pathPosAt: pathPosAt,
+    layerCenterAt: layerCenterAt,
+    easeOutBounce: easeOutBounce,
+    setFace: setFace,
+    drawFace: drawFace,
+    setDrawMode: setDrawMode,
+    drawMode: function () { return drawMode; },
+    setDrawTool: setDrawTool,
+    setDrawColor: setDrawColor,
+    setDrawSize: setDrawSize,
+    startDrawStroke: startDrawStroke,
+    moveDrawStroke: moveDrawStroke,
+    endDrawStroke: endDrawStroke,
+    undoDrawing: undoDrawing,
+    clearDrawing: clearDrawing,
+    drawSurface: function (fid) { return drawSurfaces.get(fid) || null; },
+    drawToolState: function () { return { tool: drawTool, color: drawColor, size: drawSize }; },
     _state: function () { return { activeFrameIdx: activeFrameIdx, selectedLayerId: selectedLayerId, playing: playing, playT: playT, tab: currentTab, fsOpen: fsOpen, exporting: exporting }; }
   };
 
