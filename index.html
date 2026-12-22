@@ -1034,7 +1034,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 33종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 34종 보기</a>
           </div>
         </div>
 
@@ -1053,7 +1053,7 @@ figcaption.portrait-cap{
       <dl class="facts">
         <div><dt>2026</dt><dd>설립</dd></div>
         <div><dt>10</dt><dd>캐릭터 IP</dd></div>
-        <div><dt>33</dt><dd>앱 · 테마</dd></div>
+        <div><dt>34</dt><dd>앱 · 테마</dd></div>
         <div><dt>Yangcheon</dt><dd>서울 양천구</dd></div>
       </dl>
     </div>
@@ -1246,7 +1246,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 33종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 34종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1256,7 +1256,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">33종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">34종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1384,7 +1384,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 33종 ─────────────────────── */
+  /* ── app showcase data — 34종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1703,6 +1703,17 @@ figcaption.portrait-cap{
       dl: "https://sweetseoun.github.io/apk/SweetSeonu_Setlog.apk",
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/setlog/"
+    },
+    {
+      id: "feed", no: 34, kind: "App", cat: "studio", emblem: "FD", tone: "plum",
+      name: "스위트서누 피드",
+      tag: "사진·영상 멀티 업로드 · 피드·격자·릴스 · 1080×1350 카드",
+      desc: "스위트서누 피드는 사진과 영상을 자유롭게 올리고 피드·격자·릴스 세 가지 보기로 모아 보는 포토&비디오 다이어리입니다. 첫 화면 상단 내 프로필 카드에서 프사와 표지 사진·닉네임·소개글을 바로 바꾸고, 여러 장 사진은 슬라이드 캐러셀로, 영상은 원본 그대로 IndexedDB에 안전하게 보관해 자동 썸네일과 재생·음소거·반복·전체화면으로 봅니다. 사진은 최대 1200px JPEG로 줄이며 원본·필름·웜·쿨·흑백·드림 6가지 색감 필터를 입히고, 해시태그 자동 링크·위치·카테고리·검색을 지원합니다. 더블탭 좋아요 하트 애니메이션, 북마크, 댓글 쓰기·삭제, 공유, 캡션 수정, 상단 고정, 2단계 삭제, 1080×1350 피드 카드 PNG 저장·공유, .json 백업까지 들어 있으며 사진과 영상은 서버가 아닌 기기 안에만 저장됩니다.",
+      features: ["사진·영상 멀티 업로드 · 필터 6종", "피드·격자·릴스 · 더블탭 좋아요", "1080×1350 카드 PNG · .json 백업"],
+      apk: "SweetSeonu_Feed.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_Feed.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/feed/"
     }
   ];
 
