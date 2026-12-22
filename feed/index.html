@@ -799,7 +799,7 @@ svg{display:block;flex:none}
             </div>
             <div class="profile-id">
               <h1 id="me-name">스위트서누</h1>
-              <p class="me-handle" id="me-handle">@seuwiteuseonu</p>
+              <p class="me-handle" id="me-handle">@sweetseoun</p>
             </div>
             <p class="me-bio" id="me-bio">사진과 영상으로 오늘을 모아요. 좋아하는 장면은 오래 남겨 두기.</p>
             <div class="stats" role="list" aria-label="피드 통계">
@@ -896,7 +896,7 @@ svg{display:block;flex:none}
         </div>
         <footer class="site-footer">
           <span>스위트서누 피드 · SWEETSEONU FEED · PHOTO &amp; VIDEO</span>
-          <span>주식회사 스위트서누 · 사업자등록번호 350-34-00458</span>
+          <span>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</span>
         </footer>
       </section>
 
@@ -954,7 +954,7 @@ window.__FEED_REEL_DATA = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
 
   var DEFAULT_ME = {
     name: '스위트서누',
-    handle: '@seuwiteuseonu',
+    handle: '@sweetseoun',
     bio: '사진과 영상으로 오늘을 모아요. 좋아하는 장면은 오래 남겨 두기.',
     avatar: 'chars/me.jpg',
     cover: 'cover.jpg'
@@ -1504,7 +1504,7 @@ window.__FEED_REEL_DATA = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
   function renderProfile() {
     var n = $('#me-name'), h = $('#me-handle'), bio = $('#me-bio');
     if (n) n.textContent = me.name || '스위트서누';
-    if (h) h.textContent = me.handle || '@seuwiteuseonu';
+    if (h) h.textContent = me.handle || '@sweetseoun';
     if (bio) bio.textContent = me.bio || '';
     var av = avatarSrc();
     $$('#avatar-img, #composer-avatar').forEach(function (el) { el.src = av; });
@@ -2060,7 +2060,7 @@ window.__FEED_REEL_DATA = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
             '<div class="info"><b>내 프사</b>사진을 고르면 정사각형으로 예쁘게 잘라 바로 저장돼요.</div>' +
             '<button class="btn btn-outline" type="button" data-act="avatar-pick">사진 바꾸기</button></div>' +
           '<div class="field"><label for="pf-name">닉네임</label><input id="pf-name" type="text" maxlength="24" value="' + escAttr(me.name) + '" placeholder="스위트서누"></div>' +
-          '<div class="field"><label for="pf-handle">아이디</label><input id="pf-handle" type="text" maxlength="32" value="' + escAttr(me.handle) + '" placeholder="@seuwiteuseonu"></div>' +
+          '<div class="field"><label for="pf-handle">아이디</label><input id="pf-handle" type="text" maxlength="32" value="' + escAttr(me.handle) + '" placeholder="@sweetseoun"></div>' +
           '<div class="field"><label for="pf-bio">소개글</label><textarea id="pf-bio" maxlength="160" placeholder="나를 소개하는 한두 문장">' + esc(me.bio) + '</textarea></div>' +
         '</div>' +
         '<div class="modal-footer"><button class="btn btn-outline" type="button" data-act="close-modal">취소</button><button class="btn btn-accent" type="submit">프로필 저장</button></div>' +
@@ -2118,7 +2118,7 @@ window.__FEED_REEL_DATA = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
   /* ── 편집 / 고정 ────────────────────────────────────────── */
   function saveProfileForm(form) {
     var name = ($('#pf-name', form).value || '').trim() || '스위트서누';
-    var handle = ($('#pf-handle', form).value || '').trim() || '@seuwiteuseonu';
+    var handle = ($('#pf-handle', form).value || '').trim() || '@sweetseoun';
     if (handle.charAt(0) !== '@') handle = '@' + handle;
     var bio = ($('#pf-bio', form).value || '').trim();
     me.name = name.slice(0, 24); me.handle = handle.slice(0, 32); me.bio = bio.slice(0, 160);
@@ -2469,7 +2469,7 @@ window.__FEED_REEL_DATA = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
     // 푸터
     ctx.fillStyle = 'rgba(255,244,230,.58)';
     ctx.font = '700 21px Pretendard, "Apple SD Gothic Neo", sans-serif';
-    ctx.fillText('@seuwiteuseonu  ·  sweetseoun.github.io/feed/', 66, H - 44);
+    ctx.fillText('@sweetseoun  ·  sweetseoun.github.io/feed/', 66, H - 44);
     return c.toDataURL('image/png');
   }
   function triggerDownload(href, filename) {
@@ -2847,6 +2847,11 @@ window.__FEED_REEL_DATA = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
     storageMode = (dbOk && db) ? 'idb' : 'local';
     var savedMe = loadJSON(LS.me, null);
     me = Object.assign({}, DEFAULT_ME, (savedMe && typeof savedMe === 'object') ? savedMe : {});
+    // 이전 기본 핸들(@seuwiteuseonu)만 새 기본 핸들(@sweetseoun)로 자연스럽게 이전한다. 사용자가 직접 바꾼 핸들은 유지.
+    if (savedMe && typeof savedMe === 'object') {
+      var oldHandle = String(savedMe.handle == null ? '' : savedMe.handle).trim();
+      if (oldHandle === '@seuwiteuseonu' || oldHandle === 'seuwiteuseonu') me.handle = '@sweetseoun';
+    }
     var savedSettings = loadJSON(LS.settings, null);
     settings = Object.assign({}, DEFAULT_SETTINGS, (savedSettings && typeof savedSettings === 'object') ? savedSettings : {});
     var seeded = null;
