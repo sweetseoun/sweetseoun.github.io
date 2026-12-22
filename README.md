@@ -13,7 +13,7 @@
 | `fit/` | 스위트서누 피트니스 웹 버전 https://sweetseoun.github.io/fit/ — 원본은 `fitness_site/` (index.html + cover.jpg). 추천·내 루틴, 세트 기록, 휴식·타바타 타이머, 체중·물 기록, 오운완 카드. 설치형 앱은 `apk/SweetSeonu_Fitness.apk` v1.0.0 (26번 카드) |
 | `profile/` | 스위트서누 프로필 메이커 웹 버전 https://sweetseoun.github.io/profile/ — 원본은 `profile_site/` (index.html + cover.jpg). 데뷔일 D-day, 프로필 편집·다중 프로필, 1080×1350 프로필 카드 4종. 설치형 앱은 `apk/SweetSeonu_Profile.apk` v1.0.0 (30번 카드) |
 | `style/` | 스위트서누 스타일 웹 버전 https://sweetseoun.github.io/style/ — 원본은 `style_site/` (index.html + cover.jpg). 내 옷장·사진 등록, OOTD 보드, 스타일 무드 테스트, 1080×1350 룩북 카드. 설치형 앱은 `apk/SweetSeonu_Style.apk` v1.0.0 (27번 카드) |
-| `setlog/` | 스위트서누 셋로그 웹 버전 https://sweetseoun.github.io/setlog/ — 원본은 `setlog_site/` (index.html + cover.jpg + chars/). 24시간 타임라인·빈칸 상태 4종, 사진·짧은 영상·한 줄 캡션(글씨 크기 3단계)·테두리 프레임 6종, 이모지 리액션 원탭·댓글 수다, 하루로그 플레이어, 1080×1350 하루로그·초대 카드, ?room= 초대 링크, ntfy 실시간 동기화. 설치형 앱은 `apk/SweetSeonu_Setlog.apk` v1.0.0 (33번 카드) |
+| `setlog/` | 스위트서누 셋로그 웹 버전 https://sweetseoun.github.io/setlog/ — 원본은 `setlog_site/` (index.html + cover.jpg + chars/). 24시간 타임라인·빈칸 상태 4종, 사진·짧은 영상·한 줄 캡션(글씨 크기 3단계)·테두리 프레임 6종, 이모지 리액션 원탭·댓글 수다, 하루로그 플레이어, 1080×1350 하루로그·초대 카드, ?room= 초대 링크, ntfy 실시간 동기화, v1.0.1 사진·짧은 영상 직접 찍기(인앱 카메라·네이티브 카메라 앱). 설치형 앱은 `apk/SweetSeonu_Setlog.apk` v1.0.1 (33번 카드) |
 | `group/` | 스위트서누 단체톡 웹 버전 https://sweetseoun.github.io/group/ — 원본은 `group_site/` (index.html + cover.jpg + chars/). 여러 단체톡 방, 캐릭터 멤버 9명과 @멘션·자동 응답, 사진·답장·반응·공지·실시간 투표, ?room= 초대 링크와 1080×1350 초대·대화 캡처 카드. 설치형 앱은 `apk/SweetSeonu_GroupTalk.apk` v1.0.0 (32번 카드) |
 
 `index.html`은 `homepage_site/index.html`, `silver/`는 `seonu_silver_app/assets/`, `dex/`는 `character_dex_app/`을 복사해 올립니다.
