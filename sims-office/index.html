@@ -3244,14 +3244,14 @@ textarea.text-input{height:auto;min-height:70px;padding:10px 12px;resize:vertica
       try {
         navigator.share({ title: APP_NAME, text: text, url: APP_URL }).then(function () { toast('공유했어요'); }, function (err) {
           if (err && err.name === 'AbortError') return;
-          clipboardShare(text);
+          shareFallbackCopy(text);
         });
         return;
       } catch (e) {}
     }
-    clipboardShare(text);
+    shareFallbackCopy(text);
   }
-  function clipboardShare(text) {
+  function shareFallbackCopy(text) {
     try {
       if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
         window.AndroidBridge.copyText(text);
