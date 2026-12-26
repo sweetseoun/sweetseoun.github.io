@@ -2296,15 +2296,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
     $('#share-fallback-text').value = text;
     openScrim('sheet-share');
   }
+  function selectShareText() { try { var el = $('#share-fallback-text'); el.focus(); el.select(); } catch (e) {} }
   function copyShareText() {
     var ta = $('#share-fallback-text');
     var b = bridge();
     if (b && b.copyText) { try { b.copyText(ta.value); toast('복사했어요'); return; } catch (e) {} }
-    try {
-      ta.focus(); ta.select();
-      var ok = document.execCommand && document.execCommand('copy');
-      toast(ok ? '복사했어요' : '문구를 길게 눌러 복사해 주세요');
-    } catch (e) { toast('문구를 길게 눌러 복사해 주세요'); }
+    // 웹·미니앱에서는 문구를 선택해 주고, 길게 눌러 복사하도록 안내한다 (클립보드 API 없이)
+    selectShareText();
+    toast('문구를 길게 눌러 복사해 주세요');
   }
 
   /* ── 스크림(시트·모달) ─────────────────────────────────────── */
