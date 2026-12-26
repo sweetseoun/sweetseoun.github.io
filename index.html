@@ -498,6 +498,11 @@ figcaption.portrait-cap{
 .app[data-tone="plum"]{--tint:#8a6280}
 .app[data-tone="sand"]{--tint:#a68a4e}
 .app[data-tone="chrome"]{--tint:#8b8f99}
+.app[data-tone="rose"]{--tint:#d9557a}
+.app-thumb{
+  width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 35%;
+  border:1px solid color-mix(in srgb, var(--tint,var(--accent)) 42%, transparent);box-shadow:var(--shadow-sm);
+}
 .app-no{
   font-family:var(--label);
   font-size:11px;
@@ -912,6 +917,7 @@ figcaption.portrait-cap{
   animation:rise .3s cubic-bezier(.2,.7,.3,1);
 }
 .modal-card:focus{outline:none}
+.modal-thumb{width:100%;max-width:340px;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;border-radius:14px;border:1px solid var(--line);margin:0 auto 16px;display:block;background:var(--paper-2)}
 .modal-close{
   position:absolute;
   top:12px;
@@ -1034,7 +1040,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 37종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 38종 보기</a>
           </div>
         </div>
 
@@ -1246,7 +1252,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 37종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 38종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1256,7 +1262,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">37종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">38종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1366,6 +1372,7 @@ figcaption.portrait-cap{
     <button class="modal-close" type="button" data-close aria-label="닫기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
+    <img class="modal-thumb" id="modal-thumb" alt="" hidden>
     <p class="modal-kicker" id="modal-kicker">App</p>
     <h2 class="modal-title" id="modal-title"></h2>
     <p class="modal-tag" id="modal-tag"></p>
@@ -1384,7 +1391,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 37종 ─────────────────────── */
+  /* ── app showcase data — 38종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1747,6 +1754,18 @@ figcaption.portrait-cap{
       dl: "https://sweetseoun.github.io/apk/SweetSeonu_SimsOffice.apk",
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/sims-office/"
+    },
+    {
+      id: "dating", no: 38, kind: "App", cat: "character", emblem: "DT", tone: "rose",
+      name: "스위트서누 소개팅",
+      tag: "카드 스와이프 매칭 · 설레는 대화방 · 서울 데이트 코스 8종 · 1080×1350 프로필/매칭 카드",
+      desc: "스위트서누 소개팅은 마음이 가는 카드를 넘겨 인연을 만나는 감성 카드 스와이프 소개팅 앱입니다. 새 일러스트를 표지·런처 아이콘·기본 프사로 삼은 첫 화면의 내 프로필 카드에서 [프사 변경]과 편집을 바로 하고, 서누 · 실버 서누 · 지혁 · 강혁 · 지수 · 혜리 · 강진아 · 스노우 · 작은 악마 · 작은 악몽 10명의 캐릭터 카드를 부드럽게 드래그해 패스 · 좋아요 · 슈퍼라이크 · 되돌리기로 넘깁니다. 분위기·관심사 태그, 지역·거리, MBTI, 나이대, 스타일 6가지 취향 필터로 카드를 골라 볼 수 있고, 내 사진으로 '+ 새 프로필 직접 추가'도 됩니다. 좋아요를 누르면 매칭 확률과 호환도 %를 보여 주는 매칭 성사 모달이 열리고, 대화방에서는 캐릭터 성격에 맞춘 자동 응답, 사진 첨부, 빠른 아이스브리커, 이모지 반응, 날짜·코스·장소를 고르는 데이트 약속 제안(방 상단 고정·확정 상태)이 이어집니다. 서울 무드 데이트 코스 8종을 찜하고 약속함에서 관리하며, 내 이름·나이·MBTI·지역·자기소개·관심사·이상형 키워드와 프사·표지를 자유롭게 꾸미고 1080×1350 소개팅 프로필 카드와 매칭 카드를 저장·공유합니다. 모든 기록은 기기 안에만 저장됩니다.",
+      features: ["카드 스와이프 매칭 · 되돌리기·패스·슈퍼라이크·좋아요 · 취향 필터 6종", "캐릭터 10명 · + 새 프로필 직접 추가 · 매칭 성사 모달(확률·호환도 %)", "자동 응답 대화 · 사진·이모지 반응 · 데이트 약속 고정·확정 · 코스 8종 · 1080×1350 카드 PNG"],
+      apk: "SweetSeonu_Dating.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_Dating.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/dating/",
+      thumb: "dating/thumb.jpg"
     }
   ];
 
@@ -1800,10 +1819,20 @@ figcaption.portrait-cap{
       if (app.tone) btn.setAttribute("data-tone", app.tone);
       btn.setAttribute("aria-haspopup", "dialog");
 
-      var emblem = document.createElement("span");
-      emblem.className = "app-emblem";
-      emblem.setAttribute("aria-hidden", "true");
-      emblem.textContent = app.emblem;
+      var emblem;
+      if (app.thumb) {
+        emblem = document.createElement("img");
+        emblem.className = "app-thumb";
+        emblem.alt = app.name + " 대표 이미지";
+        emblem.src = app.thumb;
+        emblem.loading = "lazy";
+        emblem.decoding = "async";
+      } else {
+        emblem = document.createElement("span");
+        emblem.className = "app-emblem";
+        emblem.setAttribute("aria-hidden", "true");
+        emblem.textContent = app.emblem;
+      }
 
       var no = document.createElement("span");
       no.className = "app-no";
@@ -1869,12 +1898,17 @@ figcaption.portrait-cap{
   var mLink = document.getElementById("modal-download");
   var mWeb = document.getElementById("modal-web");
   var mNote = document.getElementById("modal-note");
+  var mThumb = document.getElementById("modal-thumb");
   var lastFocus = null;
 
   function openModal(id, opener) {
     var app = findApp(id);
     if (!app || !modal) return;
     lastFocus = opener || document.activeElement;
+    if (mThumb) {
+      if (app.thumb) { mThumb.hidden = false; mThumb.src = app.thumb; mThumb.alt = app.name + " 대표 이미지"; }
+      else { mThumb.hidden = true; mThumb.removeAttribute("src"); }
+    }
     mKicker.textContent = appLabel(app) + " · Sweet Seonu";
     mTitle.textContent = app.name;
     mTag.textContent = app.tag;

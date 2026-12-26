@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161216" media="(prefers-color-scheme: dark)">
+<meta name="description" content="스위트서누 소개팅 — 마음이 가는 카드를 넘기고, 매칭된 인연과 대화하고, 서울 데이트 코스와 약속을 잡는 소개팅 앱">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b2226'/%3E%3Cpath d='M32 50S12 38 12 24a10 10 0 0 1 20-5 10 10 0 0 1 20 5c0 14-20 26-20 26z' fill='%23ff7fa4'/%3E%3C/svg%3E">
+<title>스위트서누 소개팅</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   스위트서누 소개팅 · SWEETSEONU DATING
+   재료: 로즈 · 크림 · 차콜, 새 일러스트의 따뜻한 갈색과 회청빛 눈
+   ───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --bg:#fbf4ef;
+  --bg-2:#f5e8e2;
+  --bg-3:#eedcd8;
+  --panel:#fffdfb;
+  --panel-2:#fbf2ee;
+  --ink:#2b2226;
+  --ink-2:#6f5b63;
+  --ink-3:#a08d95;
+  --line:#efdcd8;
+  --line-2:#f7eae6;
+  --accent:#e0507a;
+  --accent-2:#c53863;
+  --accent-soft:#fde1ea;
+  --plum:#6b4560;
+  --gold:#c99a4a;
+  --gold-soft:#f8ecd5;
+  --sky:#4c8fc4;
+  --sky-soft:#e0eefb;
+  --char:#2b2226;
+  --char-ink:#fff7f4;
+  --ok:#2f9e68;
+  --ok-soft:#dcf3e5;
+  --shadow-sm:0 1px 2px rgba(70,30,45,.08);
+  --shadow:0 2px 6px rgba(70,30,45,.06), 0 20px 44px -26px rgba(70,30,45,.45);
+  --shadow-lg:0 8px 20px rgba(70,30,45,.12), 0 36px 80px -34px rgba(70,30,45,.55);
+  --r:26px;
+  --r-md:18px;
+  --r-sm:12px;
+  --font-display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-num:"JetBrains Mono","Barlow Condensed","Pretendard",monospace;
+  --grain:radial-gradient(rgba(120,70,80,.035) 1px, transparent 1px);
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#161216;--bg-2:#1e1820;--bg-3:#261e28;--panel:#221b24;--panel-2:#2a212c;
+    --ink:#f7eef1;--ink-2:#c9b6be;--ink-3:#93818a;--line:#3b2c37;--line-2:#2e232c;
+    --accent:#ff7fa4;--accent-2:#ff5c8b;--accent-soft:#42212f;--plum:#d8a9c8;
+    --gold:#e6b866;--gold-soft:#3a2e17;--sky:#7db8e6;--sky-soft:#18324a;
+    --char:#0f0b10;--char-ink:#f7eef1;--ok:#63d296;--ok-soft:#17362a;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
+    --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
+    --grain:radial-gradient(rgba(255,200,220,.03) 1px, transparent 1px);
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#161216;--bg-2:#1e1820;--bg-3:#261e28;--panel:#221b24;--panel-2:#2a212c;
+  --ink:#f7eef1;--ink-2:#c9b6be;--ink-3:#93818a;--line:#3b2c37;--line-2:#2e232c;
+  --accent:#ff7fa4;--accent-2:#ff5c8b;--accent-soft:#42212f;--plum:#d8a9c8;
+  --gold:#e6b866;--gold-soft:#3a2e17;--sky:#7db8e6;--sky-soft:#18324a;
+  --char:#0f0b10;--char-ink:#f7eef1;--ok:#63d296;--ok-soft:#17362a;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
+  --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
+  --grain:radial-gradient(rgba(255,200,220,.03) 1px, transparent 1px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--ink);
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── app frame ───────────────────────────────────────── */
+.app{
+  position:relative;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow:hidden;
+}
+@media (min-width:760px){
+  body{padding:24px 0;background:linear-gradient(160deg,#f4e3e1 0%,#fbf4ef 45%,#f0e3ea 100%)}
+  html[data-theme="dark"] body{background:linear-gradient(160deg,#1b141b 0%,#120e12 55%,#1c141c 100%)}
+  @media (prefers-color-scheme: dark){html[data-theme="auto"] body{background:linear-gradient(160deg,#1b141b 0%,#120e12 55%,#1c141c 100%)}}
+  .app{min-height:calc(100vh - 48px);border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .tabbar{bottom:24px;border-radius:0 0 36px 36px}
+  .room{top:24px;bottom:24px;border-radius:36px;border:1px solid var(--line)}
+}
+
+/* ── topbar ──────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:13px;background:var(--char);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.brand-mark svg{width:22px;height:22px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:var(--font-display);font-size:16.5px;font-weight:400;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.brand-name b{color:var(--accent);font-weight:400}
+.brand-sub{font-family:var(--font-num);font-size:7.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .12s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.share-btn{
+  height:38px;padding:0 14px;border-radius:999px;background:var(--char);color:var(--char-ink);font-weight:800;font-size:13px;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);transition:transform .12s;white-space:nowrap;
+}
+.share-btn:active{transform:scale(.95)}
+.share-btn svg{width:15px;height:15px}
+
+/* ── page · views ────────────────────────────────────── */
+.page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px 14px calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;min-width:0}
+.view{display:flex;flex-direction:column;gap:12px;min-width:0;animation:viewIn .28s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── cover hero ──────────────────────────────────────── */
+.cover-hero{position:relative;height:112px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);flex:none;background:var(--bg-3)}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg, rgba(26,14,20,.72) 0%, rgba(26,14,20,.34) 48%, rgba(26,14,20,.05) 100%)}
+.hero-copy{position:absolute;left:16px;bottom:12px;right:16px;color:#fff}
+.hero-kicker{font-family:var(--font-num);font-size:9px;letter-spacing:.24em;font-weight:700;opacity:.86}
+.hero-copy h2{font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.12;letter-spacing:-.01em;margin-top:3px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero-sub{font-size:11.5px;opacity:.9;margin-top:3px}
+
+/* ── my profile card (first screen) ──────────────────── */
+.my-card{
+  display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:18px;background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0;
+}
+.my-ava-wrap{position:relative;flex:none;width:56px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.my-ava{width:48px;height:48px;border-radius:15px;object-fit:cover;object-position:center 35%;border:2px solid var(--accent-soft);background:var(--bg-2)}
+.ava-edit{
+  font-size:10.5px;font-weight:800;color:var(--accent-2);background:var(--accent-soft);
+  border-radius:999px;padding:2px 7px;min-height:19px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+}
+.my-info{flex:1;min-width:0}
+.my-name{font-weight:800;font-size:15.5px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:5px}
+.my-name span:last-child{font-weight:600;font-size:12px;color:var(--ink-3)}
+.my-handle{font-family:var(--font-num);font-size:11px;color:var(--accent-2);font-weight:700}
+.my-bio{font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-tags{display:flex;gap:4px;margin-top:4px;overflow:hidden;flex-wrap:nowrap}
+.my-tags span{font-size:10px;padding:2px 7px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.btn.tiny{height:30px;padding:0 11px;font-size:11.5px;border-radius:999px;flex:none}
+
+/* ── filter bar ──────────────────────────────────────── */
+.filter-bar{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:nowrap}
+.filter-btn{
+  height:34px;padding:0 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);
+  font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;box-shadow:var(--shadow-sm);flex:none;
+}
+.filter-btn b{font-family:var(--font-num);font-size:11px;color:var(--accent);font-weight:700}
+.filter-chips{display:flex;align-items:center;gap:5px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:none;height:34px}
+.filter-chips::-webkit-scrollbar{display:none}
+.fchip{font-size:11px;padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;flex:none}
+.fchip.none{background:var(--panel);color:var(--ink-3);border:1px solid var(--line);font-weight:600}
+.deck-count{font-family:var(--font-num);font-size:10.5px;color:var(--ink-3);font-weight:700;flex:none}
+
+/* ── swipe deck ──────────────────────────────────────── */
+.deck{position:relative;height:min(40vh,392px);min-height:270px;flex:none;perspective:900px}
+.pcard{
+  position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--bg-3);border:1px solid var(--line);
+  box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;
+}
+.pcard .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;pointer-events:none;background:var(--bg-3)}
+.pcard .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(20,10,15,.20) 0%, rgba(20,10,15,0) 24%, rgba(20,10,15,.08) 42%, rgba(20,10,15,.88) 100%)}
+.pcard-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none}
+.pill{
+  font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;color:#fff;
+  background:rgba(20,10,15,.34);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.pill.rose{background:rgba(224,80,122,.82);border-color:rgba(255,255,255,.35)}
+.pill.sky{background:rgba(76,143,196,.86)}
+.pcard-body{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;pointer-events:none}
+.pcard-body h3{font-size:27px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.pcard-body h3 span{font-size:19px;font-weight:600;opacity:.92}
+.pcard-meta{font-size:12.5px;opacity:.95;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center}
+.pcard-bio{font-size:13.5px;line-height:1.5;margin-top:7px;opacity:.96;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-size:11.5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.stamp{
+  position:absolute;top:52px;padding:7px 14px;border-radius:12px;font-size:20px;font-weight:900;letter-spacing:.06em;
+  border:3px solid currentColor;opacity:0;transform:rotate(-12deg);transition:opacity .08s;pointer-events:none;background:rgba(255,255,255,.08);
+}
+.stamp.like{left:16px;color:#ff7fa4}
+.stamp.super{left:50%;margin-left:-64px;top:40px;color:#7db8e6;transform:rotate(0)}
+.stamp.pass{right:16px;color:#fff;transform:rotate(12deg)}
+.pcard.is-top{cursor:grab}
+.pcard.is-top:active{cursor:grabbing}
+.deck-empty{
+  min-height:280px;border-radius:24px;border:1.5px dashed var(--line);background:var(--panel);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:var(--ink-2);
+}
+
+/* ── action buttons ──────────────────────────────────── */
+.actions{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:0}
+.act{
+  display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--ink-2);
+  min-width:54px;min-height:56px;justify-content:flex-end;transition:transform .1s;
+}
+.act:active{transform:scale(.92)}
+.act i,.act b{
+  width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:23px;font-weight:800;
+  background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);line-height:1;
+}
+.act.undo b{width:40px;height:40px;font-size:19px;color:var(--gold);background:var(--gold-soft);border-color:transparent}
+.act.pass b{color:var(--char);font-size:21px}
+.act.super b{color:#fff;background:linear-gradient(150deg,#7db8e6,#4c8fc4);border-color:transparent}
+.act.like b{color:#fff;background:linear-gradient(150deg,#ff7fa4,#e0507a);border-color:transparent;font-size:25px;box-shadow:0 10px 24px -10px rgba(224,80,122,.8)}
+.act[disabled]{opacity:.4;pointer-events:none}
+.add-profile-btn{
+  height:40px;border-radius:999px;border:1.5px dashed var(--accent);color:var(--accent-2);font-weight:800;font-size:13px;
+  background:color-mix(in srgb, var(--accent-soft) 55%, transparent);
+}
+
+/* ── section heads ───────────────────────────────────── */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px}
+.sec-head h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.01em}
+.sec-head p{font-size:12px;color:var(--ink-3);font-weight:600}
+.sec-head.sub{margin-top:10px}
+
+/* ── chat list ───────────────────────────────────────── */
+.chat-list{display:flex;flex-direction:column;gap:8px}
+.chat-item{
+  display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:18px;background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);text-align:left;width:100%;min-width:0;
+}
+.chat-item:active{transform:scale(.99)}
+.chat-ava{width:52px;height:52px;border-radius:18px;object-fit:cover;object-position:center 35%;flex:none;background:var(--bg-2)}
+.chat-mid{flex:1;min-width:0}
+.chat-line1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.chat-name{font-weight:800;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-time{font-size:10.5px;color:var(--ink-3);flex:none;font-family:var(--font-num)}
+.chat-last{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.chat-badge{flex:none;min-width:20px;height:20px;border-radius:999px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;padding:0 6px}
+.chat-item.has-promise{box-shadow:0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent), var(--shadow-sm)}
+.empty{padding:24px 16px;border-radius:20px;border:1.5px dashed var(--line);text-align:center;color:var(--ink-3);font-size:13px;background:var(--panel);line-height:1.6}
+
+/* ── courses ─────────────────────────────────────────── */
+.course-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:420px){.course-grid{grid-template-columns:1fr 1fr}}
+.course-card{
+  position:relative;border-radius:22px;padding:14px 14px 12px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;min-width:0;overflow:hidden;
+}
+.course-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--cj,var(--accent));opacity:.75}
+.course-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.course-emoji{width:40px;height:40px;border-radius:14px;background:var(--panel-2);display:grid;place-items:center;font-size:21px;flex:none}
+.course-mood{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
+.course-card h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.course-desc{font-size:12.5px;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+.course-spots{display:flex;flex-wrap:wrap;gap:5px}
+.course-spots span{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:700}
+.course-meta{font-size:11px;color:var(--ink-3);font-weight:600}
+.course-btns{display:flex;gap:6px;margin-top:auto}
+.course-btns .btn{flex:1}
+.btn{
+  min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);
+  font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .1s;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--char);color:var(--char-ink);border-color:transparent}
+.btn.rose{background:linear-gradient(150deg,#ff7fa4,#e0507a);color:#fff;border-color:transparent}
+.btn.is-on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2)}
+.btn.glass{background:rgba(20,10,15,.34);border-color:rgba(255,255,255,.3);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.promise-list{display:flex;flex-direction:column;gap:8px}
+.promise-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0}
+.promise-item.confirmed{border-color:color-mix(in srgb, var(--ok) 55%, transparent);background:color-mix(in srgb, var(--ok-soft) 55%, var(--panel))}
+.promise-mid{flex:1;min-width:0}
+.promise-date{font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--accent-2)}
+.promise-title{font-weight:800;font-size:13.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promise-sub{font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-chip{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);white-space:nowrap;flex:none}
+.status-chip.done{background:var(--ok-soft);color:var(--ok)}
+
+/* ── me tab ──────────────────────────────────────────── */
+.me-hero{position:relative;height:236px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);flex:none}
+.me-hero > img#me-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.me-hero .hero-shade{background:linear-gradient(180deg, rgba(20,10,15,.10) 0%, rgba(20,10,15,.08) 35%, rgba(20,10,15,.86) 100%)}
+.me-hero-body{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:flex-end;gap:12px;color:#fff}
+.me-ava-wrap{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
+.me-ava{width:84px;height:84px;border-radius:26px;object-fit:cover;object-position:center 35%;border:3px solid rgba(255,255,255,.85);background:var(--bg-2)}
+.me-name{font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.1;display:flex;align-items:baseline;gap:7px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.me-name span:last-child{font-size:16px;font-weight:600;opacity:.92}
+.me-handle{font-family:var(--font-num);font-size:12px;font-weight:700;opacity:.95;margin-top:3px}
+.me-region{font-size:12px;opacity:.9;margin-top:2px}
+.me-cover-actions{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.panel-title{font-family:var(--font-display);font-weight:400;font-size:18px;letter-spacing:-.01em}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.form-grid label,.full{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink-2);min-width:0}
+.full{width:100%}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{
+  width:100%;min-height:42px;padding:9px 12px;border-radius:13px;border:1px solid var(--line);background:var(--panel-2);
+  color:var(--ink);font-size:14px;font-weight:600;outline:none;
+}
+textarea{resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.form-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:2px}
+.form-foot .btn{min-width:96px}
+.form-live{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.card-actions{display:flex;gap:8px}
+.card-actions .btn{flex:1}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line)}
+.seg button{flex:1;min-height:36px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.seg button.is-on{background:var(--char);color:var(--char-ink)}
+.about-list{display:flex;flex-direction:column;gap:7px}
+.about-list li{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink-2);border-bottom:1px dashed var(--line-2);padding-bottom:7px}
+.about-list li:last-child{border-bottom:0;padding-bottom:0}
+.about-list b{font-weight:700;color:var(--ink);text-align:right}
+.company-band{
+  margin-top:2px;padding:14px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);text-align:center;
+  font-size:11.5px;color:var(--ink-2);line-height:1.7;
+}
+.company-band p:last-child{font-family:var(--font-num);font-size:10.5px;color:var(--ink-3)}
+
+/* ── tabbar ──────────────────────────────────────────── */
+.tabbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:45;width:100%;max-width:480px;
+  display:flex;align-items:stretch;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--panel) 90%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line-2);
+}
+.tab{
+  position:relative;flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10.5px;font-weight:800;color:var(--ink-3);border-radius:16px;transition:background .15s,color .15s;
+}
+.tab .ic{font-size:19px;line-height:1;filter:grayscale(.55);opacity:.75}
+.tab.is-on{color:var(--accent-2);background:color-mix(in srgb, var(--accent-soft) 65%, transparent)}
+.tab.is-on .ic{filter:none;opacity:1}
+.tab-badge{position:absolute;top:5px;right:calc(50% - 22px);min-width:17px;height:17px;border-radius:999px;background:var(--accent);color:#fff;font-size:9.5px;display:grid;place-items:center;padding:0 4px;font-family:var(--font-num)}
+
+/* ── overlays (sheets · modals · room) ───────────────── */
+.scrim{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(20,10,15,.48);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.scrim.is-on{opacity:1;pointer-events:auto}
+.scrim.center{align-items:center;padding:16px}
+.sheet{
+  width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:var(--panel);
+  border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);transform:translateY(18px);transition:transform .2s ease;overflow:hidden;
+}
+.scrim.is-on .sheet{transform:none}
+.scrim.center .sheet{border-radius:28px;max-width:420px;transform:scale(.94)}
+.scrim.center.is-on .sheet{transform:none}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;flex:none}
+.sheet-head h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.01em}
+.sheet-head .sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.sheet-close svg{width:15px;height:15px}
+.sheet-body{padding:0 16px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;min-height:0}
+.sheet-foot{display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);flex:none}
+.sheet-foot .btn{flex:1}
+.fgroup{display:flex;flex-direction:column;gap:6px}
+.fgroup > label,.fgroup > .flabel{font-size:12px;font-weight:800;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center}
+.fgroup > label em,.flabel em{font-style:normal;color:var(--accent-2);font-weight:800;font-family:var(--font-num);font-size:11.5px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);
+  font-size:12px;font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px;
+}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.range-row{display:flex;align-items:center;gap:10px}
+.range-row input[type="range"]{flex:1;accent-color:var(--accent);height:28px}
+.range-val{font-family:var(--font-num);font-size:12px;font-weight:700;color:var(--accent-2);min-width:52px;text-align:right}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.photo-pick{display:flex;align-items:center;gap:12px}
+.photo-prev{width:76px;height:76px;border-radius:22px;object-fit:cover;object-position:center 35%;background:var(--bg-2);border:1.5px dashed var(--line);flex:none}
+.photo-prev.has-img{border-style:solid;border-color:var(--accent)}
+.mini-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+
+/* match modal */
+.match-card{width:100%;max-width:400px;border-radius:30px;background:var(--panel);box-shadow:var(--shadow-lg);padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden}
+.match-card::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 26%, transparent), transparent);pointer-events:none}
+.mkicker{font-family:var(--font-num);font-size:10px;letter-spacing:.26em;font-weight:700;color:var(--accent-2);position:relative}
+.match-card h2{font-family:var(--font-display);font-weight:400;font-size:30px;letter-spacing:-.01em;margin-top:4px;position:relative}
+.match-avas{display:flex;justify-content:center;align-items:center;margin:16px 0 8px;position:relative}
+.match-avas img{width:88px;height:88px;border-radius:30px;object-fit:cover;object-position:center 35%;border:3px solid var(--panel);box-shadow:var(--shadow);background:var(--bg-2)}
+.match-avas img:first-child{transform:rotate(-6deg) translateX(8px)}
+.match-avas img:last-child{transform:rotate(6deg) translateX(-8px)}
+.match-heart{width:42px;height:42px;border-radius:50%;background:linear-gradient(150deg,#ff7fa4,#e0507a);color:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 8px 18px -6px rgba(224,80,122,.7);margin:0 -12px;z-index:2;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}45%{transform:scale(1.14)}}
+.match-names{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.match-names span{color:var(--accent);margin:0 5px}
+.match-stats{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.match-stats > div{flex:1;max-width:140px;padding:11px 8px;border-radius:18px;background:var(--panel-2);border:1px solid var(--line)}
+.match-stats b{display:block;font-family:var(--font-num);font-size:22px;color:var(--accent-2);font-weight:700}
+.match-stats span{font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.match-reason{font-size:12px;color:var(--ink-2);margin-top:10px;line-height:1.5}
+.match-actions{display:flex;gap:8px;margin-top:16px}
+.match-actions .btn{flex:1;min-height:46px}
+.match-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.match-confetti i{position:absolute;top:-12px;font-size:16px;animation:fall 2.4s linear infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(520px) rotate(200deg);opacity:0}}
+
+/* chat room */
+.room{
+  position:fixed;left:50%;top:0;bottom:0;transform:translateX(-50%);z-index:70;width:100%;max-width:480px;
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.room-head{
+  display:flex;align-items:center;gap:9px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;flex:none;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.room-back{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;line-height:1;flex:none;font-weight:700}
+.room-head img{width:40px;height:40px;border-radius:14px;object-fit:cover;object-position:center 35%;flex:none;background:var(--bg-2)}
+.room-who{flex:1;min-width:0}
+.room-who b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-who span{display:block;font-size:10.5px;color:var(--ink-3);font-weight:600}
+.room-date-btn{height:34px;padding:0 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:11.5px;font-weight:800;flex:none;white-space:nowrap}
+.room-pin{
+  flex:none;margin:8px 12px 0;padding:9px 11px;border-radius:16px;background:var(--panel);border:1.5px solid var(--accent);
+  box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:9px;
+}
+.room-pin.confirmed{border-color:var(--ok);background:color-mix(in srgb, var(--ok-soft) 70%, var(--panel))}
+.room-pin .pin-ic{width:34px;height:34px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:17px;flex:none}
+.room-pin .pin-mid{flex:1;min-width:0}
+.room-pin .pin-date{font-family:var(--font-num);font-size:10.5px;font-weight:700;color:var(--accent-2)}
+.room-pin .pin-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-pin .pin-place{font-size:11px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-pin .btn{min-height:32px;padding:0 10px;font-size:11px;flex:none}
+.room-body{flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.msg-row{display:flex;flex-direction:column;max-width:82%;position:relative}
+.msg-row.me{align-self:flex-end;align-items:flex-end}
+.msg-row.them{align-self:flex-start;align-items:flex-start}
+.msg-row img.msg-img{max-width:220px;border-radius:16px;border:1px solid var(--line);margin-bottom:4px;background:var(--bg-2)}
+.bubble{
+  padding:9px 12px;border-radius:18px;font-size:13.5px;line-height:1.5;word-break:break-word;white-space:pre-wrap;position:relative;
+  background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:var(--shadow-sm);
+}
+.msg-row.me .bubble{background:var(--char);color:var(--char-ink);border-color:transparent;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.msg-row.sys{align-self:center;max-width:94%}
+.msg-row.sys .bubble{background:var(--accent-soft);color:var(--accent-2);border-color:transparent;font-size:12px;font-weight:700;text-align:center;border-radius:14px}
+.msg-meta{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:10px;color:var(--ink-3);font-family:var(--font-num)}
+.react-toggle{width:22px;height:22px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:11px;display:grid;place-items:center;opacity:.85}
+.reaction{font-size:12.5px;padding:2px 7px;border-radius:999px;background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);line-height:1.2}
+.react-pop{display:flex;gap:4px;margin-top:4px;padding:4px 6px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;z-index:2}
+.react-pop button{width:32px;height:32px;border-radius:50%;font-size:17px;display:grid;place-items:center}
+.react-pop button:active{transform:scale(1.2)}
+.typing{align-self:flex-start;padding:9px 13px;border-radius:18px;border-bottom-left-radius:6px;background:var(--panel);border:1px solid var(--line);display:flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);display:block;animation:dots 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.icebreakers{flex:none;display:flex;gap:6px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:none}
+.icebreakers::-webkit-scrollbar{display:none}
+.icebreakers button{flex:none;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.room-compose{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:var(--panel)}
+.room-compose .round{width:40px;height:40px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;flex:none}
+.room-compose input[type="text"]{flex:1;min-height:42px;border-radius:999px;padding:9px 14px;min-width:0}
+.send-btn{height:42px;padding:0 15px;border-radius:999px;background:var(--char);color:var(--char-ink);font-weight:800;font-size:13px;flex:none}
+
+/* card sheet */
+.card-tabs{display:flex;gap:6px}
+.card-tabs button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);font-weight:800;font-size:12.5px;color:var(--ink-2)}
+.card-tabs button.is-on{background:var(--char);color:var(--char-ink);border-color:transparent}
+.canvas-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);box-shadow:var(--shadow-sm)}
+#card-canvas{width:100%;height:auto;display:block}
+#card-partner{display:none}
+.card-popts .btn{flex:1}
+.share-text{width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);padding:11px 12px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);z-index:120;max-width:88vw;padding:10px 16px;border-radius:999px;
+  background:rgba(24,12,18,.92);color:#fff;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;
+}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.2S3.6 15 3.6 9.3a4.4 4.4 0 0 1 8.4-2 4.4 4.4 0 0 1 8.4 2c0 5.7-8.4 10.9-8.4 10.9Z" fill="#ff7fa4"/><path d="M12 7.3c.9 1.3 1.3 2.7 1.3 4.2" stroke="#ffd9e4" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1 class="brand-name">스위트서누 <b>소개팅</b></h1>
+        <span class="brand-sub">SWEET SEONU DATING</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="share-btn" id="share-btn" type="button" aria-label="공유">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
+        공유
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ── 발견 ───────────────────────────────────────── -->
+    <section class="view" id="view-discover" data-view="discover">
+      <div class="cover-hero">
+        <img src="cover.jpg" id="hero-cover" alt="스위트서누 소개팅 표지">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">SWEET SEONU DATING</p>
+          <h2>오늘의 인연,<br>스위트하게</h2>
+          <p class="hero-sub">마음이 가는 카드를 오른쪽으로 넘겨 보세요</p>
+        </div>
+      </div>
+
+      <div class="my-card" id="my-card">
+        <div class="my-ava-wrap">
+          <img id="my-ava" class="my-ava" src="chars/me.jpg" alt="내 프로필 사진">
+          <button class="ava-edit" id="ava-change-btn" type="button">프사 변경</button>
+          <input type="file" id="ava-input" accept="image/*" hidden>
+        </div>
+        <div class="my-info">
+          <p class="my-name"><span id="my-name">서누</span><span id="my-age">27</span></p>
+          <p class="my-handle" id="my-handle">@sweetseoun</p>
+          <p class="my-bio" id="my-bio">스위트한 순간을 모아 두는 사람</p>
+          <div class="my-tags" id="my-tags"></div>
+        </div>
+        <button class="btn tiny" id="my-edit-btn" type="button">편집</button>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn" id="filter-btn" type="button">필터 <b id="filter-count">0</b></button>
+        <div class="filter-chips" id="filter-summary"></div>
+        <span class="deck-count" id="deck-count"></span>
+      </div>
+
+      <div class="deck" id="deck" aria-label="소개팅 프로필 카드"></div>
+      <div class="deck-empty" id="deck-empty" hidden>
+        <p>지금 조건에 맞는 카드를 다 넘겼어요.<br>조건을 바꾸거나 처음부터 다시 볼 수 있어요.</p>
+        <div class="card-actions" style="width:100%;max-width:280px">
+          <button class="btn" id="deck-filter-btn" type="button">필터 바꾸기</button>
+          <button class="btn primary" id="deck-reset-btn" type="button">처음부터</button>
+        </div>
+      </div>
+
+      <div class="actions" id="actions">
+        <button class="act undo" id="btn-undo" type="button" aria-label="되돌리기" disabled><b>↺</b><span>되돌리기</span></button>
+        <button class="act pass" id="btn-pass" type="button" aria-label="패스"><b>✕</b><span>패스</span></button>
+        <button class="act super" id="btn-super" type="button" aria-label="슈퍼라이크"><b>★</b><span>슈퍼라이크</span></button>
+        <button class="act like" id="btn-like" type="button" aria-label="좋아요"><b>♥</b><span>좋아요</span></button>
+      </div>
+
+      <button class="add-profile-btn" id="add-profile-btn" type="button">+ 새 프로필 직접 추가</button>
+    </section>
+
+    <!-- ── 대화 ───────────────────────────────────────── -->
+    <section class="view" id="view-chats" data-view="chats" hidden>
+      <div class="sec-head">
+        <h2>매칭 &amp; 대화</h2>
+        <p id="chats-sub">0명</p>
+      </div>
+      <ul class="chat-list" id="chat-list"></ul>
+      <div class="empty" id="chats-empty">아직 매칭된 인연이 없어요.<br>발견 탭에서 마음에 드는 카드에 ♥를 눌러 보세요.</div>
+    </section>
+
+    <!-- ── 코스 ───────────────────────────────────────── -->
+    <section class="view" id="view-courses" data-view="courses" hidden>
+      <div class="sec-head">
+        <h2>데이트 코스 추천</h2>
+        <p>서울 무드 8코스</p>
+      </div>
+      <div class="course-grid" id="course-grid"></div>
+
+      <div class="sec-head sub">
+        <h2>우리 약속함</h2>
+        <p id="promise-count">0개</p>
+      </div>
+      <ul class="promise-list" id="promise-list"></ul>
+      <div class="empty" id="promise-empty">아직 잡은 약속이 없어요.<br>코스 카드의 [약속 잡기]로 첫 약속을 잡아 보세요.</div>
+    </section>
+
+    <!-- ── 내 프로필 ──────────────────────────────────── -->
+    <section class="view" id="view-me" data-view="me" hidden>
+      <div class="me-hero">
+        <img id="me-cover" src="cover.jpg" alt="내 표지">
+        <div class="hero-shade"></div>
+        <div class="me-cover-actions">
+          <button class="btn tiny glass" id="me-cover-btn" type="button">표지 변경</button>
+          <button class="btn tiny glass" id="me-cover-reset" type="button">기본</button>
+        </div>
+        <input type="file" id="cover-input" accept="image/*" hidden>
+        <div class="me-hero-body">
+          <div class="me-ava-wrap">
+            <img id="me-ava" class="me-ava" src="chars/me.jpg" alt="내 프사">
+            <button class="ava-edit" id="me-ava-btn" type="button">프사 변경</button>
+          </div>
+          <div style="min-width:0">
+            <h2 class="me-name"><span id="me-name">서누</span><span id="me-age">27</span></h2>
+            <p class="me-handle" id="me-handle">@sweetseoun</p>
+            <p class="me-region" id="me-region">서울 마포 · ENFP</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">내 프로필 편집</h3>
+        <div class="form-grid">
+          <label>이름<input id="f-me-name" type="text" maxlength="20" autocomplete="off"></label>
+          <label>나이<input id="f-me-age" type="number" min="18" max="99" inputmode="numeric"></label>
+          <label>MBTI<input id="f-me-mbti" type="text" maxlength="4" placeholder="ENFP" autocapitalize="characters" autocomplete="off"></label>
+          <label>지역<input id="f-me-region" type="text" maxlength="24" placeholder="서울 마포" autocomplete="off"></label>
+        </div>
+        <label class="full">자기소개<textarea id="f-me-bio" rows="2" maxlength="120"></textarea></label>
+        <label class="full">관심사 (쉼표로 구분)<input id="f-me-tags" type="text" placeholder="카페, 전시, 산책" autocomplete="off"></label>
+        <label class="full">이상형 키워드 (쉼표로 구분)<input id="f-me-ideal" type="text" placeholder="다정한 말투, 웃음, 주말 카페" autocomplete="off"></label>
+        <div class="form-foot">
+          <button class="btn" id="me-reset-btn" type="button">기본값</button>
+          <button class="btn primary" id="me-save-btn" type="button">프로필 저장</button>
+        </div>
+        <p class="form-live" id="me-live">저장하면 첫 화면과 소개팅 카드에 바로 반영돼요.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">1080×1350 소개팅 카드</h3>
+        <div class="card-actions">
+          <button class="btn rose" id="card-open-btn" type="button">프로필 · 매칭 카드 만들기</button>
+        </div>
+        <p class="form-live">카드 하단에 @sweetseoun · sweetseoun.github.io/dating/ 가 들어가요.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">설정</h3>
+        <div class="seg" id="theme-seg">
+          <button data-theme-opt="auto" type="button">자동</button>
+          <button data-theme-opt="light" type="button">라이트</button>
+          <button data-theme-opt="dark" type="button">다크</button>
+        </div>
+        <ul class="about-list">
+          <li><span>버전</span><b>1.0.0</b></li>
+          <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
+          <li><span>핸들</span><b>@sweetseoun</b></li>
+          <li><span>웹</span><b>sweetseoun.github.io/dating/</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="company-band">
+      <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
+      <p>@sweetseoun · sweetseoun.github.io/dating/</p>
+    </footer>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+    <button class="tab is-on" data-tab="discover" type="button"><span class="ic">💘</span><span>발견</span></button>
+    <button class="tab" data-tab="chats" type="button"><span class="ic">💬</span><span>대화</span><b class="tab-badge" id="badge-chats" hidden></b></button>
+    <button class="tab" data-tab="courses" type="button"><span class="ic">✨</span><span>코스</span></button>
+    <button class="tab" data-tab="me" type="button"><span class="ic">👤</span><span>내 프로필</span></button>
+  </nav>
+</div>
+
+<!-- ══ 필터 ═══════════════════════════════════════════ -->
+<div class="scrim" id="sheet-filter" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="filter-title">취향 필터</h2><p class="sub">마음에 드는 조건만 골라 카드를 만나 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="fgroup"><div class="flabel">분위기 · 관심사 태그</div><div class="chip-row" id="fl-tags"></div></div>
+      <div class="fgroup"><div class="flabel">지역</div><select id="fl-region"></select></div>
+      <div class="fgroup"><label>거리 <em id="fl-dist-val">30km</em></label>
+        <div class="range-row"><input type="range" id="fl-dist" min="1" max="30" step="1" value="30"><span class="range-val" id="fl-dist-val2">30km 이내</span></div>
+      </div>
+      <div class="fgroup"><div class="flabel">MBTI</div><div class="chip-row" id="fl-mbti"></div></div>
+      <div class="fgroup"><div class="flabel">나이대</div>
+        <div class="two-col">
+          <select id="fl-age" aria-label="나이대"></select>
+          <div class="mini-hint" style="align-self:center" id="fl-age-hint">상관없음</div>
+        </div>
+      </div>
+      <div class="fgroup"><div class="flabel">스타일</div><div class="chip-row" id="fl-styles"></div></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="fl-reset" type="button">초기화</button>
+      <button class="btn primary" id="fl-apply" type="button">적용하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 새 프로필 ══════════════════════════════════════ -->
+<div class="scrim" id="sheet-add" role="dialog" aria-modal="true" aria-labelledby="add-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="add-title">새 프로필 직접 추가</h2><p class="sub">내가 원하는 소개팅 상대를 만들어 카드에 넣어요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <form class="sheet-body" id="add-form" novalidate>
+      <div class="photo-pick">
+        <img class="photo-prev" id="np-prev" alt="새 프로필 사진 미리보기">
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <button class="btn tiny" id="np-photo-btn" type="button">사진 고르기</button>
+          <input type="file" id="np-photo" accept="image/*" hidden>
+          <span class="mini-hint">사진을 고르지 않으면 첫 글자 아바타로 보여요</span>
+        </div>
+      </div>
+      <div class="two-col">
+        <label class="full">이름 *<input id="np-name" type="text" maxlength="16" placeholder="예) 하늘" autocomplete="off"></label>
+        <label class="full">나이<input id="np-age" type="number" min="18" max="99" placeholder="26" inputmode="numeric"></label>
+        <label class="full">MBTI<input id="np-mbti" type="text" maxlength="4" placeholder="ENFP" autocapitalize="characters" autocomplete="off"></label>
+        <label class="full">지역<input id="np-region" type="text" maxlength="20" placeholder="서울 성수" autocomplete="off"></label>
+      </div>
+      <label class="full">한 줄 소개<input id="np-bio" type="text" maxlength="80" placeholder="주말엔 카페 투어 좋아해요" autocomplete="off"></label>
+      <label class="full">관심사 태그 (쉼표로 구분)<input id="np-tags" type="text" placeholder="카페, 전시, 산책" autocomplete="off"></label>
+      <label class="full">스타일
+        <select id="np-style">
+          <option value="내추럴">내추럴</option><option value="시크">시크</option><option value="미니멀">미니멀</option><option value="레더">레더</option>
+          <option value="소프트">소프트</option><option value="웜">웜</option><option value="다크">다크</option><option value="큐트">큐트</option>
+          <option value="누아르">누아르</option><option value="몽환">몽환</option>
+        </select>
+      </label>
+      <p class="mini-hint">추가한 프로필은 이 기기에만 저장되고, 카드 덱 맨 앞에 나타나요.</p>
+    </form>
+    <div class="sheet-foot">
+      <button class="btn" id="np-cancel" type="button">취소</button>
+      <button class="btn primary" id="np-submit" type="button">프로필 추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 매칭 성사 ══════════════════════════════════════ -->
+<div class="scrim center" id="modal-match" role="dialog" aria-modal="true" aria-labelledby="match-title">
+  <div class="match-card">
+    <div class="match-confetti" id="match-confetti" aria-hidden="true"></div>
+    <p class="mkicker">SWEET MATCH</p>
+    <h2 id="match-title">매칭 성사!</h2>
+    <div class="match-avas">
+      <img id="match-me" src="chars/me.jpg" alt="내 사진">
+      <span class="match-heart" aria-hidden="true">♥</span>
+      <img id="match-them" src="chars/seonu.jpg" alt="상대 사진">
+    </div>
+    <p class="match-names" id="match-names">서누 <span>♥</span> 서누</p>
+    <div class="match-stats">
+      <div><b id="match-prob">92%</b><span>매칭 확률</span></div>
+      <div><b id="match-comp">87%</b><span>호환도</span></div>
+    </div>
+    <p class="match-reason" id="match-reason"></p>
+    <div class="match-actions">
+      <button class="btn" id="match-keep" type="button">계속 둘러보기</button>
+      <button class="btn rose" id="match-chat" type="button">바로 대화하기 ♥</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 데이트 약속 ════════════════════════════════════ -->
+<div class="scrim" id="sheet-date" role="dialog" aria-modal="true" aria-labelledby="date-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="date-title">데이트 약속 제안</h2><p class="sub">날짜 · 장소 · 코스를 골라 약속을 잡아요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="fgroup" id="date-pid-wrap"><label for="date-pid">함께 갈 인연</label><select id="date-pid"></select></div>
+      <div class="fgroup"><label for="date-day">날짜</label><input id="date-day" type="date"></div>
+      <div class="fgroup"><label for="date-course">데이트 코스</label><select id="date-course"></select></div>
+      <div class="fgroup"><label for="date-place">장소</label><select id="date-place"></select></div>
+      <div class="fgroup"><label for="date-note">한마디 (선택)</label><input id="date-note" type="text" maxlength="60" placeholder="그날 저녁 7시 어때요?"></div>
+      <p class="mini-hint" id="date-hint">약속을 잡으면 대화방 상단에 고정되고, [약속 확정]으로 확정 상태가 돼요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn rose" id="date-submit" type="button">약속 잡기 ♥</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 카드 PNG ═══════════════════════════════════════ -->
+<div class="scrim" id="sheet-card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="card-title">소개팅 카드 1080×1350</h2><p class="sub">저장하거나 공유해 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="card-tabs" id="card-tabs">
+        <button type="button" data-card-tpl="profile" class="is-on">프로필 카드</button>
+        <button type="button" data-card-tpl="match">매칭 카드</button>
+      </div>
+      <div class="fgroup" id="card-partner-wrap" hidden>
+        <label for="card-partner">매칭 상대</label>
+        <select id="card-partner"></select>
+      </div>
+      <div class="canvas-wrap"><canvas id="card-canvas" width="1080" height="1350" aria-label="소개팅 카드 미리보기"></canvas></div>
+      <p class="mini-hint" id="card-memo">@sweetseoun · sweetseoun.github.io/dating/</p>
+    </div>
+    <div class="sheet-foot card-popts">
+      <button class="btn" id="card-share-btn" type="button">공유</button>
+      <button class="btn primary" id="card-save-btn" type="button">PNG 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 공유 폴백 ═════════════════════════════════════ -->
+<div class="scrim" id="sheet-share" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="share-title">공유</h2><p class="sub">아래 문구를 복사해 보내 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <textarea class="share-text" id="share-fallback-text" readonly></textarea>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="share-fallback-copy" type="button">복사</button>
+      <button class="btn primary" id="share-fallback-ok" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 대화방 ═════════════════════════════════════════ -->
+<div class="room" id="chat-room" hidden aria-label="대화방">
+  <div class="room-head">
+    <button class="room-back" id="room-back" type="button" aria-label="뒤로">‹</button>
+    <img id="room-ava" src="chars/me.jpg" alt="">
+    <div class="room-who"><b id="room-name">서누</b><span id="room-status">매칭됨</span></div>
+    <button class="room-date-btn" id="room-date-btn" type="button">📅 데이트 약속</button>
+  </div>
+  <div class="room-pin" id="room-pin" hidden>
+    <span class="pin-ic" id="pin-ic">📅</span>
+    <div class="pin-mid">
+      <div class="pin-date" id="pin-date"></div>
+      <div class="pin-title" id="pin-title"></div>
+      <div class="pin-place" id="pin-place"></div>
+    </div>
+    <button class="btn primary" id="pin-confirm-btn" type="button">약속 확정</button>
+  </div>
+  <div class="room-body" id="room-body"></div>
+  <div class="icebreakers" id="icebreakers"></div>
+  <div class="room-compose">
+    <button class="round" id="room-photo-btn" type="button" aria-label="사진 첨부">📷</button>
+    <input type="file" id="room-photo-input" accept="image/*" hidden>
+    <input id="room-input" type="text" maxlength="300" placeholder="메시지를 입력하세요" autocomplete="off" enterkeyhint="send">
+    <button class="send-btn" id="room-send" type="button">전송</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   스위트서누 소개팅 · app.js
+   발견(카드 스와이프 매칭) · 매칭 & 대화방(자동 응답·사진·이모지 반응·
+   데이트 약속) · 서울 데이트 코스 추천 & 약속함 · 내 프로필 편집(프사·표지)
+   · 1080×1350 소개팅 프로필/매칭 카드 PNG.
+   외부 라이브러리 · 외부 요청 없이 단일 HTML + 로컬 자산으로 동작한다.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var APP_NAME = '스위트서누 소개팅';
+  var APP_URL = 'https://sweetseoun.github.io/dating/';
+  var HANDLE = '@sweetseoun';
+  var VERSION = '1.0.0';
+  var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
+  var LS = 'dating.data.v1';
+  var REPLY_DELAY = 420;
+  var CARD_W = 1080, CARD_H = 1350;
+  var FONT_KO = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var FONT_NUM = '"JetBrains Mono","Barlow Condensed","Noto Sans",sans-serif';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid(prefix) { return (prefix || 'id') + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function addDays(str, n) {
+    var p = str.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2] + n);
+    return dateStr(d);
+  }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function parseYMD(str) {
+    var p = String(str || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return null;
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function fmtDateKR(str) {
+    var d = parseYMD(str); if (!d) return str || '';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' (' + WD[d.getDay()] + ')';
+  }
+  function fmtDateShort(str) {
+    var d = parseYMD(str); if (!d) return str || '';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts || Date.now());
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+  function vibrate(ms) { var b = bridge(); if (b && b.vibrate) { try { b.vibrate(ms || 14); } catch (e) {} } }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2200);
+  }
+
+  /* ── 스위트서누 캐릭터 성격 · 자동 응답 ─────────────────────── */
+  var PERSONAS = {
+    seonu: {
+      greet: '안녕! 카드 보고 설레서 인사 남겨요 ☺️ 오늘 하루는 어땠어요?',
+      date: ['좋아요! 주말 오후 어때요? 연남동 카페 골목부터 천천히 걸어요 ☺️', '데이트라니 두근두근! 저는 산책하면서 수다 떠는 코스가 좋아요', '토요일 저녁이면 노을 보러 같이 가요!'],
+      food: ['카페 투어 좋아해요! 브런치 맛집도 알고 있어요 ☕', '저는 디저트까지 먹어야 데이트 끝난다고 생각해요 ㅎㅎ', '커피는 라떼 파, 같이 가요!'],
+      mbti: ['ENFP라서 새로운 곳 같이 가는 거 좋아해요! 우리 케미 좋을 것 같은데요?', 'MBTI보다는 대화가 잘 통하는 게 제일이에요 ☺️'],
+      compliment: ['에이 칭찬 고마워요, 얼굴 빨개지네요 😳', '그렇게 말해 주니까 더 설레요!'],
+      photo: ['사진 좋다! 분위기 너무 예뻐요 ✨', '여기 어디예요? 저도 가 보고 싶어요'],
+      default: ['헤헤, 그렇군요! 더 얘기해 주세요 ☺️', '오늘 이야기 재밌어요, 다음엔 뭐 해요?', '저도 공감해요! 주말엔 주로 뭐 하면서 쉬어요?', '우리 닮은 부분이 있네요 ㅎㅎ']
+    },
+    silver: {
+      greet: '안녕하세요. 조용한 인사가 좋아서 카드에 마음을 적어요. 편하게 이야기해요.',
+      date: ['전시가 있는 조용한 오후가 좋아요. 성수 쪽 전시 보러 갈래요?', '사람 많은 곳보다는 차분하게 차 마시며 이야기하는 게 좋아요.', '해 질 무렵 야경 보러 가는 건 어때요?'],
+      food: ['조용한 와인바나 차 한 잔 마실 곳을 좋아해요.', '커피보다는 홍차 파예요. 잘 아는 카페가 있어요.', '브런치는 느긋하게, 오래 앉아 있는 곳이 좋아요.'],
+      mbti: ['INFJ라서 깊은 대화를 좋아해요. 잘 맞을 것 같아요.', '성격은 천천히 알아 가는 편이에요.'],
+      compliment: ['…부끄럽네요. 감사해요.', '그렇게 말씀해 주시니 마음이 따뜻해져요.'],
+      photo: ['빛이 참 예쁜 사진이네요.', '분위기가 좋아요. 어디서 찍으신 거예요?'],
+      default: ['그렇군요. 조금 더 들려주세요.', '저는 그런 결을 좋아해요.', '오늘은 어떤 하루를 보내셨어요?', '천천히 이야기해도 좋아요.']
+    },
+    jihyeok: {
+      greet: '지혁이에요. 인사가 늦을 것 같아 먼저 남겨요. 주말 잘 보내고 있죠?',
+      date: ['좋아요. 차로 데려다줄게요. 좋아하는 곳 있으면 말해요.', '조용한 맛집 알고 있어요. 저녁 어때요?', '재즈 듣기 좋은 곳이 있어요. 같이 가요.'],
+      food: ['맛집은 미리 알아봐 두는 편이에요. 기대는 안 해도 돼요.', '고기 좋아해요? 잘하는 집 알고 있어요.', '카페는 조용한 곳으로 골라 둘게요.'],
+      mbti: ['INTJ라서 계획형이에요. 불편하면 말해 주세요.', '케미는 대화해 봐야 아는 거죠.'],
+      compliment: ['…고맙다. 나도 그렇게 생각했어.', '칭찬은 익숙하지 않은데 기분은 좋네.'],
+      photo: ['사진 분위기 좋다. 어디야?', '잘 나왔네. 나도 그런 곳 좋아해.'],
+      default: ['응, 더 말해 봐.', '그건 좋은 생각이야.', '주말엔 주로 뭐 해?', '오늘은 좀 어땠어?']
+    },
+    kanghyuk: {
+      greet: '강혁이야. 카드 보자마자 직진했어. 같이 재밌게 놀자!',
+      date: ['한강 보이면 일단 달려가야지! 바람 쐬러 갈래?', '주말에 공연 하나 잡아 둘까? 끝나고 맥주 한 잔!', '드라이브해서 바람 쐬는 코스 어때?'],
+      food: ['한강 치킨이 최고야. 돗자리 내가 챙길게!', '맥주 한 잔 하는 곳 잘 알아. 분위기 좋은 데로 가자.', '먹는 거는 내가 잘 골라. 믿어!'],
+      mbti: ['ESTP라서 즉흥적인 게 좋아! 넌 어때?', 'MBTI 같은 거 상관없어, 재밌으면 장땡이지!'],
+      compliment: ['하, 그렇게 말하면 내가 더 설레잖아.', '센스 좋은데? 나 계속 좋아질 것 같아.'],
+      photo: ['오 분위기 미쳤다! 어디야?', '사진 잘 찍네! 다음엔 같이 찍자.'],
+      default: ['좋아, 재밌다!', '그거 완전 내 스타일인데?', '오늘 뭐 했어? 나는 바이크 탔어.', '다음에도 이렇게 얘기하자!']
+    },
+    jisu: {
+      greet: '안녕하세요… 지수예요. 카드가 따뜻해 보여서 용기 내어 남겨요 ☺️',
+      date: ['느긋한 오후가 좋아요. 연남동 베이커리랑 필름카메라 든 산책 어때요?', '조용한 카페에서 책 읽고 이야기하는 코스 좋아해요.', '주말 낮이면 빛이 예쁜 시간에 만나요.'],
+      food: ['베이커리 좋아해요! 크루아상과 따뜻한 라떼 한 잔 ☕', '고양이 카페도 좋아해요. 가 본 적 있어요?', '맛있는 거 먹으면서 얘기하는 게 좋아요.'],
+      mbti: ['INFP라서 상상 많고 조용한 편이에요. 편하게 말 걸어 주세요.', '우리 MBTI 케미 궁금하네요 ☺️'],
+      compliment: ['으아… 고마워요, 얼굴이 뜨거워요 😳', '그런 말 들으니 하루가 좋아져요.'],
+      photo: ['사진 색감이 좋아요. 필름으로 찍으셨어요?', '분위기 예뻐요. 여기 어딘지 궁금해요.'],
+      default: ['응… 더 들어볼래요.', '그런 마음 알 것 같아요.', '오늘 하늘 예뻤어요. 봤어요?', '우리 얘기 잘 통하는 것 같아요.']
+    },
+    hyeri: {
+      greet: '안녕!! 혜리예요 ✨ 카드 보고 밝은 기운이 느껴져서 먼저 인사해요!',
+      date: ['노을 맛집 알아요! 주말 저녁에 같이 가요 ☀️', '노래방 가는 코스 어때요? 신나게 놀자!', '여행 간 기분 나는 코스로 같이 골라 봐요!'],
+      food: ['맛집은 저한테 맡기세요! 실패 없어요 ㅎㅎ', '브런치 카페 예쁜 곳 알고 있어요. 데려가 줄게요!', '먹고 나서 디저트까지가 세트예요 ☺️'],
+      mbti: ['ESFJ라서 챙기는 거 좋아해요! 잘 맞을 것 같아요?', 'MBTI보다 첫인상이죠! 첫인상 좋아요 ㅎㅎ'],
+      compliment: ['꺄, 고마워요! 오늘 기분 최고예요 💕', '그 말 듣고 싶었어요!'],
+      photo: ['와 여기 진짜 예쁘다! 어디예요?', '사진 센스 좋은데요? 다음엔 제가 찍어 줄게요!'],
+      default: ['맞아요 맞아요! 그거 완전 공감해요 ㅎㅎ', '우리 얘기 코드가 잘 맞네요!', '오늘 뭐 재밌는 일 있었어요?', '다음엔 뭐 해요? 같이 하면 재밌겠다!']
+    },
+    gangjin: {
+      greet: '강진아. 말은 짧게 하는 편이야. 그런데 네 카드가 눈에 남았어.',
+      date: ['밤이 좋아. 야경 보러 가자.', '사람 적고 음악 좋은 바 알아. 거기로 가자.', '사진 남기기 좋은 곳으로 데려가 줄게.'],
+      food: ['늦게까지 하는 곳이 좋아. 야식 어때.', '와인 한 잔에 얘기하는 게 좋아.', '조용한 맛집 알아.'],
+      mbti: ['ISTP야. 말수 적어도 오래 기억하는 편.', '케미는 말해 봐야 알아.'],
+      compliment: ['…고맙다는 말밖에 안 나오네.', '그 말, 기억하고 있을게.'],
+      photo: ['빛 좋다.', '여기, 나도 좋아하는 곳 같은데.'],
+      default: ['응, 그렇구나.', '더 말해 봐. 듣고 있어.', '오늘 밤 공기 좋다.', '……재밌는 사람이네.']
+    },
+    snow: {
+      greet: '안녕하세요!! 스노우예요 ❄️ 카드가 귀여워서 바로 달려왔어요!',
+      date: ['디저트 투어 가요!! 케이크랑 뽑기샵도 같이 가고 싶어요 🍰', '건대 쪽 코스 귀엽게 짜 드릴게요!', '같이 인생네컷 찍어요!!'],
+      food: ['디저트는 다른 배통이에요! 케이크는 다 먹을 수 있어요 ㅎㅎ', '뽑기샵 옆에 마카롱 맛집 알아요!', '아니메 되지 않는 귀여운 카페 알아요!'],
+      mbti: ['ENFP예요! 저랑 저랑 잘 맞을 것 같아요!', 'MBTI 다 같은데 ㅋㅋ 우리 케미 최고!'],
+      compliment: ['히히 고마워요! 스노우 기분 최고!', '대박! 그렇게 말해 주시다니요!'],
+      photo: ['와아 여기 어디예요?! 귀여워요!!', '사진 잘 찍으시네요! 저도 그런 거 좋아해요!'],
+      default: ['우와, 진짜요?!!', '히히, 그렇구나!!', '오늘 뭐 했어요? 궁금해요!', '우리 얘기 코드가 맞는 것 같아요!']
+    },
+    devil: {
+      greet: '작은 악마야. 훔… 네 카드가 꽤 마음에 들어서 장난 좀 치러 왔어.',
+      date: ['와인 한 잔 할래? 잘 고르는 편이야.', '드라이브 좋아해? 밤 풍경이 예쁜 곳 알아.', '재미있는 곳으로 데려가 줄게, 따라올래?'],
+      food: ['와인 바 마스터야. 취향 맞춰 줄게.', '분위기 좋은 곳 알아. 맛은 보장하지.', '코스 요리 솜씨가 꽤 좋아.'],
+      mbti: ['ENTJ야. 결정은 내가 빠른 편이지.', '케미? 장난 좀 쳐 봐야 알겠는데.'],
+      compliment: ['흥, 눈은 있네? 마음에 들어.', '그 정도 말이면… 조금 더 챙겨 줄게.'],
+      photo: ['분위기 좋은데? 한 잔 걸치기 좋은 곳이네.', '사진 괜찮네. 다음엔 내가 찍어 줄게.'],
+      default: ['흥, 재밌네.', '계속 말해 봐. 귀 기울여 듣고 있으니까.', '너 꽤 흥미로운데?', '오늘은 어떤 장난을 쳤어?']
+    },
+    nightmare: {
+      greet: '안녕… 작은 악몽이야. 새벽 공기 같은 카드가 눈에 띄었어.',
+      date: ['새벽 감성 좋아해? 음악 들으며 걷는 코스 어때.', '그림 보러 가는 거 좋아해. 같이 가자.', '조용한 카페에서 밤까지 있자.'],
+      food: ['새벽까지 하는 카페 알아. 거기로 가자.', '따뜻한 차 한 잔이 좋아.', '분위기 있는 곳이면 다 좋아.'],
+      mbti: ['ISFP야. 마음 가는 대로 하는 편.', '우리 케미, 은은하게 좋을 것 같아.'],
+      compliment: ['…그런 말에 약해.', '고마워. 마음이 부드러워졌어.'],
+      photo: ['빛이 몽환적이다. 어디야?', '사진 좋아… 분위기 남아.'],
+      default: ['응… 더 들려줘.', '그 마음, 알 것 같아.', '오늘 밤은 좀 어땠어?', '….조용히 있어도 좋을 것 같아.']
+    }
+  };
+
+  /* ── 기본 프로필 10명 (스위트서누 캐릭터 IP) ─────────────────── */
+  var BASE_PROFILES = [
+    { id: 'seonu', name: '서누', age: 26, mbti: 'ENFP', region: '서울 마포', dist: 3, job: '카페 디자이너', badge: '오늘의 추천', persona: 'seonu',
+      bio: '주말엔 카페 투어, 일상의 작은 설렘을 모아요 ☺️', tags: ['카페', '사진', '산책', '브런치'], style: '내추럴', img: 'chars/seonu.jpg' },
+    { id: 'silver', name: '실버 서누', age: 27, mbti: 'INFJ', region: '서울 성수', dist: 6, job: '갤러리 큐레이터', persona: 'silver',
+      bio: '조용한 전시와 야경, 와인 한 잔의 밤을 좋아해요', tags: ['전시', '야경', '와인', '음악'], style: '시크', img: 'chars/silver.jpg' },
+    { id: 'jihyeok', name: '지혁', age: 29, mbti: 'INTJ', region: '서울 강남', dist: 9, job: '브랜드 기획자', persona: 'jihyeok',
+      bio: '말보다 행동으로 챙기는 편. 재즈와 드라이브를 좋아해요', tags: ['드라이브', '재즈', '맛집', '러닝'], style: '미니멀', img: 'chars/jihyeok.jpg' },
+    { id: 'kanghyuk', name: '강혁', age: 28, mbti: 'ESTP', region: '서울 용산', dist: 5, job: '바이크 숍 오너', badge: '인기 급상승', persona: 'kanghyuk',
+      bio: '설렘은 직진! 한강이 보이면 바로 달려가요', tags: ['한강', '공연', '맥주', '사진'], style: '레더', img: 'chars/kanghyuk.jpg' },
+    { id: 'jisu', name: '지수', age: 25, mbti: 'INFP', region: '서울 연남', dist: 3, job: '동화 일러스트레이터', persona: 'jisu',
+      bio: '느긋한 오후, 필름카메라, 고양이와 함께 살아요', tags: ['카페', '산책', '디저트', '독서'], style: '소프트', img: 'chars/jisu.jpg' },
+    { id: 'hyeri', name: '혜리', age: 26, mbti: 'ESFJ', region: '서울 한남', dist: 8, job: '플로리스트', persona: 'hyeri',
+      bio: '노을 맛집은 다 알고 있어요. 같이 맛있는 거 먹어요!', tags: ['맛집', '한강', '음악', '사진'], style: '웜', img: 'chars/hyeri.jpg' },
+    { id: 'gangjin', name: '강진아', age: 27, mbti: 'ISTP', region: '서울 이태원', dist: 10, job: '사진가', persona: 'gangjin',
+      bio: '도시의 밤이 좋아요. 말수는 적지만 오래 기억해요', tags: ['야경', '사진', '음악', '와인'], style: '다크', img: 'chars/gangjin.jpg' },
+    { id: 'snow', name: '스노우', age: 24, mbti: 'ENFP', region: '서울 건대', dist: 12, job: '굿즈 디자이너', badge: 'NEW', persona: 'snow',
+      bio: '귀여운 게 최고예요! 디저트랑 뽑기샵 같이 가요', tags: ['디저트', '산책', '사진', '카페'], style: '큐트', img: 'chars/snow.jpg' },
+    { id: 'devil', name: '작은 악마', age: 28, mbti: 'ENTJ', region: '서울 청담', dist: 11, job: '와인바 마스터', persona: 'devil',
+      bio: '장난기 많은 사람. 와인 한 잔에 이야기가 끝이 없어요', tags: ['와인', '드라이브', '맛집', '음악'], style: '누아르', img: 'chars/devil.jpg' },
+    { id: 'nightmare', name: '작은 악몽', age: 25, mbti: 'ISFP', region: '서울 홍대', dist: 7, job: '뮤지션', persona: 'nightmare',
+      bio: '은은한 새벽 감성, 그림과 음악을 모아요', tags: ['새벽', '음악', '카페', '독서'], style: '몽환', img: 'chars/nightmare.jpg' }
+  ];
+
+  /* ── 서울 데이트 코스 8종 ──────────────────────────────────── */
+  var COURSES = [
+    { id: 'yeonnam', title: '연남동 카페 골목', emoji: '☕', mood: '다정 · 내추럴', region: '서울 마포', duration: '3시간', color: '#c99a4a',
+      desc: '카페 거리에서 커피 한 잔, 경의선숲길 산책, 작은 소품샵 구경까지 여유롭게.', spots: ['연남동 카페 골목', '경의선숲길', '소품샵'] },
+    { id: 'seongsu', title: '성수 전시 산책', emoji: '🖼️', mood: '시크 · 감성', region: '서울 성수', duration: '4시간', color: '#8b8f99',
+      desc: '빈티지 카페와 갤러리, 팝업스토어를 돌며 감각적인 오후를 보내요.', spots: ['성수 갤러리', '빈티지 카페', '팝업스토어'] },
+    { id: 'hangang', title: '여의도 한강 피크닉', emoji: '🌅', mood: '설렘 · 활발', region: '서울 여의도', duration: '3시간', color: '#e0507a',
+      desc: '돗자리 펴고 치킨 한 마리, 노을 지는 한강을 바라보며 이야기해요.', spots: ['여의도 한강공원', '달빛광장', '한강 카페'] },
+    { id: 'namsan', title: '남산 야경 드라이브', emoji: '🌃', mood: '로맨틱 · 야경', region: '서울 용산', duration: '3시간', color: '#4c8fc4',
+      desc: '남산 케이블카를 타고 올라가 서울 야경을 한눈에 담아요.', spots: ['남산타워', '남산 케이블카', '야경 카페'] },
+    { id: 'euljiro', title: '을지로 맛집 투어', emoji: '🍢', mood: '활발 · 맛집', region: '서울 을지로', duration: '4시간', color: '#d9557a',
+      desc: '노가리 골목에서 시작해 호프집, 레트로 카페까지 이어지는 미식 코스.', spots: ['을지로 노가리 골목', '을지로 호프집', '레트로 카페'] },
+    { id: 'hannam', title: '한남동 갤러리 & 와인', emoji: '🍷', mood: '시크 · 와인', region: '서울 한남', duration: '3시간 30분', color: '#6b4560',
+      desc: '조용한 갤러리와 와인바, 루프탑에서 하루를 차분하게 마무리해요.', spots: ['한남동 갤러리', '와인바', '루프탑'] },
+    { id: 'hongdae', title: '홍대 새벽 감성', emoji: '🎧', mood: '다크 · 음악', region: '서울 홍대', duration: '4시간', color: '#2b2226',
+      desc: '라이브바와 포토부스, 마지막은 따뜻한 야식 한 그릇.', spots: ['라이브바', '포토부스', '홍대 야식'] },
+    { id: 'konkuk', title: '건대 디저트 투어', emoji: '🍰', mood: '큐트 · 디저트', region: '서울 건대', duration: '3시간', color: '#e6b866',
+      desc: '디저트 카페와 뽑기샵, 산책길까지 귀엽게 꾸민 코스.', spots: ['디저트 카페', '뽑기샵', '건대 산책길'] }
+  ];
+  function courseById(id) { for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === id) return COURSES[i]; return null; }
+
+  /* ── 필터 옵션 ─────────────────────────────────────────────── */
+  var FILTER_TAGS = ['카페', '전시', '산책', '야경', '맛집', '음악', '사진', '와인', '드라이브', '한강', '디저트', '새벽', '공연', '독서'];
+  var FILTER_MBTI = ['ENFP', 'ENFJ', 'ENTP', 'ENTJ', 'INFP', 'INFJ', 'INTP', 'INTJ', 'ESFP', 'ESFJ', 'ESTP', 'ESTJ', 'ISFP', 'ISFJ', 'ISTP', 'ISTJ'];
+  var FILTER_STYLES = ['내추럴', '시크', '미니멀', '레더', '소프트', '웜', '다크', '큐트', '누아르', '몽환'];
+  var AGE_BANDS = [
+    { label: '상관없음', min: 18, max: 99 },
+    { label: '20~24세', min: 20, max: 24 },
+    { label: '25~27세', min: 25, max: 27 },
+    { label: '28~30세', min: 28, max: 30 },
+    { label: '31세 이상', min: 31, max: 99 }
+  ];
+  var REGION_OPTS = ['전체', '서울 마포', '서울 성수', '서울 강남', '서울 용산', '서울 연남', '서울 한남', '서울 이태원', '서울 건대', '서울 청담', '서울 홍대'];
+  var ICEBREAKERS = ['이번 주말 뭐 해요?', '요즘 푹 빠진 거 있어요?', '좋아하는 카페 분위기는?', '첫 데이트 어디가 좋아요?', '우리 MBTI 케미 어때요?'];
+  var REACTIONS = ['❤️', '😍', '😂', '🥰', '🔥', '👏'];
+
+  function defaultMe() {
+    return {
+      name: '서누', handle: HANDLE, age: 27, mbti: 'ENFP', region: '서울 마포',
+      bio: '스위트한 순간을 모아 두는 사람 ✨',
+      tags: ['카페', '전시', '산책', '사진'],
+      ideal: ['다정한 말투', '웃음이 예쁜 사람', '주말에 같이 카페 갈 사람'],
+      avatar: null, cover: null
+    };
+  }
+  function defaultFilters() {
+    return { tags: [], region: '', maxDist: 30, mbti: [], ageMin: 18, ageMax: 99, ageLabel: '상관없음', styles: [] };
+  }
+
+  /* ── 상태 & 저장 ───────────────────────────────────────────── */
+  var state = null;
+  function freshState() {
+    return {
+      v: 1, me: defaultMe(), profiles: [], seen: {}, history: [], chats: {}, promises: [], wish: [],
+      filters: defaultFilters(), settings: { theme: 'auto' }, cardTpl: 'profile', cardPartner: ''
+    };
+  }
+  function normalize(p) {
+    var s = freshState();
+    if (!p || typeof p !== 'object') return s;
+    if (p.me && typeof p.me === 'object') {
+      var m = defaultMe();
+      for (var k in m) if (p.me[k] !== undefined && p.me[k] !== null) m[k] = p.me[k];
+      if (!Array.isArray(m.tags)) m.tags = [];
+      if (!Array.isArray(m.ideal)) m.ideal = [];
+      m.handle = HANDLE;
+      s.me = m;
+    }
+    if (Array.isArray(p.profiles)) s.profiles = p.profiles;
+    if (p.seen && typeof p.seen === 'object') s.seen = p.seen;
+    if (Array.isArray(p.history)) s.history = p.history;
+    if (p.chats && typeof p.chats === 'object') s.chats = p.chats;
+    if (Array.isArray(p.promises)) s.promises = p.promises;
+    if (Array.isArray(p.wish)) s.wish = p.wish;
+    if (p.filters && typeof p.filters === 'object') {
+      var f = defaultFilters();
+      for (var fk in f) if (p.filters[fk] !== undefined) f[fk] = p.filters[fk];
+      s.filters = f;
+    }
+    if (p.settings && p.settings.theme) s.settings.theme = p.settings.theme;
+    if (p.cardTpl) s.cardTpl = p.cardTpl;
+    if (p.cardPartner) s.cardPartner = p.cardPartner;
+    return s;
+  }
+  function loadState() {
+    state = freshState();
+    try {
+      var raw = localStorage.getItem(LS);
+      if (raw) state = normalize(JSON.parse(raw));
+    } catch (e) { state = freshState(); }
+  }
+  var persistWarned = false;
+  function persist() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); return true; }
+    catch (e) {
+      if (!persistWarned) { persistWarned = true; toast('저장 공간이 부족해 이번 변경은 임시로만 남아요'); }
+      return false;
+    }
+  }
+
+  /* ── 사진 저장소: IndexedDB 우선, 안 되면 data URL (localStorage) ── */
+  var mediaCache = {};
+  var mediaDb = null, mediaOpening = false, mediaQueue = [];
+  function mediaFlush(db) {
+    var q = mediaQueue.slice(); mediaQueue = []; mediaOpening = false;
+    q.forEach(function (fn) { try { fn(db); } catch (e) {} });
+  }
+  function withMediaDb(cb) {
+    if (typeof indexedDB === 'undefined' || !indexedDB) return cb(null);
+    if (mediaDb) return cb(mediaDb);
+    mediaQueue.push(cb);
+    if (mediaOpening) return;
+    mediaOpening = true;
+    var req;
+    try { req = indexedDB.open('dating-media', 1); } catch (e) { mediaFlush(null); return; }
+    req.onupgradeneeded = function () { try { req.result.createObjectStore('photos'); } catch (e) {} };
+    req.onsuccess = function () { mediaDb = req.result; mediaFlush(mediaDb); };
+    req.onerror = function () { mediaFlush(null); };
+    req.onblocked = function () { mediaFlush(null); };
+  }
+  function storePhoto(key, dataUrl, done) {
+    mediaCache[key] = dataUrl;
+    withMediaDb(function (db) {
+      if (!db) return done(dataUrl);
+      try {
+        var tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put(dataUrl, key);
+        tx.oncomplete = function () { done('idb:' + key); };
+        tx.onerror = function () { done(dataUrl); };
+        tx.onabort = function () { done(dataUrl); };
+      } catch (e) { done(dataUrl); }
+    });
+  }
+  function loadPhoto(key, cb) {
+    if (mediaCache[key]) return cb(mediaCache[key]);
+    withMediaDb(function (db) {
+      if (!db) return cb(null);
+      try {
+        var g = db.transaction('photos', 'readonly').objectStore('photos').get(key);
+        g.onsuccess = function () { if (g.result) mediaCache[key] = g.result; cb(g.result || null); };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+  function mediaSrc(ref, fallback) {
+    if (!ref) return fallback;
+    if (ref.indexOf('idb:') === 0) return mediaCache[ref.slice(4)] || fallback;
+    return ref;
+  }
+  function resolveMediaRefs() {
+    var keys = [];
+    if (state.me.avatar && state.me.avatar.indexOf('idb:') === 0) keys.push(state.me.avatar.slice(4));
+    if (state.me.cover && state.me.cover.indexOf('idb:') === 0) keys.push(state.me.cover.slice(4));
+    if (!keys.length) return;
+    var left = keys.length;
+    keys.forEach(function (key) {
+      loadPhoto(key, function () { left--; if (left <= 0) renderAll(); });
+    });
+  }
+  function avatarSrc() { return mediaSrc(state.me.avatar, 'chars/me.jpg'); }
+  function coverSrc() { return mediaSrc(state.me.cover, 'cover.jpg'); }
+
+  /* ── 문자 아바타 (사진 없는 새 프로필) ─────────────────────── */
+  var AV_COLORS = [['#ffd9e4', '#e0507a'], ['#dbe9f7', '#4c8fc4'], ['#f8ecd5', '#c99a4a'], ['#e7dcf5', '#8a62c0'], ['#dcf3e5', '#2f9e68']];
+  function letterAvatar(name, seed) {
+    var ch = String(name || '?').trim().charAt(0) || '?';
+    var c = AV_COLORS[(seed || 0) % AV_COLORS.length];
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>' +
+      '<rect width="400" height="500" fill="url(#g)"/>' +
+      '<circle cx="200" cy="185" r="82" fill="rgba(255,255,255,.45)"/>' +
+      '<path d="M52 500c0-92 66-152 148-152s148 60 148 152z" fill="rgba(255,255,255,.45)"/>' +
+      '<text x="200" y="238" text-anchor="middle" font-size="150" font-weight="800" fill="rgba(45,25,35,.55)" font-family="sans-serif">' + esc(ch) + '</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  function profileImg(p) {
+    if (p && p.img) return p.img;
+    var idx = 0;
+    for (var i = 0; i < allProfiles().length; i++) if (allProfiles()[i].id === p.id) { idx = i; break; }
+    return letterAvatar(p.name, idx);
+  }
+  function allProfiles() { return state.profiles.concat(BASE_PROFILES); }
+  function profileById(id) {
+    var all = allProfiles();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  function chatPids() {
+    return Object.keys(state.chats).sort(function (a, b) {
+      return (state.chats[b].lastAt || 0) - (state.chats[a].lastAt || 0);
+    });
+  }
+
+  /* ── 테마 ──────────────────────────────────────────────────── */
+  function prefersDark() {
+    try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+  }
+  function isDark() { return state.settings.theme === 'dark' || (state.settings.theme === 'auto' && prefersDark()); }
+  function applyTheme() {
+    var t = state.settings.theme || 'auto';
+    document.documentElement.setAttribute('data-theme', t);
+    $$('#theme-seg button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-theme-opt') === t); });
+    var b = bridge();
+    if (b && b.setTheme) { try { b.setTheme(isDark()); } catch (e) {} }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark() ? '#161216' : '#fbf4ef');
+  }
+
+  /* ── 호환도 · 매칭 확률 ─────────────────────────────────────── */
+  function mbtiScore(a, b) {
+    a = String(a || '').toUpperCase(); b = String(b || '').toUpperCase();
+    if (a.length !== 4 || b.length !== 4) return 4;
+    var s = 2;
+    if (a[0] !== b[0]) s += 4;
+    if (a[1] === b[1]) s += 2;
+    if (a[2] !== b[2]) s += 3;
+    if (a[3] !== b[3]) s += 2;
+    return s;
+  }
+  function sameArea(a, b) {
+    if (!a || !b) return false;
+    var x = String(a).replace('서울 ', '').trim(), y = String(b).replace('서울 ', '').trim();
+    return !!x && (x === y || x.indexOf(y) >= 0 || y.indexOf(x) >= 0);
+  }
+  function compatOf(p, kind) {
+    var me = state.me;
+    var mt = (me.tags || []).map(function (t) { return String(t).trim(); });
+    var overlap = 0;
+    (p.tags || []).forEach(function (t) { if (mt.indexOf(t) >= 0) overlap++; });
+    var ageDiff = Math.abs((Number(me.age) || 27) - (Number(p.age) || 26));
+    var ageS = ageDiff <= 2 ? 8 : ageDiff <= 5 ? 5 : 2;
+    var areaS = sameArea(me.region, p.region) ? 6 : 2;
+    var comp = Math.min(99, 58 + overlap * 7 + mbtiScore(me.mbti, p.mbti) + ageS + areaS);
+    var prob = Math.min(99, comp + (kind === 'super' ? 8 : 4));
+    var bits = [];
+    if (overlap > 0) bits.push('관심사 ' + overlap + '개 일치');
+    if (sameArea(me.region, p.region)) bits.push('동네가 가까워요');
+    else bits.push('MBTI 케미 좋아요');
+    return { comp: comp, prob: prob, overlap: overlap, reason: bits.join(' · ') };
+  }
+
+  /* ── 필터 ──────────────────────────────────────────────────── */
+  var filterDraft = null;
+  function activeFilterCount() {
+    var f = state.filters, n = 0;
+    if (f.tags && f.tags.length) n += f.tags.length;
+    if (f.region) n++;
+    if ((f.maxDist || 30) < 30) n++;
+    if (f.mbti && f.mbti.length) n += f.mbti.length;
+    if (f.ageLabel && f.ageLabel !== '상관없음') n++;
+    if (f.styles && f.styles.length) n += f.styles.length;
+    return n;
+  }
+  function matchesFilters(p) {
+    var f = state.filters;
+    if (f.tags && f.tags.length) {
+      var hit = false;
+      f.tags.forEach(function (t) { if ((p.tags || []).indexOf(t) >= 0) hit = true; });
+      if (!hit) return false;
+    }
+    if (f.region && p.region !== f.region) return false;
+    if ((Number(p.dist) || 0) > (Number(f.maxDist) || 30)) return false;
+    if (f.mbti && f.mbti.length && f.mbti.indexOf(String(p.mbti || '').toUpperCase()) < 0) return false;
+    if (p.age < f.ageMin || p.age > f.ageMax) return false;
+    if (f.styles && f.styles.length && f.styles.indexOf(p.style) < 0) return false;
+    return true;
+  }
+  function visibleDeck() {
+    return allProfiles().filter(function (p) { return !state.seen[p.id] && matchesFilters(p); });
+  }
+  function renderFilterSummary() {
+    var f = state.filters;
+    $('#filter-count').textContent = String(activeFilterCount());
+    var chips = [];
+    (f.tags || []).forEach(function (t) { chips.push('#' + t); });
+    if (f.region) chips.push('📍 ' + f.region);
+    if ((f.maxDist || 30) < 30) chips.push(f.maxDist + 'km 이내');
+    (f.mbti || []).forEach(function (m) { chips.push(m); });
+    if (f.ageLabel && f.ageLabel !== '상관없음') chips.push(f.ageLabel);
+    (f.styles || []).forEach(function (s) { chips.push(s); });
+    var el = $('#filter-summary');
+    if (!chips.length) el.innerHTML = '<span class="fchip none">조건 없음 · 전체 카드</span>';
+    else el.innerHTML = chips.slice(0, 6).map(function (c) { return '<span class="fchip">' + esc(c) + '</span>'; }).join('');
+  }
+  function buildFilterSheet() {
+    var d = filterDraft;
+    $('#fl-tags').innerHTML = FILTER_TAGS.map(function (t) {
+      return '<button type="button" class="chip' + (d.tags.indexOf(t) >= 0 ? ' is-on' : '') + '" data-fl-tag="' + esc(t) + '">#' + esc(t) + '</button>';
+    }).join('');
+    $('#fl-mbti').innerHTML = FILTER_MBTI.map(function (m) {
+      return '<button type="button" class="chip' + (d.mbti.indexOf(m) >= 0 ? ' is-on' : '') + '" data-fl-mbti="' + esc(m) + '">' + esc(m) + '</button>';
+    }).join('');
+    $('#fl-styles').innerHTML = FILTER_STYLES.map(function (s) {
+      return '<button type="button" class="chip' + (d.styles.indexOf(s) >= 0 ? ' is-on' : '') + '" data-fl-style="' + esc(s) + '">' + esc(s) + '</button>';
+    }).join('');
+    var rs = $('#fl-region');
+    rs.innerHTML = REGION_OPTS.map(function (r) {
+      return '<option value="' + (r === '전체' ? '' : esc(r)) + '">' + esc(r) + '</option>';
+    }).join('');
+    rs.value = d.region || '';
+    var dist = $('#fl-dist'); dist.value = d.maxDist;
+    $('#fl-dist-val').textContent = d.maxDist + 'km';
+    $('#fl-dist-val2').textContent = d.maxDist + 'km 이내';
+    var sel = $('#fl-age');
+    sel.innerHTML = AGE_BANDS.map(function (b, i) { return '<option value="' + i + '">' + esc(b.label) + '</option>'; }).join('');
+    var ai = 0;
+    AGE_BANDS.forEach(function (b, i) { if (b.min === d.ageMin && b.max === d.ageMax) ai = i; });
+    sel.value = String(ai);
+    $('#fl-age-hint').textContent = AGE_BANDS[ai].label;
+  }
+  function openFilterSheet() {
+    filterDraft = JSON.parse(JSON.stringify(state.filters));
+    buildFilterSheet();
+    openScrim('sheet-filter');
+  }
+  function toggleIn(arr, v) {
+    var i = arr.indexOf(v);
+    if (i >= 0) arr.splice(i, 1); else arr.push(v);
+  }
+
+  /* ── 카드 덱 · 스와이프 ─────────────────────────────────────── */
+  var drag = null;
+  var HAS_POINTER = (typeof window.PointerEvent !== 'undefined');
+  function topPid() {
+    var top = $('#deck .pcard.is-top');
+    return top ? top.getAttribute('data-pid') : null;
+  }
+  function buildCardEl(p, depth) {
+    var art = document.createElement('article');
+    art.className = 'pcard' + (depth === 0 ? ' is-top' : '');
+    art.setAttribute('data-pid', p.id);
+    art.style.zIndex = String(10 - depth);
+    if (depth > 0) art.style.transform = 'translateY(' + (depth * 10) + 'px) scale(' + (1 - depth * 0.04) + ')';
+    var badge = p.badge || (p.custom ? 'NEW · 직접 추가' : (depth === 0 ? '오늘의 추천' : ''));
+    art.innerHTML =
+      '<img class="photo" src="' + esc(profileImg(p)) + '" alt="' + esc(p.name) + ' 프로필 사진" draggable="false">' +
+      '<div class="shade"></div>' +
+      '<div class="pcard-top">' +
+        '<span class="pill' + (badge ? ' rose' : '') + '">' + esc(badge || 'SWEET') + '</span>' +
+        '<span class="pill">' + esc((p.mbti || '') + (p.style ? ' · ' + p.style : '')) + '</span>' +
+      '</div>' +
+      '<div class="stamp like">LIKE</div><div class="stamp pass">PASS</div><div class="stamp super">SUPER</div>' +
+      '<div class="pcard-body">' +
+        '<h3>' + esc(p.name) + '<span>' + esc(String(p.age)) + '</span></h3>' +
+        '<div class="pcard-meta"><span>📍 ' + esc(p.region || '서울') + '</span><span>거리 ' + esc(String(p.dist || 0)) + 'km</span>' + (p.job ? '<span>· ' + esc(p.job) + '</span>' : '') + '</div>' +
+        '<p class="pcard-bio">' + esc(p.bio || '') + '</p>' +
+        '<div class="tags">' + (p.tags || []).slice(0, 5).map(function (t) { return '<span class="tag">#' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '</div>';
+    return art;
+  }
+  function renderDeck() {
+    var deck = visibleDeck();
+    var el = $('#deck');
+    el.innerHTML = '';
+    el.hidden = deck.length === 0;
+    $('#deck-empty').hidden = deck.length > 0;
+    $('#deck-count').textContent = '카드 ' + deck.length + '장';
+    var show = deck.slice(0, 3);
+    for (var i = show.length - 1; i >= 0; i--) el.appendChild(buildCardEl(show[i], i));
+    var top = el.querySelector('.pcard.is-top');
+    if (top) bindDrag(top);
+    $('#btn-undo').disabled = !state.history.length;
+  }
+  function applyDrag() {
+    if (!drag) return;
+    var dx = drag.dx, dy = drag.dy;
+    drag.card.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (dx * 0.055) + 'deg)';
+    var like = drag.card.querySelector('.stamp.like');
+    var pass = drag.card.querySelector('.stamp.pass');
+    var sup = drag.card.querySelector('.stamp.super');
+    if (like) like.style.opacity = dx > 24 ? Math.min(1, (dx - 24) / 70) : 0;
+    if (pass) pass.style.opacity = dx < -24 ? Math.min(1, (-dx - 24) / 70) : 0;
+    if (sup) sup.style.opacity = (dy < -30 && Math.abs(dy) > Math.abs(dx)) ? Math.min(1, (-dy - 30) / 70) : 0;
+  }
+  function resetDragVisual(card) {
+    if (!card) return;
+    card.style.transition = 'transform .2s ease';
+    card.style.transform = '';
+    $$('.stamp', card).forEach(function (s) { s.style.opacity = 0; });
+    setTimeout(function () { if (card) card.style.transition = ''; }, 220);
+  }
+  function bindDrag(card) {
+    var downEv = HAS_POINTER ? 'pointerdown' : 'mousedown';
+    var moveEv = HAS_POINTER ? 'pointermove' : 'mousemove';
+    var upEv = HAS_POINTER ? 'pointerup' : 'mouseup';
+    card.addEventListener(downEv, function (e) {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType !== 'touch') return;
+      drag = { card: card, sx: e.clientX || 0, sy: e.clientY || 0, dx: 0, dy: 0 };
+      card.style.transition = 'none';
+      var onMove = function (ev) {
+        if (!drag) return;
+        drag.dx = (ev.clientX || 0) - drag.sx;
+        drag.dy = (ev.clientY || 0) - drag.sy;
+        applyDrag();
+        if (ev.cancelable && Math.abs(drag.dx) > 6) { try { ev.preventDefault(); } catch (er) {} }
+      };
+      var onUp = function () {
+        window.removeEventListener(moveEv, onMove);
+        window.removeEventListener(upEv, onUp);
+        if (!drag) return;
+        var dx = drag.dx, dy = drag.dy, c = drag.card;
+        drag = null;
+        if (dx > 90) { swipeAction('like'); }
+        else if (dx < -90) { swipeAction('pass'); }
+        else if (dy < -110 && Math.abs(dy) > Math.abs(dx)) { swipeAction('super'); }
+        else resetDragVisual(c);
+      };
+      window.addEventListener(moveEv, onMove);
+      window.addEventListener(upEv, onUp);
+    });
+  }
+
+  function createChat(pid) {
+    var p = profileById(pid);
+    var persona = (p && PERSONAS[p.persona]) || PERSONAS.seonu;
+    state.chats[pid] = {
+      messages: [{ id: uid('m'), from: 'them', text: persona.greet, at: Date.now() }],
+      replyCount: 0, lastAt: Date.now(), unread: 0
+    };
+  }
+  function swipeAction(kind) {
+    var pid = topPid();
+    if (!pid) return;
+    var p = profileById(pid);
+    if (!p) return;
+    if (kind === 'pass') {
+      state.seen[pid] = 'pass';
+      state.history.push({ pid: pid, kind: 'pass', wasNew: false });
+      persist(); renderDeck(); renderFilterSummary();
+      toast('다음 인연을 찾아볼게요');
+      return;
+    }
+    var wasNew = false;
+    if (!state.chats[pid]) { createChat(pid); wasNew = true; }
+    state.seen[pid] = kind;
+    state.history.push({ pid: pid, kind: kind, wasNew: wasNew });
+    vibrate(kind === 'super' ? 26 : 16);
+    persist();
+    renderDeck(); renderChats(); renderBadge(); renderFilterSummary();
+    showMatch(pid, kind);
+  }
+  function undoAction() {
+    if (!state.history.length) return;
+    var last = state.history.pop();
+    delete state.seen[last.pid];
+    if (last.wasNew && state.chats[last.pid]) {
+      // 매칭으로 만들어진 대화만 되돌린다 (메시지가 첫 인사 하나뿐일 때)
+      var msgs = state.chats[last.pid].messages || [];
+      if (msgs.length <= 1) {
+        delete state.chats[last.pid];
+        state.promises = state.promises.filter(function (pr) { return pr.pid !== last.pid; });
+      }
+    }
+    persist(); renderDeck(); renderChats(); renderBadge(); renderFilterSummary();
+    toast('한 장 되돌렸어요');
+  }
+
+  /* ── 매칭 성사 모달 ────────────────────────────────────────── */
+  var pendingMatchPid = null;
+  function showMatch(pid, kind) {
+    var p = profileById(pid); if (!p) return;
+    var c = compatOf(p, kind);
+    pendingMatchPid = pid;
+    $('#match-me').src = avatarSrc();
+    $('#match-them').src = profileImg(p);
+    $('#match-names').innerHTML = esc(state.me.name || '나') + ' <span>♥</span> ' + esc(p.name);
+    $('#match-prob').textContent = c.prob + '%';
+    $('#match-comp').textContent = c.comp + '%';
+    $('#match-reason').textContent = (kind === 'super' ? '★ 슈퍼라이크! ' : '') + c.reason + (c.overlap > 0 ? ' · 대화가 잘 통할 것 같아요' : ' · 설레는 첫 대화를 기다려요');
+    var conf = $('#match-confetti');
+    conf.innerHTML = '';
+    var hearts = ['♥', '💗', '✨', '💘', '💕', '♡', '💖', '✨'];
+    for (var i = 0; i < 10; i++) {
+      var s = document.createElement('i');
+      s.textContent = hearts[i % hearts.length];
+      s.style.left = (6 + Math.random() * 88) + '%';
+      s.style.animationDelay = (Math.random() * 1.6) + 's';
+      s.style.animationDuration = (1.8 + Math.random() * 1.2) + 's';
+      conf.appendChild(s);
+    }
+    openScrim('modal-match');
+  }
+  function closeMatch() {
+    closeScrim('modal-match');
+    pendingMatchPid = null;
+  }
+
+  /* ── 대화 목록 ─────────────────────────────────────────────── */
+  function renderChats() {
+    var pids = chatPids();
+    var list = $('#chat-list');
+    $('#chats-sub').textContent = pids.length + '명';
+    $('#chats-empty').hidden = pids.length > 0;
+    list.hidden = pids.length === 0;
+    var html = '';
+    pids.forEach(function (pid) {
+      var p = profileById(pid); if (!p) return;
+      var ch = state.chats[pid];
+      var last = ch.messages && ch.messages.length ? ch.messages[ch.messages.length - 1] : null;
+      var lastText = last ? (last.from === 'sys' ? last.text.split('\n')[0] : (last.img && !last.text ? '📷 사진을 보냈어요' : last.text)) : '새 매칭! 인사를 건네 보세요';
+      var pr = currentPromise(pid);
+      var promiseTag = pr ? (pr.status === 'confirmed' ? ' · 📅 약속 확정' : ' · 📅 약속 제안') : '';
+      html += '<li><button class="chat-item' + (pr ? ' has-promise' : '') + '" type="button" data-chat="' + esc(pid) + '">' +
+        '<img class="chat-ava" src="' + esc(profileImg(p)) + '" alt="">' +
+        '<div class="chat-mid">' +
+          '<div class="chat-line1"><span class="chat-name">' + esc(p.name) + ', ' + esc(String(p.age)) + '</span><span class="chat-time">' + fmtTime(ch.lastAt) + '</span></div>' +
+          '<div class="chat-last">' + esc(lastText + promiseTag) + '</div>' +
+        '</div>' +
+        (ch.unread ? '<span class="chat-badge">' + ch.unread + '</span>' : '') +
+      '</button></li>';
+    });
+    list.innerHTML = html;
+  }
+  function renderBadge() {
+    var n = 0;
+    Object.keys(state.chats).forEach(function (pid) { if (currentRoom !== pid) n += (state.chats[pid].unread || 0); });
+    var b = $('#badge-chats');
+    b.hidden = n <= 0;
+    b.textContent = n > 9 ? '9+' : String(n);
+  }
+
+  /* ── 자동 응답 ─────────────────────────────────────────────── */
+  function detectCat(text, isPhoto) {
+    if (isPhoto) return 'photo';
+    var t = String(text || '').toLowerCase();
+    if (/데이트|약속|만나|언제\s*시간|장소|코스|주말|토요일|일요일|시간\s*돼|시간\s*있/.test(t)) return 'date';
+    if (/카페|커피|맛집|먹|밥|브런치|디저트|와인|맥주|치킨|라떼|베이커리/.test(t)) return 'food';
+    if (/mbti|케미|궁합|성격|이엔|엔프|인프|인티|이에스|아이엔/.test(t)) return 'mbti';
+    if (/예쁘|귀엽|멋있|잘생|설레|끌리|마음에|좋아해요|좋아해|반했/.test(t)) return 'compliment';
+    return 'default';
+  }
+  function autoReplyText(profile, payload, isPhoto) {
+    var persona = (profile && PERSONAS[profile.persona]) || PERSONAS.seonu;
+    var cat = detectCat(payload, isPhoto);
+    var lines = persona[cat] || persona.default || persona.greet;
+    if (!lines || !lines.length) lines = persona.default || [persona.greet];
+    var chat = state.chats[profile.id];
+    var idx = chat && chat.replyCount ? chat.replyCount : 0;
+    if (chat) chat.replyCount = idx + 1;
+    return lines[idx % lines.length];
+  }
+  var typingPid = null;
+  var replyTimer = null;
+  var pendingReply = null;
+  function scheduleReply(pid, payload, isPhoto) {
+    typingPid = pid;
+    pendingReply = { pid: pid, payload: payload, isPhoto: !!isPhoto };
+    if (currentRoom === pid) renderRoom();
+    clearTimeout(replyTimer);
+    replyTimer = setTimeout(function () { deliverReply(); }, REPLY_DELAY);
+  }
+  function deliverReply() {
+    if (!pendingReply) return;
+    var job = pendingReply; pendingReply = null; typingPid = null;
+    clearTimeout(replyTimer);
+    var chat = state.chats[job.pid]; if (!chat) return;
+    var p = profileById(job.pid);
+    var text = autoReplyText(p, job.payload, job.isPhoto);
+    chat.messages.push({ id: uid('m'), from: 'them', text: text, at: Date.now() });
+    chat.lastAt = Date.now();
+    if (currentRoom !== job.pid) chat.unread = (chat.unread || 0) + 1;
+    persist();
+    if (currentRoom === job.pid) renderRoom();
+    renderChats(); renderBadge();
+  }
+  function flushReply() { if (pendingReply) deliverReply(); }
+
+  /* ── 대화방 ────────────────────────────────────────────────── */
+  var currentRoom = null;
+  var reactOpenId = null;
+  function currentPromise(pid) {
+    var found = null;
+    state.promises.forEach(function (pr) { if (pr.pid === pid) found = pr; });
+    return found;
+  }
+  function openRoom(pid) {
+    if (!state.chats[pid]) return;
+    currentRoom = pid; reactOpenId = null;
+    state.chats[pid].unread = 0;
+    $('#chat-room').hidden = false;
+    document.body.classList.add('modal-open');
+    renderRoom(); renderChats(); renderBadge(); persist();
+  }
+  function closeRoom() {
+    currentRoom = null; typingPid = null; reactOpenId = null;
+    var room = $('#chat-room'); room.hidden = true;
+    if (!document.querySelector('.scrim.is-on')) document.body.classList.remove('modal-open');
+    renderChats(); renderBadge();
+  }
+  function renderPin() {
+    var pin = $('#room-pin');
+    var pr = currentRoom ? currentPromise(currentRoom) : null;
+    if (!pr) { pin.hidden = true; return; }
+    pin.hidden = false;
+    pin.classList.toggle('confirmed', pr.status === 'confirmed');
+    $('#pin-ic').textContent = pr.status === 'confirmed' ? '✅' : '📅';
+    $('#pin-date').textContent = fmtDateKR(pr.date) + (pr.status === 'confirmed' ? ' · 확정' : ' · 제안됨');
+    $('#pin-title').textContent = pr.courseTitle;
+    $('#pin-place').textContent = pr.place + (pr.note ? ' · ' + pr.note : '');
+    var btn = $('#pin-confirm-btn');
+    if (pr.status === 'confirmed') { btn.hidden = true; }
+    else { btn.hidden = false; btn.textContent = '약속 확정'; }
+  }
+  function buildMsgEl(m) {
+    var row = document.createElement('div');
+    if (m.from === 'sys') {
+      row.className = 'msg-row sys';
+      row.innerHTML = '<div class="bubble">' + esc(m.text) + '</div>';
+      return row;
+    }
+    row.className = 'msg-row ' + (m.from === 'me' ? 'me' : 'them');
+    row.setAttribute('data-mid', m.id);
+    var html = '';
+    if (m.img) html += '<img class="msg-img" src="' + esc(m.img) + '" alt="첨부 사진">';
+    if (m.text) html += '<div class="bubble">' + esc(m.text) + '</div>';
+    html += '<div class="msg-meta"><span>' + fmtTime(m.at) + '</span>' +
+      (m.reaction ? '<span class="reaction">' + esc(m.reaction) + '</span>' : '') +
+      '<button class="react-toggle" type="button" data-react-toggle="' + esc(m.id) + '" aria-label="이모지 반응">☺</button></div>';
+    if (reactOpenId === m.id) {
+      html += '<div class="react-pop">' + REACTIONS.map(function (r) {
+        return '<button type="button" data-react="' + esc(r) + '" data-react-mid="' + esc(m.id) + '" aria-label="' + esc(r) + ' 반응">' + esc(r) + '</button>';
+      }).join('') + '</div>';
+    }
+    row.innerHTML = html;
+    return row;
+  }
+  function renderRoom() {
+    if (!currentRoom) return;
+    var p = profileById(currentRoom); if (!p) { closeRoom(); return; }
+    var ch = state.chats[currentRoom];
+    $('#room-ava').src = profileImg(p);
+    $('#room-name').textContent = p.name + ', ' + p.age;
+    var pr = currentPromise(currentRoom);
+    $('#room-status').textContent = pr && pr.status === 'confirmed' ? '약속 확정 💕 ' + fmtDateShort(pr.date) : (pr ? '약속 제안 중 📅' : (p.mbti + ' · ' + p.region));
+    renderPin();
+    var body = $('#room-body');
+    body.innerHTML = '';
+    (ch.messages || []).forEach(function (m) { body.appendChild(buildMsgEl(m)); });
+    if (typingPid === currentRoom) {
+      var t = document.createElement('div');
+      t.className = 'typing';
+      t.innerHTML = '<i></i><i></i><i></i>';
+      body.appendChild(t);
+    }
+    body.scrollTop = body.scrollHeight;
+    var ib = $('#icebreakers');
+    if (!ib.childNodes.length) {
+      ib.innerHTML = ICEBREAKERS.map(function (q) { return '<button type="button" data-ice="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+    }
+  }
+  function sendMessage(text, img) {
+    if (!currentRoom) return;
+    var ch = state.chats[currentRoom];
+    var clean = String(text || '').trim();
+    if (!clean && !img) return;
+    ch.messages.push({ id: uid('m'), from: 'me', text: clean, img: img || null, at: Date.now() });
+    ch.lastAt = Date.now();
+    reactOpenId = null;
+    persist(); renderRoom(); renderChats();
+    scheduleReply(currentRoom, img && !clean ? '사진' : clean, !!img);
+  }
+
+  /* ── 사진 리사이즈 (프사 · 표지 · 첨부 · 새 프로필) ───────────── */
+  function drawCoverToCanvas(ctx, img, x, y, w, h, fx, fy) {
+    var iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
+    var scale = Math.max(w / iw, h / ih);
+    var dw = iw * scale, dh = ih * scale;
+    var ox = (dw - w) * fx, oy = (dh - h) * fy;
+    ctx.drawImage(img, x - ox, y - oy, dw, dh);
+  }
+  function handlePhotoFile(file, opt, cb) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || 'image/')) { toast('이미지 파일만 선택할 수 있어요'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = opt.w, h = opt.h || opt.w;
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          drawCoverToCanvas(ctx, img, 0, 0, w, h, 0.5, opt.fy === undefined ? 0.35 : opt.fy);
+          cb(c.toDataURL('image/jpeg', opt.q || 0.86));
+        } catch (e) {
+          cb(String(reader.result));
+        }
+      };
+      img.onerror = function () { toast('사진을 읽지 못했어요'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { toast('사진을 읽지 못했어요'); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── 데이트 약속 ───────────────────────────────────────────── */
+  var dateCtx = { pid: null, locked: false };
+  function fillDatePlaces(courseId) {
+    var c = courseById(courseId) || COURSES[0];
+    var sel = $('#date-place');
+    sel.innerHTML = c.spots.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+    sel.value = c.spots[0];
+  }
+  function openDateSheet(pid, courseId) {
+    var matched = chatPids();
+    if (pid) { dateCtx = { pid: pid, locked: true }; }
+    else {
+      if (!matched.length) { toast('먼저 발견 탭에서 ♥로 매칭해 보세요'); switchTab('discover'); return; }
+      dateCtx = { pid: matched[0], locked: false };
+    }
+    var sel = $('#date-pid');
+    sel.innerHTML = matched.map(function (id) {
+      var p = profileById(id); return '<option value="' + esc(id) + '">' + esc(p ? p.name + ' · ' + p.age : id) + '</option>';
+    }).join('');
+    sel.value = dateCtx.pid;
+    $('#date-pid-wrap').hidden = dateCtx.locked;
+    var cs = $('#date-course');
+    cs.innerHTML = COURSES.map(function (c) { return '<option value="' + esc(c.id) + '">' + esc(c.emoji + ' ' + c.title) + '</option>'; }).join('');
+    cs.value = courseId && courseById(courseId) ? courseId : COURSES[0].id;
+    fillDatePlaces(cs.value);
+    $('#date-day').value = addDays(todayStr(), 3);
+    $('#date-note').value = '';
+    openScrim('sheet-date');
+  }
+  function submitDate() {
+    var pid = dateCtx.locked ? dateCtx.pid : $('#date-pid').value;
+    if (!pid) { toast('함께 갈 인연을 골라 주세요'); return; }
+    var day = $('#date-day').value;
+    if (!day) { toast('날짜를 골라 주세요'); return; }
+    var cid = $('#date-course').value;
+    var c = courseById(cid) || COURSES[0];
+    var place = $('#date-place').value || c.spots[0];
+    var note = $('#date-note').value.trim();
+    if (!state.chats[pid]) createChat(pid);
+    var p = profileById(pid) || { name: '인연', persona: 'seonu' };
+    var pr = {
+      id: uid('pr'), pid: pid, date: day, courseId: c.id, courseTitle: c.title, courseEmoji: c.emoji,
+      place: place, note: note, status: 'proposed', createdAt: Date.now()
+    };
+    state.promises.push(pr);
+    var chat = state.chats[pid];
+    chat.messages.push({ id: uid('m'), from: 'sys', text: '📅 데이트 약속을 제안했어요\n' + fmtDateKR(day) + ' · ' + c.title + ' · ' + place, at: Date.now() });
+    chat.messages.push({ id: uid('m'), from: 'them', text: '좋아요! ' + fmtDateShort(day) + ' ' + place + '에서 만나요 💕', at: Date.now() + 1 });
+    chat.lastAt = Date.now();
+    persist();
+    closeScrim('sheet-date');
+    renderChats(); renderBadge(); renderCourses(); renderPromises();
+    if (currentRoom === pid) renderRoom();
+    toast('데이트 약속을 잡았어요 📅');
+  }
+  function confirmPromise(id) {
+    var pr = null;
+    state.promises.forEach(function (x) { if (x.id === id) pr = x; });
+    if (!pr || pr.status === 'confirmed') return;
+    pr.status = 'confirmed';
+    var chat = state.chats[pr.pid];
+    if (chat) {
+      chat.messages.push({ id: uid('m'), from: 'sys', text: '✅ 약속이 확정됐어요! ' + fmtDateKR(pr.date) + ' · ' + pr.courseTitle + ' · ' + pr.place, at: Date.now() });
+      chat.lastAt = Date.now();
+    }
+    persist();
+    renderPromises(); renderCourses(); renderChats();
+    if (currentRoom === pr.pid) renderRoom();
+    toast('약속이 확정됐어요 💕');
+    vibrate(20);
+  }
+
+  /* ── 코스 · 약속함 ─────────────────────────────────────────── */
+  function renderCourses() {
+    var grid = $('#course-grid');
+    grid.innerHTML = COURSES.map(function (c) {
+      var wished = state.wish.indexOf(c.id) >= 0;
+      return '<article class="course-card" data-cid="' + esc(c.id) + '" style="--cj:' + c.color + '">' +
+        '<div class="course-top"><span class="course-emoji" aria-hidden="true">' + c.emoji + '</span><span class="course-mood">' + esc(c.mood) + '</span></div>' +
+        '<h3>' + esc(c.title) + '</h3>' +
+        '<p class="course-desc">' + esc(c.desc) + '</p>' +
+        '<div class="course-spots">' + c.spots.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' +
+        '<div class="course-meta">📍 ' + esc(c.region) + ' · ⏱ ' + esc(c.duration) + '</div>' +
+        '<div class="course-btns">' +
+          '<button class="btn tiny ' + (wished ? 'is-on' : '') + '" type="button" data-wish="' + esc(c.id) + '">' + (wished ? '♥ 찜함' : '♡ 찜') + '</button>' +
+          '<button class="btn tiny primary" type="button" data-plan="' + esc(c.id) + '">약속 잡기</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+  function renderPromises() {
+    var list = $('#promise-list');
+    var arr = state.promises.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    $('#promise-count').textContent = arr.length + '개';
+    $('#promise-empty').hidden = arr.length > 0;
+    list.hidden = arr.length === 0;
+    list.innerHTML = arr.map(function (pr) {
+      var p = profileById(pr.pid);
+      var done = pr.status === 'confirmed';
+      var c = courseById(pr.courseId);
+      return '<li class="promise-item' + (done ? ' confirmed' : '') + '">' +
+        '<img class="chat-ava" src="' + esc(p ? profileImg(p) : letterAvatar('?', 0)) + '" alt="">' +
+        '<div class="promise-mid">' +
+          '<div class="promise-date">📅 ' + esc(fmtDateKR(pr.date)) + ' · ' + esc(p ? p.name : '인연') + '</div>' +
+          '<div class="promise-title">' + esc((c ? c.emoji : '💌') + ' ' + pr.courseTitle) + '</div>' +
+          '<div class="promise-sub">' + esc(pr.place + (pr.note ? ' · ' + pr.note : '')) + '</div>' +
+        '</div>' +
+        (done ? '<span class="status-chip done">확정</span>' : ('<button class="btn tiny primary" type="button" data-pconfirm="' + esc(pr.id) + '">확정</button>')) +
+      '</li>';
+    }).join('');
+  }
+
+  /* ── 내 프로필 (첫 화면 카드 · 내 프로필 탭) ─────────────────── */
+  function renderMyCard() {
+    var me = state.me;
+    var av = avatarSrc();
+    $('#my-ava').src = av; $('#me-ava').src = av; $('#match-me').src = av;
+    $('#hero-cover').src = coverSrc(); $('#me-cover').src = coverSrc();
+    $('#my-name').textContent = me.name; $('#my-age').textContent = me.age + '세';
+    $('#my-handle').textContent = HANDLE;
+    $('#my-bio').textContent = me.bio || '';
+    $('#my-tags').innerHTML = (me.tags || []).slice(0, 4).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('');
+    $('#me-name').textContent = me.name; $('#me-age').textContent = me.age;
+    $('#me-handle').textContent = HANDLE;
+    $('#me-region').textContent = (me.region || '서울') + ' · ' + (me.mbti || '');
+  }
+  function fillMeForm() {
+    var me = state.me;
+    $('#f-me-name').value = me.name || '';
+    $('#f-me-age').value = me.age || '';
+    $('#f-me-mbti').value = me.mbti || '';
+    $('#f-me-region').value = me.region || '';
+    $('#f-me-bio').value = me.bio || '';
+    $('#f-me-tags').value = (me.tags || []).join(', ');
+    $('#f-me-ideal').value = (me.ideal || []).join(', ');
+  }
+  function parseTagList(str) {
+    var out = [];
+    String(str || '').split(/[,\n#]+/).forEach(function (t) {
+      t = t.trim();
+      if (t && out.indexOf(t) < 0 && out.length < 12) out.push(t);
+    });
+    return out;
+  }
+  function saveMe() {
+    var name = $('#f-me-name').value.trim() || '서누';
+    var age = parseInt($('#f-me-age').value, 10);
+    if (!(age >= 18 && age <= 99)) age = 27;
+    var mbti = ($('#f-me-mbti').value.trim().toUpperCase() || 'ENFP').slice(0, 4);
+    var region = $('#f-me-region').value.trim() || '서울 마포';
+    var bio = $('#f-me-bio').value.trim() || '스위트한 순간을 모아 두는 사람 ✨';
+    state.me.name = name; state.me.age = age; state.me.mbti = mbti; state.me.region = region; state.me.bio = bio;
+    state.me.tags = parseTagList($('#f-me-tags').value);
+    state.me.ideal = parseTagList($('#f-me-ideal').value);
+    state.me.handle = HANDLE;
+    persist(); renderAll();
+    toast('프로필을 저장했어요');
+  }
+  function resetMe() {
+    var av = state.me.avatar, cv = state.me.cover;
+    state.me = defaultMe(); state.me.avatar = av; state.me.cover = cv;
+    persist(); renderAll(); fillMeForm();
+    toast('기본 프로필로 돌아왔어요');
+  }
+  function applyAvatar(dataUrl) {
+    storePhoto('avatar', dataUrl, function (ref) {
+      state.me.avatar = ref; persist(); renderAll();
+      toast('프사가 바뀌었어요');
+    });
+  }
+  function applyCover(dataUrl) {
+    storePhoto('cover', dataUrl, function (ref) {
+      state.me.cover = ref; persist(); renderAll();
+      toast('표지가 바뀌었어요');
+    });
+  }
+
+  /* ── 1080×1350 소개팅 카드 PNG ──────────────────────────────── */
+  var imgCache = {};
+  function loadImg(src, cb) {
+    if (!src) return cb(null);
+    if (imgCache[src]) return cb(imgCache[src]);
+    var im = new Image();
+    im.onload = function () { imgCache[src] = im; cb(im); };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function circleImage(ctx, img, cx, cy, r, border, borderColor, fallbackChar, fallbackColor) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
+    ctx.fillStyle = fallbackColor || '#e0507a'; ctx.fill();
+    if (img) {
+      ctx.save(); ctx.clip();
+      var iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
+      var scale = Math.max((r * 2) / iw, (r * 2) / ih);
+      var dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(img, cx - dw / 2, cy - dh * 0.42, dw, dh);
+      ctx.restore();
+    } else if (fallbackChar) {
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.font = '800 ' + Math.round(r * 1.1) + 'px ' + FONT_KO;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(fallbackChar, cx, cy + 4);
+    }
+    if (border) {
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.lineWidth = border; ctx.strokeStyle = borderColor || '#ffffff'; ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!s) return [];
+    var words = s.split(' ');
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+      // 한 단어가 너무 길면 글자 단위로 자른다
+      if (!cur) {
+        var piece = '';
+        for (var j = 0; j < w.length; j++) {
+          var t2 = piece + w[j];
+          if (ctx.measureText(t2).width > maxW && piece) { lines.push(piece); piece = w[j]; }
+          else piece = t2;
+        }
+        cur = piece;
+      } else {
+        lines.push(cur);
+        cur = w;
+        if (ctx.measureText(cur).width > maxW) {
+          var piece2 = '';
+          for (var k = 0; k < cur.length; k++) {
+            var t3 = piece2 + cur[k];
+            if (ctx.measureText(t3).width > maxW && piece2) { lines.push(piece2); piece2 = cur[k]; }
+            else piece2 = t3;
+          }
+          cur = piece2;
+        }
+      }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return lines;
+  }
+  function drawKicker(ctx, text, x, y, color, align) {
+    ctx.save();
+    ctx.font = '700 25px ' + FONT_NUM;
+    ctx.fillStyle = color || 'rgba(255,255,255,.9)';
+    ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+  function drawBottomPill(ctx, text, rightX, y) {
+    ctx.save();
+    ctx.font = '700 23px ' + FONT_NUM;
+    var w = ctx.measureText(text).width + 44;
+    var x = rightX - w, h = 48;
+    rr(ctx, x, y - 32, w, h, 24);
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.38)'; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + 22, y - 32 + h / 2 + 1);
+    ctx.restore();
+  }
+  function drawTagRow(ctx, tags, centerX, y, fontSize, maxW) {
+    ctx.save();
+    ctx.font = '700 ' + fontSize + 'px ' + FONT_KO;
+    var items = (tags || []).slice(0, 6).map(function (t) { return '#' + t; });
+    if (!items.length) { ctx.restore(); return; }
+    var padX = fontSize * 0.62, gap = fontSize * 0.42, h = fontSize * 1.72;
+    var widths = items.map(function (t) { return ctx.measureText(t).width + padX * 2; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1);
+    // 한 줄에 맞추고, 넘치면 잘라낸다
+    while (total > maxW && items.length > 1) {
+      items.pop(); widths.pop();
+      total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1);
+    }
+    var x = centerX !== null ? centerX - total / 2 : 60;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    for (var i = 0; i < items.length; i++) {
+      rr(ctx, x, y, widths[i], h, h / 2);
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.34)'; ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(items[i], x + padX, y + h / 2 + 1);
+      x += widths[i] + gap;
+    }
+    ctx.restore();
+  }
+  function cardFooter(ctx, W, H) {
+    ctx.save();
+    ctx.font = '600 26px ' + FONT_NUM;
+    ctx.fillStyle = 'rgba(255,255,255,.86)';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(HANDLE + ' · sweetseoun.github.io/dating/', W / 2, H - 42);
+    ctx.restore();
+  }
+  function drawProfileCard(ctx, W, H, im) {
+    // 배경: 새 일러스트 표지 (얼굴 중심 35%)
+    if (im.cover) drawCoverToCanvas(ctx, im.cover, 0, 0, W, H, 0.5, 0.35);
+    else { var bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#3a2430'); bg.addColorStop(1, '#e0507a'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+    var g = ctx.createLinearGradient(0, H * 0.36, 0, H);
+    g.addColorStop(0, 'rgba(22,10,16,0)'); g.addColorStop(0.42, 'rgba(22,10,16,.60)'); g.addColorStop(0.72, 'rgba(22,10,16,.86)'); g.addColorStop(1, 'rgba(22,10,16,.95)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var gt = ctx.createLinearGradient(0, 0, 0, 190);
+    gt.addColorStop(0, 'rgba(22,10,16,.58)'); gt.addColorStop(1, 'rgba(22,10,16,0)');
+    ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 190);
+
+    drawKicker(ctx, 'SWEET SEONU DATING', 60, 88);
+    drawBottomPill(ctx, 'PROFILE CARD', W - 60, 110);
+
+    var me = state.me;
+    // 아바타 (원형, 흰 테두리)
+    circleImage(ctx, im.avatar, 150, 1000, 82, 8, '#ffffff', (me.name || '나').charAt(0), '#e0507a');
+
+    // 이름 + 나이
+    ctx.save();
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.font = '800 84px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
+    ctx.fillText(me.name || '나', 262, 986);
+    var nameW = ctx.measureText(me.name || '나').width;
+    ctx.font = '600 46px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillText(String(me.age || ''), 262 + nameW + 18, 986);
+    ctx.restore();
+
+    // 핸들 · MBTI · 지역
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 30px ' + FONT_NUM; ctx.fillStyle = '#ffb3c8';
+    ctx.fillText(HANDLE + ' · ' + (me.mbti || ''), 262, 1036);
+    ctx.font = '600 29px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.86)';
+    ctx.fillText('📍 ' + (me.region || '서울'), 262, 1080);
+    ctx.restore();
+
+    // 자기소개
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '600 42px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    var lines = wrapLines(ctx, me.bio || '', 960, 2);
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], 60, 1150 + i * 56);
+    ctx.restore();
+
+    // 관심사 태그
+    drawTagRow(ctx, me.tags, null, 1238, 27, 960);
+
+    cardFooter(ctx, W, H);
+  }
+  function drawMatchCard(ctx, W, H, im) {
+    var partner = profileById(state.cardPartner) || profileById(chatPids()[0]) || BASE_PROFILES[0];
+    var c = compatOf(partner, 'like');
+    if (im.cover) drawCoverToCanvas(ctx, im.cover, 0, 0, W, H, 0.5, 0.35);
+    else { var bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#3a2430'); bg.addColorStop(1, '#e0507a'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(20,8,14,.72)'); g.addColorStop(0.45, 'rgba(20,8,14,.66)'); g.addColorStop(1, 'rgba(20,8,14,.95)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    drawKicker(ctx, 'SWEET SEONU DATING', W / 2, 92, 'rgba(255,255,255,.9)', 'center');
+    drawKicker(ctx, 'SWEET MATCH', W / 2, 150, '#ffb3c8', 'center');
+
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 94px ' + FONT_KO;
+    ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 4;
+    ctx.fillText('매칭 성사!', W / 2, 268);
+    ctx.restore();
+
+    // 두 사람 아바타 + 하트
+    var meName = state.me.name || '나';
+    circleImage(ctx, im.avatar, 336, 512, 132, 10, '#ffffff', meName.charAt(0), '#e0507a');
+    circleImage(ctx, im.partner, 744, 512, 132, 10, '#ffffff', (partner.name || '?').charAt(0), '#4c8fc4');
+    ctx.save();
+    var hg = ctx.createLinearGradient(500, 470, 580, 550);
+    hg.addColorStop(0, '#ff7fa4'); hg.addColorStop(1, '#e0507a');
+    ctx.beginPath(); ctx.arc(540, 516, 58, 0, Math.PI * 2); ctx.fillStyle = hg; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 56px ' + FONT_KO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('♥', 540, 520);
+    ctx.restore();
+
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 62px ' + FONT_KO;
+    ctx.fillText(meName + '  ♥  ' + partner.name, W / 2, 742);
+
+    ctx.fillStyle = '#ffb3c8'; ctx.font = '800 112px ' + FONT_NUM;
+    ctx.fillText('호환도 ' + c.comp + '%', W / 2, 880);
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '600 36px ' + FONT_KO;
+    ctx.fillText('매칭 확률 ' + c.prob + '%  ·  ' + c.reason, W / 2, 944);
+    ctx.restore();
+
+    // 어울리는 코스
+    var course = COURSES[chatPids().length ? (chatPids().length % COURSES.length) : 0];
+    ctx.save();
+    ctx.font = '700 26px ' + FONT_NUM; ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.textAlign = 'center';
+    ctx.fillText('DATE COURSE', W / 2, 1030);
+    ctx.font = '800 44px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    ctx.fillText(course.emoji + ' ' + course.title, W / 2, 1088);
+    ctx.restore();
+
+    drawTagRow(ctx, state.me.tags, W / 2, 1140, 27, 900);
+    cardFooter(ctx, W, H);
+  }
+  function drawCard() {
+    var canvas = $('#card-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var tpl = state.cardTpl === 'match' ? 'match' : 'profile';
+    var partner = profileById(state.cardPartner) || profileById(chatPids()[0]) || BASE_PROFILES[0];
+    var wantCover = coverSrc(), wantAvatar = avatarSrc(), wantPartner = profileImg(partner);
+    var srcs = [wantCover, wantAvatar, wantPartner];
+    var got = {}, left = srcs.length, failed = false;
+    var done = function () {
+      if (--left > 0) return;
+      try {
+        ctx.clearRect(0, 0, CARD_W, CARD_H);
+        var im = { cover: got[wantCover] || null, avatar: got[wantAvatar] || null, partner: got[wantPartner] || null };
+        if (tpl === 'match') drawMatchCard(ctx, CARD_W, CARD_H, im);
+        else drawProfileCard(ctx, CARD_W, CARD_H, im);
+      } catch (e) { failed = true; }
+    };
+    srcs.forEach(function (s) { loadImg(s, function (img) { if (img) got[s] = img; done(); }); });
+  }
+  function openCardSheet(tpl) {
+    if (tpl) state.cardTpl = tpl;
+    if (state.cardTpl !== 'match') state.cardTpl = 'profile';
+    var pids = chatPids();
+    if (!state.cardPartner || !profileById(state.cardPartner)) {
+      state.cardPartner = pids[0] || BASE_PROFILES[0].id;
+    }
+    var sel = $('#card-partner');
+    var pool = pids.length ? pids : [BASE_PROFILES[0].id];
+    sel.innerHTML = pool.map(function (id) {
+      var p = profileById(id); return '<option value="' + esc(id) + '">' + esc(p ? p.name + ' · ' + p.age : id) + '</option>';
+    }).join('');
+    if (pool.indexOf(state.cardPartner) < 0) state.cardPartner = pool[0];
+    sel.value = state.cardPartner;
+    syncCardSheet();
+    openScrim('sheet-card');
+    drawCard();
+  }
+  function syncCardSheet() {
+    $$('#card-tabs button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-card-tpl') === state.cardTpl); });
+    $('#card-partner-wrap').hidden = state.cardTpl !== 'match';
+    $('#card-memo').textContent = state.cardTpl === 'match'
+      ? '매칭 카드 1080×1350 · @sweetseoun · sweetseoun.github.io/dating/'
+      : '프로필 카드 1080×1350 · @sweetseoun · sweetseoun.github.io/dating/';
+  }
+  function cardDataUrl() {
+    var canvas = $('#card-canvas');
+    try { return canvas.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  function cardFilename() {
+    var nm = String(state.me.name || 'me').replace(/\s+/g, '');
+    return 'SweetSeonu_Dating_' + state.cardTpl + '_' + nm + '_' + todayStr() + '.png';
+  }
+  function downloadDataUrl(dataUrl, filename) {
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+  }
+  function cardShareText() {
+    var partner = profileById(state.cardPartner) || profileById(chatPids()[0]) || BASE_PROFILES[0];
+    if (state.cardTpl === 'match') {
+      var c = compatOf(partner, 'like');
+      return '스위트서누 소개팅 💘\n' + (state.me.name || '나') + ' ♥ ' + partner.name + ' · 호환도 ' + c.comp + '%\n' + APP_URL;
+    }
+    return '스위트서누 소개팅 💘\n' + (state.me.name || '나') + ' · ' + state.me.age + '세 · ' + state.me.mbti + ' · ' + state.me.region + '\n' + (state.me.bio || '') + '\n' + APP_URL;
+  }
+  function saveCard() {
+    var dataUrl = cardDataUrl();
+    if (!dataUrl) { toast('카드를 만들지 못했어요'); return; }
+    var filename = cardFilename();
+    var b = bridge();
+    if (b && b.saveFile) {
+      try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요'); return; } catch (e) {}
+    }
+    downloadDataUrl(dataUrl, filename);
+    toast('PNG를 저장했어요');
+  }
+  function shareCard() {
+    var dataUrl = cardDataUrl();
+    if (!dataUrl) { toast('카드를 만들지 못했어요'); return; }
+    var filename = cardFilename();
+    var text = cardShareText();
+    var b = bridge();
+    if (b && b.shareFile) {
+      try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {}
+    }
+    // 웹: 파일 공유 지원 시 공유 시트, 아니면 저장 + 문구 복사
+    var fallback = function () {
+      downloadDataUrl(dataUrl, filename);
+      openShareFallback(text);
+      toast('PNG를 저장하고 공유 문구를 열었어요');
+    };
+    try {
+      if (navigator.canShare && window.File && $('#card-canvas').toBlob) {
+        $('#card-canvas').toBlob(function (blob) {
+          if (!blob) return fallback();
+          try {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: APP_NAME, text: text }).catch(function () {});
+            } else fallback();
+          } catch (e) { fallback(); }
+        }, 'image/png');
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
+  /* ── 공유 ──────────────────────────────────────────────────── */
+  function shareApp() {
+    var text = APP_NAME + ' 💘\n마음이 가는 카드를 넘기고, 매칭된 인연과 대화하며 서울 데이트 코스와 약속까지 잡아 보세요.\n' + APP_URL;
+    var b = bridge();
+    if (b && b.share) { try { b.share(APP_NAME, text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: APP_NAME, text: text, url: APP_URL });
+        if (p && p.catch) p.catch(function () { openShareFallback(text); });
+        return;
+      } catch (e) {}
+    }
+    openShareFallback(text);
+  }
+  function openShareFallback(text) {
+    $('#share-fallback-text').value = text;
+    openScrim('sheet-share');
+  }
+  function copyShareText() {
+    var ta = $('#share-fallback-text');
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(ta.value); toast('복사했어요'); return; } catch (e) {} }
+    try {
+      ta.focus(); ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      toast(ok ? '복사했어요' : '문구를 길게 눌러 복사해 주세요');
+    } catch (e) { toast('문구를 길게 눌러 복사해 주세요'); }
+  }
+
+  /* ── 스크림(시트·모달) ─────────────────────────────────────── */
+  function openScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.add('is-on');
+    document.body.classList.add('modal-open');
+  }
+  function closeScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.remove('is-on');
+    if (!document.querySelector('.scrim.is-on') && $('#chat-room').hidden) document.body.classList.remove('modal-open');
+  }
+  function closeAllScrims() {
+    $$('.scrim.is-on').forEach(function (el) { el.classList.remove('is-on'); });
+    if ($('#chat-room').hidden) document.body.classList.remove('modal-open');
+  }
+
+  /* ── 탭 ────────────────────────────────────────────────────── */
+  var activeTab = 'discover';
+  function switchTab(name) {
+    activeTab = name;
+    $$('#tabbar .tab').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-tab') === name); });
+    $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+    if (name === 'chats') renderChats();
+    if (name === 'courses') { renderCourses(); renderPromises(); }
+    if (name === 'me') { fillMeForm(); renderMyCard(); }
+    if (name === 'discover') { renderMyCard(); renderFilterSummary(); renderDeck(); }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── 새 프로필 추가 ────────────────────────────────────────── */
+  var npPhoto = '';
+  function openAddSheet() {
+    npPhoto = '';
+    $('#add-form').reset();
+    var prev = $('#np-prev');
+    prev.removeAttribute('src'); prev.classList.remove('has-img');
+    openScrim('sheet-add');
+  }
+  function submitNewProfile() {
+    var name = $('#np-name').value.trim();
+    if (!name) { toast('이름을 입력해 주세요'); try { $('#np-name').focus(); } catch (e) {} return; }
+    var age = parseInt($('#np-age').value, 10);
+    if (!(age >= 18 && age <= 99)) age = 26;
+    var mbti = ($('#np-mbti').value.trim().toUpperCase() || 'ENFP').slice(0, 4);
+    var region = $('#np-region').value.trim() || '서울';
+    var bio = $('#np-bio').value.trim() || '안녕하세요, 좋은 인연을 찾고 있어요';
+    var tags = parseTagList($('#np-tags').value);
+    if (!tags.length) tags = ['카페', '산책'];
+    var style = $('#np-style').value || '내추럴';
+    var pid = uid('np');
+    var p = {
+      id: pid, name: name, age: age, mbti: mbti, region: region, dist: 4, job: '새 프로필',
+      bio: bio, tags: tags, style: style, img: npPhoto || '', custom: true, badge: 'NEW · 직접 추가',
+      persona: ['seonu', 'hyeri', 'jisu', 'snow'][state.profiles.length % 4]
+    };
+    state.profiles.unshift(p);
+    delete state.seen[pid];
+    persist();
+    closeScrim('sheet-add');
+    renderDeck(); renderFilterSummary();
+    toast(p.name + ' 프로필을 카드에 추가했어요');
+  }
+
+  /* ── 이벤트 연결 ───────────────────────────────────────────── */
+  function bind() {
+    // 탭
+    $('#tabbar').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (b) switchTab(b.getAttribute('data-tab'));
+    });
+    // 테마 · 공유
+    $('#theme-btn').addEventListener('click', function () {
+      var order = ['auto', 'light', 'dark'];
+      var i = order.indexOf(state.settings.theme || 'auto');
+      state.settings.theme = order[(i + 1) % order.length];
+      persist(); applyTheme();
+      toast(state.settings.theme === 'auto' ? '테마: 기기 설정' : (state.settings.theme === 'light' ? '테마: 라이트' : '테마: 다크'));
+    });
+    $('#theme-seg').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-theme-opt]') : null;
+      if (!b) return;
+      state.settings.theme = b.getAttribute('data-theme-opt');
+      persist(); applyTheme();
+    });
+    $('#share-btn').addEventListener('click', shareApp);
+    $('#share-fallback-copy').addEventListener('click', copyShareText);
+    $('#share-fallback-ok').addEventListener('click', function () { closeScrim('sheet-share'); });
+
+    // 스크림 닫기 (data-close · 배경)
+    $$('.scrim').forEach(function (sc) {
+      sc.addEventListener('click', function (e) {
+        if (e.target === sc || (e.target.hasAttribute && e.target.hasAttribute('data-close')) || (e.target.closest && e.target.closest('[data-close]'))) {
+          closeScrim(sc.id);
+        }
+      });
+    });
+
+    // 스와이프 버튼
+    $('#btn-like').addEventListener('click', function () { swipeAction('like'); });
+    $('#btn-pass').addEventListener('click', function () { swipeAction('pass'); });
+    $('#btn-super').addEventListener('click', function () { swipeAction('super'); });
+    $('#btn-undo').addEventListener('click', undoAction);
+    $('#deck-reset-btn').addEventListener('click', function () {
+      state.seen = {}; state.history = []; persist(); renderDeck(); renderFilterSummary(); toast('처음부터 다시 볼게요');
+    });
+    $('#deck-filter-btn').addEventListener('click', openFilterSheet);
+    $('#add-profile-btn').addEventListener('click', openAddSheet);
+
+    // 매칭 모달
+    $('#match-keep').addEventListener('click', closeMatch);
+    $('#match-chat').addEventListener('click', function () {
+      var pid = pendingMatchPid;
+      closeMatch();
+      if (!pid) return;
+      switchTab('chats');
+      openRoom(pid);
+    });
+
+    // 필터 시트
+    $('#filter-btn').addEventListener('click', openFilterSheet);
+    $('#sheet-filter').addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-fl-tag]') : null;
+      if (t) { toggleIn(filterDraft.tags, t.getAttribute('data-fl-tag')); t.classList.toggle('is-on'); return; }
+      var m = e.target.closest ? e.target.closest('[data-fl-mbti]') : null;
+      if (m) { toggleIn(filterDraft.mbti, m.getAttribute('data-fl-mbti')); m.classList.toggle('is-on'); return; }
+      var s = e.target.closest ? e.target.closest('[data-fl-style]') : null;
+      if (s) { toggleIn(filterDraft.styles, s.getAttribute('data-fl-style')); s.classList.toggle('is-on'); return; }
+    });
+    $('#fl-region').addEventListener('change', function () { filterDraft.region = this.value; });
+    $('#fl-dist').addEventListener('input', function () {
+      filterDraft.maxDist = Number(this.value) || 30;
+      $('#fl-dist-val').textContent = filterDraft.maxDist + 'km';
+      $('#fl-dist-val2').textContent = filterDraft.maxDist + 'km 이내';
+    });
+    $('#fl-age').addEventListener('change', function () {
+      var b = AGE_BANDS[Number(this.value) || 0] || AGE_BANDS[0];
+      filterDraft.ageMin = b.min; filterDraft.ageMax = b.max; filterDraft.ageLabel = b.label;
+      $('#fl-age-hint').textContent = b.label;
+    });
+    $('#fl-reset').addEventListener('click', function () { filterDraft = defaultFilters(); buildFilterSheet(); });
+    $('#fl-apply').addEventListener('click', function () {
+      state.filters = filterDraft; filterDraft = null;
+      persist(); closeScrim('sheet-filter'); renderFilterSummary(); renderDeck();
+      toast('필터를 적용했어요');
+    });
+
+    // 새 프로필
+    $('#np-photo-btn').addEventListener('click', function () { $('#np-photo').click(); });
+    $('#np-photo').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      handlePhotoFile(f, { w: 560, h: 700, fy: 0.35, q: 0.85 }, function (dataUrl) {
+        npPhoto = dataUrl;
+        var prev = $('#np-prev'); prev.src = dataUrl; prev.classList.add('has-img');
+      });
+    });
+    $('#np-submit').addEventListener('click', submitNewProfile);
+    $('#np-cancel').addEventListener('click', function () { closeScrim('sheet-add'); });
+    $('#add-form').addEventListener('submit', function (e) { e.preventDefault(); submitNewProfile(); });
+
+    // 대화 목록 → 대화방
+    $('#chat-list').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-chat]') : null;
+      if (b) openRoom(b.getAttribute('data-chat'));
+    });
+    // 대화방
+    $('#room-back').addEventListener('click', closeRoom);
+    $('#room-date-btn').addEventListener('click', function () { if (currentRoom) openDateSheet(currentRoom, null); });
+    $('#room-send').addEventListener('click', function () {
+      var inp = $('#room-input'); var v = inp.value; inp.value = ''; sendMessage(v, null);
+    });
+    $('#room-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); var v = this.value; this.value = ''; sendMessage(v, null); }
+    });
+    $('#icebreakers').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-ice]') : null;
+      if (b) sendMessage(b.getAttribute('data-ice'), null);
+    });
+    $('#room-body').addEventListener('click', function (e) {
+      var tg = e.target.closest ? e.target.closest('[data-react-toggle]') : null;
+      if (tg) {
+        var id = tg.getAttribute('data-react-toggle');
+        reactOpenId = (reactOpenId === id) ? null : id;
+        renderRoom(); return;
+      }
+      var rb = e.target.closest ? e.target.closest('[data-react]') : null;
+      if (rb && currentRoom) {
+        var mid = rb.getAttribute('data-react-mid'), emoji = rb.getAttribute('data-react');
+        var ch = state.chats[currentRoom];
+        (ch.messages || []).forEach(function (m) { if (m.id === mid) m.reaction = (m.reaction === emoji) ? null : emoji; });
+        reactOpenId = null;
+        persist(); renderRoom();
+        return;
+      }
+    });
+    $('#room-photo-btn').addEventListener('click', function () { $('#room-photo-input').click(); });
+    $('#room-photo-input').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      handlePhotoFile(f, { w: 720, h: 720, fy: 0.35, q: 0.82 }, function (dataUrl) { sendMessage('', dataUrl); });
+    });
+    $('#pin-confirm-btn').addEventListener('click', function () {
+      if (!currentRoom) return;
+      var pr = currentPromise(currentRoom);
+      if (pr) confirmPromise(pr.id);
+    });
+
+    // 데이트 약속 시트
+    $('#date-course').addEventListener('change', function () { fillDatePlaces(this.value); });
+    $('#date-pid').addEventListener('change', function () { dateCtx.pid = this.value; });
+    $('#date-submit').addEventListener('click', submitDate);
+
+    // 코스 · 약속함
+    $('#course-grid').addEventListener('click', function (e) {
+      var wb = e.target.closest ? e.target.closest('[data-wish]') : null;
+      if (wb) {
+        var cid = wb.getAttribute('data-wish');
+        toggleIn(state.wish, cid);
+        persist(); renderCourses();
+        toast(state.wish.indexOf(cid) >= 0 ? '코스를 찜했어요 ♥' : '찜을 풀었어요');
+        return;
+      }
+      var pb = e.target.closest ? e.target.closest('[data-plan]') : null;
+      if (pb) openDateSheet(null, pb.getAttribute('data-plan'));
+    });
+    $('#promise-list').addEventListener('click', function (e) {
+      var cb = e.target.closest ? e.target.closest('[data-pconfirm]') : null;
+      if (cb) confirmPromise(cb.getAttribute('data-pconfirm'));
+    });
+
+    // 내 프로필
+    $('#my-edit-btn').addEventListener('click', function () { switchTab('me'); });
+    $('#ava-change-btn').addEventListener('click', function () { $('#ava-input').click(); });
+    $('#me-ava-btn').addEventListener('click', function () { $('#ava-input').click(); });
+    $('#ava-input').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      handlePhotoFile(f, { w: 480, h: 480, fy: 0.35, q: 0.86 }, applyAvatar);
+    });
+    $('#me-cover-btn').addEventListener('click', function () { $('#cover-input').click(); });
+    $('#cover-input').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      handlePhotoFile(f, { w: 900, h: 1125, fy: 0.35, q: 0.84 }, applyCover);
+    });
+    $('#me-cover-reset').addEventListener('click', function () {
+      state.me.cover = null; persist(); renderAll(); toast('기본 표지로 돌아왔어요');
+    });
+    $('#me-save-btn').addEventListener('click', saveMe);
+    $('#me-reset-btn').addEventListener('click', resetMe);
+
+    // 카드 시트
+    $('#card-open-btn').addEventListener('click', function () { openCardSheet('profile'); });
+    $('#card-tabs').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-card-tpl]') : null;
+      if (!b) return;
+      state.cardTpl = b.getAttribute('data-card-tpl');
+      syncCardSheet(); drawCard(); persist();
+    });
+    $('#card-partner').addEventListener('change', function () { state.cardPartner = this.value; drawCard(); persist(); });
+    $('#card-save-btn').addEventListener('click', saveCard);
+    $('#card-share-btn').addEventListener('click', shareCard);
+  }
+
+  function renderAll() {
+    applyTheme();
+    renderMyCard();
+    renderFilterSummary();
+    renderDeck();
+    renderChats();
+    renderBadge();
+    renderCourses();
+    renderPromises();
+    if (activeTab === 'me') fillMeForm();
+  }
+
+  /* ── 뒤로가기 (앱 하드웨어 백 버튼) ─────────────────────────── */
+  function handleBack() {
+    if (!$('#chat-room').hidden) { closeRoom(); return true; }
+    var open = document.querySelector('.scrim.is-on');
+    if (open) { closeScrim(open.id); return true; }
+    if (activeTab !== 'discover') { switchTab('discover'); return true; }
+    return false;
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────────── */
+  function boot() {
+    loadState();
+    applyTheme();
+    bind();
+    renderAll();
+    resolveMediaRefs();
+    window.__dating = {
+      version: VERSION,
+      state: function () { return state; },
+      go: switchTab,
+      swipe: swipeAction,
+      undo: undoAction,
+      openRoom: openRoom,
+      closeRoom: closeRoom,
+      flushReply: flushReply,
+      openCard: openCardSheet,
+      drawCard: drawCard,
+      saveCard: saveCard,
+      shareCard: shareCard,
+      shareApp: shareApp,
+      openDateSheet: openDateSheet,
+      submitDate: submitDate,
+      confirmPromise: confirmPromise,
+      openFilter: openFilterSheet,
+      openAdd: openAddSheet,
+      saveMe: saveMe,
+      saveCardData: function () { return cardDataUrl(); }
+    };
+    window.__handleBack = handleBack;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
