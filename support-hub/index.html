@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto" data-app="support-hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1613" media="(prefers-color-scheme: dark)">
+<meta name="description" content="스위트서누 후원 허브 — @sweetseoun에게 토스·카카오페이로 응원과 후원을 보내고, 응원 메시지와 후원 계좌 메모, 후원·감사 카드를 만드는 페이지">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23FFE8D6'/%3E%3Cpath d='M32 49S13 38 13 24.5C13 18.4 17.5 14 23 14c3.6 0 6.7 1.9 9 4.7 2.3-2.8 5.4-4.7 9-4.7 5.5 0 10 4.4 10 10.5C51 38 32 49 32 49Z' fill='%23E8576E'/%3E%3C/svg%3E">
+<title>스위트서누 후원 허브</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   스위트서누 후원 허브 · SWEET SEONU SUPPORT HUB
+   따뜻한 크림 · 베이지 · 토스블루 · 카카오옐로 포인트
+   ───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --bg:#FFF7EC;
+  --bg-glass:rgba(255,247,236,.88);
+  --bg-2:#FBEEDD;
+  --panel:#FFFFFF;
+  --panel-2:#FFFBF5;
+  --ink:#3A2B21;
+  --ink-2:#64503F;
+  --ink-3:#806A57;
+  --line:#F0DFCB;
+  --line-2:#F7EBDC;
+  --cream:#FFF2E0;
+  --peach:#FFE2C4;
+  --rose:#F27D90;
+  --rose-2:#B93E55;
+  --rose-soft:#FFE8EC;
+  --toss:#2168DC;
+  --toss-2:#1B64DA;
+  --toss-soft:#E7F1FF;
+  --kakao:#FEE500;
+  --kakao-ink:#2A1D00;
+  --kakao-soft:#FFF7C2;
+  --mint:#1E8A68;
+  --mint-2:#176E53;
+  --mint-soft:#E2F5ED;
+  --btn1:#C93B55;
+  --btn2:#B8304B;
+  --btn-ink:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(120,80,40,.06);
+  --shadow:0 2px 10px rgba(120,80,40,.06), 0 22px 44px -26px rgba(120,80,40,.28);
+  --shadow-lg:0 10px 24px rgba(120,80,40,.10), 0 36px 80px -34px rgba(120,80,40,.40);
+  --font-display:"Jua","Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --font-body:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-mono:"JetBrains Mono","Pretendard","Noto Sans CJK KR",monospace;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#1B1613;--bg-glass:rgba(27,22,19,.88);--bg-2:#241E19;--panel:#27211C;--panel-2:#2F2823;
+    --ink:#FBF1E6;--ink-2:#D6C6B6;--ink-3:#A89786;--line:#3C322A;--line-2:#342C26;
+    --cream:#352B21;--peach:#43301F;
+    --rose:#FF9DAD;--rose-2:#FFA8B6;--rose-soft:#4A2830;
+    --toss:#5B9BFF;--toss-2:#8FBCFF;--toss-soft:#1B283C;
+    --kakao:#FEE500;--kakao-ink:#2A1D00;--kakao-soft:#3D360F;
+    --mint:#66D3AB;--mint-2:#8BE3C3;--mint-soft:#163329;
+    --btn1:#FF9AA9;--btn2:#FF8296;--btn-ink:#3A0D16;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow:0 2px 8px rgba(0,0,0,.35), 0 22px 46px -24px rgba(0,0,0,.85);
+    --shadow-lg:0 10px 22px rgba(0,0,0,.45), 0 36px 80px -30px rgba(0,0,0,.9);
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1B1613;--bg-glass:rgba(27,22,19,.88);--bg-2:#241E19;--panel:#27211C;--panel-2:#2F2823;
+  --ink:#FBF1E6;--ink-2:#D6C6B6;--ink-3:#A89786;--line:#3C322A;--line-2:#342C26;
+  --cream:#352B21;--peach:#43301F;
+  --rose:#FF9DAD;--rose-2:#FFA8B6;--rose-soft:#4A2830;
+  --toss:#5B9BFF;--toss-2:#8FBCFF;--toss-soft:#1B283C;
+  --kakao:#FEE500;--kakao-ink:#2A1D00;--kakao-soft:#3D360F;
+  --mint:#66D3AB;--mint-2:#8BE3C3;--mint-soft:#163329;
+  --btn1:#FF9AA9;--btn2:#FF8296;--btn-ink:#3A0D16;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 2px 8px rgba(0,0,0,.35), 0 22px 46px -24px rgba(0,0,0,.85);
+  --shadow-lg:0 10px 22px rgba(0,0,0,.45), 0 36px 80px -30px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:15px;line-height:1.5;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(360px 300px at 100% 0%, var(--bg-2) 0%, transparent 70%),
+    radial-gradient(320px 280px at 0% 30%, var(--bg-2) 0%, transparent 70%);
+  background-repeat:no-repeat;
+}
+body.sheet-open{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default;opacity:.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--toss);outline-offset:2px;border-radius:12px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
+
+/* ── 상단바 ── */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;
+  background:var(--bg-glass);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;font-family:var(--font-display);font-size:18px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink)}
+.brand-mark{width:28px;height:28px;border-radius:10px;background:linear-gradient(140deg,#FFB199,#E8576E);display:grid;place-items:center;flex:none;box-shadow:0 6px 12px -6px rgba(232,87,110,.7)}
+.brand-mark svg{width:16px;height:16px;display:block}
+.top-link{
+  min-height:44px;padding:0 13px;border-radius:999px;flex:none;
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--panel);border:1.5px solid var(--line);
+  font-size:12.5px;font-weight:800;color:var(--ink-2);
+  box-shadow:var(--shadow-sm);transition:transform .12s,background .15s;
+}
+.top-link:active{transform:scale(.96);background:var(--cream)}
+
+/* ── 히어로 & 크리에이터 카드 ── */
+.hero{position:relative;margin-top:4px}
+.hero-art{
+  position:relative;border-radius:30px;overflow:hidden;
+  height:clamp(290px, 86vw, 372px);
+  background:#F8F4EF;
+  box-shadow:var(--shadow);
+}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero-sticker{
+  position:absolute;left:12px;top:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:999px;
+  background:rgba(255,251,245,.92);color:#5B4433;
+  font-size:12px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 4px 12px rgba(90,50,20,.14);
+}
+.hero-sticker i{width:8px;height:8px;border-radius:50%;background:#E8576E;display:block;box-shadow:0 0 0 3px rgba(232,87,110,.22);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.65}}
+.creator-card{
+  position:relative;z-index:3;
+  margin:-58px 10px 0;
+  background:var(--panel);border-radius:28px;
+  padding:0 16px 16px;text-align:center;
+  border:1px solid var(--line-2);
+  box-shadow:var(--shadow);
+}
+.avatar-wrap{position:relative;width:98px;height:98px;margin:-49px auto 4px}
+.avatar{
+  width:98px;height:98px;border-radius:50%;object-fit:cover;
+  border:4px solid var(--panel);background:var(--cream);
+  box-shadow:0 10px 22px -12px rgba(120,70,30,.5);
+}
+.avatar-ring{position:absolute;inset:-1px;border-radius:50%;border:2px dashed var(--peach);pointer-events:none;opacity:.9}
+.creator-name-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+.creator-name{margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.chip{
+  display:inline-flex;align-items:center;gap:3px;flex:none;
+  padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+}
+.chip.rose{background:var(--rose-soft);color:var(--rose-2)}
+.chip.toss{background:var(--toss-soft);color:var(--toss-2)}
+.chip.mint{background:var(--mint-soft);color:var(--mint-2)}
+.chip.plain{background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
+.creator-handle{
+  display:inline-block;margin-top:5px;padding:3px 10px;border-radius:999px;
+  background:var(--panel-2);border:1px solid var(--line-2);
+  font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.01em;
+}
+.creator-bio{margin:10px auto 0;max-width:310px;font-size:13.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.creator-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.mini-btn{
+  min-height:44px;padding:0 13px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:var(--panel-2);border:1.5px solid var(--line);
+  font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em;
+  transition:transform .12s,background .15s;
+}
+.mini-btn:active{transform:scale(.95);background:var(--cream)}
+
+/* ── 안내 배너 ── */
+.notice{
+  margin:14px 2px 0;display:flex;gap:9px;align-items:flex-start;
+  background:var(--toss-soft);border-radius:18px;padding:11px 13px;
+  color:var(--ink);font-size:12.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em;
+}
+.notice svg{flex:none;width:18px;height:18px;margin-top:1px}
+.notice small{display:block;font-weight:500;color:var(--ink-2);font-size:11.5px;margin-top:2px;line-height:1.5}
+
+/* ── 통계 ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:11px 6px 12px;text-align:center;box-shadow:var(--shadow-sm);min-width:0}
+.stat b{display:block;font-family:var(--font-display);font-weight:400;font-size:19px;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.total b{color:var(--rose-2)}
+.stat.msgs b{color:var(--toss-2)}
+.stat.links b{color:var(--mint-2)}
+.stat span{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+
+/* ── 공통 섹션 카드 ── */
+.sec{
+  margin-top:20px;background:var(--panel);border-radius:26px;
+  padding:18px 16px 16px;box-shadow:var(--shadow);
+  border:1px solid var(--line-2);
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.sec-sub{margin:3px 0 12px;font-size:12.5px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
+.ghost-btn{
+  min-height:44px;padding:0 13px;border-radius:999px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  background:var(--panel-2);border:1.5px solid var(--line);
+  font-size:12.5px;font-weight:800;color:var(--ink-2);
+  transition:transform .12s,background .15s;
+}
+.ghost-btn:active{transform:scale(.96);background:var(--cream)}
+
+/* ── 후원 버튼 ── */
+.donate-list{display:flex;flex-direction:column;gap:10px}
+.donate-btn{
+  display:flex;align-items:center;gap:12px;min-height:78px;
+  padding:12px 15px;border-radius:22px;position:relative;overflow:hidden;
+  text-decoration:none;border:1.5px solid transparent;
+  transition:transform .14s ease,filter .15s;user-select:none;
+}
+.donate-btn:active{transform:scale(.98);filter:brightness(.97)}
+.donate-ico{
+  flex:none;width:46px;height:46px;border-radius:16px;
+  display:grid;place-items:center;font-size:23px;line-height:1;
+  background:rgba(255,255,255,.24);
+}
+.donate-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.donate-text strong{font-family:var(--font-display);font-weight:400;font-size:18.5px;line-height:1.2;letter-spacing:-.01em}
+.donate-text small{font-size:11.5px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.donate-state{
+  flex:none;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap;
+  background:rgba(0,0,0,.14);
+}
+.donate-btn.toss{background:linear-gradient(135deg,#2168DC,#174FBA);color:#fff;box-shadow:0 12px 24px -14px rgba(33,104,220,.9)}
+.donate-btn.toss .donate-ico{background:rgba(255,255,255,.2)}
+.donate-btn.toss .donate-text small{color:rgba(255,255,255,.94)}
+.donate-btn.toss .donate-state{background:rgba(255,255,255,.22);color:#fff}
+.donate-btn.toss .donate-state.on{background:#fff;color:#174FBA}
+.donate-btn.kakao{background:#FEE500;color:#2A1D00;box-shadow:0 12px 24px -14px rgba(200,170,0,.85)}
+.donate-btn.kakao .donate-ico{background:rgba(42,29,0,.08)}
+.donate-btn.kakao .donate-text small{color:rgba(42,29,0,.78)}
+.donate-btn.kakao .donate-state{background:rgba(42,29,0,.1);color:#2A1D00}
+.donate-btn.kakao .donate-state.on{background:#2A1D00;color:#FEE500}
+.donate-btn.etc{background:var(--panel-2);border-color:var(--line);color:var(--ink)}
+.donate-btn.etc .donate-ico{background:var(--cream)}
+.donate-btn.etc .donate-text small{color:var(--ink-3)}
+.donate-btn.etc .donate-state{background:var(--cream);color:var(--ink-2)}
+.donate-btn.etc .donate-state.on{background:var(--mint-soft);color:var(--mint-2)}
+.donate-go{flex:none;font-size:18px;opacity:.55;margin-left:-4px}
+.donate-btn.etc .donate-go{color:var(--ink-2)}
+.donate-more{margin:12px 2px 0;font-size:11.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+
+/* ── 입력 공통 ── */
+input[type="text"],input[type="url"],input[type="tel"],textarea,select{
+  width:100%;border:1.5px solid var(--line);background:var(--panel-2);
+  border-radius:15px;font-size:14.5px;color:var(--ink);outline:none;
+  transition:border-color .15s, box-shadow .15s;appearance:none;-webkit-appearance:none;
+}
+input[type="text"],input[type="url"],input[type="tel"],select{height:48px;padding:0 13px}
+textarea{padding:11px 13px;line-height:1.5;resize:none}
+input::placeholder,textarea::placeholder{color:var(--ink-3);opacity:.75}
+input:focus,textarea:focus,select:focus{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose-soft)}
+select{
+  padding-right:38px;font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%23806A57' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+html[data-theme="dark"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%23D6C6B6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%23D6C6B6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+}
+
+/* ── 응원 메시지 벽 ── */
+.cheer-form{margin-top:12px}
+.amt-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.amt-chip{
+  min-height:46px;border-radius:15px;border:1.5px solid var(--line);
+  background:var(--panel-2);font-size:13px;font-weight:800;color:var(--ink-2);
+  letter-spacing:-.02em;transition:transform .12s,background .15s,border-color .15s;white-space:nowrap;
+}
+.amt-chip:active{transform:scale(.95)}
+.amt-chip.on{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-2);box-shadow:inset 0 0 0 1px var(--rose)}
+.custom-wrap{position:relative;margin-top:8px}
+.custom-wrap input{padding-right:34px;text-align:right;font-weight:800;font-family:var(--font-mono);font-size:15px}
+.custom-wrap span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--ink-3);pointer-events:none}
+.field-gap{margin-top:8px}
+.msg-wrap{position:relative;margin-top:8px}
+.msg-wrap textarea{min-height:86px;padding-bottom:24px}
+.msg-count{position:absolute;right:12px;bottom:8px;font-size:11px;font-weight:700;color:var(--ink-3);font-family:var(--font-mono)}
+.cheer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cheer-hint{flex:1;min-width:130px;font-size:11px;line-height:1.45;color:var(--ink-3);word-break:keep-all}
+.btn-primary{
+  min-height:50px;padding:0 20px;border-radius:16px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(135deg,var(--btn1),var(--btn2));color:var(--btn-ink);
+  font-family:var(--font-display);font-weight:400;font-size:16.5px;letter-spacing:-.01em;
+  box-shadow:0 12px 22px -12px rgba(185,62,85,.8);
+  transition:transform .12s,filter .15s;
+}
+.btn-primary:active{transform:scale(.96);filter:brightness(.96)}
+
+.wall-total{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:16px;padding:12px 15px;border-radius:16px;
+  background:var(--cream);border:1px dashed var(--line);
+}
+.wall-total span{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.wall-total strong{font-family:var(--font-display);font-weight:400;font-size:21px;color:var(--rose-2);white-space:nowrap}
+.wall-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wall-item{
+  display:flex;gap:10px;padding:12px 8px 12px 12px;border-radius:18px;
+  background:var(--panel-2);border:1px solid var(--line-2);
+  animation:pop .3s cubic-bezier(.2,.9,.3,1.15);
+}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.w-ava{
+  flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;
+  background:var(--peach);display:grid;place-items:center;
+  font-family:var(--font-display);font-size:16px;color:var(--rose-2);
+}
+.w-ava img{width:100%;height:100%;object-fit:cover}
+.w-body{flex:1;min-width:0}
+.w-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.w-nick{font-size:13px;font-weight:800;color:var(--ink);word-break:break-all}
+.w-amt{font-size:11px;font-weight:800;color:var(--rose-2);background:var(--rose-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.w-time{font-size:11px;font-weight:600;color:var(--ink-3);margin-left:auto;white-space:nowrap}
+.w-msg{margin:5px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink);word-break:break-word;white-space:pre-wrap;overflow-wrap:anywhere}
+.w-del{
+  flex:none;width:44px;height:44px;margin:-4px -4px -4px 0;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;color:var(--ink-3);
+  transition:background .15s,color .15s;align-self:flex-start;
+}
+.w-del:active{background:var(--cream);color:var(--rose-2)}
+.wall-empty{
+  margin-top:10px;padding:22px 14px;text-align:center;border-radius:18px;
+  border:1.5px dashed var(--line);background:var(--panel-2);
+  font-size:13px;line-height:1.65;color:var(--ink-3);word-break:keep-all;
+}
+.wall-empty b{color:var(--rose-2)}
+
+/* ── 내 후원 계좌 메모 ── */
+.acct-fields{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.acct-fields .field label{display:block;font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+.acct-fields .field input,.acct-fields .field select{width:100%}
+.acct-preview{
+  margin-top:12px;padding:16px 14px;border-radius:20px;text-align:center;
+  background:linear-gradient(140deg,var(--cream),var(--panel-2));
+  border:1.5px dashed var(--line);
+}
+.acct-bank{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.acct-number{
+  margin-top:5px;font-family:var(--font-mono);font-size:22px;font-weight:600;
+  letter-spacing:.02em;color:var(--ink);word-break:break-all;line-height:1.35;
+  user-select:text;-webkit-user-select:text;
+}
+.acct-number.is-empty{font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.acct-owner{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.acct-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.acct-btn{
+  min-height:44px;padding:0 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:var(--panel);border:1.5px solid var(--line);
+  font-size:13px;font-weight:800;color:var(--ink);
+  transition:transform .12s,background .15s;
+}
+.acct-btn:active{transform:scale(.95);background:var(--cream)}
+.acct-btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acct-note{margin:12px 2px 0;display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.acct-note svg{flex:none;width:14px;height:14px;margin-top:2px}
+
+/* ── 후원·감사 카드 ── */
+.card-tabs{
+  display:flex;gap:4px;margin-top:12px;padding:4px;border-radius:999px;
+  background:var(--panel-2);border:1.5px solid var(--line);
+}
+.card-tab{
+  flex:1;min-height:44px;border-radius:999px;font-size:13.5px;font-weight:800;
+  color:var(--ink-2);letter-spacing:-.01em;transition:background .15s,color .15s,box-shadow .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.card-tab.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-sm)}
+.card-preview{
+  margin-top:12px;border-radius:20px;overflow:hidden;
+  background:var(--cream);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.card-preview canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.card-actions .btn-primary{flex:1.15;min-height:48px;font-size:15.5px}
+.btn-ghost{
+  flex:1;min-height:48px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--panel-2);font-size:14.5px;font-weight:800;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s,background .15s;
+}
+.btn-ghost:active{transform:scale(.96);background:var(--cream)}
+.card-note{margin:10px 2px 0;font-size:11.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+
+/* ── 푸터 ── */
+.footer{
+  margin-top:26px;padding:0 8px calc(24px + env(safe-area-inset-bottom));
+  text-align:center;font-size:11.5px;line-height:1.85;color:var(--ink-3);
+}
+.footer strong{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em}
+.footer .foot-handle{display:inline-block;margin-top:4px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3)}
+
+/* ── 토스트 · 감사 말풍선 ── */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:95;
+  width:max-content;max-width:calc(100vw - 32px);
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  padding:12px 18px;border-radius:24px;
+  background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:700;line-height:1.4;
+  text-align:center;box-shadow:var(--shadow-lg);
+  transition:opacity .22s,transform .25s cubic-bezier(.2,.9,.3,1.2);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+body.sheet-open #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-16px)}
+body.sheet-open #toast.show{transform:translate(-50%,0)}
+.thanks-bubble{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);z-index:90;
+  transform:translateX(-50%) translateY(-10px) scale(.94);opacity:0;pointer-events:none;
+  width:max-content;max-width:calc(100vw - 40px);
+  padding:12px 16px;border-radius:22px;
+  background:var(--panel);border:1.5px solid var(--rose);
+  font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);text-align:center;
+  box-shadow:var(--shadow-lg);word-break:keep-all;
+  transition:opacity .25s,transform .32s cubic-bezier(.2,.9,.3,1.25);
+}
+.thanks-bubble b{color:var(--rose-2);font-weight:800}
+.thanks-bubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.heart-pop{position:fixed;z-index:88;pointer-events:none;line-height:1;animation:floatHeart 1.35s ease-out forwards}
+@keyframes floatHeart{
+  0%{opacity:0;transform:translate(-50%,0) scale(.5) rotate(0deg)}
+  18%{opacity:1;transform:translate(-50%,-14px) scale(1.05) rotate(-6deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-118px) scale(1.15) rotate(var(--rot,10deg))}
+}
+
+/* ── 바텀 시트 ── */
+.backdrop{
+  position:fixed;inset:0;z-index:60;background:rgba(46,28,16,.45);
+  opacity:0;transition:opacity .22s;
+}
+.backdrop.show{opacity:1}
+.backdrop[hidden]{display:none}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0 auto;max-width:480px;
+  background:var(--panel);border-radius:28px 28px 0 0;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow-y:auto;overscroll-behavior:contain;
+  transform:translateY(105%);visibility:hidden;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s;
+  box-shadow:0 -20px 50px -20px rgba(50,25,10,.45);
+}
+.sheet.open{transform:none;visibility:visible}
+.sheet-handle{width:40px;height:5px;border-radius:99px;background:var(--line);margin:2px auto 14px}
+.sheet h3{margin:0 0 4px;font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:-.01em;color:var(--ink)}
+.sheet-desc{margin:0 0 6px;font-size:12.5px;line-height:1.55;color:var(--ink-3);word-break:keep-all}
+.sheet .field{margin-top:13px}
+.sheet .field label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.sheet .field label i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.sheet .field label i.toss{background:#2168DC}
+.sheet .field label i.kakao{background:#FEE500;box-shadow:0 0 0 1px rgba(180,150,0,.4)}
+.sheet .field label i.etc{background:linear-gradient(135deg,#FFB199,#E8576E)}
+.sheet .field input,.sheet .field textarea{width:100%}
+.sheet .field textarea{min-height:78px}
+.field-err{display:none;margin-top:5px;font-size:11.5px;font-weight:700;color:#C23245;line-height:1.4}
+.field.invalid input{border-color:#D9445A;box-shadow:0 0 0 3px rgba(217,68,90,.16)}
+.field.invalid .field-err{display:block}
+.sheet-actions{display:flex;gap:8px;margin-top:18px}
+.sheet-actions .btn-primary{flex:1.25;min-height:50px;font-size:16px}
+.sheet-actions .btn-ghost{flex:1;min-height:50px}
+.copy-box{
+  width:100%;min-height:124px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--panel-2);padding:13px;font-size:14px;line-height:1.6;color:var(--ink);
+  resize:none;font-family:var(--font-body);
+  user-select:text;-webkit-user-select:text;
+}
+.copy-tip{margin:10px 2px 0;padding:10px 12px;border-radius:14px;background:var(--cream);font-size:12px;line-height:1.5;color:var(--ink-2);word-break:keep-all;font-weight:600}
+.small-link{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin-top:2px;
+  font-size:12.5px;font-weight:800;color:var(--rose-2);text-decoration:underline;text-underline-offset:3px;background:none;
+}
+
+@media (max-width:365px){
+  .brand{font-size:16.5px}
+  .donate-text strong{font-size:17px}
+  .amt-chip{font-size:12px}
+  .creator-name{font-size:24px}
+  .stat b{font-size:17px}
+}
+@media (min-width:520px){
+  .hero-art{height:380px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.9C3 5.9 5.3 3.8 8 3.8c1.7 0 3.1.9 4 2.3.9-1.4 2.3-2.3 4-2.3 2.7 0 5 2.1 5 5.1C21 15 12 20.5 12 20.5Z" fill="#fff"/></svg></span>
+    <span>스위트서누 후원 허브</span>
+  </div>
+  <button class="top-link" id="btnLinkTop" type="button">⚙ 링크 설정</button>
+</header>
+
+<div class="wrap">
+  <main>
+    <!-- 히어로 & 크리에이터 -->
+    <section class="hero" aria-label="크리에이터 소개">
+      <div class="hero-art">
+        <span class="hero-sticker"><i aria-hidden="true"></i>응원 · 후원 받는 중</span>
+        <img src="cover.jpg" alt="정장과 넥타이를 멘 귀여운 치비 스위트서누" width="1080" height="1219">
+      </div>
+      <div class="creator-card">
+        <div class="avatar-wrap">
+          <img class="avatar" id="avatarImg" src="chars/me.jpg" alt="스위트서누 프사" width="512" height="512">
+          <span class="avatar-ring" aria-hidden="true"></span>
+        </div>
+        <div class="creator-name-row">
+          <h1 class="creator-name" id="creatorName">스위트서누</h1>
+          <span class="chip rose">크리에이터</span>
+        </div>
+        <div class="creator-handle" id="creatorHandle">@sweetseoun</div>
+        <p class="creator-bio" id="creatorBio">귀여움 한 스푼, 웃음 한 스푼 💗 응원과 후원을 기다려요!</p>
+        <div class="creator-actions">
+          <button class="mini-btn" id="btnAvatar" type="button">📷 프사 변경</button>
+          <button class="mini-btn" id="btnEdit" type="button">✏️ 편집</button>
+          <button class="mini-btn" id="btnShare" type="button">🔗 공유</button>
+          <input id="avatarFile" type="file" accept="image/*" hidden>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M12 10.5v5M12 7.6v.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div>
+        현재는 모의 응원·외부 송금 링크 연결 모드예요
+        <small>실제 결제나 송금은 일어나지 않아요. 연결한 링크로만 이동하고, 응원 메시지는 체험용으로 기록돼요.</small>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="후원 현황">
+      <div class="stat total"><b id="statTotal">₩ 0</b><span>총 모의 후원액</span></div>
+      <div class="stat msgs"><b id="statMsgs">0개</b><span>응원 메시지</span></div>
+      <div class="stat links"><b id="statLinks">0/3</b><span>연결된 송금 링크</span></div>
+    </div>
+
+    <!-- 후원하기 -->
+    <section class="sec" id="secDonate" aria-labelledby="hDonate">
+      <div class="sec-head">
+        <h2 id="hDonate">후원하기</h2>
+        <button class="ghost-btn" id="btnLinkSec" type="button">⚙ 링크 설정</button>
+      </div>
+      <p class="sec-sub">버튼을 누르면 설정해 둔 송금 링크가 새 창으로 열려요. 링크가 비어 있으면 설정 창을 먼저 열어 드릴게요.</p>
+      <div class="donate-list">
+        <a class="donate-btn toss" id="btnToss" data-kind="toss" target="_blank" rel="noopener noreferrer" role="button" tabindex="0" aria-label="토스 후원">
+          <span class="donate-ico" aria-hidden="true">💙</span>
+          <span class="donate-text"><strong>토스 후원</strong><small id="tossSub">토스로 송금 링크 열기</small></span>
+          <span class="donate-state" id="tossState">미설정</span>
+          <span class="donate-go" aria-hidden="true">›</span>
+        </a>
+        <a class="donate-btn kakao" id="btnKakao" data-kind="kakao" target="_blank" rel="noopener noreferrer" role="button" tabindex="0" aria-label="카카오페이 후원">
+          <span class="donate-ico" aria-hidden="true">💛</span>
+          <span class="donate-text"><strong>카카오페이 후원</strong><small id="kakaoSub">카카오페이 송금 링크 열기</small></span>
+          <span class="donate-state" id="kakaoState">미설정</span>
+          <span class="donate-go" aria-hidden="true">›</span>
+        </a>
+        <a class="donate-btn etc" id="btnEtc" data-kind="etc" target="_blank" rel="noopener noreferrer" role="button" tabindex="0" aria-label="기타 후원">
+          <span class="donate-ico" aria-hidden="true">🌐</span>
+          <span class="donate-text"><strong>기타 후원</strong><small id="etcSub">포스타입 등 기타 후원 링크 열기</small></span>
+          <span class="donate-state" id="etcState">미설정</span>
+          <span class="donate-go" aria-hidden="true">›</span>
+        </a>
+      </div>
+      <p class="donate-more">링크는 https:// 주소만 저장돼요. 계좌번호는 여기에 적지 말고 각 송금 서비스의 링크를 넣어 주세요.</p>
+    </section>
+
+    <!-- 응원 메시지 벽 -->
+    <section class="sec" id="secWall" aria-labelledby="hWall">
+      <div class="sec-head">
+        <h2 id="hWall">응원 메시지 벽</h2>
+        <span class="chip plain" id="wallCountChip">0개</span>
+      </div>
+      <p class="sec-sub">금액과 응원 한 마디를 남겨 보세요. 지금은 모의 체험이라 실제 결제 없이 응원이 벽에 붙어요.</p>
+      <form id="cheerForm" class="cheer-form" novalidate>
+        <div class="amt-row" role="group" aria-label="후원 금액 선택">
+          <button type="button" class="amt-chip on" data-amt="1000" aria-pressed="true">1,000원</button>
+          <button type="button" class="amt-chip" data-amt="3000" aria-pressed="false">3,000원</button>
+          <button type="button" class="amt-chip" data-amt="5000" aria-pressed="false">5,000원</button>
+          <button type="button" class="amt-chip" data-amt="custom" aria-pressed="false">직접 입력</button>
+        </div>
+        <div class="custom-wrap" id="customWrap" hidden>
+          <input type="text" id="customAmt" inputmode="numeric" autocomplete="off" placeholder="금액을 적어 주세요" aria-label="직접 입력할 금액">
+          <span>원</span>
+        </div>
+        <div class="field-gap">
+          <input type="text" id="cheerNick" maxlength="12" autocomplete="off" placeholder="닉네임 (선택 · 비우면 익명의 응원자)" aria-label="닉네임">
+        </div>
+        <div class="msg-wrap">
+          <textarea id="cheerMsg" maxlength="80" placeholder="응원 한 마디를 남겨 주세요 💌" aria-label="응원 메시지"></textarea>
+          <span class="msg-count" id="msgCount">0/80</span>
+        </div>
+        <div class="cheer-foot">
+          <span class="cheer-hint">모의 후원이에요 · 실제 결제는 일어나지 않아요</span>
+          <button type="submit" class="btn-primary" id="btnCheer">💝 응원 보내기</button>
+        </div>
+      </form>
+
+      <div class="wall-total">
+        <span>총 모의 후원액</span>
+        <strong id="wallTotal">₩ 0</strong>
+      </div>
+      <ul class="wall-list" id="wallList" aria-live="polite"></ul>
+      <div class="wall-empty" id="wallEmpty">아직 응원 메시지가 없어요.<br><b>첫 응원의 주인공</b>이 되어 주세요! 🌷</div>
+    </section>
+
+    <!-- 내 후원 계좌 메모 -->
+    <section class="sec" id="secAcct" aria-labelledby="hAcct">
+      <div class="sec-head">
+        <h2 id="hAcct">내 후원 계좌 메모</h2>
+        <span class="chip mint">🔒 기기에만 저장</span>
+      </div>
+      <p class="sec-sub">송금받을 계좌를 적어 두고 필요할 때 가린 번호를 확인해요. 기본은 가운데 번호가 가려져 있어요.</p>
+      <div class="acct-fields">
+        <div class="field">
+          <label for="acctBank">은행</label>
+          <select id="acctBank" aria-label="은행 선택"></select>
+        </div>
+        <div class="field">
+          <label for="acctOwner">예금주</label>
+          <input type="text" id="acctOwner" maxlength="20" autocomplete="off" placeholder="예: 박선우">
+        </div>
+        <div class="field">
+          <label for="acctNum">계좌번호</label>
+          <input type="text" id="acctNum" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="숫자와 - 만 넣어 주세요">
+        </div>
+      </div>
+      <div class="acct-preview" aria-live="polite">
+        <div class="acct-bank" id="acctPreviewBank">토스뱅크</div>
+        <div class="acct-number is-empty" id="acctPreviewNum">계좌번호를 입력해 주세요</div>
+        <div class="acct-owner" id="acctPreviewOwner">예금주 미입력</div>
+        <div class="acct-actions">
+          <button class="acct-btn" id="btnToggleMask" type="button" aria-pressed="false">👁 번호 보기</button>
+          <button class="acct-btn dark" id="btnCopyAcct" type="button">📋 복사</button>
+          <button class="acct-btn" id="btnResetAcct" type="button">지우기</button>
+        </div>
+      </div>
+      <p class="acct-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor" opacity=".18"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>입력한 계좌 정보는 이 기기의 저장 공간(localStorage)에만 저장되고, 어디로도 전송되지 않아요. 복사는 문구를 직접 선택하는 방식이라 길게 눌러 복사해요.</span>
+      </p>
+    </section>
+
+    <!-- 후원 · 감사 카드 -->
+    <section class="sec" id="secCard" aria-labelledby="hCard">
+      <div class="sec-head">
+        <h2 id="hCard">후원 · 감사 카드</h2>
+        <span class="chip plain">1080×1350 PNG</span>
+      </div>
+      <p class="sec-sub">최근 응원 메시지가 카드에 담겨요. 응원 메시지를 남기면 카드가 바로 새로 그려져요.</p>
+      <div class="card-tabs" role="tablist" aria-label="카드 종류">
+        <button class="card-tab on" type="button" role="tab" aria-selected="true" data-mode="thanks">🌷 감사 카드</button>
+        <button class="card-tab" type="button" role="tab" aria-selected="false" data-mode="cheer">💌 후원 카드</button>
+      </div>
+      <div class="card-preview">
+        <canvas id="cardCanvas" width="1080" height="1350" aria-label="후원 감사 카드 미리보기"></canvas>
+      </div>
+      <div class="card-actions">
+        <button class="btn-primary" id="btnCardSave" type="button">⬇ PNG 저장</button>
+        <button class="btn-ghost" id="btnCardShare" type="button">🔗 공유</button>
+      </div>
+      <a id="cardDownload" hidden download="SweetSeonu_SupportCard.png" aria-hidden="true" tabindex="-1"></a>
+      <p class="card-note">저장한 카드는 휴대폰 사진첩이나 다운로드 폴더에서 확인할 수 있어요. 카드 하단에는 @sweetseoun 이 들어가요.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>주식회사 스위트서누</strong>
+    대표 박선우 · 사업자등록번호 350-34-00458<br>
+    <span class="foot-handle">@sweetseoun</span>
+  </footer>
+</div>
+
+<!-- 감사 말풍선 & 토스트 -->
+<div class="thanks-bubble" id="thanksBubble" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 바텀 시트 -->
+<div class="backdrop" id="backdrop" hidden></div>
+
+<section class="sheet" id="sheetLink" aria-hidden="true" aria-labelledby="hSheetLink">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h3 id="hSheetLink">⚙ 송금 링크 설정</h3>
+  <p class="sheet-desc">각 후원 버튼에 연결할 링크를 넣어 주세요. <b>https://</b>로 시작하는 주소만 저장돼요. 비워 두면 그 버튼은 ‘미설정’으로 남아요.</p>
+  <div class="field" id="fToss">
+    <label for="inToss"><i class="toss"></i>토스 후원 링크</label>
+    <input type="url" id="inToss" inputmode="url" autocomplete="off" placeholder="https://toss.me/...">
+    <div class="field-err">https:// 로 시작하는 주소만 저장할 수 있어요.</div>
+  </div>
+  <div class="field" id="fKakao">
+    <label for="inKakao"><i class="kakao"></i>카카오페이 후원 링크</label>
+    <input type="url" id="inKakao" inputmode="url" autocomplete="off" placeholder="https://qr.kakaopay.com/...">
+    <div class="field-err">https:// 로 시작하는 주소만 저장할 수 있어요.</div>
+  </div>
+  <div class="field" id="fEtc">
+    <label for="inEtc"><i class="etc"></i>기타 후원 링크 (포스타입 등)</label>
+    <input type="url" id="inEtc" inputmode="url" autocomplete="off" placeholder="https://...">
+    <div class="field-err">https:// 로 시작하는 주소만 저장할 수 있어요.</div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn-primary" id="btnLinkSave" type="button">저장</button>
+    <button class="btn-ghost" type="button" data-close>닫기</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetEdit" aria-hidden="true" aria-labelledby="hSheetEdit">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h3 id="hSheetEdit">✏️ 크리에이터 편집</h3>
+  <p class="sheet-desc">후원 페이지에 보여 줄 이름과 한 줄 소개를 바꿀 수 있어요. 핸들 @sweetseoun 은 그대로 유지돼요.</p>
+  <div class="field">
+    <label for="inName">이름</label>
+    <input type="text" id="inName" maxlength="16" autocomplete="off" placeholder="스위트서누">
+  </div>
+  <div class="field">
+    <label for="inBio">한 줄 소개</label>
+    <textarea id="inBio" maxlength="60" placeholder="응원과 후원을 기다려요!"></textarea>
+  </div>
+  <button class="small-link" id="btnAvatarReset" type="button" hidden>프사 기본 이미지로 되돌리기</button>
+  <div class="sheet-actions">
+    <button class="btn-primary" id="btnEditSave" type="button">저장</button>
+    <button class="btn-ghost" type="button" data-close>닫기</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetCopy" aria-hidden="true" aria-labelledby="copyTitle">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <h3 id="copyTitle">복사하기</h3>
+  <p class="sheet-desc" id="copyDesc">아래 문구를 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+  <textarea class="copy-box" id="copyText" readonly rows="4" aria-label="복사할 문구"></textarea>
+  <div class="copy-tip">💡 문구를 길게 누르거나 <b>전체 선택</b>을 누른 뒤, 키보드의 복사 버튼을 눌러 주세요.</div>
+  <div class="sheet-actions">
+    <button class="btn-primary" id="btnCopySelect" type="button">전체 선택</button>
+    <button class="btn-ghost" type="button" data-close>닫기</button>
+  </div>
+</section>
+
+<script>
+/* ═════════════════════════════════════════════════════════════
+   스위트서누 후원 허브 · app.js
+   - 실제 계좌번호/송금 링크는 절대 하드코딩하지 않습니다.
+   - 값은 모두 아래 비어 있는 기본 상수 또는 화면의 [⚙ 링크 설정]으로만 들어옵니다.
+   ═════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  /* ── 기본 송금 링크 상수 (비워 두세요 · 화면에서 설정) ── */
+  var DEFAULT_TOSS_URL = '';
+  var DEFAULT_KAKAOPAY_URL = '';
+  var DEFAULT_ETC_URL = '';
+
+  var HANDLE = '@sweetseoun';
+  var DEFAULT_PROFILE = {
+    name: '스위트서누',
+    bio: '귀여움 한 스푼, 웃음 한 스푼 💗 응원과 후원을 기다려요!'
+  };
+  var BANKS = [
+    '토스뱅크', '카카오페이증권',
+    'KB국민은행', '신한은행', '우리은행', '하나은행', 'NH농협은행',
+    'IBK기업은행', 'SC제일은행', '카카오뱅크', '케이뱅크',
+    '부산은행', '대구은행', '우체국'
+  ];
+  var MAX_MSG = 80;
+
+  /* 저장 키: 화면에서 바꾸는 값은 모두 항목별로 따로 저장 */
+  var K = {
+    link: { toss: 'sh.link.toss', kakao: 'sh.link.kakao', etc: 'sh.link.etc' },
+    profile: 'sh.profile',
+    avatar: 'sh.avatar',
+    bank: 'sh.acct.bank',
+    owner: 'sh.acct.owner',
+    num: 'sh.acct.num',
+    msgPrefix: 'sh.msg.'
+  };
+
+  /* localStorage가 막힌 화면에서도 동작하도록 메모리 폴백 */
+  var mem = {};
+  var store = {
+    get: function (k) {
+      try {
+        var v = localStorage.getItem(k);
+        if (v !== null) return v;
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    },
+    set: function (k, v) {
+      mem[k] = String(v);
+      try { localStorage.setItem(k, String(v)); } catch (e) {}
+    },
+    del: function (k) {
+      delete mem[k];
+      try { localStorage.removeItem(k); } catch (e) {}
+    },
+    keys: function (prefix) {
+      var out = [];
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var key = localStorage.key(i);
+          if (key && key.indexOf(prefix) === 0 && out.indexOf(key) < 0) out.push(key);
+        }
+      } catch (e) {}
+      for (var m in mem) {
+        if (Object.prototype.hasOwnProperty.call(mem, m) && m.indexOf(prefix) === 0 && out.indexOf(m) < 0) out.push(m);
+      }
+      return out;
+    }
+  };
+
+  function readJSON(key, fallback) {
+    try {
+      var raw = store.get(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return v === null || v === undefined ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+
+  var state = {
+    links: {
+      toss: (store.get(K.link.toss) || DEFAULT_TOSS_URL || ''),
+      kakao: (store.get(K.link.kakao) || DEFAULT_KAKAOPAY_URL || ''),
+      etc: (store.get(K.link.etc) || DEFAULT_ETC_URL || '')
+    },
+    profile: (function () {
+      var p = readJSON(K.profile, null);
+      var out = { name: DEFAULT_PROFILE.name, bio: DEFAULT_PROFILE.bio };
+      if (p && typeof p === 'object') {
+        if (typeof p.name === 'string' && p.name.trim()) out.name = p.name.trim();
+        if (typeof p.bio === 'string' && p.bio.trim()) out.bio = p.bio.trim();
+      }
+      return out;
+    })(),
+    avatar: store.get(K.avatar) || '',
+    acct: {
+      bank: store.get(K.bank) || BANKS[0],
+      owner: store.get(K.owner) || '',
+      num: store.get(K.num) || ''
+    },
+    msgs: [],
+    showNum: false,
+    amt: 1000,
+    cardMode: 'thanks'
+  };
+  if (BANKS.indexOf(state.acct.bank) < 0) state.acct.bank = BANKS[0];
+
+  /* ── 작은 도우미 ── */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function fmtWon(n) {
+    n = Number(n) || 0;
+    return '₩ ' + n.toLocaleString('ko-KR');
+  }
+  function timeLabel(ts) {
+    var d = new Date(ts || Date.now());
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? '오전' : '오후';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return ap + ' ' + hh + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function forEachNode(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* ── 앱(AndroidBridge) 연결 · 웹에서는 조용히 건너뜀 ── */
+  var APP_NAME = '스위트서누 후원 허브';
+  var APP_URL = 'https://sweetseoun.github.io/support-hub/';
+  function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+  function vibrate(ms) { var b = bridge(); if (b && b.vibrate) { try { b.vibrate(ms || 14); } catch (e) {} } }
+  function prefersDark() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+  }
+  function syncNativeTheme() {
+    var b = bridge();
+    if (b && b.setTheme) { try { b.setTheme(prefersDark()); } catch (e) {} }
+  }
+  try {
+    if (window.matchMedia) {
+      var themeMq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (themeMq.addEventListener) themeMq.addEventListener('change', syncNativeTheme);
+      else if (themeMq.addListener) themeMq.addListener(syncNativeTheme);
+    }
+  } catch (e) {}
+
+  /* ── 토스트 ── */
+  var toastEl = $('toast');
+  var toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 감사 말풍선 + 하트 ── */
+  var bubbleEl = $('thanksBubble');
+  var bubbleTimer = 0;
+  function spawnHearts() {
+    var chars = ['💗', '💖', '💝', '🤍', '✨', '💕'];
+    for (var i = 0; i < 8; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var h = el('span', 'heart-pop', chars[i % chars.length]);
+          h.style.left = (40 + Math.random() * 20) + '%';
+          h.style.top = (56 + Math.random() * 10) + '%';
+          h.style.fontSize = (16 + Math.random() * 14) + 'px';
+          h.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+          h.style.setProperty('--rot', (Math.random() * 30 - 15) + 'deg');
+          document.body.appendChild(h);
+          setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 1450);
+        }, i * 65);
+      })(i);
+    }
+  }
+  function showThanks(nick, amt) {
+    bubbleEl.textContent = '';
+    bubbleEl.appendChild(el('span', '', '💝 '));
+    bubbleEl.appendChild(el('b', '', nick));
+    bubbleEl.appendChild(el('span', '', '님의 ' + fmtWon(amt) + ' 응원이 스위트서누에게 전해졌어요!'));
+    bubbleEl.classList.add('show');
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { bubbleEl.classList.remove('show'); }, 3400);
+    spawnHearts();
+  }
+
+  /* ── 바텀 시트 ── */
+  var backdrop = $('backdrop');
+  var currentSheet = null;
+  function openSheet(id) {
+    var s = $(id);
+    if (!s) return;
+    forEachNode(document.querySelectorAll('.sheet.open'), function (x) {
+      x.classList.remove('open'); x.setAttribute('aria-hidden', 'true');
+    });
+    backdrop.hidden = false;
+    requestAnimationFrame(function () { backdrop.classList.add('show'); });
+    s.classList.add('open');
+    s.setAttribute('aria-hidden', 'false');
+    currentSheet = s;
+    document.body.classList.add('sheet-open');
+  }
+  function closeSheets() {
+    forEachNode(document.querySelectorAll('.sheet.open'), function (x) {
+      x.classList.remove('open'); x.setAttribute('aria-hidden', 'true');
+    });
+    backdrop.classList.remove('show');
+    currentSheet = null;
+    document.body.classList.remove('sheet-open');
+    setTimeout(function () { if (!currentSheet) backdrop.hidden = true; }, 260);
+  }
+  backdrop.addEventListener('click', closeSheets);
+  forEachNode(document.querySelectorAll('[data-close]'), function (btn) {
+    btn.addEventListener('click', closeSheets);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && currentSheet) closeSheets();
+  });
+  /* 앱 뒤로가기: 시트가 열려 있으면 닫고 true, 아니면 false */
+  function handleBack() {
+    if (currentSheet) { closeSheets(); return true; }
+    return false;
+  }
+  window.__handleBack = handleBack;
+
+  /* ═══════════════════════════════════════════════
+     1. 송금 링크 (토스 · 카카오페이 · 기타)
+     ═══════════════════════════════════════════════ */
+  var LINK_META = [
+    { kind: 'toss', btn: 'btnToss', state: 'tossState', sub: 'tossSub', input: 'inToss', field: 'fToss',
+      subDefault: '토스로 송금 링크 열기' },
+    { kind: 'kakao', btn: 'btnKakao', state: 'kakaoState', sub: 'kakaoSub', input: 'inKakao', field: 'fKakao',
+      subDefault: '카카오페이 송금 링크 열기' },
+    { kind: 'etc', btn: 'btnEtc', state: 'etcState', sub: 'etcSub', input: 'inEtc', field: 'fEtc',
+      subDefault: '포스타입 등 기타 후원 링크 열기' }
+  ];
+  function isHttpsUrl(u) { return /^https:\/\/[^\s]+$/i.test(u); }
+  function hostOf(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; }
+  }
+
+  function refreshLinks() {
+    var count = 0;
+    LINK_META.forEach(function (m) {
+      var url = state.links[m.kind];
+      var a = $(m.btn), s = $(m.state), sub = $(m.sub);
+      if (url) {
+        count++;
+        a.href = url;
+        a.classList.add('linked');
+        s.textContent = '연결됨';
+        s.classList.add('on');
+        sub.textContent = hostOf(url) + ' 링크 열기';
+      } else {
+        a.removeAttribute('href');
+        a.classList.remove('linked');
+        s.textContent = '미설정';
+        s.classList.remove('on');
+        sub.textContent = m.subDefault;
+      }
+    });
+    $('statLinks').textContent = count + '/3';
+    return count;
+  }
+
+  function openLinkSheet(focusKind) {
+    LINK_META.forEach(function (m) {
+      $(m.input).value = state.links[m.kind] || '';
+      $(m.input).removeAttribute('aria-invalid');
+      $(m.field).classList.remove('invalid');
+    });
+    openSheet('sheetLink');
+    if (focusKind) {
+      var target = null;
+      LINK_META.forEach(function (m) { if (m.kind === focusKind) target = $(m.input); });
+      if (target) {
+        setTimeout(function () {
+          try { target.focus(); target.scrollIntoView({ block: 'center' }); } catch (e) {}
+        }, 320);
+      }
+    }
+  }
+
+  LINK_META.forEach(function (m) {
+    var a = $(m.btn);
+    function activate(e) {
+      if (!state.links[m.kind]) {
+        e.preventDefault();
+        toast('송금 링크를 입력해 주세요');
+        openLinkSheet(m.kind);
+        return;
+      }
+      /* 앱: AndroidBridge.openUrl → Intent.ACTION_VIEW 로 외부 브라우저 열기 */
+      var b = bridge();
+      if (b && b.openUrl) {
+        e.preventDefault();
+        try { b.openUrl(state.links[m.kind]); } catch (err) {}
+        return;
+      }
+      /* 웹: <a target="_blank" rel="noopener noreferrer"> 기본 동작으로 새 창에서 열림 */
+    }
+    a.addEventListener('click', activate);
+    a.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        a.click();
+      }
+    });
+  });
+
+  $('btnLinkTop').addEventListener('click', function () { openLinkSheet(); });
+  $('btnLinkSec').addEventListener('click', function () { openLinkSheet(); });
+
+  $('btnLinkSave').addEventListener('click', function () {
+    var bad = null;
+    var vals = {};
+    LINK_META.forEach(function (m) {
+      var inp = $(m.input), field = $(m.field);
+      var v = String(inp.value || '').trim();
+      field.classList.remove('invalid');
+      inp.removeAttribute('aria-invalid');
+      if (v && !isHttpsUrl(v)) {
+        field.classList.add('invalid');
+        inp.setAttribute('aria-invalid', 'true');
+        if (!bad) bad = inp;
+      }
+      vals[m.kind] = v;
+    });
+    if (bad) {
+      toast('https:// 로 시작하는 링크만 저장할 수 있어요');
+      try { bad.focus(); bad.scrollIntoView({ block: 'center' }); } catch (e) {}
+      return;
+    }
+    LINK_META.forEach(function (m) {
+      state.links[m.kind] = vals[m.kind];
+      if (vals[m.kind]) store.set(K.link[m.kind], vals[m.kind]);
+      else store.del(K.link[m.kind]);
+    });
+    refreshLinks();
+    closeSheets();
+    toast('송금 링크를 저장했어요');
+  });
+
+  /* ═══════════════════════════════════════════════
+     2. 크리에이터 카드 (프사 변경 · 편집 · 공유)
+     ═══════════════════════════════════════════════ */
+  var avatarImgEl = $('avatarImg');
+  function applyProfile() {
+    $('creatorName').textContent = state.profile.name;
+    $('creatorBio').textContent = state.profile.bio;
+    $('creatorHandle').textContent = HANDLE;
+    avatarImgEl.src = state.avatar || 'chars/me.jpg';
+    avatarImgEl.alt = state.profile.name + ' 프사';
+    setCardAvatar(state.avatar || 'chars/me.jpg');
+  }
+
+  $('btnAvatar').addEventListener('click', function () { $('avatarFile').click(); });
+  $('avatarFile').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type || '')) { toast('이미지 파일만 고를 수 있어요'); e.target.value = ''; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var S = 384;
+          var c = document.createElement('canvas');
+          c.width = S; c.height = S;
+          var ctx = c.getContext('2d');
+          var size = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, S, S);
+          var data = c.toDataURL('image/jpeg', 0.86);
+          if (data.length > 600000) { toast('사진이 너무 커요. 다른 사진으로 해 주세요'); return; }
+          state.avatar = data;
+          store.set(K.avatar, data);
+          applyProfile();
+          drawCard();
+          toast('프사가 바뀌었어요!');
+        } catch (err) {
+          toast('프사를 바꾸지 못했어요');
+        }
+      };
+      img.onerror = function () { toast('사진을 읽지 못했어요'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { toast('사진을 읽지 못했어요'); };
+    reader.readAsDataURL(f);
+    e.target.value = '';
+  });
+
+  function openEditSheet() {
+    $('inName').value = state.profile.name;
+    $('inBio').value = state.profile.bio;
+    $('btnAvatarReset').hidden = !state.avatar;
+    openSheet('sheetEdit');
+  }
+  $('btnEdit').addEventListener('click', openEditSheet);
+  $('btnEditSave').addEventListener('click', function () {
+    var name = String($('inName').value || '').trim() || DEFAULT_PROFILE.name;
+    var bio = String($('inBio').value || '').trim() || DEFAULT_PROFILE.bio;
+    state.profile.name = name.slice(0, 16);
+    state.profile.bio = bio.slice(0, 60);
+    store.set(K.profile, JSON.stringify(state.profile));
+    applyProfile();
+    closeSheets();
+    toast('프로필을 저장했어요');
+  });
+  $('btnAvatarReset').addEventListener('click', function () {
+    state.avatar = '';
+    store.del(K.avatar);
+    $('btnAvatarReset').hidden = true;
+    applyProfile();
+    drawCard();
+    toast('기본 프사로 되돌렸어요');
+  });
+
+  /* 공유: 네이티브 공유가 있으면 쓰고, 없으면 선택 복사 시트 */
+  function shareText(kind) {
+    var lines = ['💝 스위트서누 후원 허브', HANDLE + ' 님을 응원해 주세요!'];
+    if (kind === 'card') lines.push('후원 · 감사 카드에도 함께 담아 보냈어요 💌');
+    else lines.push('응원 메시지와 토스 · 카카오페이 후원 링크가 모여 있어요 💗');
+    return lines.join('\n');
+  }
+  function openCopySheet(title, desc, text) {
+    $('copyTitle').textContent = title;
+    $('copyDesc').textContent = desc;
+    var ta = $('copyText');
+    ta.value = text;
+    openSheet('sheetCopy');
+    setTimeout(function () {
+      try { ta.focus(); ta.select(); } catch (e) {}
+    }, 320);
+  }
+  function doShare(kind) {
+    var text = shareText(kind) + '\n' + APP_URL;
+    var b = bridge();
+    if (b && b.share) { try { b.share(APP_NAME, text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    if (typeof navigator.share === 'function') {
+      try {
+        navigator.share({ title: '스위트서누 후원 허브', text: text }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          openCopySheet('공유하기', '아래 문구를 길게 눌러 전체 선택한 뒤 복사해 친구에게 보내 주세요.', text);
+        });
+        return;
+      } catch (e) {}
+    }
+    openCopySheet('공유하기', '아래 문구를 길게 눌러 전체 선택한 뒤 복사해 친구에게 보내 주세요.', text);
+  }
+  $('btnShare').addEventListener('click', function () { doShare('creator'); });
+  function shareCard() {
+    var dataUrl = '';
+    try { dataUrl = $('cardCanvas').toDataURL('image/png'); } catch (e) { dataUrl = ''; }
+    if (!dataUrl) { doShare('card'); return; }
+    var filename = 'SweetSeonu_SupportCard_' + state.cardMode + '.png';
+    var text = shareText('card') + '\n' + APP_URL;
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    var openFallback = function () {
+      try {
+        var a = $('cardDownload');
+        a.href = dataUrl;
+        a.download = filename;
+        a.click();
+      } catch (e) {}
+      openCopySheet('공유하기', '카드 PNG를 저장했어요. 아래 문구를 길게 눌러 전체 선택한 뒤 복사해 친구에게 보내 주세요.', text);
+      toast('카드 PNG를 저장하고 공유 문구를 열었어요 💌');
+    };
+    try {
+      if (navigator.canShare && window.File && $('cardCanvas').toBlob) {
+        $('cardCanvas').toBlob(function (blob) {
+          if (!blob) return openFallback();
+          try {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: APP_NAME, text: text }).catch(function () {});
+            else openFallback();
+          } catch (e) { openFallback(); }
+        }, 'image/png');
+        return;
+      }
+    } catch (e) {}
+    openFallback();
+  }
+  $('btnCardShare').addEventListener('click', shareCard);
+  $('btnCopySelect').addEventListener('click', function () {
+    var ta = $('copyText');
+    var b = bridge();
+    if (b && b.copyText) {
+      try { b.copyText(ta.value); toast('복사했어요'); return; } catch (e) {}
+    }
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    toast('전체 선택했어요. 길게 눌러 복사해 주세요');
+  });
+
+  /* ═══════════════════════════════════════════════
+     3. 응원 메시지 벽 (모의 체험)
+     ═══════════════════════════════════════════════ */
+  function loadMsgs() {
+    var keys = store.keys(K.msgPrefix);
+    state.msgs = [];
+    keys.forEach(function (k) {
+      var m = readJSON(k, null);
+      if (m && m.id && typeof m.msg === 'string' && m.msg && isFinite(m.amt)) {
+        state.msgs.push(m);
+      }
+    });
+    state.msgs.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  }
+
+  function totals() {
+    var total = 0;
+    state.msgs.forEach(function (m) { total += Number(m.amt) || 0; });
+    return total;
+  }
+
+  function renderWall() {
+    var list = $('wallList');
+    list.textContent = '';
+    var total = totals();
+    $('wallTotal').textContent = fmtWon(total);
+    $('statTotal').textContent = fmtWon(total);
+    $('statMsgs').textContent = state.msgs.length + '개';
+    $('wallCountChip').textContent = state.msgs.length + '개';
+    $('wallEmpty').hidden = state.msgs.length > 0;
+
+    state.msgs.forEach(function (m) {
+      var li = el('li', 'wall-item');
+      li.setAttribute('data-id', m.id);
+
+      var ava = el('div', 'w-ava');
+      if (m.avatar && state.avatar && m.avatar === 'me') {
+        var im = el('img');
+        im.src = state.avatar; im.alt = '';
+        ava.appendChild(im);
+      } else {
+        ava.textContent = String(m.nick || '응').trim().charAt(0) || '응';
+      }
+      li.appendChild(ava);
+
+      var body = el('div', 'w-body');
+      var top = el('div', 'w-top');
+      top.appendChild(el('strong', 'w-nick', m.nick || '익명의 응원자'));
+      top.appendChild(el('span', 'w-amt', fmtWon(m.amt)));
+      top.appendChild(el('span', 'w-time', timeLabel(m.ts)));
+      body.appendChild(top);
+      body.appendChild(el('p', 'w-msg', m.msg));
+      li.appendChild(body);
+
+      var del = el('button', 'w-del', '✕');
+      del.type = 'button';
+      del.setAttribute('aria-label', (m.nick || '응원') + ' 메시지 지우기');
+      del.addEventListener('click', function () {
+        store.del(K.msgPrefix + m.id);
+        state.msgs = state.msgs.filter(function (x) { return x.id !== m.id; });
+        renderWall();
+        drawCard();
+        toast('응원 메시지를 지웠어요');
+      });
+      li.appendChild(del);
+
+      list.appendChild(li);
+    });
+  }
+
+  /* 금액 칩 */
+  forEachNode(document.querySelectorAll('.amt-chip'), function (chip) {
+    chip.addEventListener('click', function () {
+      var v = chip.getAttribute('data-amt');
+      state.amt = v === 'custom' ? 'custom' : parseInt(v, 10);
+      forEachNode(document.querySelectorAll('.amt-chip'), function (c) {
+        var on = c === chip;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('customWrap').hidden = state.amt !== 'custom';
+      if (state.amt === 'custom') {
+        setTimeout(function () { try { $('customAmt').focus(); } catch (e) {} }, 60);
+      }
+    });
+  });
+  $('customAmt').addEventListener('input', function () {
+    var clean = this.value.replace(/[^0-9]/g, '').slice(0, 8);
+    if (clean !== this.value) this.value = clean;
+  });
+  $('cheerMsg').addEventListener('input', function () {
+    $('msgCount').textContent = this.value.length + '/' + MAX_MSG;
+  });
+
+  function selectedAmount() {
+    if (state.amt === 'custom') {
+      var v = parseInt(String($('customAmt').value || '').replace(/[^0-9]/g, ''), 10);
+      return isNaN(v) ? 0 : v;
+    }
+    return Number(state.amt) || 0;
+  }
+
+  $('cheerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var amt = selectedAmount();
+    if (state.amt === 'custom' && !amt) {
+      toast('보낼 금액을 입력해 주세요');
+      try { $('customAmt').focus(); } catch (err) {}
+      return;
+    }
+    if (!amt || amt < 100) {
+      toast('100원 이상부터 응원할 수 있어요');
+      return;
+    }
+    if (amt > 10000000) {
+      toast('금액은 1,000만 원 이하로 적어 주세요');
+      return;
+    }
+    var text = String($('cheerMsg').value || '').trim();
+    if (!text) {
+      toast('응원 한 마디를 남겨 주세요');
+      try { $('cheerMsg').focus(); } catch (err) {}
+      return;
+    }
+    var nick = String($('cheerNick').value || '').trim().slice(0, 12) || '익명의 응원자';
+    var m = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      nick: nick,
+      amt: amt,
+      msg: text.slice(0, MAX_MSG),
+      ts: Date.now()
+    };
+    state.msgs.unshift(m);
+    store.set(K.msgPrefix + m.id, JSON.stringify(m));
+    renderWall();
+    drawCard();
+    showThanks(nick, amt);
+
+    $('cheerMsg').value = '';
+    $('msgCount').textContent = '0/' + MAX_MSG;
+    if (state.amt === 'custom') $('customAmt').value = '';
+  });
+
+  /* ═══════════════════════════════════════════════
+     4. 내 후원 계좌 메모 (마스킹)
+     ═══════════════════════════════════════════════ */
+  function buildBankOptions() {
+    var sel = $('acctBank');
+    sel.textContent = '';
+    BANKS.forEach(function (b) {
+      var o = el('option', '', b);
+      o.value = b;
+      sel.appendChild(o);
+    });
+    sel.value = state.acct.bank;
+  }
+
+  function maskNum(s) {
+    s = String(s || '');
+    if (!s) return '';
+    var vis = s.length >= 8 ? 3 : 1;
+    var tail = Math.min(4, Math.max(0, s.length - vis - 1));
+    var head = s.slice(0, vis);
+    var mid = s.slice(vis, s.length - tail).replace(/[0-9]/g, '•');
+    var end = tail ? s.slice(-tail) : '';
+    return head + mid + end;
+  }
+
+  function applyAcct() {
+    var bank = state.acct.bank || BANKS[0];
+    if (document.activeElement !== $('acctOwner')) $('acctOwner').value = state.acct.owner;
+    if (document.activeElement !== $('acctNum')) $('acctNum').value = state.acct.num;
+    if ($('acctBank').value !== bank) $('acctBank').value = bank;
+
+    $('acctPreviewBank').textContent = bank;
+    var numEl = $('acctPreviewNum');
+    var raw = state.acct.num;
+    numEl.textContent = raw ? (state.showNum ? raw : maskNum(raw)) : '계좌번호를 입력해 주세요';
+    numEl.classList.toggle('is-empty', !raw);
+    numEl.setAttribute('data-masked', raw ? (state.showNum ? '0' : '1') : '');
+    $('acctPreviewOwner').textContent = state.acct.owner ? ('예금주 ' + state.acct.owner) : '예금주 미입력';
+    var tgl = $('btnToggleMask');
+    tgl.textContent = state.showNum ? '🙈 번호 숨기기' : '👁 번호 보기';
+    tgl.setAttribute('aria-pressed', state.showNum ? 'true' : 'false');
+  }
+
+  $('acctBank').addEventListener('change', function () {
+    state.acct.bank = this.value;
+    store.set(K.bank, state.acct.bank);
+    applyAcct();
+  });
+  $('acctOwner').addEventListener('input', function () {
+    state.acct.owner = this.value.replace(/\s+/g, ' ').slice(0, 20);
+    store.set(K.owner, state.acct.owner);
+    applyAcct();
+  });
+  $('acctNum').addEventListener('input', function () {
+    var clean = this.value.replace(/[^0-9\- ]/g, '').slice(0, 24);
+    if (clean !== this.value) this.value = clean;
+    state.acct.num = clean.trim();
+    store.set(K.num, state.acct.num);
+    applyAcct();
+  });
+  $('btnToggleMask').addEventListener('click', function () {
+    if (!state.acct.num) { toast('계좌번호를 먼저 입력해 주세요'); return; }
+    state.showNum = !state.showNum;
+    applyAcct();
+  });
+  $('btnCopyAcct').addEventListener('click', function () {
+    if (!state.acct.num) { toast('계좌번호를 먼저 입력해 주세요'); return; }
+    var text = state.acct.bank + ' ' + state.acct.num + '\n예금주: ' + (state.acct.owner || '—');
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(text); toast('계좌 정보를 복사했어요'); return; } catch (e) {} }
+    openCopySheet('계좌 정보 복사', '아래 문구를 길게 눌러 전체 선택한 뒤 복사해 주세요.', text);
+  });
+  $('btnResetAcct').addEventListener('click', function () {
+    state.acct.owner = '';
+    state.acct.num = '';
+    state.showNum = false;
+    store.del(K.owner);
+    store.del(K.num);
+    applyAcct();
+    toast('계좌 메모를 지웠어요');
+  });
+
+  /* ═══════════════════════════════════════════════
+     5. 1080×1350 후원 · 감사 카드
+     ═══════════════════════════════════════════════ */
+  var F_DISPLAY = '"Jua","Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+  var F_BODY = '"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif';
+
+  var cardAvatar = new Image();
+  var cardAvatarReady = false;
+  var cardAvatarSrc = '';
+  cardAvatar.onload = function () { cardAvatarReady = true; drawCard(); };
+  cardAvatar.onerror = function () { cardAvatarReady = false; };
+  function setCardAvatar(src) {
+    if (cardAvatarSrc === src) return;
+    cardAvatarSrc = src;
+    cardAvatarReady = false;
+    cardAvatar.src = src;
+  }
+
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function heartShape(ctx, cx, cy, s) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + s * 0.38);
+    ctx.bezierCurveTo(cx - s * 1.0, cy - s * 0.22, cx - s * 0.44, cy - s * 0.92, cx, cy - s * 0.30);
+    ctx.bezierCurveTo(cx + s * 0.44, cy - s * 0.92, cx + s * 1.0, cy - s * 0.22, cx, cy + s * 0.38);
+    ctx.closePath();
+  }
+  function setFit(ctx, text, maxW, size, weight, family) {
+    var s = size;
+    do {
+      ctx.font = weight + ' ' + s + 'px ' + family;
+      if (ctx.measureText(text).width <= maxW) break;
+      s -= 2;
+    } while (s > 22);
+    return s;
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    /* 단어(띄어쓰기) 단위로 줄바꿈하고, 한 단어가 너무 길면 글자 단위로 나눔 */
+    var lines = [];
+    String(text).split('\n').forEach(function (para) {
+      var words = para.split(' ');
+      var cur = '';
+      words.forEach(function (w) {
+        if (!w) return;
+        var test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW) { cur = test; return; }
+        if (cur) { lines.push(cur); cur = ''; }
+        if (ctx.measureText(w).width <= maxW) { cur = w; return; }
+        var part = '';
+        for (var i = 0; i < w.length; i++) {
+          var t2 = part + w[i];
+          if (ctx.measureText(t2).width > maxW && part) { lines.push(part); part = w[i]; }
+          else part = t2;
+        }
+        cur = part;
+      });
+      lines.push(cur);
+    });
+    if (maxLines && lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return lines;
+  }
+  function centerText(ctx, text, x, y) {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, x, y);
+  }
+
+  function drawCard() {
+    var c = $('cardCanvas');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d');
+    var W = 1080, H = 1350, CX = W / 2;
+    var mode = state.cardMode;
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+
+    /* 배경: 따뜻한 크림 그라데이션 */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#FFF8EE');
+    bg.addColorStop(1, '#FFE7D2');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 부드러운 블롭 */
+    function blob(x, y, r, color) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    blob(980, 110, 320, 'rgba(255,196,150,.45)');
+    blob(70, 1260, 300, 'rgba(255,166,188,.30)');
+    blob(90, 120, 220, 'rgba(255,225,170,.4)');
+
+    /* 흩뿌린 작은 하트 */
+    var scatter = [[92, 250, 26], [988, 330, 22], [120, 1120, 24], [960, 1210, 28], [930, 640, 18], [150, 560, 18]];
+    ctx.fillStyle = 'rgba(242,125,144,.16)';
+    scatter.forEach(function (p) { heartShape(ctx, p[0], p[1], p[2]); ctx.fill(); });
+
+    /* 흰색 카드 */
+    ctx.save();
+    ctx.shadowColor = 'rgba(170,100,50,.22)';
+    ctx.shadowBlur = 48;
+    ctx.shadowOffsetY = 18;
+    rrect(ctx, 56, 56, W - 112, H - 112, 64);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.restore();
+    rrect(ctx, 56, 56, W - 112, H - 112, 64);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#F6E2CD';
+    ctx.stroke();
+
+    /* 상단 작은 알약 */
+    ctx.font = '400 34px ' + F_DISPLAY;
+    var pillText = '스위트서누 후원 허브';
+    var ptw = ctx.measureText(pillText).width;
+    var pw = ptw + 150, ph = 66, py = 116;
+    rrect(ctx, CX - pw / 2, py, pw, ph, 33);
+    ctx.fillStyle = '#FFF1DF';
+    ctx.fill();
+    ctx.fillStyle = '#B4694B';
+    heartShape(ctx, CX - pw / 2 + 42, py + ph / 2 + 1, 20);
+    ctx.fill();
+    ctx.fillStyle = '#8C5237';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(pillText, CX - pw / 2 + 64, py + ph / 2 + 2);
+    ctx.textBaseline = 'alphabetic';
+
+    /* 원형 프사 */
+    var acx = CX, acy = 420, ar = 178;
+    ctx.beginPath(); ctx.arc(acx, acy, ar + 22, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFE6CF'; ctx.fill();
+    ctx.beginPath(); ctx.arc(acx, acy, ar + 8, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(acx, acy, ar, 0, Math.PI * 2);
+    ctx.clip();
+    if (cardAvatarReady && cardAvatar.width) {
+      var iw = cardAvatar.width, ih = cardAvatar.height, isz = Math.min(iw, ih);
+      ctx.drawImage(cardAvatar, (iw - isz) / 2, (ih - isz) / 2, isz, isz, acx - ar, acy - ar, ar * 2, ar * 2);
+    } else {
+      ctx.fillStyle = '#FFF1DF';
+      ctx.fillRect(acx - ar, acy - ar, ar * 2, ar * 2);
+    }
+    ctx.restore();
+
+    /* 작은 하트 뱃지 */
+    ctx.beginPath(); ctx.arc(acx + 138, acy + 128, 44, 0, Math.PI * 2);
+    ctx.fillStyle = '#E8576E'; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    heartShape(ctx, acx + 138, acy + 130, 24);
+    ctx.fill();
+
+    /* 제목 */
+    var title = mode === 'thanks' ? '응원해 주셔서 감사해요!' : '스위트서누를 응원해 주세요!';
+    var titleSize = setFit(ctx, title, 860, 72, 400, F_DISPLAY);
+    ctx.fillStyle = '#42312A';
+    ctx.font = '400 ' + titleSize + 'px ' + F_DISPLAY;
+    centerText(ctx, title, CX, 716);
+
+    /* 부제 */
+    var sub = mode === 'thanks' ? '따뜻한 마음 잊지 않을게요' : '토스 · 카카오페이로 응원을 보내 주세요';
+    var subSize = setFit(ctx, sub, 820, 36, 600, F_BODY);
+    ctx.fillStyle = '#8B7262';
+    ctx.font = '600 ' + subSize + 'px ' + F_BODY;
+    centerText(ctx, sub, CX, 776);
+
+    /* 메시지 패널 */
+    var px = 108, pyy = 822, pww = W - 216, phh = 292;
+    rrect(ctx, px, pyy, pww, phh, 44);
+    ctx.fillStyle = '#FFF6EA';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#FBE3CC';
+    ctx.stroke();
+
+    var bodyText, attrText;
+    var latest = state.msgs[0];
+    if (mode === 'thanks') {
+      if (latest) {
+        bodyText = '“' + latest.msg + '”';
+        attrText = '— ' + (latest.nick || '익명의 응원자') + ' · ' + fmtWon(latest.amt);
+      } else {
+        bodyText = '스위트서누의 귀여운 하루에 함께해 주셔서 진심으로 감사해요';
+        attrText = '— 스위트서누 드림';
+      }
+    } else {
+      bodyText = '스위트서누에게 따뜻한 응원 한 스푼 보내 주세요';
+      attrText = '응원은 ' + HANDLE + ' 에게로';
+    }
+    ctx.font = '600 42px ' + F_BODY;
+    var lines = wrapLines(ctx, bodyText, pww - 100, 3);
+    var lineH = 62;
+    var startY = pyy + phh / 2 - ((lines.length - 1) * lineH) / 2 - 18;
+    ctx.fillStyle = '#4A382E';
+    lines.forEach(function (ln, i) { centerText(ctx, ln, CX, startY + i * lineH); });
+    ctx.fillStyle = '#B4694B';
+    ctx.font = '700 33px ' + F_BODY;
+    centerText(ctx, attrText, CX, pyy + phh - 40);
+
+    /* 하단 핸들 */
+    var hy = 1218;
+    ctx.fillStyle = '#E8576E';
+    heartShape(ctx, CX - 128, hy - 10, 22);
+    ctx.fill();
+    ctx.fillStyle = '#B4694B';
+    ctx.font = '400 46px ' + F_DISPLAY;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(HANDLE, CX - 102, hy - 8);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#A89383';
+    ctx.font = '600 24px ' + F_BODY;
+    centerText(ctx, '주식회사 스위트서누 · 대표 박선우', CX, 1268);
+
+    ctx.restore();
+    c.setAttribute('data-drawn', '1');
+  }
+
+  $('btnCardSave').addEventListener('click', function () {
+    try {
+      var dataUrl = $('cardCanvas').toDataURL('image/png');
+      var filename = 'SweetSeonu_SupportCard_' + state.cardMode + '.png';
+      var b = bridge();
+      if (b && b.saveFile) {
+        try {
+          b.saveFile(dataUrl, filename, 'image/png');
+          toast('갤러리에 저장했어요 · Pictures/스위트서누');
+          vibrate(16);
+          return;
+        } catch (err) {}
+      }
+      var a = $('cardDownload');
+      a.href = dataUrl;
+      a.download = filename;
+      a.click();
+      toast('카드 PNG를 저장했어요! 💌');
+      vibrate(16);
+    } catch (e) {
+      toast('카드를 저장하지 못했어요');
+    }
+  });
+
+  forEachNode(document.querySelectorAll('.card-tab'), function (tab) {
+    tab.addEventListener('click', function () {
+      state.cardMode = tab.getAttribute('data-mode') || 'thanks';
+      forEachNode(document.querySelectorAll('.card-tab'), function (t) {
+        var on = t === tab;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      drawCard();
+    });
+  });
+
+  /* ═══════════════════════════════════════════════
+     시작
+     ═══════════════════════════════════════════════ */
+  function init() {
+    buildBankOptions();
+    applyProfile();
+    refreshLinks();
+    loadMsgs();
+    renderWall();
+    applyAcct();
+    drawCard();
+    syncNativeTheme();
+  }
+  init();
+
+  /* 테스트/검증용 읽기 전용 훅 */
+  window.__supportHub = {
+    getState: function () {
+      return {
+        links: { toss: state.links.toss, kakao: state.links.kakao, etc: state.links.etc },
+        profile: state.profile,
+        avatarChanged: !!state.avatar,
+        acct: state.acct,
+        showNum: state.showNum,
+        msgs: state.msgs.slice(),
+        amt: state.amt,
+        cardMode: state.cardMode
+      };
+    },
+    maskNum: maskNum,
+    openLink: function (kind) {
+      var m = null;
+      LINK_META.forEach(function (x) { if (x.kind === kind) m = x; });
+      if (!m) return '';
+      var b = bridge();
+      if (b && b.openUrl && state.links[kind]) { try { b.openUrl(state.links[kind]); return 'app'; } catch (e) {} }
+      return '';
+    },
+    saveCard: function () { var btn = $('btnCardSave'); if (btn) btn.click(); },
+    shareCard: shareCard,
+    DEFAULT_TOSS_URL: DEFAULT_TOSS_URL,
+    DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL,
+    DEFAULT_ETC_URL: DEFAULT_ETC_URL
+  };
+})();
+</script>
+</body>
+</html>

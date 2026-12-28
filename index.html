@@ -1040,7 +1040,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 44종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 45종 보기</a>
           </div>
         </div>
 
@@ -1252,17 +1252,17 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 44종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 45종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
-        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>44</b></button>
+        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>45</b></button>
         <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>18</b></button>
-        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>17</b></button>
+        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>18</b></button>
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>4</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">44종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">45종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1391,7 +1391,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 44종 ─────────────────────── */
+  /* ── app showcase data — 45종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1850,6 +1850,24 @@ figcaption.portrait-cap{
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/money-fit/",
       thumb: "money-fit/thumb.jpg"
+    },
+    {
+      id: "support-hub", no: 45, kind: "App", cat: "studio", emblem: "SH", tone: "rose",
+      name: "스위트서누 후원 허브",
+      tag: "토스 · 카카오페이 · 기타 후원 링크 · 응원 메시지 벽(모의) · 후원 계좌 메모(마스킹) · 1080×1350 후원·감사 카드 PNG · 내 프로필",
+      desc: "스위트서누 후원 허브는 표지 일러스트의 치비 얼굴을 런처 아이콘·기본 프사로 삼은 후원·응원 허브 앱입니다. 첫 화면의 크리에이터 카드에서 [📷 프사 변경]·[✏️ 편집]·[🔗 공유]를 바로 하고, 현재는 모의 응원·외부 송금 링크 연결 모드임을 상단과 응원 메시지 벽에 작고 명확하게 안내합니다. 후원하기 카드에는 💙 토스 후원 · 💛 카카오페이 후원 · 🤍 기타 후원 버튼이 있고, ⚙ 링크 설정에서 토스 송금 링크(https://toss.me/...)·카카오페이 송금 링크(https://qr.kakaopay.com/...)·포스타입 등 기타 후원 링크를 https://로 시작하는 주소만 받아 이 기기(localStorage)에만 저장합니다. 링크를 저장하면 버튼이 연결됨으로 바뀌고 호스트 이름이 표시되며, 앱에서는 AndroidBridge.openUrl(Intent.ACTION_VIEW)로 외부 브라우저를 열고 웹에서는 새 창으로 엽니다. 링크가 비어 있으면 '송금 링크를 입력해 주세요' 안내와 함께 링크 설정 시트를 엽니다. 응원 메시지 벽은 1,000원·3,000원·5,000원 칩과 직접 입력(100원~1,000만 원)으로 닉네임(최대 12자)과 응원 한 마디(최대 80자)를 남기는 모의 체험으로, 벽에 항목별로 저장되고 총 모의 후원액이 자동 계산되며 감사 말풍선과 하트가 터집니다. 내 후원 계좌 메모는 은행 14종(토스뱅크·카카오페이증권 맨 위)에서 은행·예금주·계좌번호를 입력해 가운데 마스킹(예: 110-•••••-5678)으로 기본 표시하고 [번호 보기/숨기기]로 전체를 확인하며 [📋 복사]로 계좌 문구를 복사합니다 — 실제 계좌번호는 소스에 하드코딩하지 않고 기기에만 저장합니다. 후원 · 감사 카드 섹션은 🌷 감사 카드와 💌 후원 카드 두 가지 1080×1350 PNG를 실시간 캔버스로 그려 최근 응원 메시지를 담고, 앱에서는 갤러리(Pictures/스위트서누)에 저장하거나 공유 시트로 보내며 웹에서는 PNG 다운로드·공유(파일 공유가 안 되면 저장 후 문구 복사)로 동작합니다. 카드 하단에는 @sweetseoun 과 주식회사 스위트서누 · 대표 박선우가 들어가고, 다크·라이트 자동 테마를 따릅니다. 헤더 [공유]는 AndroidBridge.share → navigator.share → 문구 선택+길게 눌러 복사 폴백이며 navigator.clipboard/execCommand는 사용하지 않습니다.",
+      features: [
+        "💙 토스 후원 · 💛 카카오페이 후원 · 🤍 기타 후원 · ⚙ 송금 링크 설정(https://만 허용 · localStorage 저장 · 앱 openUrl/웹 새 창 · 빈 링크 안내+설정 시트)",
+        "응원 메시지 벽(모의) · 1,000/3,000/5,000원·직접 입력(100원~1,000만 원) · 닉네임·응원 한 마디 · 항목별 저장 · 총 모의 후원액 · 감사 말풍선·하트",
+        "내 후원 계좌 메모(은행 14종 — 토스뱅크·카카오페이증권 맨 위) · 예금주 · 가운데 마스킹 · 번호 보기/숨기기 · 복사 · 기기에만 저장(하드코딩 없음)",
+        "1080×1350 후원·감사 카드 PNG 2종(🌷 감사 카드 · 💌 후원 카드) 실시간 캔버스 · 갤러리 저장/공유 시트(shareFile) · 웹 PNG 다운로드/공유",
+        "크리에이터 프로필 [프사 변경]·[편집]·[공유] · 다크/라이트 자동 테마 · 푸터 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458"
+      ],
+      apk: "SweetSeonu_SupportHub.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_SupportHub.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/support-hub/",
+      thumb: "support-hub/thumb.jpg"
     }
   ];
 
