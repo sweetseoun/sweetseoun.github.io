@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#130e24" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 카페 — 라벤더 라떼·토끼 서누의 카페 감성 커뮤니티 체험 앱. 게시판 6종·새 글 쓰기·사진 업로드·좋아요·북마크·댓글·유료/멤버십 글 모의 잠금 해제·작성자 후원·카카오페이·토스 후원 링크·수익 대시보드·정산 계좌·모의 정산·1080×1350 카페 회원증/정산 명세서 카드">
+<meta name="description" content="스위트서누 카페 — 라벤더 라떼·토끼 서누의 카페 감성 커뮤니티 체험 앱. 게시판 직접 추가·관리(최대 20개)·태그 클릭 필터·📌 상단 고정·💾 임시저장·새 글 쓰기·사진 업로드·좋아요·북마크·댓글·유료/멤버십 글 모의 잠금 해제·작성자 후원·카카오페이·토스 후원 링크·수익 대시보드·정산 계좌·모의 정산·1080×1350 카페 회원증/정산 명세서 카드">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='1' stop-color='%23ff7eb6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M16 26h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z' fill='%23fff'/%3E%3Cpath d='M42 29h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M24 20c-2-3 2-5 0-8M33 20c-2-3 2-5 0-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>스위트서누 카페</title>
 <style>
@@ -760,11 +760,53 @@ body{
 
 .member-card-note{font-size:12px;color:var(--ink-3);line-height:1.5;word-break:keep-all}
 
+/* ── v1.1.0 게시판 추가·관리 · 태그 · 고정 · 임시저장 ──── */
+.sheet-compose>*,.sheet-board>*,.sheet-post>*,.sheet-donate>*{flex-shrink:0}
+.board-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.board-count{font-size:12px;font-weight:800;color:var(--ink-3);font-family:var(--font-num);white-space:nowrap}
+.board-tools-btns{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end}
+.tag-filter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:13px;background:var(--accent-soft);border:1px dashed var(--line);font-size:12.5px;font-weight:800;color:var(--accent-ink)}
+.tag-filter b{font-family:var(--font-num);word-break:break-all}
+.post-badge-pin{font-size:11px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.post.is-pinned{border-color:rgba(155,107,255,.5);background:linear-gradient(135deg,var(--glass-3),rgba(155,107,255,.10))}
+.post-tags{display:flex;flex-wrap:wrap;gap:5px}
+.post-tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--line-2);border-radius:99px;padding:2px 8px;line-height:1.5;cursor:pointer;word-break:break-all}
+.post-tag:active{transform:scale(.96)}
+.pd-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pd-tags .post-tag{font-size:12.5px;padding:4px 10px}
+.comp-tag-row{display:flex;gap:7px;align-items:center}
+.comp-tag-row .inp{flex:1 1 auto;min-width:0}
+.comp-tag-row .btn{flex:0 0 auto;min-height:48px;padding:0 12px}
+.comp-tags{min-height:4px}
+.tag-chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 6px 0 11px;border-radius:99px;font-size:12.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--line);max-width:100%;word-break:break-all}
+.tag-x{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--accent-ink);background:var(--glass-3);border:1px solid var(--line);flex:0 0 auto}
+.comp-draft-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.comp-draft-row .btn{flex:0 0 auto}
+.comp-draft-row .member-card-note{flex:1 1 120px;min-width:0}
+.emoji-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.emoji-btn{min-height:44px;border-radius:12px;font-size:21px;background:var(--glass-2);border:1px solid var(--glass-brd);display:grid;place-items:center;transition:transform .1s ease;min-width:0}
+.emoji-btn:active{transform:scale(.94)}
+.emoji-btn.is-on{background:linear-gradient(135deg,rgba(155,107,255,.28),rgba(255,126,182,.28));border-color:var(--accent);box-shadow:0 0 0 2px rgba(155,107,255,.2)}
+.board-manage-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bm-item{display:flex;flex-direction:column;gap:8px;padding:10px 11px;border-radius:15px;background:var(--glass-2);border:1px solid var(--glass-brd);min-width:0}
+.bm-info{display:flex;align-items:center;gap:8px;min-width:0}
+.bm-ico{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,var(--accent-soft),var(--pink-soft))}
+.bm-main{flex:1 1 auto;min-width:0}
+.bm-name{display:block;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-desc{display:block;font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.bm-badge{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--pink-soft);color:var(--pink-ink);white-space:nowrap}
+.bm-actions{display:flex;gap:6px;flex-wrap:wrap}
+.bm-actions .btn{flex:1 1 auto}
+.sheet-board{max-height:92vh;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+.chip.is-added{opacity:.55}
+
 /* ── 작은 화면 보정 ────────────────────────────────────── */
 @media (max-width:374px){
   .post-title{font-size:15.5px}
   .pd-title{font-size:19px}
   .member-banner .btn{flex:1 1 100%}
+  .board-tools-btns{flex:1 1 100%}
+  .board-tools-btns .btn{flex:1 1 auto}
 }
 </style>
 </head>
@@ -774,7 +816,7 @@ body{
   <div class="topbar-in">
     <div class="brand">
       <div class="brand-ico" aria-hidden="true">☕</div>
-      <div class="brand-name">스위트서누 카페<small><span class="bl-dot"></span>SWEETSEONU CAFE · v1.0.0</small></div>
+      <div class="brand-name">스위트서누 카페<small><span class="bl-dot"></span>SWEETSEONU CAFE · v1.1.0</small></div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="btnTheme" type="button" aria-label="테마 변경" title="테마: 자동">🌗</button>
@@ -804,7 +846,7 @@ body{
     </div>
     <div class="hero-top">
       <span class="hero-pill">☕ SWEETSEONU CAFE</span>
-      <span class="hero-pill soft" id="heroVer">v1.0.0</span>
+      <span class="hero-pill soft" id="heroVer">v1.1.0</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -848,17 +890,23 @@ body{
     </div>
 
     <div class="search-row">
-      <input class="inp" id="postSearch" type="search" maxlength="30" placeholder="제목 · 내용 · 작성자 검색" aria-label="글 검색" autocomplete="off">
+      <input class="inp" id="postSearch" type="search" maxlength="30" placeholder="제목·내용·작성자·태그 검색" aria-label="글 검색" autocomplete="off">
       <button class="btn btn-primary" id="btnCompose" type="button">+ 새 글 쓰기</button>
     </div>
 
-    <div class="chips" id="boardChips" role="group" aria-label="게시판 선택">
-      <button class="chip is-on" type="button" data-board="all">전체 <b data-count>0</b></button>
-      <button class="chip" type="button" data-board="공지">공지 <b data-count>0</b></button>
-      <button class="chip" type="button" data-board="자유">자유 <b data-count>0</b></button>
-      <button class="chip" type="button" data-board="캐릭터">캐릭터 <b data-count>0</b></button>
-      <button class="chip" type="button" data-board="그림">그림 <b data-count>0</b></button>
-      <button class="chip" type="button" data-board="멤버십 전용💎">멤버십 전용💎 <b data-count>0</b></button>
+    <div class="board-tools">
+      <span class="board-count" id="boardCount">게시판 8 / 20</span>
+      <span class="board-tools-btns">
+        <button class="btn btn-soft btn-sm" id="btnBoardAdd" type="button">+ 게시판 추가</button>
+        <button class="btn btn-soft btn-sm" id="btnBoardManage" type="button">⚙ 게시판 관리</button>
+      </span>
+    </div>
+
+    <div class="chips" id="boardChips" role="group" aria-label="게시판 선택"></div>
+
+    <div class="tag-filter" id="tagFilterBar" hidden>
+      <span>🏷 <b id="tagFilterName">#태그</b> 태그로 보고 있어요</span>
+      <button class="btn btn-soft btn-sm" id="btnTagClear" type="button">✕ 태그 해제</button>
     </div>
 
     <div class="post-list" id="postList"></div>
@@ -983,7 +1031,7 @@ body{
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 카페 v1.0.0 · 기기 안 카페 체험 · 모의 수익 · 외부 송금 링크</div>
+    <div class="foot-ver">스위트서누 카페 v1.1.0 · 기기 안 카페 체험 · 모의 수익 · 외부 송금 링크</div>
   </footer>
 </main>
 
@@ -1011,12 +1059,18 @@ body{
     <input class="inp" id="compTitle" type="text" maxlength="60" placeholder="제목을 적어 주세요" autocomplete="off">
     <label class="field-label" for="compBoard">게시판</label>
     <select class="inp" id="compBoard">
-      <option value="자유">자유</option>
-      <option value="캐릭터">캐릭터</option>
-      <option value="그림">그림</option>
-      <option value="공지">공지</option>
-      <option value="멤버십 전용💎">멤버십 전용💎</option>
+      <option value="자유">☕ 자유</option>
+      <option value="캐릭터">🐰 캐릭터</option>
+      <option value="그림">🎨 그림</option>
+      <option value="공지">📌 공지</option>
+      <option value="멤버십 전용💎">💎 멤버십 전용💎</option>
     </select>
+    <label class="field-label" for="compTagInput">태그 <b id="compTagCount">0 / 4</b></label>
+    <div class="comp-tag-row">
+      <input class="inp" id="compTagInput" type="text" maxlength="13" placeholder="#태그 입력 후 Enter (최대 4개)" autocomplete="off">
+      <button class="btn btn-soft" id="btnCompTagAdd" type="button">+ 추가</button>
+    </div>
+    <div class="chips comp-tags" id="compTags"></div>
     <label class="field-label" for="compBody">본문</label>
     <textarea class="inp-area" id="compBody" maxlength="2000" placeholder="카페 이웃에게 전할 이야기를 적어 주세요"></textarea>
     <div class="field-label">사진 첨부 (선택 · 이 기기 IndexedDB에 저장)</div>
@@ -1040,11 +1094,64 @@ body{
     </div>
     <p class="hint" id="compPaidHint" hidden>멤버십 전용 게시판 글은 멤버십(월 4,900원) 가입으로 열려요.</p>
     <p class="err" id="compErr" role="alert" hidden></p>
+    <div class="comp-draft-row">
+      <button class="btn btn-soft btn-sm" id="btnCompDraftSave" type="button">💾 임시저장</button>
+      <button class="btn btn-soft btn-sm" id="btnCompDraftLoad" type="button" disabled>📂 임시저장 불러오기</button>
+      <span class="member-card-note" id="compDraftNote">임시저장된 글이 없어요</span>
+    </div>
     <p class="privacy">입력한 글은 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않아요.</p>
     <div class="sheet-foot">
       <button class="btn" type="button" data-close>취소</button>
       <button class="btn btn-primary" id="btnCompSave" type="button">게시하기</button>
     </div>
+  </div>
+</div>
+
+<!-- ── 게시판 추가/수정 시트 ────────────────────────────────── -->
+<div class="scrim" id="sheetBoard" hidden>
+  <div class="sheet sheet-board" role="dialog" aria-modal="true" aria-labelledby="sheetBoardTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetBoardTitle">📂 게시판 추가</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div id="boardPresetWrap">
+      <div class="field-label">추천 게시판 <b>원탭 추가</b></div>
+      <div class="chips" id="boardPresets" role="group" aria-label="추천 게시판"></div>
+    </div>
+    <label class="field-label" for="boardName">게시판 이름 (2~12자)</label>
+    <input class="inp" id="boardName" type="text" maxlength="12" placeholder="예: 굿즈·나눔" autocomplete="off">
+    <div class="field-label">이모지 선택</div>
+    <div class="emoji-grid" id="boardEmojis" role="group" aria-label="게시판 이모지"></div>
+    <label class="field-label" for="boardDesc">한 줄 설명 (선택)</label>
+    <input class="inp" id="boardDesc" type="text" maxlength="40" placeholder="게시판을 한 줄로 소개해 주세요" autocomplete="off">
+    <button class="toggle-row" id="boardMemberToggle" type="button" aria-pressed="false">
+      <span>💎 멤버십 전용 게시판 <small>멤버십 회원(월 4,900원·모의)만 글을 볼 수 있어요</small></span>
+      <b id="boardMemberState">OFF</b>
+    </button>
+    <p class="err" id="boardErr" role="alert" hidden></p>
+    <p class="privacy">게시판 설정은 이 기기(localStorage)에만 저장돼요.</p>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn btn-primary" id="btnBoardSave" type="button">추가하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 게시판 관리 시트 ────────────────────────────────────── -->
+<div class="scrim" id="sheetBoardManage" hidden>
+  <div class="sheet sheet-board" role="dialog" aria-modal="true" aria-labelledby="sheetBoardManageTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetBoardManageTitle">⚙ 게시판 관리</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint">커스텀 게시판의 이름·이모지·멤버십 여부를 바꾸고 순서를 옮길 수 있어요. 게시판을 삭제해도 글은 지워지지 않고 자유 게시판으로 옮겨져요.</p>
+    <div class="sub-head"><span>📂 내 게시판</span><span class="count" id="boardManageCount">0개</span></div>
+    <div class="board-manage-list" id="boardManageList"></div>
+    <button class="btn btn-primary wide" id="btnBoardAddFromManage" type="button">+ 게시판 추가</button>
+    <div class="sub-head"><span>기본 게시판</span><span class="count">고정</span></div>
+    <div class="chips" id="defaultBoardList"></div>
   </div>
 </div>
 
@@ -1193,8 +1300,9 @@ body{
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 카페 · app.js (v1.0.0 · 48번)
-   ☕ 카페 감성 커뮤니티 — 게시판 6종(전체·공지·자유·캐릭터·그림·멤버십 전용💎) ·
+   스위트서누 카페 · app.js (v1.1.0 · 48번)
+   ☕ 카페 감성 커뮤니티 — 게시판 직접 추가·관리(최대 20개·커스텀 15개) ·
+   태그(최대 4개·클릭 필터)·📌 상단 고정·💾 임시저장 불러오기 ·
    검색 · + 새 글 쓰기(제목·게시판·본문·사진 IndexedDB·무료/유료 가격·수정·2단계 삭제) ·
    글 상세(좋아요♥·북마크🔖·댓글·유료/멤버십 글 모의 잠금 해제·💝 작성자 후원) ·
    💛 카카오페이 후원 · 💙 토스 후원 · ⚙ 송금 링크 설정 ·
@@ -1214,7 +1322,7 @@ body{
   var APP_NAME = '스위트서누 카페';
   var APP_URL = 'https://sweetseoun.github.io/cafe/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
   var LS = 'sweetseonu.cafe.v1';
   var CARD_W = 1080, CARD_H = 1350;
@@ -1232,9 +1340,28 @@ body{
   var ACC_KINDS = ['개인', '개인사업자', '법인'];
   var PAY_STATUS = ['요청됨', '검토중', '완료(모의)'];
 
-  var BOARDS = ['공지', '자유', '캐릭터', '그림', '멤버십 전용💎'];
+  var DEFAULT_BOARDS = [
+    { name: '공지', ico: '📌', desc: '카페 소식과 꼭 읽을 안내', memberOnly: false },
+    { name: '자유', ico: '☕', desc: '무슨 이야기든 편하게', memberOnly: false },
+    { name: '캐릭터', ico: '🐰', desc: '서누 캐릭터 이야기', memberOnly: false },
+    { name: '그림', ico: '🎨', desc: '팬아트와 창작 그림', memberOnly: false },
+    { name: '멤버십 전용💎', ico: '💎', desc: '멤버십 회원님만 보는 글', memberOnly: true }
+  ];
+  var BOARDS = DEFAULT_BOARDS.map(function (b) { return b.name; });
   var BOARD_ICO = { '공지': '📌', '자유': '☕', '캐릭터': '🐰', '그림': '🎨', '멤버십 전용💎': '💎' };
   var MEMBER_BOARD = '멤버십 전용💎';
+  var MAX_BOARDS = 20;
+  var BOARD_NAME_MIN = 2, BOARD_NAME_MAX = 12, BOARD_DESC_MAX = 40;
+  var BOARD_EMOJIS = ['☕', '📌', '🐰', '🎨', '💎', '📷', '🛍️', '❓', '🎉', '💝', '⭐', '🌸', '🍰', '🎵', '📚', '🌙', '✨', '🎮', '🧸', '🌿'];
+  var BOARD_PRESETS = [
+    { name: '굿즈·나눔', ico: '🛍️', desc: '스위트서누 굿즈와 나눔 소식' },
+    { name: '질문·정보', ico: '❓', desc: '궁금한 점과 유용한 정보를 나눠요' },
+    { name: '일상·사진', ico: '📷', desc: '오늘의 카페와 일상을 사진으로' },
+    { name: '이벤트', ico: '🎉', desc: '카페 이벤트와 참여 안내' },
+    { name: '후원인증', ico: '💝', desc: '후원·멤버십 인증을 남겨요' },
+    { name: '후기', ico: '⭐', desc: '카페 후기와 별점을 남겨요' }
+  ];
+  var MAX_TAGS = 4, TAG_MAX = 12;
   var MEMBERSHIP_PRICE = 4900;
   var MEMBER_NO = 'CAF-0001';
   var MEMBER_NAMES = ['달빛토끼', '라벤더향', '보라별', '수채화', '하늘공주', '밤하늘', '구름빵', '솜사탕'];
@@ -1323,10 +1450,11 @@ body{
   /* ── 상태 ─────────────────────────────────────────────────── */
   function baseState() {
     return {
-      v: 1,
+      v: 2,
       me: { name: '스위트서누', bio: '라벤더 라떼 한 잔 같은 카페 ☕🐰', avatar: '' },
       settings: { theme: 'auto' },
       member: { active: false, no: MEMBER_NO, since: 0 },
+      boards: [],
       posts: [],
       likes: {},
       bookmarks: {},
@@ -1336,8 +1464,29 @@ body{
       accounts: [],
       payouts: [],
       links: { kakao: '', toss: '' },
-      settle: { feeRate: 3.3, withholding: 'personal', vat: false }
+      settle: { feeRate: 3.3, withholding: 'personal', vat: false },
+      draft: null
     };
+  }
+
+  function seedBoards() {
+    return [
+      { id: 'bd-seed-1', name: '일상·사진', ico: '📷', desc: '오늘의 카페와 일상을 사진으로', memberOnly: false },
+      { id: 'bd-seed-2', name: '굿즈·나눔', ico: '🛍️', desc: '스위트서누 굿즈와 나눔 소식', memberOnly: false },
+      { id: 'bd-seed-3', name: '이벤트', ico: '🎉', desc: '카페 이벤트와 참여 안내', memberOnly: false }
+    ];
+  }
+
+  function sanitizeTags(list) {
+    var out = [];
+    if (!Array.isArray(list)) return out;
+    for (var i = 0; i < list.length && out.length < MAX_TAGS; i++) {
+      var t = trim(String(list[i] == null ? '' : list[i])).replace(/^#+/, '');
+      if (!t) continue;
+      if (t.length > TAG_MAX) t = t.slice(0, TAG_MAX);
+      if (out.indexOf(t) < 0) out.push(t);
+    }
+    return out;
   }
 
   function seedPosts() {
@@ -1353,22 +1502,26 @@ body{
           '· [+ 새 글 쓰기]로 나만의 글과 사진을 올려 보세요\n' +
           '· 유료 글과 멤버십 전용 글은 모의 잠금 해제로 열어 볼 수 있어요\n\n' +
           '오늘도 카페에서 편안한 티타임 보내세요 ☕',
-        ts: now - 5 * D, likes: 48, views: 420, price: 0, memberOnly: false
+        ts: now - 5 * D, likes: 48, views: 420, price: 0, memberOnly: false,
+        tags: ['오픈', '환영'], pinned: false
       },
       {
         id: 'seed-2', board: '공지', mine: true, author: '스위트서누',
         title: '📌 게시판 이용 안내 · 함께 지켜 주세요',
+        pinned: true,
         body: '스위트서누 카페를 모두가 기분 좋게 즐길 수 있도록 몇 가지만 약속해요.\n\n' +
           '1. 서로를 존중하는 말로 따뜻하게 이야기해요.\n' +
           '2. 팬아트·창작물을 올릴 때는 출처와 작가를 함께 적어 주세요.\n' +
           '3. 광고·비방·불편한 내용은 올리지 않아요.\n' +
           '4. 유료 글과 멤버십 전용 글은 [잠금 해제 (모의)]로 열람할 수 있어요.\n\n' +
           '이 앱은 기기 안 카페 체험 모드예요. 글이 실제로 다른 사람에게 전송되지는 않아요.',
-        ts: now - 4 * D, likes: 21, views: 188, price: 0, memberOnly: false
+        ts: now - 4 * D, likes: 21, views: 188, price: 0, memberOnly: false,
+        tags: ['공지', '안내']
       },
       {
         id: 'seed-3', board: '자유', author: '달빛토끼',
         title: '라벤더 라떼 한 잔 하실 분 🐰', img: 'art/latte.jpg',
+        tags: ['라떼', '일상'],
         body: '오늘 카페 창가 자리에서 라벤더 라떼를 마셨어요 ☕\n' +
           '보랏빛 거품 위에 토끼 모양 라테아트가 되어 있어서 사진 찍었어요!\n' +
           '다들 어떤 음료 좋아하세요? 추천해 주세요 💜',
@@ -1377,6 +1530,7 @@ body{
       {
         id: 'seed-4', board: '자유', author: '라벤더향',
         title: '오늘 카페 분위기 너무 좋아요 ☕',
+        tags: ['일상', '소통'],
         body: '느긋한 음악에 라벤더 향까지… 여기 오면 하루가 포근해져요.\n' +
           '오늘 다들 어떤 하루 보내셨어요? 한 줄씩 남겨 주세요 🐰',
         ts: now - 20 * H, likes: 17, views: 96, price: 0, memberOnly: false
@@ -1384,6 +1538,7 @@ body{
       {
         id: 'seed-5', board: '캐릭터', author: '보라별',
         title: '서누 일상 만화 그려봤어요 🐰', img: 'art/bunny.jpg',
+        tags: ['서누', '팬아트'],
         body: '카페에서 토끼 인형을 꼭 안고 있는 서누를 그려봤어요.\n' +
           '리본이 포인트예요 🎀 다음 편에는 라떼를 들고 있는 모습으로 돌아올게요!',
         ts: now - 8 * H, likes: 51, views: 340, price: 0, memberOnly: false
@@ -1391,6 +1546,7 @@ body{
       {
         id: 'seed-6', board: '그림', author: '수채화',
         title: '라벤더 라떼 팬아트 ☕💜', img: 'art/latte.jpg',
+        tags: ['라떼', '팬아트'],
         body: '수채 물감으로 라벤더 라떼를 표현해 봤어요.\n' +
           '보라색을 여러 겹 겹쳐서 은은하게 번지는 느낌을 살렸어요 🎨',
         ts: now - 5 * H, likes: 39, views: 287, price: 0, memberOnly: false
@@ -1398,7 +1554,7 @@ body{
       {
         id: 'seed-7', board: '그림', author: '수채화',
         title: '🖼 유료 도안 · 라벤더 토끼 컬러링 시트 (2,000원)', img: 'cover.jpg',
-        price: 2000, memberOnly: false,
+        price: 2000, memberOnly: false, tags: ['도안', '유료'],
         body: '라벤더 토끼 ' + '컬러링 도안을 준비했어요!\n\n' +
           '· 고해상도(300dpi) 컬러링 시트 2장\n' +
           '· 라벤더 · 크림 · 핑크 추천 컬러 팔레트\n' +
@@ -1409,13 +1565,44 @@ body{
       {
         id: 'seed-8', board: MEMBER_BOARD, author: '스위트서누 스태프',
         title: '💎 멤버십 전용 · 비공개 스케치 & 비하인드', img: 'art/latte.jpg',
-        memberOnly: true, price: 0,
+        memberOnly: true, price: 0, tags: ['멤버십', '스케치'],
         body: '💎 멤버십 회원님들께만 공개하는 비공개 스케치와 작업 비하인드예요.\n\n' +
           '· 다음 업데이트 티저 스케치 4컷\n' +
           '· 라벤더 라떼 일러스트 색 정하기 전 초안\n' +
           '· 카페 오픈 준비하면서 나눈 짧은 메모\n\n' +
           '멤버십(월 4,900원 · 모의)에 가입하면 이 글을 바로 볼 수 있어요.',
         ts: now - 1 * H, likes: 12, views: 84
+      },
+      {
+        id: 'seed-9', board: '일상·사진', author: '하늘공주',
+        title: '📷 창가 자리 라벤더 라떼 한 컷', img: 'art/latte.jpg',
+        body: '오늘 오전 카페 창가 자리에서 라벤더 라떼를 한 컷 찍었어요 ☕\n' +
+          '햇살이 잔 위에 반짝여서 괜히 기분이 좋아졌어요. 다들 오늘의 한 컷 나눠 주세요 📷',
+        ts: now - 2 * H, likes: 24, views: 132, price: 0, memberOnly: false, tags: ['일상', '라떼']
+      },
+      {
+        id: 'seed-10', board: '일상·사진', author: '달빛토끼',
+        title: '오늘의 카페 풍경 공유해요 🌙',
+        body: '해 질 무렵 카페 조명이 하나둘 켜지는 풍경이 너무 예뻐서 적어 봐요.\n' +
+          '라벤더색 조명 아래에서 마시는 따뜻한 차 한 잔이 오늘의 힐링이었어요 🐰',
+        ts: now - 7 * H, likes: 11, views: 74, price: 0, memberOnly: false, tags: ['일상', '풍경']
+      },
+      {
+        id: 'seed-11', board: '굿즈·나눔', author: '구름빵',
+        title: '🛍️ 스위트서누 토끼 스티커 나눔해요', img: 'art/bunny.jpg',
+        body: '쓰다 남은 스위트서누 토끼 스티커 5장을 나눔해요 🐰\n' +
+          '댓글로 신청 남겨 주시면 선착순으로 마음 나눠 드릴게요 (모의 나눔 · 실제 배송 없음) 💜',
+        ts: now - 10 * H, likes: 29, views: 165, price: 0, memberOnly: false, tags: ['굿즈', '나눔']
+      },
+      {
+        id: 'seed-12', board: '이벤트', author: '스위트서누',
+        title: '🎉 카페 오픈 기념 · 100번째 글 이벤트',
+        body: '스위트서누 카페 오픈을 기념해서 작은 이벤트를 열어요 🎉\n\n' +
+          '· 참여 방법: 아무 게시판에나 [#오픈] 태그를 달아 인사 글 남기기\n' +
+          '· 추첨 선물: 라벤더 라떼 응원 댓글과 함께 뱃지 100개 (모의)\n' +
+          '· 기간: 이번 주말까지\n\n' +
+          '많이 참여해 주세요 ☕💜',
+        ts: now - 14 * H, likes: 18, views: 120, price: 0, memberOnly: false, tags: ['이벤트', '오픈']
       }
     ];
   }
@@ -1454,6 +1641,7 @@ body{
 
   function seedState() {
     var s = baseState();
+    s.boards = seedBoards();
     s.posts = seedPosts();
     s.sales = seedSales();
     return s;
@@ -1462,6 +1650,37 @@ body{
   function normalizeState(s) {
     var b = baseState();
     if (!s || typeof s !== 'object') return seedState();
+    var migrated = !Array.isArray(s.boards);
+    if (migrated) s.boards = [];
+    /* 커스텀 게시판 정리 (기본 5종 + 커스텀 최대 15개 = 전체 20개) */
+    var seen = {};
+    DEFAULT_BOARDS.forEach(function (d) { seen[d.name] = true; });
+    var cleanBoards = [];
+    s.boards.forEach(function (c) {
+      if (!c || typeof c !== 'object') return;
+      var name = trim(String(c.name == null ? '' : c.name));
+      if (name.length < BOARD_NAME_MIN || name.length > BOARD_NAME_MAX) return;
+      if (name === '전체' || name === 'all' || seen[name]) return;
+      if (cleanBoards.length >= MAX_BOARDS - DEFAULT_BOARDS.length) return;
+      seen[name] = true;
+      cleanBoards.push({
+        id: typeof c.id === 'string' && c.id ? c.id : uid('bd'),
+        name: name,
+        ico: typeof c.ico === 'string' && c.ico ? c.ico : '☕',
+        desc: typeof c.desc === 'string' ? c.desc.slice(0, BOARD_DESC_MAX) : '',
+        memberOnly: !!c.memberOnly
+      });
+    });
+    if (migrated) {
+      /* v1.0.0 → v1.1.0: 새 기본 게시판 3개(일상·사진·굿즈·나눔·이벤트) 추가 (기존 글·수익 시드는 보존) */
+      seedBoards().forEach(function (nb) {
+        if (cleanBoards.length >= MAX_BOARDS - DEFAULT_BOARDS.length) return;
+        if (seen[nb.name]) return;
+        seen[nb.name] = true;
+        cleanBoards.push(nb);
+      });
+    }
+    s.boards = cleanBoards;
     if (!s.me || typeof s.me !== 'object') s.me = b.me;
     ['name', 'bio', 'avatar'].forEach(function (k) { if (typeof s.me[k] !== 'string') s.me[k] = b.me[k]; });
     if (!s.me.name) s.me.name = b.me.name;
@@ -1480,9 +1699,22 @@ body{
     s.settle.vat = !!s.settle.vat;
     ['posts', 'comments', 'sales', 'accounts', 'payouts'].forEach(function (k) { if (!Array.isArray(s[k])) s[k] = []; });
     ['likes', 'bookmarks', 'unlocked'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
+    if (migrated) {
+      /* v1.1.0 샘플 글 4개(seed-9~12)만 더한다 — 기존 글 ID·수익 시드는 그대로 */
+      var have = {};
+      s.posts.forEach(function (p) { if (p && p.id) have[p.id] = true; });
+      seedPosts().forEach(function (sp) {
+        var m = /^seed-(\d+)$/.exec(sp.id || '');
+        if (m && Number(m[1]) > 8 && !have[sp.id]) s.posts.push(sp);
+      });
+    }
+    var validNames = DEFAULT_BOARDS.map(function (d) { return d.name; }).concat(s.boards.map(function (c) { return c.name; }));
+    var memberMap = {};
+    DEFAULT_BOARDS.forEach(function (d) { if (d.memberOnly) memberMap[d.name] = true; });
+    s.boards.forEach(function (c) { if (c.memberOnly) memberMap[c.name] = true; });
     s.posts.forEach(function (p) {
       if (!p.id) p.id = uid('post');
-      if (BOARDS.indexOf(p.board) < 0) p.board = '자유';
+      if (validNames.indexOf(p.board) < 0) p.board = '자유';
       if (typeof p.title !== 'string') p.title = '';
       if (typeof p.body !== 'string') p.body = '';
       if (typeof p.author !== 'string') p.author = '스위트서누';
@@ -1490,13 +1722,30 @@ body{
       if (typeof p.likes !== 'number') p.likes = 0;
       if (typeof p.views !== 'number') p.views = 0;
       if (typeof p.price !== 'number' || p.price < 0) p.price = 0;
-      p.memberOnly = !!p.memberOnly || p.board === MEMBER_BOARD;
+      p.memberOnly = !!p.memberOnly || !!memberMap[p.board];
       if (typeof p.img !== 'string') p.img = '';
       if (typeof p.photoId !== 'string') p.photoId = '';
+      p.tags = sanitizeTags(p.tags);
+      p.pinned = !!p.pinned;
       p.mine = !!p.mine;
     });
     if (!s.posts.length) s.posts = seedPosts();
     if (!s.sales.length) s.sales = seedSales();
+    if (s.draft && typeof s.draft === 'object') {
+      var dr = s.draft;
+      var dboard = typeof dr.board === 'string' && validNames.indexOf(dr.board) >= 0 ? dr.board : '자유';
+      s.draft = {
+        title: typeof dr.title === 'string' ? dr.title.slice(0, 60) : '',
+        body: typeof dr.body === 'string' ? dr.body.slice(0, 2000) : '',
+        board: dboard,
+        tags: sanitizeTags(dr.tags),
+        paid: dr.paid === 'paid' ? 'paid' : 'free',
+        price: Number(dr.price) > 0 ? Math.floor(Number(dr.price)) : 2000,
+        ts: typeof dr.ts === 'number' ? dr.ts : Date.now()
+      };
+      if (!s.draft.title && !s.draft.body && !s.draft.tags.length) s.draft = null;
+    } else s.draft = null;
+    s.v = 2;
     return s;
   }
 
@@ -1555,6 +1804,7 @@ body{
   /* ── 런타임 변수 ──────────────────────────────────────────── */
   var state = null;
   var boardFilter = 'all';
+  var tagFilter = '';
   var queryStr = '';
   var currentPostId = null;
   var revealed = {};
@@ -1562,6 +1812,8 @@ body{
   var deleteTimer = {};
   var pendingPostDelete = false;
   var postDeleteTimer = null;
+  var pendingBoardDelete = null;
+  var boardDeleteTimer = null;
   var settleAmountTouched = false;
   var acctEditId = null;
   var accKind = '개인';
@@ -1572,6 +1824,11 @@ body{
   var compPhotoData = '';
   var compPhotoId = '';
   var compRemovePhoto = false;
+  var compTags = [];
+  var compSkipStash = false;
+  var boardEditId = null;
+  var boardEmoji = '☕';
+  var boardMemberOnly = false;
   var donateCtx = null;
   var toastTimer = null;
   var coverImg = null;
@@ -1679,9 +1936,14 @@ body{
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetPost', 'sheetCompose', 'sheetDonate', 'sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile'];
+  var SHEETS = ['sheetPost', 'sheetCompose', 'sheetBoard', 'sheetBoardManage', 'sheetDonate', 'sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
+    /* 새 글 작성 중 실수로 닫아도 날아가지 않게 자동 임시저장 */
+    var cs = $('#sheetCompose');
+    if (cs && !cs.hidden && !compSkipStash && !compEditId) {
+      if (stashComposeDraft(true)) toast('작성 중이던 글을 임시저장해 뒀어요');
+    }
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
   }
   function anySheetOpen() {
@@ -1700,6 +1962,41 @@ body{
   }
 
   /* ── 게시판 ───────────────────────────────────────────────── */
+  function allBoards() {
+    var out = DEFAULT_BOARDS.map(function (b) {
+      return { name: b.name, ico: b.ico, desc: b.desc, memberOnly: !!b.memberOnly, builtin: true };
+    });
+    (state && state.boards ? state.boards : []).forEach(function (b) {
+      out.push({ id: b.id, name: b.name, ico: b.ico, desc: b.desc || '', memberOnly: !!b.memberOnly, builtin: false });
+    });
+    return out;
+  }
+  function boardByName(name) {
+    for (var i = 0; i < DEFAULT_BOARDS.length; i++) if (DEFAULT_BOARDS[i].name === name) return DEFAULT_BOARDS[i];
+    if (state && state.boards) {
+      for (var j = 0; j < state.boards.length; j++) if (state.boards[j].name === name) return state.boards[j];
+    }
+    return null;
+  }
+  function boardIsMember(name) { var b = boardByName(name); return !!(b && b.memberOnly); }
+  function boardIco(name) { var b = boardByName(name); return b && b.ico ? b.ico : '☕'; }
+  function customBoardById(id) {
+    if (!id || !state || !state.boards) return null;
+    for (var i = 0; i < state.boards.length; i++) if (state.boards[i].id === id) return state.boards[i];
+    return null;
+  }
+  function totalBoardCount() { return DEFAULT_BOARDS.length + ((state && state.boards) ? state.boards.length : 0); }
+  function boardNameTaken(name, exceptId) {
+    for (var i = 0; i < DEFAULT_BOARDS.length; i++) if (DEFAULT_BOARDS[i].name === name) return true;
+    if (state && state.boards) {
+      for (var j = 0; j < state.boards.length; j++) {
+        var b = state.boards[j];
+        if (exceptId && b.id === exceptId) continue;
+        if (b.name === name) return true;
+      }
+    }
+    return false;
+  }
   function findPost(id) {
     for (var i = 0; i < state.posts.length; i++) if (state.posts[i].id === id) return state.posts[i];
     return null;
@@ -1718,14 +2015,19 @@ body{
     return n;
   }
   function sortedPosts() {
-    return state.posts.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    return state.posts.slice().sort(function (a, b) {
+      var pa = a.pinned ? 1 : 0, pb = b.pinned ? 1 : 0;
+      if (pa !== pb) return pb - pa;
+      return (b.ts || 0) - (a.ts || 0);
+    });
   }
   function filteredPosts() {
     var q = queryStr.toLowerCase();
     return sortedPosts().filter(function (p) {
       if (boardFilter !== 'all' && p.board !== boardFilter) return false;
+      if (tagFilter && (p.tags || []).indexOf(tagFilter) < 0) return false;
       if (!q) return true;
-      var hay = (p.title + ' ' + p.author + ' ' + (isLocked(p) ? '' : p.body)).toLowerCase();
+      var hay = (p.title + ' ' + p.author + ' ' + (p.tags || []).join(' ') + ' ' + (isLocked(p) ? '' : p.body)).toLowerCase();
       return hay.indexOf(q) >= 0;
     });
   }
@@ -1734,15 +2036,24 @@ body{
     for (var i = 0; i < state.posts.length; i++) if (board === 'all' || state.posts[i].board === board) n++;
     return n;
   }
+  function applyTagFilter(tag) {
+    tag = trim(tag);
+    if (!tag) return;
+    if (tagFilter === tag) { tagFilter = ''; }
+    else { tagFilter = tag; boardFilter = 'all'; }
+    renderBoard();
+    toast(tagFilter ? ('🏷 #' + tagFilter + ' 태그 글만 모아 봐요') : '태그 필터를 해제했어요');
+  }
 
   function postCardHtml(p) {
     var locked = isLocked(p);
     var liked = !!state.likes[p.id];
     var bm = !!state.bookmarks[p.id];
-    var cls = p.board === MEMBER_BOARD ? ' b-member' : (p.board === '공지' ? ' b-notice' : '');
-    var html = '<button class="post" type="button" data-post="' + esc(p.id) + '">' +
+    var cls = p.memberOnly ? ' b-member' : (p.board === '공지' ? ' b-notice' : '');
+    var html = '<button class="post' + (p.pinned ? ' is-pinned' : '') + '" type="button" data-post="' + esc(p.id) + '">' +
       '<div class="post-top">' +
-        '<span class="post-board' + cls + '">' + (BOARD_ICO[p.board] || '☕') + ' ' + esc(p.board) + '</span>' +
+        '<span class="post-board' + cls + '">' + esc(boardIco(p.board)) + ' ' + esc(p.board) + '</span>' +
+        (p.pinned ? '<span class="post-badge-pin">📌 고정</span>' : '') +
         (p.memberOnly ? '<span class="post-badge-paid">💎 멤버십</span>' : '') +
         (!p.memberOnly && p.price > 0 ? '<span class="post-badge-paid">🔒 유료 ' + won(p.price) + '</span>' : '') +
         (p.mine ? '<span class="post-badge-mine">내 글</span>' : '') +
@@ -1759,6 +2070,11 @@ body{
         html += '<img class="post-thumb" ' + (p.photoId ? ('data-photo="' + esc(p.photoId) + '" ') : ('src="' + esc(p.img) + '" ')) + 'alt="' + esc(p.title) + ' 사진" loading="lazy">';
       }
     }
+    if ((p.tags || []).length) {
+      html += '<div class="post-tags">' + p.tags.map(function (t) {
+        return '<span class="post-tag" data-tag="' + esc(t) + '">#' + esc(t) + '</span>';
+      }).join('') + '</div>';
+    }
     html += '<div class="post-meta">' +
         '<span><b>' + esc(p.author) + '</b></span>' +
         '<span>' + fmtAgo(p.ts) + '</span>' +
@@ -1771,14 +2087,26 @@ body{
     return html;
   }
 
-  function renderBoard() {
-    var tag = $('#boardTag'); if (tag) tag.textContent = '글 ' + state.posts.length;
-    $$('#boardChips .chip').forEach(function (b) {
-      var brd = b.getAttribute('data-board');
-      b.classList.toggle('is-on', brd === boardFilter);
-      var c = b.querySelector('[data-count]');
-      if (c) c.textContent = String(boardCount(brd));
+  function renderBoardChips() {
+    var wrap = $('#boardChips'); if (!wrap) return;
+    var html = '<button class="chip' + (boardFilter === 'all' ? ' is-on' : '') + '" type="button" data-board="all">전체 <b data-count>' + state.posts.length + '</b></button>';
+    allBoards().forEach(function (b) {
+      html += '<button class="chip' + (boardFilter === b.name ? ' is-on' : '') + '" type="button" data-board="' + esc(b.name) + '">' +
+        esc(b.ico) + ' ' + esc(b.name) + ' <b data-count>' + boardCount(b.name) + '</b></button>';
     });
+    wrap.innerHTML = html;
+  }
+
+  function renderBoard() {
+    if (boardFilter !== 'all' && !boardByName(boardFilter)) boardFilter = 'all';
+    renderBoardChips();
+    var tag = $('#boardTag'); if (tag) tag.textContent = '글 ' + state.posts.length;
+    var bc = $('#boardCount'); if (bc) bc.textContent = '게시판 ' + totalBoardCount() + ' / ' + MAX_BOARDS;
+    var tfb = $('#tagFilterBar');
+    if (tfb) {
+      tfb.hidden = !tagFilter;
+      var tn = $('#tagFilterName'); if (tn) tn.textContent = '#' + tagFilter;
+    }
     var mb = $('#memberBanner');
     if (mb) {
       mb.classList.toggle('is-on', !!state.member.active);
@@ -1796,11 +2124,214 @@ body{
     var list = $('#postList'); if (!list) return;
     var items = filteredPosts();
     if (!items.length) {
-      list.innerHTML = '<div class="empty">조건에 맞는 글이 없어요.<br>검색어나 게시판을 바꿔 보거나 [+ 새 글 쓰기]로 첫 글을 남겨 보세요 ☕</div>';
+      list.innerHTML = '<div class="empty">조건에 맞는 글이 없어요.<br>' + (tagFilter ? '🏷 #' + esc(tagFilter) + ' 태그 필터를 해제하거나 ' : '') +
+        '검색어나 게시판을 바꿔 보거나 [+ 새 글 쓰기]로 첫 글을 남겨 보세요 ☕</div>';
       return;
     }
     list.innerHTML = items.map(postCardHtml).join('');
     hydratePhotos(list);
+  }
+
+  /* ── 게시판 추가 · 관리 (v1.1.0) ─────────────────────────── */
+  function renderComposeBoardOptions() {
+    var sel = $('#compBoard'); if (!sel) return;
+    var cur = sel.value;
+    var head = ['자유', '캐릭터', '그림', '공지', MEMBER_BOARD];
+    var names = [];
+    head.forEach(function (n) { if (boardByName(n) && names.indexOf(n) < 0) names.push(n); });
+    allBoards().forEach(function (b) { if (names.indexOf(b.name) < 0) names.push(b.name); });
+    sel.innerHTML = names.map(function (n) {
+      return '<option value="' + esc(n) + '">' + esc(boardIco(n)) + ' ' + esc(n) + '</option>';
+    }).join('');
+    if (cur && names.indexOf(cur) >= 0) sel.value = cur; else sel.value = '자유';
+  }
+  function renderBoardPresets() {
+    var wrap = $('#boardPresets'); if (!wrap) return;
+    wrap.innerHTML = BOARD_PRESETS.map(function (p) {
+      var exists = !!boardByName(p.name);
+      return '<button class="chip' + (exists ? ' is-added' : '') + '" type="button" data-preset="' + esc(p.name) + '"' + (exists ? ' disabled' : '') + '>' +
+        esc(p.ico) + ' ' + esc(p.name) + (exists ? ' ✓' : '') + '</button>';
+    }).join('');
+  }
+  function renderBoardEmojis() {
+    var wrap = $('#boardEmojis'); if (!wrap) return;
+    wrap.innerHTML = BOARD_EMOJIS.map(function (e) {
+      var on = e === boardEmoji;
+      return '<button class="emoji-btn' + (on ? ' is-on' : '') + '" type="button" data-emoji="' + esc(e) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="이모지 ' + esc(e) + '">' + e + '</button>';
+    }).join('');
+  }
+  function showBoardErr(msg) {
+    var e = $('#boardErr'); if (!e) return;
+    if (msg) { e.textContent = msg; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
+  }
+  function updateBoardMemberUi() {
+    var t = $('#boardMemberToggle');
+    if (t) t.setAttribute('aria-pressed', boardMemberOnly ? 'true' : 'false');
+    var s = $('#boardMemberState'); if (s) s.textContent = boardMemberOnly ? 'ON' : 'OFF';
+  }
+  function renderBoardManage() {
+    var list = $('#boardManageList'); if (!list) return;
+    var cnt = $('#boardManageCount'); if (cnt) cnt.textContent = state.boards.length + '개';
+    if (!state.boards.length) {
+      list.innerHTML = '<div class="empty">아직 직접 추가한 게시판이 없어요.<br>[+ 게시판 추가]로 나만의 게시판을 만들어 보세요 ☕</div>';
+    } else {
+      list.innerHTML = state.boards.map(function (b, idx) {
+        var delOn = pendingBoardDelete === b.id;
+        return '<div class="bm-item" data-board-id="' + esc(b.id) + '">' +
+          '<div class="bm-info">' +
+            '<span class="bm-ico" aria-hidden="true">' + esc(b.ico) + '</span>' +
+            '<div class="bm-main"><b class="bm-name">' + esc(b.name) + '</b>' +
+            '<span class="bm-desc">' + (b.desc ? esc(b.desc) + ' · ' : '') + '글 ' + boardCount(b.name) + '개</span></div>' +
+            (b.memberOnly ? '<span class="bm-badge">💎 멤버십</span>' : '') +
+          '</div>' +
+          '<div class="bm-actions">' +
+            '<button class="btn btn-soft btn-sm" type="button" data-bm="up" data-board-id="' + esc(b.id) + '"' + (idx === 0 ? ' disabled' : '') + ' aria-label="' + esc(b.name) + ' 위로 이동">↑ 위로</button>' +
+            '<button class="btn btn-soft btn-sm" type="button" data-bm="down" data-board-id="' + esc(b.id) + '"' + (idx === state.boards.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(b.name) + ' 아래로 이동">↓ 아래</button>' +
+            '<button class="btn btn-soft btn-sm" type="button" data-bm="edit" data-board-id="' + esc(b.id) + '">✏️ 수정</button>' +
+            '<button class="btn ' + (delOn ? 'danger' : 'btn-soft') + ' btn-sm" type="button" data-bm="del" data-board-id="' + esc(b.id) + '">' + (delOn ? '❗ 정말 삭제?' : '🗑 삭제') + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+    var dl = $('#defaultBoardList');
+    if (dl) dl.innerHTML = DEFAULT_BOARDS.map(function (b) {
+      return '<span class="chip">' + esc(b.ico) + ' ' + esc(b.name) + ' <b data-count>' + boardCount(b.name) + '</b></span>';
+    }).join('');
+  }
+  function refreshBoards() {
+    renderComposeBoardOptions();
+    renderBoard();
+    renderBoardPresets();
+    if ($('#sheetBoardManage') && !$('#sheetBoardManage').hidden) renderBoardManage();
+    drawCard();
+  }
+  function openBoardSheet(id) {
+    var b = id ? customBoardById(id) : null;
+    boardEditId = b ? b.id : null;
+    var ttl = $('#sheetBoardTitle'); if (ttl) ttl.textContent = b ? '✏️ 게시판 수정' : '📂 게시판 추가';
+    var saveBtn = $('#btnBoardSave'); if (saveBtn) saveBtn.textContent = b ? '수정 저장' : '추가하기';
+    var pw = $('#boardPresetWrap'); if (pw) pw.hidden = !!b;
+    boardEmoji = b ? (BOARD_EMOJIS.indexOf(b.ico) >= 0 ? b.ico : '☕') : '☕';
+    boardMemberOnly = b ? !!b.memberOnly : false;
+    if ($('#boardName')) $('#boardName').value = b ? b.name : '';
+    if ($('#boardDesc')) $('#boardDesc').value = b ? (b.desc || '') : '';
+    updateBoardMemberUi();
+    renderBoardEmojis();
+    renderBoardPresets();
+    showBoardErr('');
+    openScrim('sheetBoard');
+  }
+  function onBoardPresetClick(ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-preset]') : null;
+    if (!btn || btn.disabled) return;
+    var name = btn.getAttribute('data-preset');
+    var preset = null;
+    for (var i = 0; i < BOARD_PRESETS.length; i++) if (BOARD_PRESETS[i].name === name) preset = BOARD_PRESETS[i];
+    if (!preset) return;
+    if (boardNameTaken(preset.name, null)) { showBoardErr('이미 있는 게시판이에요.'); return; }
+    if (totalBoardCount() >= MAX_BOARDS) { showBoardErr('게시판은 최대 ' + MAX_BOARDS + '개까지 만들 수 있어요.'); return; }
+    var nb = { id: uid('bd'), name: preset.name, ico: preset.ico, desc: preset.desc, memberOnly: false };
+    state.boards.push(nb);
+    saveState();
+    showBoardErr('');
+    renderBoardPresets();
+    renderComposeBoardOptions();
+    renderBoard();
+    drawCard();
+    toast(preset.ico + ' ' + preset.name + ' 게시판을 추가했어요');
+    vibrate(12);
+  }
+  function saveBoard() {
+    var name = trim($('#boardName') ? $('#boardName').value : '');
+    var desc = trim($('#boardDesc') ? $('#boardDesc').value : '');
+    if (name.length < BOARD_NAME_MIN || name.length > BOARD_NAME_MAX) return showBoardErr('게시판 이름은 2~12자로 입력해 주세요.');
+    if (name === '전체' || name.toLowerCase() === 'all') return showBoardErr('사용할 수 없는 게시판 이름이에요.');
+    if (boardNameTaken(name, boardEditId)) return showBoardErr('이미 있는 게시판이에요.');
+    if (desc.length > BOARD_DESC_MAX) return showBoardErr('한 줄 설명은 ' + BOARD_DESC_MAX + '자 이내로 입력해 주세요.');
+    var ico = BOARD_EMOJIS.indexOf(boardEmoji) >= 0 ? boardEmoji : '☕';
+    if (boardEditId) {
+      var b = customBoardById(boardEditId);
+      if (!b) return showBoardErr('수정할 게시판을 찾을 수 없어요.');
+      var oldName = b.name;
+      b.name = name; b.ico = ico; b.desc = desc; b.memberOnly = boardMemberOnly;
+      if (oldName !== name) {
+        state.posts.forEach(function (p) { if (p.board === oldName) p.board = name; });
+        if (boardFilter === oldName) boardFilter = name;
+        if (state.draft && state.draft.board === oldName) state.draft.board = name;
+      }
+      state.posts.forEach(function (p) {
+        if (p.board === name) {
+          p.memberOnly = !!b.memberOnly;
+          if (b.memberOnly) p.price = 0;
+        }
+      });
+      saveState();
+      boardEditId = null;
+      closeSheets();
+      refreshBoards();
+      toast('✏️ "' + name + '" 게시판을 수정했어요');
+      return;
+    }
+    if (totalBoardCount() >= MAX_BOARDS) return showBoardErr('게시판은 최대 ' + MAX_BOARDS + '개까지 만들 수 있어요.');
+    var nb = { id: uid('bd'), name: name, ico: ico, desc: desc, memberOnly: boardMemberOnly };
+    state.boards.push(nb);
+    saveState();
+    boardEditId = null;
+    closeSheets();
+    refreshBoards();
+    toast('📂 "' + name + '" 게시판을 추가했어요' + (boardMemberOnly ? ' · 💎 멤버십 전용' : ''));
+    vibrate(12);
+  }
+  function deleteBoard(b) {
+    var idx = state.boards.indexOf(b); if (idx < 0) return;
+    state.boards.splice(idx, 1);
+    var moved = 0;
+    state.posts.forEach(function (p) {
+      if (p.board === b.name) { p.board = '자유'; p.memberOnly = false; moved++; }
+    });
+    if (boardFilter === b.name) boardFilter = 'all';
+    if (tagFilter && !state.posts.some(function (p) { return (p.tags || []).indexOf(tagFilter) >= 0; })) tagFilter = '';
+    pendingBoardDelete = null;
+    if (boardDeleteTimer) { clearTimeout(boardDeleteTimer); boardDeleteTimer = null; }
+    saveState();
+    refreshBoards();
+    toast('🗑 게시판을 삭제했어요' + (moved ? ' · 글 ' + moved + '개를 자유 게시판으로 옮겼어요' : ''));
+  }
+  function onBoardManageClick(ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-bm]') : null;
+    if (!btn || btn.disabled) return;
+    var act = btn.getAttribute('data-bm');
+    var id = btn.getAttribute('data-board-id');
+    var b = customBoardById(id); if (!b) return;
+    var idx = state.boards.indexOf(b);
+    if (act === 'up' && idx > 0) {
+      state.boards[idx] = state.boards[idx - 1];
+      state.boards[idx - 1] = b;
+      pendingBoardDelete = null;
+      saveState();
+      refreshBoards();
+      toast('↑ ' + b.name + ' 게시판을 위로 옮겼어요');
+    } else if (act === 'down' && idx >= 0 && idx < state.boards.length - 1) {
+      state.boards[idx] = state.boards[idx + 1];
+      state.boards[idx + 1] = b;
+      pendingBoardDelete = null;
+      saveState();
+      refreshBoards();
+      toast('↓ ' + b.name + ' 게시판을 아래로 옮겼어요');
+    } else if (act === 'edit') {
+      closeSheets();
+      openBoardSheet(id);
+    } else if (act === 'del') {
+      if (pendingBoardDelete === id) { deleteBoard(b); return; }
+      pendingBoardDelete = id;
+      renderBoardManage();
+      if (boardDeleteTimer) clearTimeout(boardDeleteTimer);
+      boardDeleteTimer = setTimeout(function () {
+        pendingBoardDelete = null;
+        if ($('#sheetBoardManage') && !$('#sheetBoardManage').hidden) renderBoardManage();
+      }, 3200);
+      toast('한 번 더 누르면 삭제돼요 · 글은 자유 게시판으로 이동해요');
+    }
   }
 
   /* ── 글 상세 ──────────────────────────────────────────────── */
@@ -1819,7 +2350,8 @@ body{
     var cm = commentsOf(p.id);
     var html = '';
     html += '<div class="pd-top">' +
-      '<span class="post-board' + (p.board === MEMBER_BOARD ? ' b-member' : (p.board === '공지' ? ' b-notice' : '')) + '">' + (BOARD_ICO[p.board] || '☕') + ' ' + esc(p.board) + '</span>' +
+      '<span class="post-board' + (p.memberOnly ? ' b-member' : (p.board === '공지' ? ' b-notice' : '')) + '">' + esc(boardIco(p.board)) + ' ' + esc(p.board) + '</span>' +
+      (p.pinned ? '<span class="post-badge-pin">📌 상단 고정</span>' : '') +
       (!p.memberOnly && p.price > 0 ? '<span class="post-badge-paid">🔒 유료 ' + won(p.price) + '</span>' : '') +
       (p.memberOnly ? '<span class="post-badge-paid">💎 멤버십 전용</span>' : '') +
       (p.mine ? '<span class="post-badge-mine">내 글</span>' : '') +
@@ -1827,6 +2359,11 @@ body{
     '</div>';
     html += '<h4 class="pd-title" id="pdTitle">' + esc(p.title) + '</h4>';
     html += '<div class="pd-meta"><span>작성자 <b>' + esc(p.author) + '</b></span><span>' + fmtDateTime(p.ts) + (p.updatedAt ? ' (수정)' : '') + '</span><span>👁 ' + fmt((p.views || 0) + 1) + '</span></div>';
+    if ((p.tags || []).length) {
+      html += '<div class="pd-tags">' + p.tags.map(function (t) {
+        return '<button class="post-tag" type="button" data-tag="' + esc(t) + '">#' + esc(t) + '</button>';
+      }).join('') + '</div>';
+    }
 
     if (locked) {
       html += '<div class="pd-lock">' +
@@ -1851,6 +2388,7 @@ body{
     '</div>';
     if (p.mine) {
       html += '<div class="pd-owner">' +
+        '<button class="btn btn-soft btn-sm" type="button" data-act="pin">' + (p.pinned ? '📌 고정 해제' : '📌 상단 고정') + '</button>' +
         '<button class="btn btn-soft btn-sm" type="button" data-act="edit">✏️ 수정</button>' +
         '<button class="btn ' + (pendingPostDelete ? 'danger' : 'btn-soft') + ' btn-sm" type="button" data-act="delete">' + (pendingPostDelete ? '❗ 정말 삭제?' : '🗑 삭제') + '</button>' +
       '</div>';
@@ -1902,6 +2440,15 @@ body{
     saveState();
     renderPostDetail();
     renderBoard();
+  }
+  function togglePin(p) {
+    if (!p) return;
+    p.pinned = !p.pinned;
+    saveState();
+    renderPostDetail();
+    renderBoard();
+    toast(p.pinned ? '📌 상단 고정했어요' : '📌 고정을 해제했어요');
+    vibrate(12);
   }
   function addComment() {
     var inp = $('#pdCommentInput'); if (!inp) return;
@@ -1977,7 +2524,7 @@ body{
   }
   function updateComposePaidUi() {
     var board = $('#compBoard') ? $('#compBoard').value : '자유';
-    var isMember = board === MEMBER_BOARD;
+    var isMember = boardIsMember(board);
     var seg = $('#compPaidSeg'), pw = $('#compPriceWrap'), hint = $('#compPaidHint');
     if (seg) seg.hidden = isMember;
     if (pw) pw.hidden = isMember || compPaid !== 'paid';
@@ -1986,9 +2533,91 @@ body{
       b.classList.toggle('is-on', b.getAttribute('data-paid') === compPaid);
     });
   }
+  function renderCompTags() {
+    var wrap = $('#compTags'), cnt = $('#compTagCount');
+    if (cnt) cnt.textContent = compTags.length + ' / ' + MAX_TAGS;
+    if (!wrap) return;
+    if (!compTags.length) {
+      wrap.innerHTML = '<span class="member-card-note">태그를 넣으면 글을 눌러 같은 태그만 모아 볼 수 있어요 · 최대 ' + MAX_TAGS + '개</span>';
+      return;
+    }
+    wrap.innerHTML = compTags.map(function (t, i) {
+      return '<span class="tag-chip">#' + esc(t) + '<button class="tag-x" type="button" data-tag-remove="' + i + '" aria-label="' + esc(t) + ' 태그 삭제">✕</button></span>';
+    }).join('');
+  }
+  function addCompTag() {
+    var inp = $('#compTagInput'); if (!inp) return;
+    var raw = trim(inp.value).replace(/^#+/, '');
+    if (!raw) { showCompErr('추가할 태그를 입력해 주세요.'); return; }
+    if (raw.length > TAG_MAX) { showCompErr('태그는 ' + TAG_MAX + '자 이내로 입력해 주세요.'); return; }
+    if (compTags.length >= MAX_TAGS) { showCompErr('태그는 최대 ' + MAX_TAGS + '개까지 추가할 수 있어요.'); return; }
+    if (compTags.indexOf(raw) >= 0) { showCompErr('이미 추가한 태그예요.'); return; }
+    compTags.push(raw);
+    inp.value = '';
+    showCompErr('');
+    renderCompTags();
+    try { inp.focus(); } catch (e) {}
+  }
+  function composeDraftFromForm() {
+    var board = $('#compBoard') ? $('#compBoard').value : '자유';
+    if (!boardByName(board)) board = '자유';
+    var price = Math.floor(Number($('#compPrice') ? $('#compPrice').value : 0) || 0);
+    return {
+      title: trim($('#compTitle') ? $('#compTitle').value : ''),
+      body: trim($('#compBody') ? $('#compBody').value : ''),
+      board: board,
+      tags: compTags.slice(0, MAX_TAGS),
+      paid: compPaid === 'paid' ? 'paid' : 'free',
+      price: price > 0 ? price : 2000,
+      ts: Date.now()
+    };
+  }
+  function stashComposeDraft(silent) {
+    var d = composeDraftFromForm();
+    if (!d.title && !d.body && !d.tags.length) return false;
+    state.draft = d;
+    saveState();
+    if (!silent) updateDraftUi();
+    return true;
+  }
+  function updateDraftUi() {
+    var btn = $('#btnCompDraftLoad'), note = $('#compDraftNote');
+    var dr = state.draft;
+    if (btn) btn.disabled = !dr;
+    if (note) note.textContent = dr ? ('임시저장 있음 · ' + fmtDateTime(dr.ts)) : '임시저장된 글이 없어요';
+  }
+  function saveDraft() {
+    if (!stashComposeDraft(false)) { showCompErr('임시저장할 제목이나 본문을 입력해 주세요.'); return; }
+    compSkipStash = true;
+    closeSheets();
+    compSkipStash = false;
+    toast('💾 임시저장했어요 · [임시저장 불러오기]로 이어서 쓰세요');
+    vibrate(10);
+  }
+  function loadDraft() {
+    var dr = state.draft;
+    if (!dr) { toast('불러올 임시저장 글이 없어요'); return; }
+    if ($('#compTitle')) $('#compTitle').value = dr.title || '';
+    if ($('#compBody')) $('#compBody').value = dr.body || '';
+    var sel = $('#compBoard');
+    if (sel) {
+      var want = boardByName(dr.board) ? dr.board : '자유';
+      sel.value = want;
+      if (sel.value !== want) sel.value = '자유';
+    }
+    if ($('#compPrice')) $('#compPrice').value = String(dr.price > 0 ? dr.price : 2000);
+    compTags = (dr.tags || []).slice(0, MAX_TAGS);
+    var memberBoard = boardIsMember(sel ? sel.value : '자유');
+    compPaid = (!memberBoard && dr.paid === 'paid') ? 'paid' : 'free';
+    renderCompTags();
+    updateComposePaidUi();
+    showCompErr('');
+    toast('📂 임시저장한 글을 불러왔어요');
+  }
   function openCompose(id) {
     compEditId = id || null;
     var p = id ? findPost(id) : null;
+    renderComposeBoardOptions();
     var ttl = $('#sheetComposeTitle');
     if (ttl) ttl.textContent = p ? '✏️ 글 수정' : '✏️ 새 글 쓰기';
     var saveBtn = $('#btnCompSave'); if (saveBtn) saveBtn.textContent = p ? '수정 저장' : '게시하기';
@@ -2001,6 +2630,10 @@ body{
     }
     if ($('#compBody')) $('#compBody').value = p ? p.body : '';
     if ($('#compPrice')) $('#compPrice').value = String(p && p.price > 0 ? p.price : 2000);
+    compTags = p ? (p.tags || []).slice(0, MAX_TAGS) : [];
+    if ($('#compTagInput')) $('#compTagInput').value = '';
+    renderCompTags();
+    updateDraftUi();
     compPhotoData = '';
     compPhotoId = p ? (p.photoId || '') : '';
     compRemovePhoto = false;
@@ -2018,7 +2651,7 @@ body{
       }
     } else {
       setCompPreview('');
-      var note3 = $('#compPhotoNote'); if (note3) note3.textContent = '사진은 1장, 900px로 줄여 저장해요';
+      var note3 = $('#compPhotoNote'); if (note3) note3.textContent = '사진은 1장, 900px로 줄여 저장해요 · 사진은 임시저장에 포함되지 않아요';
     }
     showCompErr('');
     updateComposePaidUi();
@@ -2067,10 +2700,11 @@ body{
     var body = trim($('#compBody') ? $('#compBody').value : '');
     if (!title) return showCompErr('제목을 입력해 주세요.');
     if (title.length > 60) return showCompErr('제목은 60자 이내로 입력해 주세요.');
-    if (BOARDS.indexOf(board) < 0) board = '자유';
+    if (!boardByName(board)) board = '자유';
     if (!body) return showCompErr('본문을 입력해 주세요.');
     if (body.length > 2000) return showCompErr('본문은 2000자 이내로 입력해 주세요.');
-    var memberOnly = board === MEMBER_BOARD;
+    var memberOnly = boardIsMember(board);
+    var tags = sanitizeTags(compTags);
     var price = 0;
     if (!memberOnly && compPaid === 'paid') {
       price = Math.floor(Number($('#compPrice') ? $('#compPrice').value : 0) || 0);
@@ -2087,6 +2721,7 @@ body{
       if (!p) return showCompErr('수정할 글을 찾을 수 없어요.');
       p.title = title; p.board = board; p.body = body;
       p.price = price; p.memberOnly = memberOnly; p.updatedAt = Date.now();
+      p.tags = tags;
       p.photoId = photoId || '';
       if (compRemovePhoto && !compPhotoData) p.img = '';
       // 잠금 상태 초기화: 내용이 바뀌면 다시 잠글 수 있게
@@ -2102,11 +2737,16 @@ body{
     var np = {
       id: uid('post'), board: board, title: title, body: body,
       author: state.me.name, mine: true, ts: Date.now(), img: '', photoId: photoId || '',
-      likes: 0, views: 0, price: price, memberOnly: memberOnly
+      likes: 0, views: 0, price: price, memberOnly: memberOnly,
+      tags: tags, pinned: false
     };
     state.posts.unshift(np);
+    state.draft = null;
+    compTags = [];
     saveState();
+    compSkipStash = true;
     closeSheets();
+    compSkipStash = false;
     renderBoard(); renderEarn(); renderSettle(); drawCard();
     toast('새 글을 게시했어요 ☕');
     vibrate(14);
@@ -3134,9 +3774,32 @@ body{
       boardFilter = btn.getAttribute('data-board') || 'all';
       renderBoard();
     });
+    on($('#btnTagClear'), 'click', function () { tagFilter = ''; renderBoard(); });
+    on($('#btnBoardAdd'), 'click', function () { openBoardSheet(null); });
+    on($('#btnBoardManage'), 'click', function () {
+      pendingBoardDelete = null;
+      renderBoardManage();
+      openScrim('sheetBoardManage');
+    });
+    on($('#btnBoardAddFromManage'), 'click', function () { closeSheets(); openBoardSheet(null); });
+    on($('#boardPresets'), 'click', onBoardPresetClick);
+    on($('#boardEmojis'), 'click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-emoji]') : null;
+      if (!btn) return;
+      boardEmoji = btn.getAttribute('data-emoji') || '☕';
+      renderBoardEmojis();
+    });
+    on($('#boardMemberToggle'), 'click', function () {
+      boardMemberOnly = !boardMemberOnly;
+      updateBoardMemberUi();
+    });
+    on($('#btnBoardSave'), 'click', saveBoard);
+    on($('#boardManageList'), 'click', onBoardManageClick);
     on($('#btnCompose'), 'click', function () { openCompose(null); });
     on($('#btnMembership'), 'click', joinMembership);
     on($('#postList'), 'click', function (ev) {
+      var tg = ev.target.closest ? ev.target.closest('[data-tag]') : null;
+      if (tg) { ev.preventDefault(); applyTagFilter(tg.getAttribute('data-tag') || ''); return; }
       var btn = ev.target.closest ? ev.target.closest('[data-post]') : null;
       if (!btn) return;
       openPost(btn.getAttribute('data-post'));
@@ -3144,6 +3807,15 @@ body{
 
     /* 글 상세 (위임) */
     on($('#postDetail'), 'click', function (ev) {
+      var tg = ev.target.closest ? ev.target.closest('[data-tag]') : null;
+      if (tg) {
+        var tname = tg.getAttribute('data-tag') || '';
+        closeSheets();
+        tagFilter = '';
+        applyTagFilter(tname);
+        try { var sb = $('#secBoard'); if (sb && sb.scrollIntoView) sb.scrollIntoView({ block: 'start' }); } catch (e) {}
+        return;
+      }
       var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
       if (!btn) return;
       var act = btn.getAttribute('data-act');
@@ -3151,6 +3823,7 @@ body{
       if (!p) return;
       if (act === 'like') toggleLike(p);
       else if (act === 'bookmark') toggleBookmark(p);
+      else if (act === 'pin') togglePin(p);
       else if (act === 'donate') openDonate(p.id);
       else if (act === 'unlock') unlockPost(p);
       else if (act === 'edit') { closeSheets(); openCompose(p.id); }
@@ -3188,6 +3861,18 @@ body{
       updateComposePaidUi();
     });
     on($('#compBoard'), 'change', updateComposePaidUi);
+    on($('#btnCompTagAdd'), 'click', addCompTag);
+    on($('#compTagInput'), 'keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); addCompTag(); }
+    });
+    on($('#compTags'), 'click', function (ev) {
+      var x = ev.target.closest ? ev.target.closest('[data-tag-remove]') : null;
+      if (!x) return;
+      var i = Number(x.getAttribute('data-tag-remove'));
+      if (i >= 0 && i < compTags.length) { compTags.splice(i, 1); renderCompTags(); }
+    });
+    on($('#btnCompDraftSave'), 'click', saveDraft);
+    on($('#btnCompDraftLoad'), 'click', loadDraft);
     on($('#btnCompSave'), 'click', saveCompose);
 
     /* 작성자 후원 */
@@ -3310,6 +3995,10 @@ body{
 
     fillBankSelect();
     bindEvents();
+    renderComposeBoardOptions();
+    renderBoardPresets();
+    renderBoardEmojis();
+    updateDraftUi();
     renderAll();
     preloadCardImages();
     drawCard();
@@ -3318,7 +4007,8 @@ body{
     window.__cafe = {
       APP_VERSION: VERSION, LS_KEY: LS,
       getState: function () { return state; },
-      createSeed: seedState, seedPosts: seedPosts, seedSales: seedSales, normalizeState: normalizeState, saveState: saveState,
+      createSeed: seedState, seedPosts: seedPosts, seedSales: seedSales, seedBoards: seedBoards,
+      normalizeState: normalizeState, saveState: saveState,
       calcSettle: calcSettle, withdrawable: withdrawable, totalRevenue: totalRevenue, kindSum: kindSum,
       todayRevenue: todayRevenue, maskAccount: maskAccount, defaultAccount: defaultAccount,
       isHttpsUrl: isHttpsUrl, linkUrlOf: linkUrlOf, drawCard: drawCard, setCardMode: setCardMode,
@@ -3326,7 +4016,14 @@ body{
       findPost: findPost, isLocked: isLocked, openPost: openPost, openCompose: openCompose,
       getCurrentPost: function () { return currentPostId; },
       photoGet: photoGet,
-      BOARDS: BOARDS, BANKS: BANKS, PAY_STATUS: PAY_STATUS, MEMBERSHIP_PRICE: MEMBERSHIP_PRICE,
+      allBoards: allBoards, boardByName: boardByName, boardIsMember: boardIsMember, boardIco: boardIco,
+      applyTagFilter: applyTagFilter, togglePin: togglePin,
+      openBoardSheet: openBoardSheet, saveBoard: saveBoard, deleteBoard: deleteBoard, renderBoardManage: renderBoardManage,
+      addCompTag: addCompTag, saveDraft: saveDraft, loadDraft: loadDraft,
+      getTagFilter: function () { return tagFilter; },
+      BOARDS: BOARDS, DEFAULT_BOARDS: DEFAULT_BOARDS, BOARD_PRESETS: BOARD_PRESETS, BOARD_EMOJIS: BOARD_EMOJIS,
+      MAX_BOARDS: MAX_BOARDS, MAX_TAGS: MAX_TAGS, TAG_MAX: TAG_MAX,
+      BANKS: BANKS, PAY_STATUS: PAY_STATUS, MEMBERSHIP_PRICE: MEMBERSHIP_PRICE,
       DEFAULT_TOSS_URL: DEFAULT_TOSS_URL, DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL
     };
     window.__handleBack = handleBack;
