@@ -1040,7 +1040,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 38종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 39종 보기</a>
           </div>
         </div>
 
@@ -1252,7 +1252,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 38종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 39종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1262,7 +1262,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">38종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">39종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1391,7 +1391,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 38종 ─────────────────────── */
+  /* ── app showcase data — 39종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1766,6 +1766,18 @@ figcaption.portrait-cap{
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/dating/",
       thumb: "dating/thumb.jpg"
+    },
+    {
+      id: "mini-dating", no: 39, kind: "App", cat: "character", emblem: "MD", tone: "chrome",
+      name: "스위트서누 미니 소개팅",
+      tag: "가볍고 빠른 미니 소개팅 · Song Studio 노래 만들기 · WAV · 1080×1350 노래 카드",
+      desc: "스위트서누 미니 소개팅은 가볍게 만나는 미니 소개팅과 노래 만들기 Song Studio를 한 앱에 담은 스위트서누 미니 앱입니다. 새 오드아이 일러스트를 표지·런처 아이콘·기본 프사로 삼았고, 첫 화면의 내 미니 프로필 카드에서 [프사 변경]과 [편집]을 바로 합니다. 소개팅 탭에서는 서누·실버 서누·지혁·강혁·지수·혜리·강진아·스노우·작은 악마·작은 악몽 10명의 캐릭터 카드를 스와이프하거나 되돌리기·패스·슈퍼·좋아요 버튼으로 넘기며, 분위기·MBTI·지역 한 줄 필터로 취향을 좁히고 내 사진으로 '+ 새 프로필 직접 추가'도 합니다. 좋아요를 누르면 호환도 %와 한 줄 매칭 메시지가 담긴 매칭 모달이 열리고, 바로 대화하거나 '이 사람에게 노래 만들기'로 넘어가 그 사람에게 들려줄 노래를 만듭니다. 노래 탭 Song Studio는 설렘·첫만남·밤산책·고백·시티팝·발라드 분위기 프리셋 6종으로 코드 진행·BPM·악기를 자동 세팅하고, BPM 70~150·키(C/D/F/G/A)·8/16스텝 패드(드럼·베이스·신스 코드·벨 멜로디)를 Web Audio로 직접 연주합니다. 가사 에디터는 분위기별 예시 가사 원탭 채우기, 줄마다 [지금] 싱크 타임스탬프, 재생 중 실시간 가사 자막을 지원하며, 내 음성·음원(IndexedDB)을 올려 배경 비트와 함께 재생할 수 있습니다. 실제 OfflineAudioContext로 렌더링한 WAV 파일을 내려받고, 노래 목록에 저장하고, 매칭된 대화방에 노래 카드로 선물하면 방 안에서 [▶ 듣기]로 바로 재생됩니다. 대화 & 노래 선물함 탭에서는 캐릭터 성격별 자동 응답·이모지 반응·아이스브리커와 한 줄 미니 데이트 약속(상단 고정·확정)을 다루며, 내 프로필 & 보관함 탭에서는 프사·표지(IndexedDB) 변경, 만든 노래 보관함(재생·편집·삭제·공유), 1080×1350 노래 카드와 프로필 카드 PNG 저장·공유를 제공합니다. 모든 기록은 이 기기 안에만 저장됩니다.",
+      features: ["미니 소개팅 스와이프 · 되돌리기·패스·슈퍼·좋아요 · 한 줄 필터(분위기·MBTI·지역) · 캐릭터 10명+직접 추가", "Song Studio 분위기 프리셋 6종 · Web Audio 8/16스텝 시퀀서 · 가사 [지금] 싱크·자막 · 내 음원(IndexedDB)", "WAV 실제 렌더링 · 대화방 노래 선물·▶ 듣기 · 미니 약속 · 1080×1350 노래/프로필 카드 PNG"],
+      apk: "SweetSeonu_MiniDating.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_MiniDating.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/mini-dating/",
+      thumb: "mini-dating/thumb.jpg"
     }
   ];
 
