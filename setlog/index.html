@@ -760,7 +760,7 @@ img{display:block;max-width:100%}
 
   <footer class="foot">
     <span><b>주식회사 스위트서누</b> · 대표 스위트서누 · 사업자등록번호 350-34-00458</span>
-    <span>스위트서누 셋로그 v1.1.0 · <a href="https://sweetseoun.github.io/">공식 홈페이지</a></span>
+    <span>스위트서누 셋로그 v1.1.1 · <a href="https://sweetseoun.github.io/">공식 홈페이지</a></span>
     <span>로그는 공개 중계(ntfy.sh)를 거쳐 친구에게 전해지고, 연결이 없으면 이 기기에서만 이어져요.</span>
   </footer>
 </section>
@@ -1240,11 +1240,11 @@ window.__SL_ART = {"cover": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   var WEB = 'https://sweetseoun.github.io/setlog/';
   var APK_URL = 'https://sweetseoun.github.io/apk/SweetSeonu_Setlog.apk';
   var APP_TITLE = '스위트서누 셋로그';
-  var APP_VERSION = '1.1.0';
-  /* 후원 송금 링크 — 실제 계좌번호·실제 송금 링크는 코드/APK/GitHub에 넣지 않는다.
-     사용자가 [송금 링크 설정] 시트에서 입력한 값만 이 기기(localStorage)에 저장한다. */
+  var APP_VERSION = '1.1.1';
+  /* 후원 송금 링크 — 실제 계좌번호는 코드/APK/GitHub에 넣지 않는다.
+     카카오페이 기본 링크는 아래 DEFAULT_KAKAOPAY_URL, 그 외 값은 [송금 링크 설정] 시트에서 입력한 값을 이 기기(localStorage)에 저장한다. */
   var DEFAULT_TOSS_URL = '';
-  var DEFAULT_KAKAOPAY_URL = '';
+  var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
   var NTFY = 'https://ntfy.sh';
   var TOPIC_PREFIX = 'sweetseonu-setlog-';
 
@@ -3996,7 +3996,7 @@ window.__SL_ART = {"cover": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function linkHost(u) { try { return new URL(u).hostname; } catch (e) { return ''; } }
   function renderLinksUI() {
     var m = G.getMoney(); if (!m) return;
-    var t = G.safeHttpsUrl(m.links.toss), k = G.safeHttpsUrl(m.links.kakaopay);
+    var t = G.safeHttpsUrl(G.donateUrl('toss')), k = G.safeHttpsUrl(G.donateUrl('kakaopay'));
     setText('link-status-toss', t ? ('설정됨 · ' + linkHost(t)) : '미설정 · 링크 입력 필요');
     setText('link-status-kakaopay', k ? ('설정됨 · ' + linkHost(k)) : '미설정 · 링크 입력 필요');
     if (el('link-status-toss-row')) el('link-status-toss-row').classList.toggle('is-on', !!t);

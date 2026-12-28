@@ -759,15 +759,15 @@ body.sheet-open #toast.show{transform:translate(-50%,0)}
 <script>
 /* ═════════════════════════════════════════════════════════════
    스위트서누 후원 허브 · app.js
-   - 실제 계좌번호/송금 링크는 절대 하드코딩하지 않습니다.
-   - 값은 모두 아래 비어 있는 기본 상수 또는 화면의 [⚙ 링크 설정]으로만 들어옵니다.
+   - 실제 계좌번호는 절대 하드코딩하지 않습니다.
+   - 카카오페이 기본 송금 링크는 아래 DEFAULT_KAKAOPAY_URL 상수, 나머지는 화면의 [⚙ 링크 설정]으로 들어옵니다.
    ═════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
   /* ── 기본 송금 링크 상수 (비워 두세요 · 화면에서 설정) ── */
   var DEFAULT_TOSS_URL = '';
-  var DEFAULT_KAKAOPAY_URL = '';
+  var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
   var DEFAULT_ETC_URL = '';
 
   var HANDLE = '@sweetseoun';
@@ -1094,7 +1094,8 @@ body.sheet-open #toast.show{transform:translate(-50%,0)}
       return;
     }
     LINK_META.forEach(function (m) {
-      state.links[m.kind] = vals[m.kind];
+      var dflt = m.kind === 'kakao' ? DEFAULT_KAKAOPAY_URL : (m.kind === 'toss' ? DEFAULT_TOSS_URL : DEFAULT_ETC_URL);
+      state.links[m.kind] = vals[m.kind] || dflt || '';
       if (vals[m.kind]) store.set(K.link[m.kind], vals[m.kind]);
       else store.del(K.link[m.kind]);
     });

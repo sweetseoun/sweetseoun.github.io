@@ -861,7 +861,7 @@ a.btn{text-decoration:none}
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.1.0</b></li>
+          <li><span>버전</span><b id="app-ver">1.1.1</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
           <li><span>웹</span><b>sweetseoun.github.io/char-maker/</b></li>
@@ -1114,14 +1114,14 @@ a.btn{text-decoration:none}
   var APP_URL = 'https://sweetseoun.github.io/char-maker/';
   var HOME_URL = 'https://sweetseoun.github.io/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.1.0';
+  var VERSION = '1.1.1';
   var LS = 'charmaker.data.v1';
   var MEDIA_DB = 'charmaker-media';
   var CARD_W = 1080, CARD_H = 1350;
 
   /* ── 후원 송금 링크 기본값 (실제 URL은 넣지 않고 빈 값으로 둔다) ── */
   var DEFAULT_TOSS_URL = '';
-  var DEFAULT_KAKAOPAY_URL = '';
+  var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
   var LINK_MAX = 300;
   var MODE_NOTICE = '현재는 모의 수익·외부 송금 링크 연결 모드예요(실제 자동 입금·결제는 PG/서버 연동 필요)';
 
@@ -1398,8 +1398,8 @@ a.btn{text-decoration:none}
       var m = defaultMe();
       for (var k in m) if (p.me[k] !== undefined && p.me[k] !== null) m[k] = p.me[k];
       m.handle = HANDLE;
-      m.tossUrl = isHttpsUrl(m.tossUrl) ? trim(m.tossUrl).slice(0, LINK_MAX) : '';
-      m.kakaoUrl = isHttpsUrl(m.kakaoUrl) ? trim(m.kakaoUrl).slice(0, LINK_MAX) : '';
+      m.tossUrl = isHttpsUrl(m.tossUrl) ? trim(m.tossUrl).slice(0, LINK_MAX) : DEFAULT_TOSS_URL;
+      m.kakaoUrl = isHttpsUrl(m.kakaoUrl) ? trim(m.kakaoUrl).slice(0, LINK_MAX) : DEFAULT_KAKAOPAY_URL;
       s.me = m;
     }
     if (Array.isArray(p.myChars)) {
@@ -1577,7 +1577,9 @@ a.btn{text-decoration:none}
   function isHttpsUrl(u) { return /^https:\/\/[^\s]+$/i.test(trim(u)); }
   function donateUrlOf(kind) {
     var v = trim(kind === 'toss' ? state.me.tossUrl : state.me.kakaoUrl);
-    return isHttpsUrl(v) ? v : '';
+    if (isHttpsUrl(v)) return v;
+    var d = trim(kind === 'toss' ? DEFAULT_TOSS_URL : DEFAULT_KAKAOPAY_URL);
+    return isHttpsUrl(d) ? d : '';
   }
   function showLinkErr(msg, id) {
     var el = $(id || '#link-err'); if (!el) return false;

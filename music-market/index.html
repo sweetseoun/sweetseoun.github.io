@@ -844,7 +844,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.2.0</b></li>
+          <li><span>버전</span><b id="app-ver">1.2.1</b></li>
           <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -1189,7 +1189,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <script>
 /* ═════════════════════════════════════════════════════════════
-   스위트서누 뮤직 마켓 v1.2.0 — app logic
+   스위트서누 뮤직 마켓 v1.2.1 — app logic
    인디 뮤직 업로드 · 판매(모의) · 후원(모의) · 수익 대시보드 · 카드 PNG
    + 정산 계좌 관리(마스킹) · 수수료/세금 자동 계산 · 정산 명세서 PNG
    + 토스·카카오페이 후원 버튼 · 송금 링크 설정(localStorage)
@@ -1198,7 +1198,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   'use strict';
 
   var APP_NAME = '스위트서누 뮤직 마켓';
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var APP_URL = 'https://sweetseoun.github.io/music-market/';
   var APP_PATH = 'sweetseoun.github.io/music-market/';
   var HANDLE = '@sweetseoun';
@@ -1217,7 +1217,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
      실제 송금 링크·계좌번호는 공개 코드(HTML·JS·APK·GitHub Pages)에 넣지 않는다.
      사용자가 [송금 링크 설정] 시트에서 입력한 값만 이 기기(localStorage)에 저장한다. */
   var DEFAULT_TOSS_URL = '';
-  var DEFAULT_KAKAOPAY_URL = '';
+  var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
   var LINK_MAX = 300;
   var DONATE_KINDS = {
     toss: { id: 'toss', name: '토스', label: '💙 토스 후원', field: '토스 송금 링크', ph: 'https://toss.me/...' },
@@ -2191,14 +2191,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
 
   function renderLinksUI() {
-    var l = donateLinks();
+    var t = donateUrl('toss'), k = donateUrl('kakaopay');
     var set = function (id, v, on) {
       var el = $(id); if (!el) return;
       el.textContent = v;
       if (el.parentNode) el.parentNode.classList.toggle('is-on', !!on);
     };
-    set('#link-status-toss', l.toss ? ('설정됨 · ' + shortLink(l.toss)) : '미설정 · 링크 입력 필요', !!l.toss);
-    set('#link-status-kakaopay', l.kakaopay ? ('설정됨 · ' + shortLink(l.kakaopay)) : '미설정 · 링크 입력 필요', !!l.kakaopay);
+    set('#link-status-toss', t ? ('설정됨 · ' + shortLink(t)) : '미설정 · 링크 입력 필요', !!t);
+    set('#link-status-kakaopay', k ? ('설정됨 · ' + shortLink(k)) : '미설정 · 링크 입력 필요', !!k);
   }
 
   function renderAccounts() {

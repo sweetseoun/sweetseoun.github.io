@@ -866,7 +866,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.0.0</b></li>
+          <li><span>버전</span><b id="app-ver">1.0.1</b></li>
           <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -1200,7 +1200,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <script>
 /* ═════════════════════════════════════════════════════════════
-   스위트서누 캐릭터 마켓 v1.0.0 — app logic
+   스위트서누 캐릭터 마켓 v1.0.1 — app logic
    캐릭터 대화 · 캐릭터 올리기 · 구매/후원(모의) · 수익 대시보드
    + 정산 계좌 관리(마스킹) · 수수료/세금 자동 계산 · 정산 명세서 PNG
    + 1080×1350 캐릭터/수익 카드 PNG
@@ -1209,7 +1209,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   'use strict';
 
   var APP_NAME = '스위트서누 캐릭터 마켓';
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var APP_URL = 'https://sweetseoun.github.io/char-market/';
   var APP_PATH = 'sweetseoun.github.io/char-market/';
   var HANDLE = '@sweetseoun';
@@ -1225,7 +1225,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
   /* ── 후원 송금 링크 기본값 (나중에 실제 URL 을 넣으면 기본 링크로 꽂힘) ── */
   var DEFAULT_TOSS_URL = '';
-  var DEFAULT_KAKAOPAY_URL = '';
+  var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
   var LINK_MAX = 300;
 
   /* ── 정산 계좌 · 수수료/세금 설정 ──────────────────────── */
@@ -1714,7 +1714,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   function isHttpsUrl(u) { return /^https:\/\/[^\s]+$/i.test(trim(u)); }
   function donateUrlOf(kind) {
     var v = trim(kind === 'toss' ? state.me.tossUrl : state.me.kakaoUrl);
-    return isHttpsUrl(v) ? v : '';
+    if (isHttpsUrl(v)) return v;
+    var d = trim(kind === 'toss' ? DEFAULT_TOSS_URL : DEFAULT_KAKAOPAY_URL);
+    return isHttpsUrl(d) ? d : '';
   }
   function showLinkErr(msg, id) {
     var el = $(id || '#link-err'); if (!el) return false;
