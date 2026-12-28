@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1613" media="(prefers-color-scheme: dark)">
+<meta name="description" content="스위트서누 머니핏 — 걷고 운동하고 캐시를 모으는 리워드 피트니스 앱. 만보기·운동 챌린지 타이머·오늘의 미션·보물상자·기프티콘 교환(모의)·출금/정산 계좌 관리·리워드 카드">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c9e6b'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23ffd34d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='30' font-weight='900' fill='%237a4c00'%3EW%3C/text%3E%3C/svg%3E">
+<title>스위트서누 머니핏</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   스위트서누 머니핏 · SWEETSEONU MONEYFIT
+   재료: 에메랄드 · 골드 · 스카이 · 화이트/차콜 — 밝고 경쾌한 리워드 핏 무드
+   ───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --bg:#f2f8f4;
+  --bg-2:#e6f2eb;
+  --bg-3:#d7ebe0;
+  --panel:#ffffff;
+  --panel-2:#f4faf6;
+  --ink:#12271d;
+  --ink-2:#4c6a5b;
+  --ink-3:#86a093;
+  --line:#d9e9e0;
+  --line-2:#e8f2ec;
+  --accent:#0e9f6e;
+  --accent-2:#0a7d57;
+  --accent-soft:#d8f3e6;
+  --gold:#e9a70d;
+  --gold-ink:#8a5c00;
+  --gold-soft:#fdf1cc;
+  --sky:#1e9bd7;
+  --sky-soft:#dcf0fb;
+  --char:#10241b;
+  --char-ink:#f4fbf7;
+  --ok:#12925f;
+  --ok-soft:#d8f3e6;
+  --danger:#c8452f;
+  --shadow-sm:0 1px 2px rgba(10,60,40,.08);
+  --shadow:0 2px 6px rgba(10,60,40,.06), 0 20px 44px -26px rgba(10,60,40,.4);
+  --shadow-lg:0 8px 20px rgba(10,60,40,.12), 0 36px 80px -34px rgba(10,60,40,.5);
+  --r:26px;
+  --r-md:18px;
+  --r-sm:12px;
+  --font-display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-num:"JetBrains Mono","Barlow Condensed","Pretendard",monospace;
+  --grain:radial-gradient(rgba(20,90,60,.035) 1px, transparent 1px);
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#0c1613;--bg-2:#12211b;--bg-3:#182b23;--panel:#14231d;--panel-2:#1a2d25;
+    --ink:#ecf7f1;--ink-2:#b3c9be;--ink-3:#7f998c;--line:#243a30;--line-2:#1c2f27;
+    --accent:#34d399;--accent-2:#5fe3b0;--accent-soft:#123a2c;--gold:#f5c04a;--gold-ink:#ffe08a;--gold-soft:#3a2f12;
+    --sky:#6cc6f2;--sky-soft:#143349;--char:#08110e;--char-ink:#ecf7f1;--ok:#4fd69a;--ok-soft:#123a2c;--danger:#ff8f78;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
+    --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
+    --grain:radial-gradient(rgba(160,255,210,.03) 1px, transparent 1px);
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1613;--bg-2:#12211b;--bg-3:#182b23;--panel:#14231d;--panel-2:#1a2d25;
+  --ink:#ecf7f1;--ink-2:#b3c9be;--ink-3:#7f998c;--line:#243a30;--line-2:#1c2f27;
+  --accent:#34d399;--accent-2:#5fe3b0;--accent-soft:#123a2c;--gold:#f5c04a;--gold-ink:#ffe08a;--gold-soft:#3a2f12;
+  --sky:#6cc6f2;--sky-soft:#143349;--char:#08110e;--char-ink:#ecf7f1;--ok:#4fd69a;--ok-soft:#123a2c;--danger:#ff8f78;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
+  --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
+  --grain:radial-gradient(rgba(160,255,210,.03) 1px, transparent 1px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--ink);
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── app frame ───────────────────────────────────────── */
+.app{
+  position:relative;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow:hidden;
+}
+@media (min-width:760px){
+  body{padding:24px 0;background:linear-gradient(160deg,#dff3e8 0%,#f2f8f4 45%,#dff0fb 100%)}
+  html[data-theme="dark"] body{background:linear-gradient(160deg,#0e1c17 0%,#0a120f 55%,#0d1a20 100%)}
+  @media (prefers-color-scheme: dark){html[data-theme="auto"] body{background:linear-gradient(160deg,#0e1c17 0%,#0a120f 55%,#0d1a20 100%)}}
+  .app{min-height:calc(100vh - 48px);border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .tabbar{bottom:24px;border-radius:0 0 36px 36px}
+}
+
+/* ── topbar ──────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(150deg,#0a8a60,#10b17c 55%,#25a3d4);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.brand-mark svg{width:24px;height:24px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:var(--font-display);font-size:16.5px;font-weight:400;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.brand-name b{color:var(--accent-2);font-weight:400}
+.brand-sub{font-family:var(--font-num);font-size:7.5px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin-top:1px}
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .12s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.share-btn{
+  height:38px;padding:0 14px;border-radius:999px;background:var(--char);color:var(--char-ink);font-weight:800;font-size:13px;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);transition:transform .12s;white-space:nowrap;
+}
+.share-btn:active{transform:scale(.95)}
+.share-btn svg{width:15px;height:15px}
+
+/* ── page · views ────────────────────────────────────── */
+.page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px 14px calc(88px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-width:0}
+.view{display:flex;flex-direction:column;gap:11px;min-width:0;animation:viewIn .28s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.sec-head h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.01em}
+.sec-head p{font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.sec-head.sub{padding-top:4px}
+.sec-head.sub h2{font-size:17px}
+
+/* ── cover hero ──────────────────────────────────────── */
+.cover-hero{position:relative;height:122px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);flex:none;background:var(--bg-3)}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg, rgba(5,40,30,.78) 0%, rgba(5,40,30,.4) 46%, rgba(5,40,30,.02) 100%)}
+.hero-copy{position:absolute;left:16px;bottom:12px;right:16px;color:#fff}
+.hero-kicker{font-family:var(--font-num);font-size:9px;letter-spacing:.24em;font-weight:700;opacity:.88}
+.hero-copy h2{font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.14;letter-spacing:-.01em;margin-top:3px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero-sub{font-size:11.5px;opacity:.92;margin-top:3px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+
+/* ── notice bar ──────────────────────────────────────── */
+.notice-bar{
+  display:flex;align-items:flex-start;gap:7px;padding:8px 11px;border-radius:14px;
+  background:var(--gold-soft);border:1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+  font-size:11px;line-height:1.5;color:var(--ink-2);font-weight:600;
+}
+.notice-bar b{color:var(--gold-ink);font-weight:800;white-space:nowrap}
+
+/* ── my profile card (first screen) ──────────────────── */
+.my-card{
+  display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:18px;background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0;
+}
+.my-ava-wrap{position:relative;flex:none;width:56px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.my-ava{width:48px;height:48px;border-radius:15px;object-fit:cover;border:2px solid var(--accent-soft);background:var(--bg-2)}
+.ava-edit{
+  font-size:10.5px;font-weight:800;color:var(--accent-2);background:var(--accent-soft);
+  border-radius:999px;padding:2px 7px;min-height:19px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+}
+.my-info{flex:1;min-width:0}
+.my-name{font-weight:800;font-size:15.5px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px;min-width:0}
+.my-name #my-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-handle{font-family:var(--font-num);font-size:11px;color:var(--accent-2);font-weight:700}
+.my-bio{font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn.tiny{height:30px;padding:0 11px;font-size:11.5px;border-radius:999px;flex:none}
+
+/* ── cash card ───────────────────────────────────────── */
+.cash-card{
+  position:relative;overflow:hidden;border-radius:26px;padding:16px 18px 14px;color:#fff;
+  background:linear-gradient(135deg,#075e4b 0%,#0a8a60 34%,#10b17c 62%,#1fa6d0 100%);
+  box-shadow:0 18px 40px -22px rgba(10,125,87,.75);flex:none;
+}
+.cash-card::before{content:"";position:absolute;right:-46px;top:-58px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,77,.55),rgba(255,211,77,0) 68%);pointer-events:none}
+.cash-card::after{content:"";position:absolute;right:18px;bottom:-26px;width:96px;height:96px;border-radius:50%;border:16px solid rgba(255,255,255,.12);pointer-events:none}
+.cash-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.cash-label{font-size:12px;font-weight:800;letter-spacing:.02em;opacity:.92}
+.cash-mode{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.cash-amount{display:flex;align-items:baseline;gap:5px;margin-top:4px;position:relative}
+.cash-amount b{font-family:var(--font-num);font-size:42px;line-height:1.05;font-weight:700;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.22)}
+.cash-amount span{font-family:var(--font-num);font-size:19px;font-weight:700;color:#ffe27a}
+.cash-meta{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:8px;font-size:11px;font-weight:700;opacity:.94;position:relative}
+.cash-meta b{font-family:var(--font-num);font-weight:700;color:#ffe27a}
+.cash-meta .sep{opacity:.4}
+
+/* ── panels ──────────────────────────────────────────── */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.panel-head.sub{padding-top:4px;border-top:1px dashed var(--line);margin-top:2px}
+.panel-head.sub h4{font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.panel-title{font-family:var(--font-display);font-weight:400;font-size:18px;letter-spacing:-.01em}
+.panel-sub{font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.tiny-note{font-size:10.5px;color:var(--ink-3);line-height:1.5}
+.link-btn{font-size:11.5px;font-weight:800;color:var(--accent-2);text-decoration:underline;text-underline-offset:2px;min-height:32px;padding:0 4px;white-space:nowrap;flex:none}
+
+/* ── step ring panel ─────────────────────────────────── */
+.step-top{display:flex;align-items:center;gap:13px;min-width:0}
+.step-ring-wrap{position:relative;width:116px;height:116px;flex:none}
+.step-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bg-3);stroke-width:11}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .45s ease,stroke .3s}
+.ring-fg.is-goal{stroke:var(--gold)}
+.step-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.step-ring-center b{font-family:var(--font-num);font-size:21px;font-weight:700;color:var(--ink);line-height:1}
+.step-ring-center span{font-size:9.5px;font-weight:800;color:var(--ink-3)}
+.step-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.step-kicker{font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.step-count{font-size:12px;color:var(--ink-2);font-weight:700}
+.step-count b{font-family:var(--font-num);font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.step-count span{font-family:var(--font-num);font-weight:700}
+.step-remain{font-size:12px;font-weight:700;color:var(--accent-2)}
+.step-remain.is-done{color:var(--gold-ink)}
+.step-cap{font-size:10.5px;color:var(--ink-3);font-weight:600}
+.step-btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.btn.step{min-height:44px;padding:0 4px;border-radius:14px;background:var(--accent-soft);color:var(--accent-2);border-color:transparent;font-size:12.5px;font-weight:800;white-space:nowrap}
+.btn.step:active{transform:scale(.95)}
+
+/* ── chest ───────────────────────────────────────────── */
+.chest-card{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:22px;
+  background:linear-gradient(135deg,color-mix(in srgb, var(--gold-soft) 80%, var(--panel)),var(--panel));
+  border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);box-shadow:var(--shadow-sm);
+}
+.chest-ico{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#ffe98a,#f4b41a);display:grid;place-items:center;font-size:24px;flex:none;box-shadow:0 6px 14px -6px rgba(233,167,13,.7)}
+.chest-mid{flex:1;min-width:0}
+.chest-mid b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.chest-mid span{display:block;font-size:11px;color:var(--ink-2);font-weight:600}
+.btn.gold{background:linear-gradient(145deg,#ffd95e,#f0ad12);color:#5c3d00;border-color:transparent;font-weight:900}
+.btn.gold:disabled{background:var(--panel-2);color:var(--ink-3);border:1px solid var(--line);font-weight:800}
+
+/* ── missions ────────────────────────────────────────── */
+.mission-list{display:flex;flex-direction:column;gap:7px}
+.mission-item{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.mission-item.done{background:color-mix(in srgb, var(--ok-soft) 62%, var(--panel));border-color:color-mix(in srgb, var(--ok) 42%, transparent)}
+.m-ico{width:34px;height:34px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;flex:none}
+.m-main{flex:1;min-width:0}
+.m-title{font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-sub{font-size:10.5px;color:var(--ink-3);font-weight:600}
+.m-p{font-family:var(--font-num);font-size:12px;font-weight:700;color:var(--accent-2);flex:none}
+.m-check{min-height:36px;padding:0 12px;border-radius:999px;background:var(--char);color:var(--char-ink);font-size:11.5px;font-weight:800;flex:none;white-space:nowrap}
+.mission-item.done .m-check{background:var(--ok-soft);color:var(--ok);padding:0 10px}
+.mission-item.done .m-p{color:var(--ok)}
+
+/* ── attendance stamps ───────────────────────────────── */
+.stamp-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px 6px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.stamp .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--ink-3);border:1.5px dashed var(--line);background:var(--panel)}
+.stamp small{font-family:var(--font-num);font-size:8.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.stamp.done{background:var(--accent-soft);border-color:transparent}
+.stamp.done .dot{background:var(--accent);color:#fff;border:1.5px solid var(--accent);font-size:14px}
+.stamp.done small{color:var(--accent-2)}
+.stamp.today{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent)}
+.stamp.today .dot{color:var(--gold-ink);border-color:var(--gold)}
+.stamp.today small{color:var(--gold-ink)}
+
+/* ── buttons ─────────────────────────────────────────── */
+.btn{
+  min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);
+  font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .1s;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.48}
+.btn.primary{background:var(--char);color:var(--char-ink);border-color:transparent}
+.btn.accent{background:linear-gradient(150deg,#12b886,#0a8a60);color:#fff;border-color:transparent}
+.btn.wide{width:100%}
+.btn.sm{min-height:34px;font-size:11.5px;padding:0 12px}
+
+/* ── challenge list ──────────────────────────────────── */
+.ch-list{display:flex;flex-direction:column;gap:7px}
+.ch-card{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:18px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.ch-ico{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:21px;flex:none;background:var(--sky-soft)}
+.ch-ico.emerald{background:var(--accent-soft)}
+.ch-ico.gold{background:var(--gold-soft)}
+.ch-mid{flex:1;min-width:0}
+.ch-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-desc{font-size:10.5px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-meta{display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--ink-2);font-weight:700;margin-top:2px}
+.ch-meta b{font-family:var(--font-num);color:var(--accent-2);font-weight:700}
+.ch-card .btn{min-height:36px;padding:0 12px;font-size:11.5px;border-radius:999px;flex:none}
+.ch-card.is-done{opacity:.86}
+
+/* ── shop ────────────────────────────────────────────── */
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop-item{display:flex;flex-direction:column;gap:5px;padding:11px;border-radius:18px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.shop-ico{width:38px;height:38px;border-radius:13px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:19px}
+.shop-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.shop-sub{font-size:10.5px;color:var(--ink-3);line-height:1.4;font-weight:600;min-height:29px}
+.shop-price{font-family:var(--font-num);font-size:13px;font-weight:700;color:var(--accent-2)}
+.shop-item .btn{width:100%;min-height:36px;font-size:11.5px;border-radius:12px}
+.shop-item.locked .shop-price{color:var(--ink-3)}
+
+/* ── withdraw calc ───────────────────────────────────── */
+.fgroup{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fgroup > label,.fgroup > .flabel{font-size:11.5px;font-weight:800;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fgroup > label em{font-style:normal;color:var(--accent-2);font-weight:800;font-family:var(--font-num);font-size:11px}
+.full{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink-2);min-width:0}
+input[type="text"],input[type="number"],input[type="date"],select,textarea{
+  width:100%;min-height:42px;padding:9px 12px;border-radius:13px;border:1px solid var(--line);background:var(--panel-2);
+  color:var(--ink);font-size:14px;font-weight:600;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;line-height:1.5}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);
+  font-size:12px;font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.seg button{flex:1;min-height:36px;border-radius:999px;font-size:12px;font-weight:800;color:var(--ink-2);white-space:nowrap;padding:0 6px}
+.seg button.is-on{background:var(--char);color:var(--char-ink)}
+.seg.sm button{font-size:11px;min-height:32px}
+.calc-list{display:flex;flex-direction:column;gap:6px}
+.calc-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--ink-2);font-weight:700;border-bottom:1px dashed var(--line-2);padding-bottom:6px}
+.calc-list li:last-child{border-bottom:0;padding-bottom:0}
+.calc-list b{font-family:var(--font-num);font-weight:700;color:var(--ink)}
+.calc-list em{font-style:normal;font-family:var(--font-num);color:var(--ink-3);font-size:11px}
+.net-box{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-radius:16px;background:var(--accent-soft);color:var(--accent-2);font-weight:800;font-size:12.5px}
+.net-box b{font-family:var(--font-num);font-size:19px;font-weight:700}
+.wd-acc-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:8px 11px;min-height:42px}
+.wd-acc-line span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── ledger · history · payouts ──────────────────────── */
+.led-list{display:flex;flex-direction:column;gap:7px}
+.led-item{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:15px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.led-ico{width:34px;height:34px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:16px;flex:none}
+.led-main{flex:1;min-width:0}
+.led-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led-sub{font-size:10.5px;color:var(--ink-3);line-height:1.5;word-break:break-word;font-weight:600}
+.led-amt{font-family:var(--font-num);font-size:13px;font-weight:700;color:var(--accent-2);flex:none;padding-top:2px}
+.led-amt.neg{color:var(--ink-2)}
+.led-empty{font-size:12px;color:var(--ink-3);text-align:center;padding:14px 8px;line-height:1.6}
+.pay-status{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gold-soft);color:var(--gold-ink);margin-left:4px;vertical-align:1px}
+.pay-status.is-review{background:var(--sky-soft);color:var(--sky)}
+.pay-status.is-done{background:var(--ok-soft);color:var(--ok)}
+.pay-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.pay-acts .link-btn{min-height:28px;padding:0 2px}
+
+/* ── accounts ────────────────────────────────────────── */
+.acc-list{display:flex;flex-direction:column;gap:7px}
+.acc-item{padding:11px 12px;border-radius:18px;background:var(--panel-2);border:1px solid var(--line);display:flex;flex-direction:column;gap:5px;min-width:0}
+.acc-item.is-default{border-color:color-mix(in srgb, var(--accent) 45%, transparent);background:color-mix(in srgb, var(--accent-soft) 35%, var(--panel))}
+.acc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.acc-bank{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:5px;min-width:0}
+.badge-default{font-size:9.5px;font-weight:800;background:var(--accent);color:#fff;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.acc-num{font-family:var(--font-num);font-size:14px;font-weight:700;letter-spacing:.01em;word-break:break-all}
+.acc-sub{font-size:11px;color:var(--ink-3);font-weight:600}
+.acc-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.acc-acts button{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:11px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.acc-acts button.armed{background:var(--danger);color:#fff;border-color:transparent}
+.privacy-note{font-size:10.5px;color:var(--ink-3);line-height:1.55;background:var(--panel-2);border-radius:12px;padding:8px 10px;font-weight:600}
+.support-card{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0}
+.support-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.support-head b{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.support-head span{font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.support-card .link-btn{align-self:flex-end;min-height:30px}
+.link-btns{display:flex;gap:8px}
+.link-btns .btn{flex:1;min-height:44px}
+.btn.toss{background:#3182f6;color:#fff;border-color:transparent;font-weight:800}
+.btn.kakao{background:#fee500;color:#3c1e1e;border-color:transparent;font-weight:800}
+
+/* ── charts & records ────────────────────────────────── */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-box{padding:9px 12px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);min-width:0}
+.stat-box span{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.stat-box b{display:block;font-family:var(--font-num);font-size:18px;font-weight:700;color:var(--accent-2);white-space:nowrap}
+.chart-box{border:1px solid var(--line);border-radius:16px;background:var(--panel-2);padding:10px 10px 4px;min-width:0}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;margin-bottom:2px}
+.chart-head span{font-family:var(--font-num);color:var(--accent-2);font-size:11.5px;font-weight:700}
+.chart{width:100%;height:auto;display:block}
+.profile-row{display:flex;align-items:center;gap:10px}
+.rec-ava{width:56px;height:56px;border-radius:18px;object-fit:cover;border:2px solid var(--accent-soft);background:var(--bg-2);flex:none}
+.profile-btns{display:flex;gap:6px;flex-wrap:wrap}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:2px}
+.form-foot .btn{min-width:92px}
+.form-live{font-size:11px;color:var(--ink-3);line-height:1.5}
+.sub-title{font-size:12.5px;font-weight:800;color:var(--ink-2);margin-top:4px}
+.about-list{display:flex;flex-direction:column;gap:7px}
+.about-list li{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink-2);border-bottom:1px dashed var(--line-2);padding-bottom:7px}
+.about-list li:last-child{border-bottom:0;padding-bottom:0}
+.about-list b{font-weight:700;color:var(--ink);text-align:right}
+.company-band{
+  margin-top:2px;padding:14px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);text-align:center;
+  font-size:11.5px;color:var(--ink-2);line-height:1.7;
+}
+.company-band p:last-child{font-family:var(--font-num);font-size:10.5px;color:var(--ink-3)}
+.empty{font-size:12px;color:var(--ink-3);text-align:center;padding:16px 10px;line-height:1.6}
+
+/* ── tabbar ──────────────────────────────────────────── */
+.tabbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:45;width:100%;max-width:480px;
+  display:flex;align-items:stretch;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--panel) 90%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line-2);
+}
+.tab{
+  position:relative;flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10.5px;font-weight:800;color:var(--ink-3);border-radius:16px;transition:background .15s,color .15s;
+}
+.tab .ic{font-size:19px;line-height:1;filter:grayscale(.55);opacity:.75}
+.tab.is-on{color:var(--accent-2);background:color-mix(in srgb, var(--accent-soft) 65%, transparent)}
+.tab.is-on .ic{filter:none;opacity:1}
+
+/* ── overlays (sheets) ───────────────────────────────── */
+.scrim{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(6,26,18,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.scrim.is-on{opacity:1;pointer-events:auto}
+.scrim.center{align-items:center;padding:16px}
+.sheet{
+  width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:var(--panel);
+  border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);transform:translateY(18px);transition:transform .2s ease;overflow:hidden;
+}
+.scrim.is-on .sheet{transform:none}
+.scrim.center .sheet{border-radius:28px;max-width:420px;transform:scale(.94)}
+.scrim.center.is-on .sheet{transform:none}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;flex:none}
+.sheet-head h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.01em}
+.sheet-head .sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.sheet-close svg{width:15px;height:15px}
+.sheet-body{padding:0 16px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;min-height:0}
+.sheet-foot{display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);flex:none}
+.sheet-foot .btn{flex:1}
+.mini-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+.err{font-size:11.5px;font-weight:700;color:var(--danger);background:color-mix(in srgb, var(--danger) 10%, transparent);border-radius:10px;padding:7px 10px;line-height:1.45}
+.confirm-msg{font-size:13px;line-height:1.65;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:12px 13px;white-space:pre-line;font-weight:600}
+.confirm-msg b{color:var(--ink);font-weight:800}
+
+/* timer sheet */
+.timer-wrap{position:relative;width:224px;height:224px;margin:2px auto 0;flex:none}
+.timer-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-svg .t-bg{fill:none;stroke:var(--bg-3);stroke-width:14}
+.timer-svg .t-fg{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .35s linear,stroke .3s}
+.timer-svg .t-fg.is-done{stroke:var(--gold)}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.timer-center b{font-family:var(--font-num);font-size:42px;font-weight:700;letter-spacing:.01em;line-height:1}
+.timer-center span{font-size:11.5px;font-weight:700;color:var(--ink-3);text-align:center;padding:0 18px}
+.timer-reward{text-align:center;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.timer-reward b{color:var(--accent-2);font-family:var(--font-num);font-size:16px}
+.timer-desc{text-align:center}
+.sheet-foot .btn.flex14{flex:1.35}
+
+/* card sheet */
+.card-tabs{display:flex;gap:6px}
+.card-tabs button{flex:1;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);font-weight:800;font-size:12px;color:var(--ink-2);white-space:nowrap;padding:0 6px}
+.card-tabs button.is-on{background:var(--char);color:var(--char-ink);border-color:transparent}
+.canvas-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);box-shadow:var(--shadow-sm)}
+#card-canvas{width:100%;height:auto;display:block}
+.share-text{width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);padding:11px 12px;font-size:12.5px;line-height:1.6;color:var(--ink);font-weight:600}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:92px;transform:translate(-50%,14px);z-index:120;max-width:88vw;padding:10px 16px;border-radius:999px;
+  background:rgba(8,32,22,.94);color:#fff;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;
+}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+#toast.party{background:linear-gradient(120deg,#0e9f6e,#0a7a58);box-shadow:0 12px 30px -10px rgba(14,159,110,.8)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ffd34d"/><circle cx="12" cy="12" r="7.6" stroke="#c98600" stroke-width="1.2"/><text x="12" y="16.2" text-anchor="middle" font-size="12" font-weight="900" fill="#7a4c00" font-family="sans-serif">W</text></svg>
+      </span>
+      <div class="brand-text">
+        <h1 class="brand-name">스위트서누 <b>머니핏</b></h1>
+        <span class="brand-sub">SWEET SEONU MONEYFIT</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="share-btn" id="share-btn" type="button" aria-label="공유">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
+        공유
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ══ 탭 1: 오늘 & 캐시 ══════════════════════════════ -->
+    <section class="view" id="view-today" data-view="today">
+      <div class="cover-hero">
+        <img src="cover.jpg" id="hero-cover" alt="스위트서누 머니핏 표지">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">SWEET SEONU MONEYFIT</p>
+          <h2>걷고 운동하고,<br>오늘도 캐시 적립</h2>
+          <p class="hero-sub">100보마다 1P · 오늘의 미션과 챌린지로 모아요</p>
+        </div>
+      </div>
+
+      <div class="notice-bar" id="notice-today">
+        <b>ⓘ 모의 리워드</b><span>현재는 모의 리워드 · 출금 시뮬레이션 모드예요. 실제 현금 입금·기프티콘 발송은 제휴/광고 서버·PG 연동이 필요해요.</span>
+      </div>
+
+      <div class="my-card" id="my-card">
+        <div class="my-ava-wrap">
+          <img id="my-ava" class="my-ava" src="chars/me.jpg" alt="내 프로필 사진">
+          <button class="ava-edit" id="ava-change-btn" type="button">프사 변경</button>
+          <input type="file" id="ava-input" accept="image/*" hidden>
+        </div>
+        <div class="my-info">
+          <p class="my-name"><span id="my-name">서누</span></p>
+          <p class="my-handle" id="my-handle">@sweetseoun</p>
+          <p class="my-bio" id="my-bio">오늘도 걸으며 모아요 🏃</p>
+        </div>
+        <button class="btn tiny" id="my-edit-btn" type="button">편집</button>
+      </div>
+
+      <div class="support-card" id="support-card">
+        <div class="support-head">
+          <b>💝 후원 · 응원하기</b>
+          <span id="sup-link-state">링크 미설정</span>
+        </div>
+        <div class="link-btns">
+          <button class="btn toss" id="sup-toss-btn" type="button">💙 토스 후원</button>
+          <button class="btn kakao" id="sup-kakao-btn" type="button">💛 카카오페이 후원</button>
+        </div>
+        <button class="link-btn" id="sup-link-set-btn" type="button">⚙ 송금 링크 설정</button>
+      </div>
+
+      <div class="cash-card" id="cash-card">
+        <div class="cash-top">
+          <span class="cash-label">내 보유 캐시</span>
+          <span class="cash-mode">모의 캐시 · 1P = 1원</span>
+        </div>
+        <p class="cash-amount"><b id="cash-num">0</b><span>P</span></p>
+        <div class="cash-meta">
+          <span>오늘 <b id="today-earned">+0P</b></span>
+          <span class="sep">·</span>
+          <span>누적 <b id="total-earned">0P</b></span>
+          <span class="sep">·</span>
+          <span>연속 출석 <b id="cash-streak">0일</b></span>
+        </div>
+      </div>
+
+      <div class="panel" id="step-panel">
+        <div class="step-top">
+          <div class="step-ring-wrap">
+            <svg class="step-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+            </svg>
+            <div class="step-ring-center"><b id="ring-pct">0%</b><span>목표 달성</span></div>
+          </div>
+          <div class="step-info">
+            <p class="step-kicker">오늘 걸음</p>
+            <p class="step-count"><b id="step-count">0</b> / <span id="goal-count">10,000</span>보</p>
+            <p class="step-remain" id="step-remain">10,000보 남았어요</p>
+            <p class="step-cap" id="step-cap">오늘 걸음 적립 0 / 100P</p>
+          </div>
+        </div>
+        <div class="step-btns">
+          <button class="btn step" type="button" data-step="100">+100보</button>
+          <button class="btn step" type="button" data-step="500">+500보</button>
+          <button class="btn step" type="button" data-step="1000">+1,000보</button>
+          <button class="btn step" type="button" id="step-custom-btn">직접 입력</button>
+        </div>
+        <p class="tiny-note">100보마다 1P 자동 적립 · 하루 상한 100P · 센서 없이도 버튼으로 바로 기록해요</p>
+      </div>
+
+      <div class="chest-card" id="chest-card">
+        <span class="chest-ico" aria-hidden="true">🎁</span>
+        <div class="chest-mid">
+          <b>오늘의 보물상자</b>
+          <span id="chest-left">하루 3회 중 3회 남았어요</span>
+        </div>
+        <button class="btn gold" id="chest-btn" type="button">보물상자 열기</button>
+      </div>
+
+      <div class="panel" id="mission-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">오늘의 운동 미션</h3>
+          <span class="panel-sub" id="mission-progress">0 / 5 완료</span>
+        </div>
+        <ul class="mission-list" id="mission-list"></ul>
+      </div>
+
+      <div class="panel" id="attend-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">연속 출석 도장판</h3>
+          <span class="panel-sub" id="attend-streak">연속 0일</span>
+        </div>
+        <div class="stamp-board" id="stamp-board"></div>
+        <button class="btn primary wide" id="attend-btn" type="button">오늘 출석 체크</button>
+      </div>
+    </section>
+
+    <!-- ══ 탭 2: 운동 챌린지 ══════════════════════════════ -->
+    <section class="view" id="view-challenge" data-view="challenge" hidden>
+      <div class="sec-head">
+        <h2>운동 챌린지</h2>
+        <p id="challenge-summary">오늘 0회 완료 · 0P</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">빠른 챌린지</h3>
+          <span class="panel-sub">원형 타이머로 따라 해요</span>
+        </div>
+        <div class="ch-list" id="ch-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">내 챌린지</h3>
+          <button class="link-btn" id="custom-add-btn" type="button">+ 만들기</button>
+        </div>
+        <ul class="ch-list" id="custom-list"></ul>
+        <div class="empty" id="custom-empty">아직 만든 챌린지가 없어요.<br>[+ 만들기]로 이름·시간·보상 캐시를 정해 보세요.</div>
+      </div>
+
+      <p class="tiny-note" style="padding:0 4px">타이머가 0이 되면 [완료]로 보상을 받아요. 챌린지는 하루 1회 적립되며, [그만두기]를 누르면 적립되지 않아요.</p>
+    </section>
+
+    <!-- ══ 탭 3: 출금 & 리워드 숍 ═════════════════════════ -->
+    <section class="view" id="view-rewards" data-view="rewards" hidden>
+      <div class="sec-head">
+        <h2>출금 &amp; 리워드 숍</h2>
+        <p id="rewards-sub">보유 0P</p>
+      </div>
+
+      <div class="notice-bar">
+        <b>ⓘ 모의 리워드</b><span>교환·출금은 시뮬레이션이에요. 실제 현금 입금·기프티콘 발송은 제휴/광고 서버·PG 연동이 필요해요.</span>
+      </div>
+
+      <div class="panel" id="shop-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">기프티콘 · 보상 숍</h3>
+          <span class="panel-sub">모의 교환</span>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+
+      <div class="panel" id="withdraw-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">출금 요청</h3>
+          <span class="panel-sub">모의 · 최소 3,000P</span>
+        </div>
+        <div class="wd-acc-line" style="border:0;background:transparent;padding:0;min-height:0">
+          <span>출금 가능 캐시</span><b id="wd-avail" style="font-family:var(--font-num);color:var(--accent-2);font-size:14px">0P</b>
+        </div>
+        <div class="fgroup">
+          <label for="wd-amount">출금 금액 (P)</label>
+          <input type="number" id="wd-amount" min="3000" step="100" inputmode="numeric" placeholder="3000">
+          <div class="chip-row" id="wd-chips">
+            <button class="chip" type="button" data-wd="3000">3,000P</button>
+            <button class="chip" type="button" data-wd="5000">5,000P</button>
+            <button class="chip" type="button" data-wd="all">전액</button>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="fgroup">
+            <label for="wd-fee">수수료율</label>
+            <select id="wd-fee">
+              <option value="0">0%</option>
+              <option value="1">1%</option>
+              <option value="2" selected>2%</option>
+              <option value="3.3">3.3%</option>
+              <option value="5">5%</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <div class="flabel">원천징수</div>
+            <div class="seg sm" id="wd-tax">
+              <button type="button" data-tax="개인" class="is-on">개인 3.3%</button>
+              <button type="button" data-tax="사업자">사업자 0%</button>
+            </div>
+          </div>
+        </div>
+        <ul class="calc-list">
+          <li><span>출금 신청액</span><b id="wd-c-amount">0P</b></li>
+          <li><span>수수료 (<em id="wd-c-feerate">2%</em>)</span><b id="wd-c-fee">-0P</b></li>
+          <li><span>원천징수 (<em id="wd-c-taxrate">3.3%</em>)</span><b id="wd-c-tax">-0P</b></li>
+        </ul>
+        <div class="net-box"><span>실수령 예정액</span><b id="wd-c-net">0P</b></div>
+        <div class="wd-acc-line">
+          <span id="wd-acc-text">정산 계좌가 없어요</span>
+          <button class="link-btn" id="wd-acc-new" type="button">계좌 등록</button>
+        </div>
+        <button class="btn primary wide" id="wd-request-btn" type="button">출금 요청(모의)</button>
+        <div class="panel-head sub">
+          <h4>출금 내역</h4>
+          <span class="panel-sub" id="wd-count">0건</span>
+        </div>
+        <ul class="led-list" id="wd-list"></ul>
+        <div class="led-empty" id="wd-empty">아직 출금 요청이 없어요.<br>3,000P 이상 모으면 정산 계좌로 출금을 요청해 보세요.</div>
+      </div>
+
+      <div class="panel" id="account-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">정산 계좌 관리</h3>
+          <button class="link-btn" id="acc-add-btn" type="button">+ 계좌 추가</button>
+        </div>
+        <ul class="acc-list" id="acc-list"></ul>
+        <div class="empty" id="acc-empty">아직 등록한 정산 계좌가 없어요.<br>[+ 계좌 추가]로 입금받을 계좌를 등록해 주세요.</div>
+        <p class="privacy-note">🔒 계좌번호는 이 기기(localStorage)에만 저장되며 서버로 보내지 않아요. 목록에는 가운데가 가려져 보이고, [번호 보기]를 눌렀을 때만 전체 번호가 보여요.</p>
+      </div>
+
+      <div class="panel" id="link-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">💝 후원 받기 · 토스 · 카카오페이</h3>
+          <button class="link-btn" id="link-set-btn" type="button">⚙ 송금 링크 설정</button>
+        </div>
+        <p class="tiny-note">송금 링크를 저장해 두면 버튼으로 바로 후원 송금 페이지를 열어요. 링크는 이 기기에만 저장돼요.</p>
+        <div class="link-btns">
+          <button class="btn toss" id="link-toss-btn" type="button">💙 토스 후원</button>
+          <button class="btn kakao" id="link-kakao-btn" type="button">💛 카카오페이 후원</button>
+        </div>
+        <p class="tiny-note" id="link-state">설정된 링크가 없어요 · [⚙ 송금 링크 설정]에서 https:// 주소를 넣어 주세요.</p>
+      </div>
+    </section>
+
+    <!-- ══ 탭 4: 기록 & 내 카드 ═══════════════════════════ -->
+    <section class="view" id="view-records" data-view="records" hidden>
+      <div class="sec-head">
+        <h2>기록 &amp; 내 카드</h2>
+        <p>최근 7일</p>
+      </div>
+
+      <div class="panel" id="week-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">이번 주 기록</h3>
+          <span class="panel-sub" id="week-range"></span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><span>7일 걸음 수</span><b id="wk-steps-total">0보</b></div>
+          <div class="stat-box"><span>7일 획득 캐시</span><b id="wk-p-total">0P</b></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head"><b>주간 걸음 수</b><span id="chart-steps-sum">0보</span></div>
+          <svg class="chart" id="chart-steps" viewBox="0 0 320 148" role="img" aria-label="최근 7일 걸음 수 막대 그래프"></svg>
+        </div>
+        <div class="chart-box">
+          <div class="chart-head"><b>획득 캐시</b><span id="chart-p-sum">0P</span></div>
+          <svg class="chart" id="chart-p" viewBox="0 0 320 148" role="img" aria-label="최근 7일 획득 캐시 막대 그래프"></svg>
+        </div>
+      </div>
+
+      <div class="panel" id="history-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">교환 · 출금 내역</h3>
+          <span class="panel-sub" id="history-count">0건</span>
+        </div>
+        <ul class="led-list" id="history-list"></ul>
+        <div class="led-empty" id="history-empty">아직 교환·출금 내역이 없어요.<br>리워드 탭에서 기프티콘을 교환하거나 출금을 요청해 보세요.</div>
+        <div class="panel-head sub">
+          <h4>최근 적립 내역</h4>
+          <span class="panel-sub" id="ledger-count">0건</span>
+        </div>
+        <ul class="led-list" id="ledger-list"></ul>
+      </div>
+
+      <div class="panel" id="card-panel">
+        <h3 class="panel-title">오늘의 머니핏 리워드 카드</h3>
+        <div class="card-actions">
+          <button class="btn accent wide" id="card-open-btn" type="button">리워드 카드 만들기</button>
+        </div>
+        <p class="form-live">1080×1350 PNG 저장·공유 · 카드 하단에 @sweetseoun · sweetseoun.github.io/money-fit/ 가 들어가요.</p>
+      </div>
+
+      <div class="panel" id="profile-panel">
+        <h3 class="panel-title">내 프로필 &amp; 설정</h3>
+        <div class="profile-row">
+          <img id="rec-ava" class="rec-ava" src="chars/me.jpg" alt="내 프사">
+          <div class="profile-btns">
+            <button class="btn tiny" id="rec-ava-btn" type="button">프사 변경</button>
+            <button class="btn tiny" id="rec-cover-btn" type="button">표지 변경</button>
+            <button class="btn tiny" id="rec-cover-reset" type="button">표지 기본</button>
+          </div>
+        </div>
+        <input type="file" id="cover-input" accept="image/*" hidden>
+        <div class="form-grid">
+          <label>닉네임<input id="f-nick" type="text" maxlength="12" autocomplete="off"></label>
+          <label>하루 목표 걸음 수<input id="f-goal" type="number" min="1000" max="50000" step="500" inputmode="numeric"></label>
+        </div>
+        <label class="full">한 줄 소개<input id="f-bio" type="text" maxlength="40" autocomplete="off"></label>
+        <div class="form-foot">
+          <button class="btn" id="prof-reset-btn" type="button">기본값</button>
+          <button class="btn primary" id="prof-save-btn" type="button">프로필 저장</button>
+        </div>
+        <p class="form-live" id="prof-live">저장하면 첫 화면과 리워드 카드에 바로 반영돼요.</p>
+
+        <h4 class="sub-title">화면 테마</h4>
+        <div class="seg" id="theme-seg">
+          <button data-theme-opt="auto" type="button">자동</button>
+          <button data-theme-opt="light" type="button">라이트</button>
+          <button data-theme-opt="dark" type="button">다크</button>
+        </div>
+        <ul class="about-list">
+          <li><span>버전</span><b>1.0.0</b></li>
+          <li><span>모드</span><b>모의 리워드 · 출금 시뮬레이션</b></li>
+          <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
+          <li><span>핸들</span><b>@sweetseoun</b></li>
+          <li><span>웹</span><b>sweetseoun.github.io/money-fit/</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="company-band">
+      <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
+      <p>@sweetseoun · sweetseoun.github.io/money-fit/</p>
+    </footer>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+    <button class="tab is-on" data-tab="today" type="button"><span class="ic">🏃</span><span>오늘</span></button>
+    <button class="tab" data-tab="challenge" type="button"><span class="ic">🔥</span><span>챌린지</span></button>
+    <button class="tab" data-tab="rewards" type="button"><span class="ic">🎁</span><span>리워드</span></button>
+    <button class="tab" data-tab="records" type="button"><span class="ic">📊</span><span>기록</span></button>
+  </nav>
+</div>
+
+<!-- ══ 걸음 직접 입력 ═════════════════════════════════ -->
+<div class="scrim" id="sheet-steps" role="dialog" aria-modal="true" aria-labelledby="steps-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="steps-title">걸음 직접 입력</h2><p class="sub">오늘 걸음에 더할 걸음 수를 적어 주세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="fgroup">
+        <label for="step-input">걸음 수 (보)</label>
+        <input type="number" id="step-input" min="1" max="50000" step="100" inputmode="numeric" placeholder="예: 2500">
+      </div>
+      <p class="mini-hint">100보마다 1P 자동 적립 (하루 상한 100P) · 한 번에 50,000보까지 추가할 수 있어요.</p>
+      <p class="err" id="step-err" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="step-add-btn" type="button">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 내 프로필 편집 ══════════════════════════════════ -->
+<div class="scrim" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="profile-title">내 프로필 편집</h2><p class="sub">첫 화면 카드와 리워드 카드에 반영돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="full">닉네임<input id="pf-nick" type="text" maxlength="12" autocomplete="off"></label>
+      <label class="full">한 줄 소개<input id="pf-bio" type="text" maxlength="40" autocomplete="off" placeholder="오늘도 걸으며 모아요 🏃"></label>
+      <label class="full">하루 목표 걸음 수<input id="pf-goal" type="number" min="1000" max="50000" step="500" inputmode="numeric"></label>
+      <p class="mini-hint">목표 걸음 수는 1,000 ~ 50,000보 사이에서 정할 수 있어요. 목표를 바꾸면 오늘 목표 링도 다시 계산돼요.</p>
+      <p class="err" id="pf-err" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="pf-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 내 챌린지 만들기 ════════════════════════════════ -->
+<div class="scrim" id="sheet-custom" role="dialog" aria-modal="true" aria-labelledby="custom-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="custom-title">내 챌린지 만들기</h2><p class="sub">이름 · 시간 · 보상 캐시를 정해요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="full">챌린지 이름<input id="cf-name" type="text" maxlength="20" autocomplete="off" placeholder="예: 계단 오르기 10분"></label>
+      <div class="two-col">
+        <label class="full">시간 (분)<input id="cf-min" type="number" min="1" max="60" step="1" inputmode="numeric" value="5"></label>
+        <label class="full">보상 캐시 (P)<input id="cf-p" type="number" min="10" max="200" step="10" inputmode="numeric" value="50"></label>
+      </div>
+      <p class="mini-hint">시간은 1~60분, 보상 캐시는 10~200P 사이로 정할 수 있어요.</p>
+      <p class="err" id="cf-err" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="cf-save" type="button">만들기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 챌린지 타이머 ═══════════════════════════════════ -->
+<div class="scrim center" id="sheet-timer" role="dialog" aria-modal="true" aria-labelledby="tr-name">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="tr-name">챌린지</h2><p class="sub" id="tr-sub">원형 타이머</p></div>
+      <button class="sheet-close" type="button" id="tr-close" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="timer-wrap">
+        <svg class="timer-svg" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="t-bg" cx="120" cy="120" r="104"></circle>
+          <circle class="t-fg" id="tr-ring" cx="120" cy="120" r="104" stroke-dasharray="653.45" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="timer-center"><b id="tr-time">00:00</b><span id="tr-state">시작을 눌러 주세요</span></div>
+      </div>
+      <p class="timer-reward">완료 보상 <b id="tr-reward">+0P</b></p>
+      <p class="mini-hint timer-desc" id="tr-desc"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="tr-quit" type="button">그만두기</button>
+      <button class="btn primary flex14" id="tr-toggle" type="button">▶ 시작</button>
+      <button class="btn gold" id="tr-done" type="button" disabled>완료</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 확인 시트 (교환 · 출금) ═══════════════════════════ -->
+<div class="scrim center" id="sheet-confirm" role="dialog" aria-modal="true" aria-labelledby="cfm-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="cfm-title">확인</h2><p class="sub" id="cfm-sub"></p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p class="confirm-msg" id="cfm-msg"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="cfm-cancel" type="button" data-close>취소</button>
+      <button class="btn primary" id="cfm-ok" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 정산 계좌 등록/수정 ══════════════════════════════ -->
+<div class="scrim" id="sheet-account" role="dialog" aria-modal="true" aria-labelledby="acc-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="acc-title">정산 계좌 등록</h2><p class="sub">계좌번호는 이 기기(localStorage)에만 저장돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="full">은행<select id="acc-bank"></select></label>
+      <label class="full" id="acc-bank-custom-field" hidden>은행 이름<input id="acc-bank-custom" type="text" maxlength="20" placeholder="예: 수협은행" autocomplete="off"></label>
+      <label class="full">예금주<input id="acc-owner" type="text" maxlength="20" placeholder="이름 또는 법인명" autocomplete="off"></label>
+      <label class="full">계좌번호<input id="acc-number" type="text" inputmode="numeric" maxlength="24" placeholder="숫자와 하이픈(-) · 8~20자리" autocomplete="off"></label>
+      <label class="full">메모 (선택)<input id="acc-memo" type="text" maxlength="30" placeholder="예: 주 수입 계좌" autocomplete="off"></label>
+      <p class="err" id="acc-err" hidden></p>
+      <p class="mini-hint">🔒 번호는 가운데가 가려져 보이고 [번호 보기]를 눌렀을 때만 전체가 보여요. 계좌는 최대 5개까지 등록할 수 있어요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="acc-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 카드 만들기 ═════════════════════════════════════ -->
+<div class="scrim" id="sheet-card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="card-title">머니핏 카드</h2><p class="sub">1080×1350 PNG · 저장·공유</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="card-tabs" id="card-tabs">
+        <button type="button" data-card="reward" class="is-on">오늘의 리워드 카드</button>
+        <button type="button" data-card="payout">정산 인증 카드</button>
+      </div>
+      <div class="canvas-wrap"><canvas id="card-canvas" width="1080" height="1350"></canvas></div>
+      <p class="mini-hint" id="card-note">오늘의 걸음·미션·캐시가 자동으로 들어가요. 하단에 @sweetseoun · sweetseoun.github.io/money-fit/ 가 들어가요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="card-save-btn" type="button">PNG 저장</button>
+      <button class="btn primary" id="card-share-btn" type="button">공유</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 공유 폴백 ═══════════════════════════════════════ -->
+<div class="scrim" id="sheet-share" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="share-title">공유</h2><p class="sub">아래 문구를 복사해 보내 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <textarea class="share-text" id="share-fallback-text" readonly></textarea>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="share-fallback-copy" type="button">복사</button>
+      <button class="btn primary" id="share-fallback-ok" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 토스 · 카카오페이 링크 설정 ══════════════════════ -->
+<div class="scrim" id="sheet-link" role="dialog" aria-modal="true" aria-labelledby="link-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="link-title">토스 · 카카오페이 송금 링크 설정</h2><p class="sub">https:// 주소만 저장돼요 · 이 기기에만</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="full">💙 토스 송금 링크<input id="link-toss" type="url" maxlength="300" placeholder="https://toss.me/..." autocomplete="off" inputmode="url"></label>
+      <label class="full">💛 카카오페이 송금 링크<input id="link-kakao" type="url" maxlength="300" placeholder="https://qr.kakaopay.com/..." autocomplete="off" inputmode="url"></label>
+      <p class="err" id="link-err" hidden></p>
+      <p class="mini-hint">링크를 비워 두면 버튼을 눌렀을 때 설정 안내가 떠요. 저장한 링크는 공개 코드에 들어가지 않아요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="link-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   스위트서누 머니핏 · app.js
+   오늘 & 캐시(걸음·보물상자·미션 5종·연속 출석 도장판) ·
+   운동 챌린지(빠른 챌린지 4종·내 챌린지·원형 카운트다운 타이머) ·
+   출금 & 리워드 숍(기프티콘 모의 교환·수수료/세금 계산·출금 요청 모의·
+   정산 계좌 마스킹·💙 토스 · 💛 카카오페이 링크) ·
+   기록 & 내 카드(주간 SVG 막대·교환/출금 내역·1080×1350 머니핏 카드 PNG).
+   외부 라이브러리 · 외부 요청 없이 단일 HTML + 로컬 자산으로 동작한다.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var APP_NAME = '스위트서누 머니핏';
+  var APP_URL = 'https://sweetseoun.github.io/money-fit/';
+  var HANDLE = '@sweetseoun';
+  var VERSION = '1.0.0';
+  var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
+  var LS = 'moneyfit.data.v1';
+  var CARD_W = 1080, CARD_H = 1350;
+  var FONT_KO = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var FONT_NUM = '"JetBrains Mono","Barlow Condensed","Noto Sans",sans-serif';
+
+  var STEP_UNIT = 100, P_PER_UNIT = 1, DAILY_STEP_CAP = 100, MAX_STEP_INPUT = 50000;
+  var CHEST_MAX = 3;
+  var CHEST_REWARDS = [5, 10, 15, 20, 30, 50, 100];
+  var MIN_WITHDRAW = 3000;
+  var MAX_ACCOUNTS = 5;
+  var PAY_STATUSES = ['요청됨', '검토중', '완료(모의)'];
+  var DEFAULT_TOSS_URL = '';
+  var DEFAULT_KAKAOPAY_URL = '';
+  var LINK_MAX = 300;
+
+  var BANKS = ['토스뱅크', '카카오페이증권', '카카오뱅크', '케이뱅크', '국민은행', '신한은행', '우리은행',
+    '하나은행', '농협은행', '기업은행', 'SC제일은행', '부산은행', '대구은행', '직접 입력'];
+
+  var MISSIONS = [
+    { id: 'squat', ico: '🦵', title: '스쿼트 20회', sub: '하체 깨우기', p: 20 },
+    { id: 'plank', ico: '🧘', title: '플랭크 60초', sub: '코어 단단하게', p: 20 },
+    { id: 'stretch', ico: '🤸', title: '스트레칭 5분', sub: '어깨·허리 풀기', p: 15 },
+    { id: 'water', ico: '💧', title: '물 8컵', sub: '수분 보충', p: 10 },
+    { id: 'walk', ico: '🌙', title: '저녁 산책 15분', sub: '가볍게 걷기', p: 25 }
+  ];
+  var ATTEND_BONUS = [5, 10, 15, 20, 25, 30, 50];
+
+  var CHALLENGES = [
+    { id: 'jumpingjack', ico: '🤾', name: '점핑잭 3분', min: 3, p: 30, desc: '점핑잭 30초 × 6세트', color: 'sky' },
+    { id: 'core', ico: '🧘', name: '코어 5분', min: 5, p: 50, desc: '플랭크 · 브릿지 · 크런치', color: 'emerald' },
+    { id: 'lower', ico: '🦵', name: '하체 5분', min: 5, p: 50, desc: '스쿼트 · 런지 · 카프레이즈', color: 'gold' },
+    { id: 'powerwalk', ico: '🚶', name: '파워워킹 10분', min: 10, p: 90, desc: '팔 흔들며 빠르게 걷기', color: 'sky' }
+  ];
+
+  var SHOP = [
+    { id: 'americano', ico: '☕', name: '아메리카노', sub: '카페 아메리카노 1잔 (모의)', p: 4500, kind: 'gifticon' },
+    { id: 'cvs5000', ico: '🏪', name: '편의점 5천원', sub: '편의점 모바일 금액권 (모의)', p: 5000, kind: 'gifticon' },
+    { id: 'chicken', ico: '🍗', name: '치킨 교환권', sub: '치킨 한 마리 교환권 (모의)', p: 20000, kind: 'gifticon' },
+    { id: 'cash', ico: '💸', name: '현금 전환', sub: '3,000P 이상 · 정산 계좌로 출금 (모의)', p: 3000, kind: 'cash' }
+  ];
+
+  /* ── 공통 도우미 ───────────────────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid(prefix) { return (prefix || 'id') + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad3(n) { return n < 10 ? '00' + n : (n < 100 ? '0' + n : String(n)); }
+  function trim(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function parseYMD(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ''));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function addDays(str, n) {
+    var d = parseYMD(str) || new Date();
+    d.setDate(d.getDate() + (Number(n) || 0));
+    return dateStr(d);
+  }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtDateKR(str) {
+    var d = parseYMD(str); if (!d) return str || '';
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' (' + WD[d.getDay()] + ')';
+  }
+  function fmtDateShort(str) {
+    var d = parseYMD(str); if (!d) return str || '';
+    return (d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function dayTs(dateStr, hh, mm) {
+    var d = parseYMD(dateStr) || new Date();
+    d.setHours(hh || 12, mm || 0, 0, 0);
+    return d.getTime();
+  }
+  function dateOfTs(ts) { return dateStr(new Date(Number(ts) || Date.now())); }
+  function num(n) { return String(Math.floor(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtP(n) { return num(n) + 'P'; }
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function maskAccount(number) {
+    var d = digitsOf(number);
+    if (d.length <= 4) return '****';
+    return d.slice(0, 3) + '-****-' + d.slice(-4);
+  }
+  function isHttpsUrl(u) { return /^https:\/\/[^\s]+$/i.test(trim(u)); }
+  function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+  function vibrate(ms) { var b = bridge(); if (b && b.vibrate) { try { b.vibrate(ms || 14); } catch (e) {} } }
+  function clampGoal(g) {
+    var n = Math.floor(Number(g) || 0);
+    if (!n || n < 1000) return 10000;
+    if (n > 50000) return 50000;
+    return n;
+  }
+
+  var toastTimer = null;
+  function toast(msg, party) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg;
+    t.classList.toggle('party', !!party);
+    t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-on'); t.classList.remove('party'); }, 2400);
+  }
+
+  /* ── 상태 & 저장 ───────────────────────────────────────────── */
+  var state = null;
+
+  function defaultMe() {
+    return { name: '서누', handle: HANDLE, bio: '오늘도 걸으며 모아요 🏃', goalSteps: 10000, avatar: null, cover: null };
+  }
+  function baseState() {
+    return {
+      v: 1, me: defaultMe(), cash: 0, totalEarned: 0,
+      today: { date: todayStr(), steps: 0, stepP: 0, chests: 0, missions: [], challenges: [] },
+      days: {}, attend: { lastDate: '', streak: 0 },
+      ledger: [], redemptions: [], withdrawals: [], accounts: [], custom: [],
+      links: { toss: DEFAULT_TOSS_URL, kakaopay: DEFAULT_KAKAOPAY_URL },
+      settings: { theme: 'auto', feeRate: 2, taxKind: '개인' },
+      cardTpl: 'reward', lastDay: ''
+    };
+  }
+  function seedState() {
+    var t = todayStr();
+    var s = baseState();
+    s.me = defaultMe();
+    var daySeeds = [
+      { ago: 6, steps: 8420, items: [['🚶', '걸음 적립', '8,420보', 84], ['💧', '물 8컵 미션', '오늘의 운동 미션', 10], ['📅', '출석 체크', '연속 1일', 5]] },
+      { ago: 5, steps: 10230, items: [['🚶', '걸음 적립', '10,230보', 100], ['🦵', '스쿼트 20회 미션', '오늘의 운동 미션', 20], ['📅', '출석 체크', '연속 2일', 10]] },
+      { ago: 4, steps: 6100, items: [['🚶', '걸음 적립', '6,100보', 61], ['🤸', '스트레칭 5분 미션', '오늘의 운동 미션', 15], ['📅', '출석 체크', '연속 3일', 15]] },
+      { ago: 3, steps: 12810, items: [['🚶', '걸음 적립', '12,810보', 100], ['🧘', '코어 5분 챌린지', '운동 챌린지', 50], ['📅', '출석 체크', '연속 4일', 20]] },
+      { ago: 2, steps: 9350, items: [['🚶', '걸음 적립', '9,350보', 93], ['🦵', '스쿼트 20회 미션', '오늘의 운동 미션', 20], ['📅', '출석 체크', '연속 5일', 25]] },
+      { ago: 1, steps: 7440, items: [['🚶', '걸음 적립', '7,440보', 74], ['💧', '물 8컵 미션', '오늘의 운동 미션', 10], ['📅', '출석 체크', '연속 6일', 30]] }
+    ];
+    daySeeds.forEach(function (ds) {
+      var d = addDays(t, -ds.ago);
+      s.days[d] = { steps: ds.steps };
+      ds.items.forEach(function (it, idx) {
+        s.ledger.push({ id: 'seed-' + ds.ago + '-' + idx, ts: dayTs(d, 9, idx * 5), type: 'earn', ico: it[0], title: it[1], sub: it[2], p: it[3] });
+      });
+    });
+    s.ledger.push({ id: 'seed-welcome', ts: dayTs(addDays(t, -8), 10, 0), type: 'earn', ico: '🎉', title: '머니핏 시작 보너스', sub: '처음 시작한 걸 환영해요', p: 10000 });
+    s.ledger.push({ id: 'seed-welcome2', ts: dayTs(addDays(t, -7), 10, 0), type: 'earn', ico: '💚', title: '가입 환영 보너스', sub: '머니핏과 함께 출발해요', p: 5000 });
+    s.today = { date: t, steps: 3280, stepP: 32, chests: 0, missions: [], challenges: [] };
+    s.ledger.push({ id: 'seed-today-step', ts: dayTs(t, 8, 0), type: 'earn', ico: '🚶', title: '걸음 적립', sub: '3,280보', p: 32 });
+    s.attend = { lastDate: addDays(t, -1), streak: 6 };
+    s.cash = 15774;       // 15000(시작·환영 보너스) + 742(지난 6일) + 32(오늘 걸음)
+    s.totalEarned = 15774;
+    s.ledger.sort(function (a, b) { return b.ts - a.ts; });
+    s.lastDay = t;
+    return s;
+  }
+  function normalize(p) {
+    var s = baseState();
+    if (!p || typeof p !== 'object') return s;
+    if (p.me && typeof p.me === 'object') {
+      var m = defaultMe();
+      ['name', 'bio', 'avatar', 'cover'].forEach(function (k) { if (p.me[k] !== undefined && p.me[k] !== null) m[k] = p.me[k]; });
+      if (p.me.goalSteps !== undefined && p.me.goalSteps !== null) m.goalSteps = clampGoal(p.me.goalSteps);
+      m.handle = HANDLE;
+      s.me = m;
+    }
+    s.cash = Math.max(0, Math.floor(Number(p.cash) || 0));
+    s.totalEarned = Math.max(0, Math.floor(Number(p.totalEarned) || 0));
+    if (p.today && typeof p.today === 'object') {
+      s.today = {
+        date: typeof p.today.date === 'string' ? p.today.date : todayStr(),
+        steps: Math.max(0, Math.floor(Number(p.today.steps) || 0)),
+        stepP: Math.max(0, Math.floor(Number(p.today.stepP) || 0)),
+        chests: Math.max(0, Math.min(CHEST_MAX, Math.floor(Number(p.today.chests) || 0))),
+        missions: Array.isArray(p.today.missions) ? p.today.missions.filter(function (x) { return typeof x === 'string'; }) : [],
+        challenges: Array.isArray(p.today.challenges) ? p.today.challenges.filter(function (x) { return typeof x === 'string'; }) : []
+      };
+    }
+    if (p.days && typeof p.days === 'object') {
+      Object.keys(p.days).forEach(function (k) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && p.days[k] && typeof p.days[k] === 'object') {
+          s.days[k] = { steps: Math.max(0, Math.floor(Number(p.days[k].steps) || 0)) };
+        }
+      });
+    }
+    if (p.attend && typeof p.attend === 'object') {
+      s.attend = { lastDate: typeof p.attend.lastDate === 'string' ? p.attend.lastDate : '', streak: Math.max(0, Math.floor(Number(p.attend.streak) || 0)) };
+    }
+    if (Array.isArray(p.ledger)) {
+      s.ledger = p.ledger.filter(function (x) { return x && typeof x === 'object' && typeof x.p === 'number'; }).map(function (x) {
+        return {
+          id: String(x.id || uid('lg')), ts: Number(x.ts) || Date.now(),
+          type: x.type === 'redeem' || x.type === 'withdraw' ? x.type : 'earn',
+          ico: String(x.ico || '•'), title: String(x.title || ''), sub: String(x.sub || ''), p: Math.floor(Number(x.p) || 0)
+        };
+      });
+    }
+    if (Array.isArray(p.redemptions)) {
+      s.redemptions = p.redemptions.filter(function (x) { return x && typeof x === 'object' && x.id; }).map(function (x) {
+        return { id: String(x.id), shopId: String(x.shopId || ''), name: String(x.name || ''), ico: String(x.ico || '🎁'), p: Math.floor(Number(x.p) || 0), code: String(x.code || ''), date: String(x.date || ''), ts: Number(x.ts) || Date.now() };
+      });
+    }
+    if (Array.isArray(p.withdrawals)) {
+      s.withdrawals = p.withdrawals.filter(function (x) { return x && typeof x === 'object' && x.id; }).map(function (x) {
+        return {
+          id: String(x.id), no: String(x.no || ''), amount: Math.floor(Number(x.amount) || 0),
+          feeRate: Number(x.feeRate) || 0, fee: Math.floor(Number(x.fee) || 0),
+          taxKind: x.taxKind === '사업자' ? '사업자' : '개인', taxRate: Number(x.taxRate) || 0, tax: Math.floor(Number(x.tax) || 0),
+          net: Math.floor(Number(x.net) || 0),
+          status: PAY_STATUSES.indexOf(x.status) >= 0 ? x.status : '요청됨',
+          date: String(x.date || ''), dueDate: String(x.dueDate || ''), ts: Number(x.ts) || Date.now(),
+          accountId: String(x.accountId || ''), bank: String(x.bank || ''), numberMasked: String(x.numberMasked || ''), owner: String(x.owner || '')
+        };
+      });
+    }
+    if (Array.isArray(p.accounts)) {
+      s.accounts = p.accounts.filter(function (x) { return x && typeof x === 'object' && x.id && x.number; }).slice(0, MAX_ACCOUNTS).map(function (x) {
+        return { id: String(x.id), bank: String(x.bank || '토스뱅크'), bankName: String(x.bankName || ''), owner: String(x.owner || ''), number: String(x.number || ''), memo: String(x.memo || ''), isDefault: !!x.isDefault, ts: Number(x.ts) || Date.now() };
+      });
+      if (!s.accounts.some(function (a) { return a.isDefault; }) && s.accounts.length) s.accounts[0].isDefault = true;
+    }
+    if (Array.isArray(p.custom)) {
+      s.custom = p.custom.filter(function (x) { return x && typeof x === 'object' && x.id && x.name; }).map(function (x) {
+        return { id: String(x.id), name: String(x.name), min: Math.max(1, Math.min(60, Math.floor(Number(x.min) || 5))), p: Math.max(10, Math.min(200, Math.floor(Number(x.p) || 50))), ts: Number(x.ts) || Date.now() };
+      });
+    }
+    if (p.links && typeof p.links === 'object') {
+      s.links = { toss: isHttpsUrl(p.links.toss) ? trim(p.links.toss) : '', kakaopay: isHttpsUrl(p.links.kakaopay) ? trim(p.links.kakaopay) : '' };
+    }
+    if (p.settings && typeof p.settings === 'object') {
+      if (['auto', 'light', 'dark'].indexOf(p.settings.theme) >= 0) s.settings.theme = p.settings.theme;
+      var fr = Number(p.settings.feeRate);
+      if (fr >= 0 && fr <= 100) s.settings.feeRate = fr;
+      if (p.settings.taxKind === '사업자' || p.settings.taxKind === '개인') s.settings.taxKind = p.settings.taxKind;
+    }
+    if (p.cardTpl === 'payout' || p.cardTpl === 'reward') s.cardTpl = p.cardTpl;
+    if (typeof p.lastDay === 'string') s.lastDay = p.lastDay;
+    return s;
+  }
+  function ensureToday() {
+    var t = todayStr();
+    if (!state.today || !state.today.date) state.today = { date: t, steps: 0, stepP: 0, chests: 0, missions: [], challenges: [] };
+    if (state.today.date !== t) {
+      state.days[state.today.date] = { steps: state.today.steps };
+      var cutoff = addDays(t, -90);
+      Object.keys(state.days).forEach(function (k) { if (k < cutoff) delete state.days[k]; });
+      state.today = { date: t, steps: 0, stepP: 0, chests: 0, missions: [], challenges: [] };
+    }
+    if (state.attend.lastDate && state.attend.lastDate !== t && state.attend.lastDate !== addDays(t, -1)) {
+      state.attend.streak = 0;
+      state.attend.lastDate = '';
+    }
+    state.lastDay = t;
+  }
+  function loadState() {
+    state = null;
+    try {
+      var raw = localStorage.getItem(LS);
+      if (raw) state = normalize(JSON.parse(raw));
+    } catch (e) { state = null; }
+    if (!state) state = seedState();
+    ensureToday();
+  }
+  var persistWarned = false;
+  function persist() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); return true; }
+    catch (e) {
+      if (!persistWarned) { persistWarned = true; toast('저장 공간이 부족해 이번 변경은 임시로만 남아요'); }
+      return false;
+    }
+  }
+
+  /* ── 사진 저장소: IndexedDB 우선, 안 되면 data URL (localStorage) ── */
+  var mediaCache = {};
+  var mediaDb = null, mediaOpening = false, mediaQueue = [];
+  function mediaFlush(db) {
+    var q = mediaQueue.slice(); mediaQueue = []; mediaOpening = false;
+    q.forEach(function (fn) { try { fn(db); } catch (e) {} });
+  }
+  function withMediaDb(cb) {
+    if (typeof indexedDB === 'undefined' || !indexedDB) return cb(null);
+    if (mediaDb) return cb(mediaDb);
+    mediaQueue.push(cb);
+    if (mediaOpening) return;
+    mediaOpening = true;
+    var req;
+    try { req = indexedDB.open('moneyfit-media', 1); } catch (e) { mediaFlush(null); return; }
+    req.onupgradeneeded = function () { try { req.result.createObjectStore('photos'); } catch (e) {} };
+    req.onsuccess = function () { mediaDb = req.result; mediaFlush(mediaDb); };
+    req.onerror = function () { mediaFlush(null); };
+    req.onblocked = function () { mediaFlush(null); };
+  }
+  function storePhoto(key, dataUrl, done) {
+    mediaCache[key] = dataUrl;
+    withMediaDb(function (db) {
+      if (!db) return done(dataUrl);
+      try {
+        var tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put(dataUrl, key);
+        tx.oncomplete = function () { done('idb:' + key); };
+        tx.onerror = function () { done(dataUrl); };
+        tx.onabort = function () { done(dataUrl); };
+      } catch (e) { done(dataUrl); }
+    });
+  }
+  function loadPhoto(key, cb) {
+    if (mediaCache[key]) return cb(mediaCache[key]);
+    withMediaDb(function (db) {
+      if (!db) return cb(null);
+      try {
+        var g = db.transaction('photos', 'readonly').objectStore('photos').get(key);
+        g.onsuccess = function () { if (g.result) mediaCache[key] = g.result; cb(g.result || null); };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+  function mediaSrc(ref, fallback) {
+    if (!ref) return fallback;
+    if (ref.indexOf('idb:') === 0) return mediaCache[ref.slice(4)] || fallback;
+    return ref;
+  }
+  function resolveMediaRefs() {
+    var keys = [];
+    if (state.me.avatar && state.me.avatar.indexOf('idb:') === 0) keys.push(state.me.avatar.slice(4));
+    if (state.me.cover && state.me.cover.indexOf('idb:') === 0) keys.push(state.me.cover.slice(4));
+    if (!keys.length) return;
+    var left = keys.length;
+    keys.forEach(function (key) { loadPhoto(key, function () { left--; if (left <= 0) renderAll(); }); });
+  }
+  function avatarSrc() { return mediaSrc(state.me.avatar, 'chars/me.jpg'); }
+  function coverSrc() { return mediaSrc(state.me.cover, 'cover.jpg'); }
+
+  /* ── 테마 ──────────────────────────────────────────────────── */
+  function prefersDark() {
+    try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+  }
+  function isDark() { return state.settings.theme === 'dark' || (state.settings.theme === 'auto' && prefersDark()); }
+  function applyTheme() {
+    var t = state.settings.theme || 'auto';
+    document.documentElement.setAttribute('data-theme', t);
+    $$('#theme-seg button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-theme-opt') === t); });
+    var b = bridge();
+    if (b && b.setTheme) { try { b.setTheme(isDark()); } catch (e) {} }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark() ? '#0c1613' : '#f2f8f4');
+  }
+
+  /* ── 파생 계산 ─────────────────────────────────────────────── */
+  function dailyEarned(date) {
+    var sum = 0;
+    state.ledger.forEach(function (x) { if (x.type === 'earn' && dateOfTs(x.ts) === date) sum += x.p; });
+    return sum;
+  }
+  function todayEarned() { return dailyEarned(todayStr()); }
+  function weekData() {
+    var t = todayStr(), out = [];
+    for (var i = 6; i >= 0; i--) {
+      var d = addDays(t, -i);
+      var steps = d === t ? state.today.steps : ((state.days[d] && state.days[d].steps) || 0);
+      var dt = parseYMD(d);
+      out.push({ date: d, steps: steps, p: dailyEarned(d), label: WD[dt.getDay()], isToday: i === 0 });
+    }
+    return out;
+  }
+  function findMission(id) {
+    for (var i = 0; i < MISSIONS.length; i++) if (MISSIONS[i].id === id) return MISSIONS[i];
+    return null;
+  }
+  function findShop(id) {
+    for (var i = 0; i < SHOP.length; i++) if (SHOP[i].id === id) return SHOP[i];
+    return null;
+  }
+  function findChallenge(id) {
+    for (var i = 0; i < CHALLENGES.length; i++) if (CHALLENGES[i].id === id) return CHALLENGES[i];
+    for (var j = 0; j < state.custom.length; j++) {
+      if (state.custom[j].id === id) {
+        var c = state.custom[j];
+        return { id: c.id, ico: '⭐', name: c.name, min: c.min, p: c.p, desc: '내가 만든 챌린지 · ' + c.min + '분', color: 'emerald', custom: true };
+      }
+    }
+    return null;
+  }
+  function isChallengeDone(id) { return state.today.challenges.indexOf(id) >= 0; }
+  function defaultAccount() {
+    for (var i = 0; i < state.accounts.length; i++) if (state.accounts[i].isDefault) return state.accounts[i];
+    return state.accounts.length ? state.accounts[0] : null;
+  }
+  function findAccount(id) {
+    for (var i = 0; i < state.accounts.length; i++) if (state.accounts[i].id === id) return state.accounts[i];
+    return null;
+  }
+  function accBankLabel(a) { return !a ? '' : (a.bank === '직접 입력' ? (a.bankName || '직접 입력') : a.bank); }
+  function calcWithdraw(amount) {
+    amount = Math.max(0, Math.floor(Number(amount) || 0));
+    var feeRate = Number(state.settings.feeRate);
+    if (!(feeRate >= 0 && feeRate <= 100)) feeRate = 2;
+    var taxKind = state.settings.taxKind === '사업자' ? '사업자' : '개인';
+    var taxRate = taxKind === '개인' ? 3.3 : 0;
+    var fee = Math.floor(amount * feeRate / 100);
+    var tax = Math.floor(amount * taxRate / 100);
+    return { amount: amount, feeRate: feeRate, fee: fee, taxKind: taxKind, taxRate: taxRate, tax: tax, net: amount - fee - tax };
+  }
+  function latestWithdrawal() {
+    if (!state.withdrawals.length) return null;
+    var arr = state.withdrawals.slice().sort(function (a, b) { return b.ts - a.ts; });
+    return arr[0];
+  }
+  function linkUrlOf(kind) {
+    var v = trim(kind === 'toss' ? state.links.toss : state.links.kakaopay);
+    if (isHttpsUrl(v)) return v;
+    var d = trim(kind === 'toss' ? DEFAULT_TOSS_URL : DEFAULT_KAKAOPAY_URL);
+    return isHttpsUrl(d) ? d : '';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     렌더 — 탭 1: 오늘 & 캐시
+     ══════════════════════════════════════════════════════════ */
+  function setText(sel, text) { var el = $(sel); if (el) el.textContent = text; }
+
+  function renderTop() {
+    setText('#my-name', state.me.name || '서누');
+    setText('#my-handle', HANDLE);
+    setText('#my-bio', state.me.bio || '');
+    var ava = avatarSrc(), cover = coverSrc();
+    var a1 = $('#my-ava'), a2 = $('#rec-ava'), hc = $('#hero-cover');
+    if (a1) a1.src = ava;
+    if (a2) a2.src = ava;
+    if (hc) hc.src = cover;
+  }
+  function renderCash() {
+    setText('#cash-num', num(state.cash));
+    setText('#today-earned', '+' + num(todayEarned()) + 'P');
+    setText('#total-earned', num(state.totalEarned) + 'P');
+    setText('#cash-streak', '연속 ' + (state.attend.streak || 0) + '일');
+    setText('#rewards-sub', '보유 ' + num(state.cash) + 'P');
+    setText('#wd-avail', num(state.cash) + 'P');
+  }
+  function renderStep() {
+    var t = state.today, goal = clampGoal(state.me.goalSteps);
+    var ratio = Math.min(1, goal > 0 ? t.steps / goal : 0);
+    var C = 2 * Math.PI * 50;
+    var ring = $('#ring-fg');
+    if (ring) {
+      ring.setAttribute('stroke-dasharray', C.toFixed(2));
+      ring.setAttribute('stroke-dashoffset', (C * (1 - ratio)).toFixed(2));
+      ring.classList.toggle('is-goal', t.steps >= goal);
+    }
+    setText('#ring-pct', Math.floor(ratio * 100) + '%');
+    setText('#step-count', num(t.steps));
+    setText('#goal-count', num(goal));
+    var remain = Math.max(0, goal - t.steps);
+    var remEl = $('#step-remain');
+    if (remEl) {
+      remEl.textContent = remain > 0 ? num(remain) + '보 남았어요' : '오늘 목표 달성! 🎉';
+      remEl.classList.toggle('is-done', remain === 0);
+    }
+    setText('#step-cap', '오늘 걸음 적립 ' + t.stepP + ' / ' + DAILY_STEP_CAP + 'P');
+  }
+  function renderChest() {
+    var used = state.today.chests || 0, left = Math.max(0, CHEST_MAX - used);
+    setText('#chest-left', left > 0 ? '하루 ' + CHEST_MAX + '회 중 ' + left + '회 남았어요' : '오늘은 다 열었어요 · 내일 또 만나요');
+    var btn = $('#chest-btn');
+    if (btn) { btn.disabled = left <= 0; btn.textContent = left > 0 ? '보물상자 열기' : '오늘 완료 ✓'; }
+  }
+  function renderMissions() {
+    var list = $('#mission-list'); if (!list) return;
+    var done = state.today.missions || [];
+    list.innerHTML = MISSIONS.map(function (m) {
+      var d = done.indexOf(m.id) >= 0;
+      return '<li class="mission-item' + (d ? ' done' : '') + '" data-mission="' + m.id + '">' +
+        '<span class="m-ico" aria-hidden="true">' + m.ico + '</span>' +
+        '<div class="m-main"><p class="m-title">' + esc(m.title) + '</p><p class="m-sub">' + esc(m.sub) + '</p></div>' +
+        '<span class="m-p">+' + m.p + 'P</span>' +
+        '<button class="m-check" type="button" data-mission-btn="' + m.id + '"' + (d ? ' disabled' : '') + '>' + (d ? '✓ 완료' : '완료') + '</button>' +
+        '</li>';
+    }).join('');
+    setText('#mission-progress', done.length + ' / ' + MISSIONS.length + ' 완료');
+  }
+  function renderAttendance() {
+    var t = todayStr();
+    var attended = state.attend.lastDate === t;
+    var streak = state.attend.streak || 0;
+    var filled = Math.min(streak, 7);
+    var board = $('#stamp-board');
+    if (board) {
+      var html = '';
+      for (var i = 1; i <= 7; i++) {
+        var done = i <= filled;
+        var todaySlot = !attended && filled < 7 && i === filled + 1;
+        html += '<div class="stamp' + (done ? ' done' : '') + (todaySlot ? ' today' : '') + '" data-day="' + i + '">' +
+          '<span class="dot">' + (done ? '✓' : String(i)) + '</span>' +
+          '<small>+' + ATTEND_BONUS[i - 1] + 'P</small></div>';
+      }
+      board.innerHTML = html;
+    }
+    setText('#attend-streak', '연속 ' + streak + '일');
+    var btn = $('#attend-btn');
+    if (btn) {
+      if (attended) { btn.textContent = '오늘 출석 완료 ✓'; btn.disabled = true; }
+      else {
+        var nextStreak = state.attend.lastDate === addDays(t, -1) ? streak + 1 : 1;
+        var bonus = ATTEND_BONUS[(Math.max(1, nextStreak) - 1) % 7];
+        btn.textContent = '오늘 출석 체크 +' + bonus + 'P';
+        btn.disabled = false;
+      }
+    }
+  }
+
+  /* ── 탭 2: 챌린지 ─────────────────────────────────────────── */
+  function challengeCardHtml(ch) {
+    var done = isChallengeDone(ch.id);
+    return '<li class="ch-card' + (done ? ' is-done' : '') + '" data-ch-card="' + esc(ch.id) + '">' +
+      '<span class="ch-ico ' + (ch.color || 'sky') + '" aria-hidden="true">' + ch.ico + '</span>' +
+      '<div class="ch-mid">' +
+        '<p class="ch-name">' + esc(ch.name) + '</p>' +
+        '<p class="ch-desc">' + esc(ch.desc || '') + '</p>' +
+        '<p class="ch-meta"><b>+' + ch.p + 'P</b> · ' + ch.min + '분</p>' +
+      '</div>' +
+      '<button class="btn' + (done ? '' : ' primary') + '" type="button" data-ch-start="' + esc(ch.id) + '"' + (done ? ' disabled' : '') + '>' + (done ? '오늘 완료 ✓' : '시작') + '</button>' +
+      (ch.custom ? '<button class="link-btn" type="button" data-custom-del="' + esc(ch.id) + '" aria-label="챌린지 삭제">삭제</button>' : '') +
+      '</li>';
+  }
+  function renderChallenges() {
+    var list = $('#ch-list');
+    if (list) list.innerHTML = CHALLENGES.map(challengeCardHtml).join('');
+    var cl = $('#custom-list');
+    var items = state.custom.map(function (c) { return findChallenge(c.id); }).filter(Boolean);
+    if (cl) cl.innerHTML = items.map(challengeCardHtml).join('');
+    var empty = $('#custom-empty');
+    if (empty) empty.hidden = items.length > 0;
+    var n = state.today.challenges.length, p = 0;
+    state.today.challenges.forEach(function (id) { var c = findChallenge(id); if (c) p += c.p; });
+    setText('#challenge-summary', '오늘 ' + n + '회 완료 · ' + num(p) + 'P');
+  }
+
+  /* ── 탭 3: 리워드 숍 · 출금 · 계좌 · 링크 ─────────────────── */
+  function renderShop() {
+    var grid = $('#shop-grid'); if (!grid) return;
+    grid.innerHTML = SHOP.map(function (it) {
+      var can = state.cash >= it.p;
+      var btn;
+      if (it.kind === 'cash') btn = '<button class="btn accent" type="button" data-shop="' + it.id + '">출금 신청</button>';
+      else btn = '<button class="btn' + (can ? ' primary' : '') + '" type="button" data-shop="' + it.id + '">모의 교환</button>';
+      return '<div class="shop-item' + (can ? '' : ' locked') + '" data-shop-item="' + it.id + '">' +
+        '<span class="shop-ico" aria-hidden="true">' + it.ico + '</span>' +
+        '<p class="shop-name">' + esc(it.name) + '</p>' +
+        '<p class="shop-sub">' + esc(it.sub) + '</p>' +
+        '<p class="shop-price">' + (it.kind === 'cash' ? num(it.p) + 'P~' : num(it.p) + 'P') + '</p>' +
+        btn + '</div>';
+    }).join('');
+  }
+  function renderWithdrawCalc() {
+    var amtEl = $('#wd-amount'); if (!amtEl) return;
+    if (!amtEl.value && state.cash >= MIN_WITHDRAW) {
+      amtEl.value = String(Math.floor(Math.min(state.cash, 5000) / 100) * 100);
+    }
+    var feeSel = $('#wd-fee');
+    if (feeSel) feeSel.value = String(state.settings.feeRate);
+    var taxKind = state.settings.taxKind === '사업자' ? '사업자' : '개인';
+    $$('#wd-tax button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-tax') === taxKind); });
+    var amount = Math.floor(Number(amtEl.value) || 0);
+    var c = calcWithdraw(amount);
+    setText('#wd-c-amount', num(c.amount) + 'P');
+    setText('#wd-c-feerate', c.feeRate + '%');
+    setText('#wd-c-fee', '-' + num(c.fee) + 'P');
+    setText('#wd-c-taxrate', c.taxRate + '%');
+    setText('#wd-c-tax', '-' + num(c.tax) + 'P');
+    setText('#wd-c-net', num(c.net) + 'P');
+    $$('#wd-chips .chip').forEach(function (b) {
+      var v = b.getAttribute('data-wd');
+      var target = v === 'all' ? state.cash : Number(v);
+      b.classList.toggle('is-on', amount > 0 && amount === Math.floor(target / 100) * 100);
+    });
+  }
+  function renderWithdrawals() {
+    var list = $('#wd-list'); if (!list) return;
+    var arr = state.withdrawals.slice().sort(function (a, b) { return b.ts - a.ts; });
+    setText('#wd-count', arr.length + '건');
+    var empty = $('#wd-empty'); if (empty) empty.hidden = arr.length > 0;
+    list.innerHTML = arr.map(function (w) {
+      var stIdx = PAY_STATUSES.indexOf(w.status); if (stIdx < 0) stIdx = 0;
+      var stCls = stIdx === 2 ? ' is-done' : (stIdx === 1 ? ' is-review' : '');
+      var nextLabel = stIdx === 0 ? '검토중으로' : (stIdx === 1 ? '완료(모의)로' : '');
+      return '<li class="led-item" data-wd-id="' + esc(w.id) + '">' +
+        '<span class="led-ico" aria-hidden="true">🏦</span>' +
+        '<div class="led-main">' +
+          '<p class="led-title">출금 요청(모의) <span class="pay-status' + stCls + '">' + esc(w.status) + '</span></p>' +
+          '<p class="led-sub">' + esc(w.no) + ' · 요청 ' + esc(w.date) + ' · 예정일 ' + esc(w.dueDate) + '</p>' +
+          '<p class="led-sub">' + esc(w.bank) + ' ' + esc(w.numberMasked) + (w.owner ? ' · ' + esc(w.owner) : '') + '</p>' +
+          '<p class="led-sub">신청 ' + num(w.amount) + 'P → 실수령 ' + num(w.net) + 'P (수수료 ' + num(w.fee) + 'P · 원천징수 ' + num(w.tax) + 'P) · 실제 입금 없음</p>' +
+          '<div class="pay-acts">' +
+            (nextLabel ? '<button class="link-btn" type="button" data-wd-act="status">' + nextLabel + '</button>' : '') +
+            '<button class="link-btn" type="button" data-wd-act="card">정산 카드</button>' +
+          '</div>' +
+        '</div>' +
+        '<b class="led-amt neg">-' + num(w.amount) + 'P</b></li>';
+    }).join('');
+  }
+  var revealedAcc = {};
+  var armedAccId = null, armedAccTimer = null;
+  var accEditId = null;
+  function renderAccounts() {
+    var list = $('#acc-list'); if (!list) return;
+    var arr = state.accounts;
+    var empty = $('#acc-empty'); if (empty) empty.hidden = arr.length > 0;
+    list.innerHTML = arr.map(function (a) {
+      var isDef = !!a.isDefault;
+      var show = !!revealedAcc[a.id];
+      return '<li class="acc-item' + (isDef ? ' is-default' : '') + '" data-acc-id="' + esc(a.id) + '">' +
+        '<div class="acc-top"><span class="acc-bank">' + esc(accBankLabel(a)) + (isDef ? ' <span class="badge-default">기본 계좌</span>' : '') + '</span>' +
+        '<button class="link-btn" type="button" data-acc-act="reveal">' + (show ? '번호 숨기기' : '번호 보기') + '</button></div>' +
+        '<p class="acc-num">' + esc(show ? a.number : maskAccount(a.number)) + '</p>' +
+        '<p class="acc-sub">' + esc(a.owner || '예금주 없음') + (a.memo ? ' · ' + esc(a.memo) : '') + '</p>' +
+        '<div class="acc-acts">' +
+          (isDef ? '' : '<button type="button" data-acc-act="default">기본으로</button>') +
+          '<button type="button" data-acc-act="edit">수정</button>' +
+          '<button type="button" data-acc-act="delete" class="' + (armedAccId === a.id ? 'armed' : '') + '">' + (armedAccId === a.id ? '정말 삭제?' : '삭제') + '</button>' +
+        '</div></li>';
+    }).join('');
+    var acc = defaultAccount();
+    setText('#wd-acc-text', acc ? (accBankLabel(acc) + ' ' + maskAccount(acc.number) + (acc.owner ? ' · ' + acc.owner : '')) : '정산 계좌가 없어요');
+    var nb = $('#wd-acc-new'); if (nb) nb.textContent = acc ? '계좌 변경' : '계좌 등록';
+  }
+  function renderLinks() {
+    var t = linkUrlOf('toss'), k = linkUrlOf('kakaopay');
+    var txt;
+    if (!t && !k) txt = '설정된 링크가 없어요 · [⚙ 송금 링크 설정]에서 https:// 주소를 넣어 주세요.';
+    else if (t && k) txt = '저장됨 · 💙 토스 링크 · 💛 카카오페이 링크';
+    else if (t) txt = '저장됨 · 💙 토스 링크 (카카오페이 링크는 아직 없어요)';
+    else txt = '저장됨 · 💛 카카오페이 링크 (토스 링크는 아직 없어요)';
+    var el = $('#link-state'); if (el) el.textContent = txt;
+    var sup = $('#sup-link-state');
+    if (sup) sup.textContent = (t && k) ? '💙💛 링크 설정됨' : (t ? '💙 토스 링크 설정됨' : (k ? '💛 카카오페이 링크 설정됨' : '링크 미설정'));
+  }
+
+  /* ── 탭 4: 기록 · 그래프 ─────────────────────────────────── */
+  function shortNum(v, kind) {
+    if (kind === 'steps' && v >= 10000) {
+      var man = v / 10000;
+      return (man >= 10 ? Math.round(man) : Math.round(man * 10) / 10) + '만';
+    }
+    return num(v);
+  }
+  function drawBars(svg, values, days, kind) {
+    if (!svg) return;
+    var W = 320, H = 148, padL = 6, padR = 6, padT = 24, padB = 24;
+    var max = 1;
+    values.forEach(function (v) { if (v > max) max = v; });
+    var n = values.length, slot = (W - padL - padR) / n, bw = Math.min(28, slot * 0.56), chartH = H - padT - padB;
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var v = values[i];
+      var h = v > 0 ? Math.max(4, Math.round(chartH * (v / max))) : 2;
+      var x = padL + slot * i + (slot - bw) / 2;
+      var y = padT + chartH - h;
+      var fill = days[i].isToday ? 'var(--gold)' : (kind === 'steps' ? 'var(--accent)' : 'var(--sky)');
+      html += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h + '" rx="' + Math.min(8, bw / 2).toFixed(1) + '" fill="' + fill + '" opacity="' + (days[i].isToday ? '1' : '.6') + '"></rect>';
+      if (v > 0) html += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-2)" font-family="JetBrains Mono, Pretendard, sans-serif">' + shortNum(v, kind) + '</text>';
+      html += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + (days[i].isToday ? 'var(--accent-2)' : 'var(--ink-3)') + '" font-family="Pretendard, sans-serif">' + (days[i].isToday ? '오늘' : days[i].label) + '</text>';
+    }
+    svg.innerHTML = html;
+  }
+  function renderWeek() {
+    var w = weekData(), totalSteps = 0, totalP = 0;
+    w.forEach(function (d) { totalSteps += d.steps; totalP += d.p; });
+    setText('#wk-steps-total', num(totalSteps) + '보');
+    setText('#wk-p-total', num(totalP) + 'P');
+    setText('#chart-steps-sum', num(totalSteps) + '보');
+    setText('#chart-p-sum', num(totalP) + 'P');
+    setText('#week-range', fmtDateShort(w[0].date) + ' ~ ' + fmtDateShort(w[6].date));
+    drawBars($('#chart-steps'), w.map(function (d) { return d.steps; }), w, 'steps');
+    drawBars($('#chart-p'), w.map(function (d) { return d.p; }), w, 'p');
+  }
+  function historyItems() {
+    var out = [];
+    state.redemptions.forEach(function (r) { out.push({ kind: 'redeem', ts: r.ts, data: r }); });
+    state.withdrawals.forEach(function (w) { out.push({ kind: 'withdraw', ts: w.ts, data: w }); });
+    out.sort(function (a, b) { return b.ts - a.ts; });
+    return out;
+  }
+  function payStatusCls(status) {
+    var i = PAY_STATUSES.indexOf(status);
+    return i === 2 ? ' is-done' : (i === 1 ? ' is-review' : '');
+  }
+  function renderHistory() {
+    var list = $('#history-list'); if (!list) return;
+    var items = historyItems();
+    setText('#history-count', items.length + '건');
+    var empty = $('#history-empty'); if (empty) empty.hidden = items.length > 0;
+    list.innerHTML = items.map(function (it) {
+      if (it.kind === 'redeem') {
+        var r = it.data;
+        return '<li class="led-item"><span class="led-ico" aria-hidden="true">' + r.ico + '</span>' +
+          '<div class="led-main"><p class="led-title">' + esc(r.name) + ' 교환권 (모의)</p>' +
+          '<p class="led-sub">' + esc(r.code) + ' · ' + esc(fmtDateKR(r.date)) + '</p></div>' +
+          '<b class="led-amt neg">-' + num(r.p) + 'P</b></li>';
+      }
+      var w = it.data;
+      return '<li class="led-item"><span class="led-ico" aria-hidden="true">💸</span>' +
+        '<div class="led-main"><p class="led-title">출금 요청(모의) <span class="pay-status' + payStatusCls(w.status) + '">' + esc(w.status) + '</span></p>' +
+        '<p class="led-sub">' + esc(w.no) + ' · ' + esc(w.bank) + ' ' + esc(w.numberMasked) + '</p>' +
+        '<p class="led-sub">신청 ' + num(w.amount) + 'P → 실수령 ' + num(w.net) + 'P</p></div>' +
+        '<b class="led-amt neg">-' + num(w.amount) + 'P</b></li>';
+    }).join('');
+  }
+  function renderLedger() {
+    var list = $('#ledger-list'); if (!list) return;
+    var arr = state.ledger.slice().sort(function (a, b) { return b.ts - a.ts; });
+    setText('#ledger-count', arr.length + '건');
+    if (!arr.length) { list.innerHTML = '<li class="led-empty">아직 적립 내역이 없어요.</li>'; return; }
+    list.innerHTML = arr.slice(0, 20).map(function (x) {
+      var d = dateOfTs(x.ts);
+      return '<li class="led-item"><span class="led-ico" aria-hidden="true">' + esc(x.ico) + '</span>' +
+        '<div class="led-main"><p class="led-title">' + esc(x.title) + '</p>' +
+        '<p class="led-sub">' + esc(x.sub) + ' · ' + esc(fmtDateShort(d)) + '</p></div>' +
+        '<b class="led-amt' + (x.p < 0 ? ' neg' : '') + '">' + (x.p < 0 ? '-' : '+') + num(Math.abs(x.p)) + 'P</b></li>';
+    }).join('');
+  }
+  function fillProfileForm() {
+    var a = $('#f-nick'), b = $('#f-bio'), c = $('#f-goal');
+    if (a) a.value = state.me.name || '';
+    if (b) b.value = state.me.bio || '';
+    if (c) c.value = String(state.me.goalSteps || 10000);
+  }
+  function renderCardNote() {
+    setText('#card-note', state.cardTpl === 'payout'
+      ? '최근 출금 요청(모의) 내역이 자동으로 들어가요. 하단에 @sweetseoun · sweetseoun.github.io/money-fit/ 가 들어가요.'
+      : '오늘의 걸음·미션·캐시가 자동으로 들어가요. 하단에 @sweetseoun · sweetseoun.github.io/money-fit/ 가 들어가요.');
+    $$('#card-tabs button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-card') === (state.cardTpl || 'reward')); });
+  }
+
+  function renderAll() {
+    applyTheme();
+    renderTop();
+    renderCash();
+    renderStep();
+    renderChest();
+    renderMissions();
+    renderAttendance();
+    renderChallenges();
+    renderShop();
+    renderWithdrawCalc();
+    renderWithdrawals();
+    renderAccounts();
+    renderLinks();
+    renderWeek();
+    renderHistory();
+    renderLedger();
+    renderCardNote();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     동작 — 걸음 · 보물상자 · 미션 · 출석
+     ══════════════════════════════════════════════════════════ */
+  function addSteps(n) {
+    n = Math.floor(Number(n) || 0);
+    if (n <= 0) { toast('1보 이상 입력해 주세요'); return 0; }
+    if (n > MAX_STEP_INPUT) { n = MAX_STEP_INPUT; }
+    var t = state.today;
+    t.steps += n;
+    var earnedBySteps = Math.floor(t.steps / STEP_UNIT) * P_PER_UNIT;
+    var capped = Math.min(Math.max(0, earnedBySteps - t.stepP), Math.max(0, DAILY_STEP_CAP - t.stepP));
+    if (capped > 0) {
+      t.stepP += capped;
+      state.cash += capped;
+      state.totalEarned += capped;
+      state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'earn', ico: '🚶', title: '걸음 적립', sub: num(n) + '보 추가', p: capped });
+    }
+    persist();
+    renderAll();
+    if (capped > 0) { toast(num(n) + '보 추가 · +' + capped + 'P 적립 💰', true); vibrate(16); }
+    else if (t.stepP >= DAILY_STEP_CAP) toast('오늘 걸음 적립 상한(' + DAILY_STEP_CAP + 'P)에 도달했어요');
+    else toast(num(n) + '보 추가 · 100보를 채우면 1P가 적립돼요');
+    return capped;
+  }
+  function openStepsSheet() {
+    var inp = $('#step-input'); if (inp) inp.value = '';
+    var err = $('#step-err'); if (err) { err.hidden = true; err.textContent = ''; }
+    openScrim('sheet-steps');
+    try { if (inp) inp.focus(); } catch (e) {}
+  }
+  function submitSteps() {
+    var inp = $('#step-input'), err = $('#step-err');
+    var n = Math.floor(Number(inp && inp.value));
+    if (!n || n < 1 || n > MAX_STEP_INPUT) {
+      if (err) { err.hidden = false; err.textContent = '1 ~ 50,000 사이의 걸음 수를 입력해 주세요.'; }
+      return false;
+    }
+    closeScrim('sheet-steps');
+    addSteps(n);
+    return true;
+  }
+  function openChest() {
+    if (state.today.chests >= CHEST_MAX) { toast('오늘의 보물상자를 다 열었어요 · 내일 또 만나요'); return 0; }
+    state.today.chests += 1;
+    var r = CHEST_REWARDS[Math.floor(Math.random() * CHEST_REWARDS.length)];
+    state.cash += r;
+    state.totalEarned += r;
+    state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'earn', ico: '🎁', title: '보물상자', sub: '오늘 ' + state.today.chests + '/' + CHEST_MAX + '회', p: r });
+    persist();
+    renderAll();
+    toast('보물상자에서 ' + r + 'P 꺼냈다! 🎉', true);
+    vibrate(24);
+    return r;
+  }
+  function completeMission(id) {
+    var m = findMission(id);
+    if (!m) return 0;
+    if (state.today.missions.indexOf(id) >= 0) { toast('이미 완료한 미션이에요'); return 0; }
+    state.today.missions.push(id);
+    state.cash += m.p;
+    state.totalEarned += m.p;
+    state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'earn', ico: m.ico, title: m.title + ' 미션', sub: '오늘의 운동 미션', p: m.p });
+    persist();
+    renderAll();
+    toast(m.title + ' 완료! +' + m.p + 'P 적립 🎉', true);
+    vibrate(18);
+    return m.p;
+  }
+  function attendToday() {
+    var t = todayStr();
+    if (state.attend.lastDate === t) { toast('오늘 출석은 이미 완료했어요'); return 0; }
+    if (state.attend.lastDate === addDays(t, -1)) state.attend.streak = (state.attend.streak || 0) + 1;
+    else state.attend.streak = 1;
+    state.attend.lastDate = t;
+    var bonus = ATTEND_BONUS[(state.attend.streak - 1) % 7];
+    state.cash += bonus;
+    state.totalEarned += bonus;
+    state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'earn', ico: '📅', title: '출석 체크', sub: '연속 ' + state.attend.streak + '일', p: bonus });
+    persist();
+    renderAll();
+    toast(state.attend.streak + '일 연속 출석! +' + bonus + 'P 🎉', true);
+    vibrate(20);
+    return bonus;
+  }
+
+  /* ── 프로필 ───────────────────────────────────────────────── */
+  function openProfileSheet() {
+    var a = $('#pf-nick'), b = $('#pf-bio'), c = $('#pf-goal'), err = $('#pf-err');
+    if (a) a.value = state.me.name || '';
+    if (b) b.value = state.me.bio || '';
+    if (c) c.value = String(state.me.goalSteps || 10000);
+    if (err) { err.hidden = true; err.textContent = ''; }
+    openScrim('sheet-profile');
+  }
+  function submitProfileSheet() {
+    var err = $('#pf-err');
+    var name = trim(($('#pf-nick') || {}).value || '').slice(0, 12);
+    var bio = trim(($('#pf-bio') || {}).value || '').slice(0, 40);
+    var goal = Math.floor(Number(($('#pf-goal') || {}).value));
+    if (!name) { if (err) { err.hidden = false; err.textContent = '닉네임을 입력해 주세요.'; } return false; }
+    if (!goal || goal < 1000 || goal > 50000) { if (err) { err.hidden = false; err.textContent = '목표 걸음 수는 1,000 ~ 50,000보 사이로 넣어 주세요.'; } return false; }
+    state.me.name = name;
+    state.me.bio = bio || defaultMe().bio;
+    state.me.goalSteps = clampGoal(Math.round(goal / 100) * 100);
+    persist();
+    closeScrim('sheet-profile');
+    renderAll();
+    fillProfileForm();
+    toast('프로필을 저장했어요');
+    return true;
+  }
+  function saveProfileFromTab() {
+    var name = trim(($('#f-nick') || {}).value || '').slice(0, 12);
+    var bio = trim(($('#f-bio') || {}).value || '').slice(0, 40);
+    var goal = Math.floor(Number(($('#f-goal') || {}).value));
+    if (!name) { toast('닉네임을 입력해 주세요'); return false; }
+    if (!goal || goal < 1000 || goal > 50000) { toast('목표 걸음 수는 1,000 ~ 50,000보 사이로 넣어 주세요'); return false; }
+    state.me.name = name;
+    state.me.bio = bio || defaultMe().bio;
+    state.me.goalSteps = clampGoal(Math.round(goal / 100) * 100);
+    persist();
+    renderAll();
+    toast('프로필을 저장했어요');
+    return true;
+  }
+  function resetProfileFromTab() {
+    var d = defaultMe();
+    state.me.name = d.name; state.me.bio = d.bio; state.me.goalSteps = d.goalSteps;
+    persist();
+    renderAll();
+    fillProfileForm();
+    toast('프로필을 기본값으로 되돌렸어요');
+  }
+
+  /* ── 사진 파일 → 리사이즈 data URL ─────────────────────────── */
+  function handlePhotoFile(file, opt, cb) {
+    if (!file) return cb(null);
+    if (file.type && !/^image\//.test(file.type)) { toast('이미지 파일만 고를 수 있어요'); return cb(null); }
+    var w = opt.w, h = opt.h, fy = opt.fy == null ? 0.5 : opt.fy;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          var iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
+          var sc = Math.max(w / iw, h / ih), dw = iw * sc, dh = ih * sc;
+          ctx.drawImage(img, (w - dw) / 2, (h - dh) * fy, dw, dh);
+          cb(c.toDataURL('image/jpeg', 0.86));
+        } catch (e) { cb(null); }
+      };
+      img.onerror = function () { cb(null); };
+      img.src = String(reader.result);
+    };
+    reader.onerror = function () { cb(null); };
+    reader.readAsDataURL(file);
+  }
+  function applyAvatar(dataUrl) {
+    if (!dataUrl) { toast('사진을 읽지 못했어요'); return; }
+    storePhoto('avatar', dataUrl, function (ref) {
+      state.me.avatar = ref; persist(); renderAll();
+      toast('프사가 바뀌었어요');
+    });
+  }
+  function applyCover(dataUrl) {
+    if (!dataUrl) { toast('사진을 읽지 못했어요'); return; }
+    storePhoto('cover', dataUrl, function (ref) {
+      state.me.cover = ref; persist(); renderAll();
+      toast('표지가 바뀌었어요');
+    });
+  }
+  function resetCover() {
+    state.me.cover = null; persist(); renderAll();
+    toast('기본 표지로 되돌렸어요');
+  }
+
+  /* ── 내 챌린지 ─────────────────────────────────────────────── */
+  function openCustomSheet() {
+    var a = $('#cf-name'), b = $('#cf-min'), c = $('#cf-p'), err = $('#cf-err');
+    if (a) a.value = '';
+    if (b) b.value = '5';
+    if (c) c.value = '50';
+    if (err) { err.hidden = true; err.textContent = ''; }
+    openScrim('sheet-custom');
+    try { if (a) a.focus(); } catch (e) {}
+  }
+  function submitCustom() {
+    var err = $('#cf-err');
+    var name = trim(($('#cf-name') || {}).value || '').slice(0, 20);
+    var min = Math.floor(Number(($('#cf-min') || {}).value));
+    var p = Math.floor(Number(($('#cf-p') || {}).value));
+    var showErr = function (msg) { if (err) { err.hidden = false; err.textContent = msg; } return false; };
+    if (!name) return showErr('챌린지 이름을 입력해 주세요.');
+    if (!min || min < 1 || min > 60) return showErr('시간은 1 ~ 60분 사이로 넣어 주세요.');
+    if (!p || p < 10 || p > 200) return showErr('보상 캐시는 10 ~ 200P 사이로 넣어 주세요.');
+    if (state.custom.length >= 20) return showErr('내 챌린지는 최대 20개까지 만들 수 있어요.');
+    var rec = { id: 'c_' + uid(''), name: name, min: min, p: p, ts: Date.now() };
+    state.custom.push(rec);
+    persist();
+    closeScrim('sheet-custom');
+    renderAll();
+    toast('내 챌린지 「' + name + '」을(를) 만들었어요');
+    return rec;
+  }
+  function askDeleteCustom(id) {
+    var ch = findChallenge(id);
+    if (!ch) return;
+    showConfirm('챌린지 삭제', '「' + ch.name + '」', '<b>' + esc(ch.name) + '</b> 챌린지를 삭제할까요?\n오늘 완료 기록은 그대로 남아요.', function () {
+      state.custom = state.custom.filter(function (c) { return c.id !== id; });
+      persist(); renderAll(); toast('챌린지를 삭제했어요');
+    }, '삭제');
+  }
+
+  /* ── 타이머 ───────────────────────────────────────────────── */
+  var timer = { ch: null, total: 0, remain: 0, running: false, done: false, startedOnce: false, iv: null };
+  function fmtMMSS(s) { var m = Math.floor(s / 60), ss = s % 60; return pad2(m) + ':' + pad2(ss); }
+  function stopTimerIv() { if (timer.iv) { clearInterval(timer.iv); timer.iv = null; } }
+  function openTimer(ch) {
+    if (!ch) return;
+    if (isChallengeDone(ch.id)) { toast('오늘은 이미 완료한 챌린지예요 · 내일 또 도전해요'); return; }
+    stopTimerIv();
+    timer.ch = ch;
+    timer.total = Math.max(1, Math.round(Number(ch.min) * 60));
+    timer.remain = timer.total;
+    timer.running = false;
+    timer.done = false;
+    timer.startedOnce = false;
+    setText('#tr-name', ch.name);
+    setText('#tr-sub', ch.custom ? '내 챌린지 · ' + ch.min + '분' : '빠른 챌린지 · ' + ch.min + '분');
+    setText('#tr-reward', '+' + ch.p + 'P');
+    setText('#tr-desc', ch.desc || '');
+    updateTimerUI();
+    openScrim('sheet-timer');
+  }
+  function updateTimerUI() {
+    var t = timer; if (!t.ch) return;
+    setText('#tr-time', fmtMMSS(t.remain));
+    var C = 2 * Math.PI * 104;
+    var frac = t.total ? t.remain / t.total : 0;
+    var ring = $('#tr-ring');
+    if (ring) {
+      ring.setAttribute('stroke-dasharray', C.toFixed(2));
+      ring.setAttribute('stroke-dashoffset', (C * (1 - frac)).toFixed(2));
+      ring.classList.toggle('is-done', t.done);
+    }
+    var st = $('#tr-state'), tog = $('#tr-toggle'), done = $('#tr-done');
+    if (t.done) {
+      if (st) st.textContent = '완료! [완료]를 눌러 보상을 받아요';
+      if (tog) { tog.textContent = '완료됨'; tog.disabled = true; }
+      if (done) done.disabled = false;
+    } else if (t.running) {
+      if (st) st.textContent = '운동 중… 화이팅!';
+      if (tog) { tog.textContent = '⏸ 일시정지'; tog.disabled = false; }
+      if (done) done.disabled = true;
+    } else if (t.remain < t.total || t.startedOnce) {
+      if (st) st.textContent = '일시정지됨';
+      if (tog) { tog.textContent = '▶ 계속'; tog.disabled = false; }
+      if (done) done.disabled = true;
+    } else {
+      if (st) st.textContent = '시작을 눌러 주세요';
+      if (tog) { tog.textContent = '▶ 시작'; tog.disabled = false; }
+      if (done) done.disabled = true;
+    }
+  }
+  function timerTick() {
+    if (!timer.running || timer.done || !timer.ch) return;
+    timer.remain -= 1;
+    if (timer.remain <= 0) {
+      timer.remain = 0; timer.running = false; timer.done = true;
+      stopTimerIv(); updateTimerUI(); vibrate(40);
+    } else updateTimerUI();
+  }
+  function toggleTimer() {
+    if (!timer.ch || timer.done) return;
+    timer.running = !timer.running;
+    if (timer.running) { timer.startedOnce = true; stopTimerIv(); timer.iv = setInterval(timerTick, 1000); }
+    else stopTimerIv();
+    updateTimerUI();
+  }
+  function timerSkip() {   // 테스트용: 남은 시간을 0으로 만든다
+    if (!timer.ch || timer.done) return false;
+    timer.remain = 0; timer.running = false; timer.done = true;
+    stopTimerIv(); updateTimerUI();
+    return true;
+  }
+  function finishTimer() {
+    if (!timer.ch) return 0;
+    if (!timer.done) { toast('타이머가 끝나면 [완료]를 누를 수 있어요'); return 0; }
+    var ch = timer.ch;
+    if (isChallengeDone(ch.id)) { toast('이미 완료한 챌린지예요'); closeTimer(); return 0; }
+    state.today.challenges.push(ch.id);
+    state.cash += ch.p;
+    state.totalEarned += ch.p;
+    state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'earn', ico: ch.ico || '🔥', title: ch.name + ' 완료', sub: '운동 챌린지', p: ch.p });
+    persist();
+    closeTimer();
+    renderAll();
+    toast(ch.name + ' 완료! +' + ch.p + 'P 적립 🎉', true);
+    vibrate(30);
+    return ch.p;
+  }
+  function closeTimer() { stopTimerIv(); timer.ch = null; timer.running = false; timer.done = false; timer.startedOnce = false; closeScrim('sheet-timer'); }
+  function quitTimer() {
+    var active = !!timer.ch && (timer.running || timer.remain < timer.total);
+    var had = !!timer.ch;
+    closeTimer();
+    if (had) toast(active ? '챌린지를 그만뒀어요 · 보상은 없어요' : '챌린지를 닫았어요');
+  }
+
+  /* ── 확인 시트 ─────────────────────────────────────────────── */
+  var confirmCb = null;
+  function showConfirm(title, sub, msgHtml, cb, okLabel) {
+    setText('#cfm-title', title || '확인');
+    setText('#cfm-sub', sub || '');
+    var m = $('#cfm-msg'); if (m) m.innerHTML = msgHtml || '';
+    setText('#cfm-ok', okLabel || '확인');
+    confirmCb = cb || null;
+    openScrim('sheet-confirm');
+  }
+  function handleConfirmOk() {
+    var cb = confirmCb; confirmCb = null;
+    closeScrim('sheet-confirm');
+    if (cb) cb();
+  }
+  function closeConfirm() { confirmCb = null; }
+
+  /* ── 리워드 숍 교환 ────────────────────────────────────────── */
+  function askRedeem(id) {
+    var it = findShop(id);
+    if (!it) return;
+    if (it.kind === 'cash') { gotoWithdraw(); return; }
+    if (state.cash < it.p) {
+      toast('캐시가 부족해요 · ' + it.name + ' ' + num(it.p) + 'P (보유 ' + num(state.cash) + 'P)');
+      return;
+    }
+    showConfirm('모의 교환', it.name + ' · ' + num(it.p) + 'P',
+      '<b>' + esc(it.name) + '</b>을(를) <b>' + num(it.p) + 'P</b>로 모의 교환할까요?\n교환 후 잔액: <b>' + num(state.cash - it.p) + 'P</b>\n※ 실제 기프티콘 발송은 없어요.',
+      function () { doRedeem(id); }, '모의 교환하기');
+  }
+  function doRedeem(id) {
+    var it = findShop(id);
+    if (!it || it.kind !== 'gifticon') return null;
+    if (state.cash < it.p) { toast('캐시가 부족해요 · ' + it.name + ' ' + num(it.p) + 'P (보유 ' + num(state.cash) + 'P)'); return null; }
+    var t = todayStr();
+    state.cash -= it.p;
+    var code = 'MF-' + t.replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+    var rec = { id: uid('rd'), shopId: it.id, name: it.name, ico: it.ico, p: it.p, code: code, date: t, ts: Date.now() };
+    state.redemptions.push(rec);
+    state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'redeem', ico: it.ico, title: it.name + ' 교환(모의)', sub: '교환권 코드 ' + code, p: -it.p });
+    persist();
+    renderAll();
+    toast(it.name + ' 교환 완료(모의) · 코드 ' + code, true);
+    return rec;
+  }
+  function gotoWithdraw() {
+    var panel = $('#withdraw-panel');
+    try { if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    var amt = $('#wd-amount');
+    if (state.cash < MIN_WITHDRAW) {
+      if (amt) { amt.value = String(MIN_WITHDRAW); renderWithdrawCalc(); try { amt.focus(); } catch (e) {} }
+      toast('출금은 ' + num(MIN_WITHDRAW) + 'P부터 가능해요 · 보유 ' + num(state.cash) + 'P');
+      return;
+    }
+    if (amt) {
+      amt.value = String(Math.floor(state.cash / 100) * 100);
+      renderWithdrawCalc();
+      try { amt.focus(); } catch (e) {}
+    }
+    toast('출금 금액을 확인하고 [출금 요청(모의)]을 눌러 주세요');
+  }
+
+  /* ── 출금 요청(모의) ───────────────────────────────────────── */
+  function askWithdraw() {
+    var amtEl = $('#wd-amount');
+    var amount = Math.floor(Number(amtEl && amtEl.value));
+    if (!amount || amount < MIN_WITHDRAW) { toast('최소 출금 금액은 3,000P예요'); return; }
+    if (amount > state.cash) { toast('보유 캐시(' + num(state.cash) + 'P)보다 많이 요청할 수 없어요'); return; }
+    var acc = defaultAccount();
+    if (!acc) { toast('정산 계좌를 먼저 등록해 주세요'); openAccountSheet(); return; }
+    var c = calcWithdraw(amount);
+    showConfirm('출금 요청(모의)', '실제 입금은 없는 시뮬레이션이에요',
+      '<b>' + num(c.amount) + 'P</b> 출금을 요청할까요?\n' +
+      '수수료 ' + num(c.fee) + 'P (' + c.feeRate + '%) · 원천징수 ' + num(c.tax) + 'P (' + c.taxRate + '%)\n' +
+      '실수령 예정 <b>' + num(c.net) + 'P</b>\n' +
+      '입금 계좌: ' + esc(accBankLabel(acc)) + ' ' + esc(maskAccount(acc.number)) + (acc.owner ? ' · ' + esc(acc.owner) : '') + '\n' +
+      '※ 실제 입금은 없어요.',
+      function () { doWithdraw(amount); }, '요청하기');
+  }
+  function doWithdraw(amount) {
+    amount = Math.floor(Number(amount));
+    if (!amount || amount < MIN_WITHDRAW) { toast('최소 출금 금액은 3,000P예요'); return null; }
+    if (amount > state.cash) { toast('보유 캐시보다 많이 요청할 수 없어요'); return null; }
+    var acc = defaultAccount();
+    if (!acc) { toast('정산 계좌를 먼저 등록해 주세요'); return null; }
+    var c = calcWithdraw(amount), t = todayStr();
+    var seq = 1;
+    state.withdrawals.forEach(function (w) { if (w.date === t) seq++; });
+    var no = 'MF-' + t.replace(/-/g, '') + '-' + pad3(seq);
+    var rec = {
+      id: uid('wd'), no: no, amount: c.amount, feeRate: c.feeRate, fee: c.fee, taxKind: c.taxKind, taxRate: c.taxRate, tax: c.tax, net: c.net,
+      status: '요청됨', date: t, dueDate: addDays(t, 2), ts: Date.now(),
+      accountId: acc.id, bank: accBankLabel(acc), numberMasked: maskAccount(acc.number), owner: acc.owner || ''
+    };
+    state.cash -= amount;
+    state.withdrawals.push(rec);
+    state.ledger.push({ id: uid('lg'), ts: Date.now(), type: 'withdraw', ico: '💸', title: '출금 요청(모의)', sub: no + ' · ' + rec.bank + ' ' + rec.numberMasked, p: -amount });
+    persist();
+    renderAll();
+    toast('출금 요청(모의) 완료 · ' + no + ' · 실수령 예정 ' + num(rec.net) + 'P (실제 입금 없음)', true);
+    return rec;
+  }
+  function advanceWithdrawal(id) {
+    for (var i = 0; i < state.withdrawals.length; i++) {
+      var w = state.withdrawals[i];
+      if (w.id !== id) continue;
+      var idx = PAY_STATUSES.indexOf(w.status);
+      if (idx < 0 || idx >= PAY_STATUSES.length - 1) return w.status;
+      w.status = PAY_STATUSES[idx + 1];
+      persist();
+      renderAll();
+      toast('출금 상태를 「' + w.status + '」(으)로 바꿨어요 (모의)');
+      return w.status;
+    }
+    return '';
+  }
+
+  /* ── 정산 계좌 관리 ────────────────────────────────────────── */
+  function showAccErr(msg) {
+    var el = $('#acc-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg; return false;
+  }
+  function syncBankCustom() {
+    var sel = $('#acc-bank');
+    var isCustom = !!sel && sel.value === '직접 입력';
+    var f = $('#acc-bank-custom-field'); if (f) f.hidden = !isCustom;
+    return isCustom;
+  }
+  function openAccountSheet(id) {
+    var a = typeof id === 'string' ? findAccount(id) : null;
+    accEditId = a ? a.id : null;
+    setText('#acc-title', a ? '정산 계좌 수정' : '정산 계좌 등록');
+    var sel = $('#acc-bank');
+    if (sel && !sel.options.length) {
+      sel.innerHTML = BANKS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
+    }
+    if (sel) sel.value = a ? (BANKS.indexOf(a.bank) >= 0 ? a.bank : '토스뱅크') : '토스뱅크';
+    var setv = function (s, v) { var el = $(s); if (el) el.value = v; };
+    setv('#acc-bank-custom', a ? (a.bankName || '') : '');
+    setv('#acc-owner', a ? (a.owner || '') : '');
+    setv('#acc-number', a ? a.number : '');
+    setv('#acc-memo', a ? (a.memo || '') : '');
+    syncBankCustom();
+    showAccErr('');
+    openScrim('sheet-account');
+    return a;
+  }
+  function saveAccount() {
+    var bank = ($('#acc-bank') || {}).value || '토스뱅크';
+    if (BANKS.indexOf(bank) < 0) bank = '토스뱅크';
+    var bankName = trim(($('#acc-bank-custom') || {}).value || '').slice(0, 20);
+    if (bank === '직접 입력' && !bankName) return showAccErr('은행 이름을 직접 입력해 주세요.');
+    var owner = trim(($('#acc-owner') || {}).value || '').slice(0, 20);
+    if (!owner) return showAccErr('예금주를 입력해 주세요.');
+    var numberRaw = trim(($('#acc-number') || {}).value || '');
+    if (!numberRaw) return showAccErr('계좌번호를 입력해 주세요.');
+    if (/[^0-9\-]/.test(numberRaw)) return showAccErr('계좌번호는 숫자와 하이픈(-)만 입력할 수 있어요.');
+    var digits = digitsOf(numberRaw);
+    if (digits.length < 8 || digits.length > 20) return showAccErr('계좌번호는 숫자 8~20자리로 입력해 주세요. (현재 ' + digits.length + '자리)');
+    var memo = trim(($('#acc-memo') || {}).value || '').slice(0, 30);
+    for (var i = 0; i < state.accounts.length; i++) {
+      var x = state.accounts[i];
+      if (x.id !== accEditId && digitsOf(x.number) === digits) return showAccErr('이미 등록된 계좌번호예요.');
+    }
+    if (accEditId) {
+      var target = findAccount(accEditId);
+      if (!target) return showAccErr('계좌를 찾을 수 없어요.');
+      target.bank = bank;
+      target.bankName = bank === '직접 입력' ? bankName : '';
+      target.owner = owner; target.number = numberRaw; target.memo = memo;
+      delete revealedAcc[target.id];
+      persist();
+      closeScrim('sheet-account');
+      renderAll();
+      toast('정산 계좌를 수정했어요');
+      accEditId = null;
+      return true;
+    }
+    if (state.accounts.length >= MAX_ACCOUNTS) return showAccErr('정산 계좌는 최대 ' + MAX_ACCOUNTS + '개까지 등록할 수 있어요.');
+    var acc = { id: uid('acc'), bank: bank, bankName: bank === '직접 입력' ? bankName : '', owner: owner, number: numberRaw, memo: memo, isDefault: state.accounts.length === 0, ts: Date.now() };
+    state.accounts.push(acc);
+    persist();
+    closeScrim('sheet-account');
+    renderAll();
+    toast('정산 계좌를 등록했어요' + (acc.isDefault ? ' · 기본 계좌로 설정' : ''));
+    accEditId = null;
+    return acc;
+  }
+  function handleAccListClick(e) {
+    var btn = e.target.closest ? e.target.closest('[data-acc-act]') : null;
+    if (!btn) return;
+    var item = e.target.closest('[data-acc-id]');
+    var id = item && item.getAttribute('data-acc-id');
+    var a = findAccount(id);
+    if (!a) return;
+    var act = btn.getAttribute('data-acc-act');
+    if (act === 'reveal') { revealedAcc[id] = !revealedAcc[id]; renderAccounts(); return; }
+    if (act === 'default') {
+      state.accounts.forEach(function (x) { x.isDefault = (x.id === id); });
+      persist(); renderAll(); toast(accBankLabel(a) + ' 계좌를 기본 계좌로 정했어요');
+      return;
+    }
+    if (act === 'edit') { openAccountSheet(id); return; }
+    if (act === 'delete') {
+      if (armedAccId !== id) {
+        armedAccId = id;
+        clearTimeout(armedAccTimer);
+        armedAccTimer = setTimeout(function () { armedAccId = null; renderAccounts(); }, 3000);
+        renderAccounts();
+        return;
+      }
+      clearTimeout(armedAccTimer); armedAccId = null;
+      state.accounts = state.accounts.filter(function (x) { return x.id !== id; });
+      delete revealedAcc[id];
+      if (state.accounts.length && !state.accounts.some(function (x) { return x.isDefault; })) state.accounts[0].isDefault = true;
+      persist(); renderAll(); toast('정산 계좌를 삭제했어요');
+    }
+  }
+
+  /* ── 토스 · 카카오페이 링크 ─────────────────────────────────── */
+  function openExternalUrl(url) {
+    var b = bridge();
+    if (b && b.openUrl) { try { b.openUrl(url); return 'app'; } catch (e) {} }
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 400);
+      return 'web';
+    } catch (e) { return ''; }
+  }
+  function showLinkErr(msg) {
+    var el = $('#link-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg; return false;
+  }
+  function openLinkSheet(focus) {
+    var t = $('#link-toss'), k = $('#link-kakao');
+    if (t) t.value = state.links.toss || '';
+    if (k) k.value = state.links.kakaopay || '';
+    showLinkErr('');
+    openScrim('sheet-link');
+    try {
+      var el = focus === 'kakao' ? k : (focus === 'toss' ? t : null);
+      if (el && el.focus) el.focus();
+    } catch (e) {}
+  }
+  function saveLinks(vToss, vKakao, closeAfter) {
+    var t = trim(vToss != null ? vToss : (($('#link-toss') || {}).value || ''));
+    var k = trim(vKakao != null ? vKakao : (($('#link-kakao') || {}).value || ''));
+    if (t && !isHttpsUrl(t)) return showLinkErr('토스 송금 링크는 https://로 시작하는 주소만 입력할 수 있어요.');
+    if (k && !isHttpsUrl(k)) return showLinkErr('카카오페이 송금 링크는 https://로 시작하는 주소만 입력할 수 있어요.');
+    if (t.length > LINK_MAX || k.length > LINK_MAX) return showLinkErr('송금 링크는 300자 이하로 입력해 주세요.');
+    state.links.toss = t;
+    state.links.kakaopay = k;
+    persist();
+    renderAll();
+    if (closeAfter !== false) closeScrim('sheet-link');
+    toast((t || k) ? '송금 링크를 저장했어요' : '송금 링크를 비웠어요');
+    return true;
+  }
+  function openLink(kind) {
+    kind = kind === 'kakao' ? 'kakao' : 'toss';
+    var label = kind === 'toss' ? '토스' : '카카오페이';
+    var url = linkUrlOf(kind);
+    if (!url) { toast('송금 링크를 입력해 주세요'); openLinkSheet(kind); return false; }
+    var how = openExternalUrl(url);
+    if (!how) { toast('링크를 열지 못했어요'); return false; }
+    toast(label + ' 후원 링크를 열었어요');
+    return true;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     1080×1350 머니핏 카드 PNG
+     ══════════════════════════════════════════════════════════ */
+  var imgCache = {};
+  function loadImg(src, cb) {
+    if (!src) return cb(null);
+    if (imgCache[src]) return cb(imgCache[src]);
+    var im = new Image();
+    im.onload = function () { imgCache[src] = im; cb(im); };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function drawCoverToCanvas(ctx, img, x, y, w, h, fx, fy) {
+    var iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
+    var sc = Math.max(w / iw, h / ih), dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(img, x - (dw - w) * (fx == null ? 0.5 : fx), y - (dh - h) * (fy == null ? 0.5 : fy), dw, dh);
+  }
+  function circleImage(ctx, img, cx, cy, r, border, borderColor, fallbackChar, fallbackColor) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
+    ctx.fillStyle = fallbackColor || '#0e9f6e'; ctx.fill();
+    if (img) {
+      ctx.save(); ctx.clip();
+      var iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
+      var sc = Math.max((r * 2) / iw, (r * 2) / ih), dw = iw * sc, dh = ih * sc;
+      ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.restore();
+    } else if (fallbackChar) {
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      ctx.font = '800 ' + Math.round(r * 1.05) + 'px ' + FONT_KO;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(fallbackChar, cx, cy + 3);
+    }
+    if (border) { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.lineWidth = border; ctx.strokeStyle = borderColor || '#ffffff'; ctx.stroke(); }
+    ctx.restore();
+  }
+  function drawKicker(ctx, text, x, y, color) {
+    ctx.save();
+    ctx.font = '700 25px ' + FONT_NUM; ctx.fillStyle = color || 'rgba(255,255,255,.92)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+  function drawTopPill(ctx, text, rightX, y) {
+    ctx.save();
+    ctx.font = '700 23px ' + FONT_NUM;
+    var w = ctx.measureText(text).width + 44, h = 48, x = rightX - w;
+    rr(ctx, x, y - 32, w, h, 24);
+    ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + 22, y - 32 + h / 2 + 1);
+    ctx.restore();
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!s) return [];
+    var words = s.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+      if (!cur) {
+        var piece = '';
+        for (var j = 0; j < w.length; j++) {
+          var t2 = piece + w[j];
+          if (ctx.measureText(t2).width > maxW && piece) { lines.push(piece); piece = w[j]; }
+          else piece = t2;
+        }
+        cur = piece;
+      } else {
+        lines.push(cur); cur = w;
+        if (ctx.measureText(cur).width > maxW) {
+          var piece2 = '';
+          for (var k = 0; k < cur.length; k++) {
+            var t3 = piece2 + cur[k];
+            if (ctx.measureText(t3).width > maxW && piece2) { lines.push(piece2); piece2 = cur[k]; }
+            else piece2 = t3;
+          }
+          cur = piece2;
+        }
+      }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return lines;
+  }
+  function cardFooter(ctx, W, H) {
+    ctx.save();
+    ctx.font = '600 26px ' + FONT_NUM;
+    ctx.fillStyle = 'rgba(255,255,255,.86)';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(HANDLE + ' · sweetseoun.github.io/money-fit/', W / 2, H - 42);
+    ctx.restore();
+  }
+  function cardBackdrop(ctx, W, H, im) {
+    if (im.cover) drawCoverToCanvas(ctx, im.cover, 0, 0, W, H, 0.5, 0.38);
+    else {
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#075e4b'); bg.addColorStop(0.5, '#10b17c'); bg.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    }
+  }
+  function statBox(ctx, x, y, w, h, label, value, sub) {
+    rr(ctx, x, y, w, h, 28);
+    ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.stroke();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 25px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.fillText(label, x + 24, y + 48);
+    ctx.font = '700 46px ' + FONT_NUM; ctx.fillStyle = '#ffffff';
+    ctx.fillText(value, x + 24, y + 110);
+    if (sub) { ctx.font = '600 22px ' + FONT_KO; ctx.fillStyle = '#ffe27a'; ctx.fillText(sub, x + 24, y + 148); }
+  }
+  function drawRewardCard(ctx, W, H, im) {
+    cardBackdrop(ctx, W, H, im);
+    var g = ctx.createLinearGradient(0, 200, 0, H);
+    g.addColorStop(0, 'rgba(4,34,25,0)'); g.addColorStop(0.3, 'rgba(4,34,25,.72)');
+    g.addColorStop(0.58, 'rgba(4,34,25,.92)'); g.addColorStop(1, 'rgba(4,34,25,.97)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var gt = ctx.createLinearGradient(0, 0, 0, 200);
+    gt.addColorStop(0, 'rgba(4,34,25,.62)'); gt.addColorStop(1, 'rgba(4,34,25,0)');
+    ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 200);
+
+    drawKicker(ctx, 'SWEET SEONU MONEYFIT', 62, 92);
+    drawTopPill(ctx, 'REWARD CARD', W - 62, 116);
+
+    var me = state.me, name = me.name || '서누';
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '800 72px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
+    ctx.fillText('오늘의 머니핏', 62, 196);
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.font = '700 28px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.84)';
+    ctx.fillText(fmtDateKR(todayStr()) + ' · ' + name, 64, 246);
+    ctx.restore();
+
+    circleImage(ctx, im.avatar, 120, 336, 54, 5, '#ffffff', name.charAt(0), '#0e9f6e');
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '800 44px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    ctx.fillText(name, 194, 338);
+    ctx.font = '700 26px ' + FONT_NUM; ctx.fillStyle = '#ffe27a';
+    ctx.fillText(HANDLE, 196, 378);
+    ctx.restore();
+
+    var doneM = state.today.missions.length, doneC = state.today.challenges.length;
+    var goal = clampGoal(me.goalSteps);
+    var pct = Math.min(999, Math.floor(state.today.steps / goal * 100));
+    var bx = 62, bw = 304, bgap = 22, by = 430, bh = 170;
+    statBox(ctx, bx, by, bw, bh, '오늘 걸음', num(state.today.steps) + '보', '목표 ' + pct + '%');
+    statBox(ctx, bx + (bw + bgap), by, bw, bh, '오늘 적립', '+' + num(todayEarned()) + 'P', '누적 ' + num(state.totalEarned) + 'P');
+    statBox(ctx, bx + (bw + bgap) * 2, by, bw, bh, '미션 완료', doneM + ' / ' + MISSIONS.length, '챌린지 ' + doneC + '회');
+
+    // 오늘의 기록 박스
+    var lx = 62, ly = 636, lw = 956, lh = 306;
+    rr(ctx, lx, ly, lw, lh, 30);
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.stroke();
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '800 30px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    ctx.fillText('오늘의 기록', lx + 28, ly + 52);
+    ctx.font = '700 25px ' + FONT_KO; ctx.fillStyle = '#ffe27a';
+    ctx.textAlign = 'right';
+    ctx.fillText('연속 출석 ' + (state.attend.streak || 0) + '일', lx + lw - 28, ly + 52);
+    ctx.textAlign = 'left';
+    var rows = [];
+    state.today.missions.forEach(function (id) { var m = findMission(id); if (m) rows.push('✓ ' + m.title + ' 미션'); });
+    state.today.challenges.forEach(function (id) { var c = findChallenge(id); if (c) rows.push('🔥 ' + c.name + ' 챌린지'); });
+    if (!rows.length) rows.push('아직 완료한 미션이 없어요 · 오늘 첫 미션에 도전해 보세요');
+    rows = rows.slice(0, 4);
+    for (var i = 0; i < rows.length; i++) {
+      var ry = ly + 108 + i * 48;
+      var r = rows[i];
+      if (r.charAt(0) !== '✓' && r.charAt(0) !== '🔥') { ctx.font = '600 25px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.72)'; }
+      else { ctx.font = '700 27px ' + FONT_KO; ctx.fillStyle = '#ffffff'; }
+      var lines = wrapLines(ctx, r, lw - 56, 1);
+      if (lines.length) ctx.fillText(lines[0], lx + 28, ry);
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 28px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.fillText('내 보유 캐시', 66, 1020);
+    ctx.font = '700 102px ' + FONT_NUM; ctx.fillStyle = '#ffe27a';
+    ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+    ctx.fillText(num(state.cash) + 'P', 62, 1122);
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.font = '600 22px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.textAlign = 'right';
+    ctx.fillText('모의 리워드 · 실제 현금 아님', W - 62, 1122);
+    ctx.restore();
+
+    cardFooter(ctx, W, H);
+  }
+  function drawPayoutCard(ctx, W, H, im, wd) {
+    cardBackdrop(ctx, W, H, im);
+    ctx.fillStyle = 'rgba(4,34,25,.86)'; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, 'rgba(7,94,75,.55)'); g.addColorStop(1, 'rgba(31,166,208,.4)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    drawKicker(ctx, 'SWEET SEONU MONEYFIT', 62, 92);
+    drawTopPill(ctx, 'PAYOUT CARD', W - 62, 116);
+
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '800 68px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+    ctx.fillText('출금 요청 인증', 62, 196);
+    ctx.font = '700 28px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.84)';
+    ctx.fillText(fmtDateKR(todayStr()) + ' · 정산 인증 카드 (모의)', 64, 246);
+    ctx.restore();
+
+    if (!wd) {
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.font = '800 52px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+      ctx.fillText('아직 출금 요청이 없어요', 62, 420);
+      ctx.font = '600 30px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.78)';
+      ctx.fillText('리워드 탭에서 출금을 요청하면 여기에 인증 카드가 만들어져요.', 64, 480);
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.font = '700 28px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.82)';
+      ctx.fillText('출금 신청 금액', 64, 330);
+      ctx.font = '700 104px ' + FONT_NUM; ctx.fillStyle = '#ffe27a';
+      ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+      ctx.fillText(num(wd.amount) + 'P', 62, 430);
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+      // 상태 배지
+      ctx.font = '800 28px ' + FONT_KO;
+      var stText = wd.status;
+      var sw = ctx.measureText(stText).width + 44;
+      rr(ctx, W - 62 - sw, 372, sw, 56, 28);
+      ctx.fillStyle = wd.status === '완료(모의)' ? 'rgba(79,214,154,.25)' : (wd.status === '검토중' ? 'rgba(108,198,242,.25)' : 'rgba(245,192,74,.25)');
+      ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(stText, W - 62 - sw / 2, 372 + 29);
+      ctx.restore();
+
+      var dx = 62, dy = 490, dw = 956, dh = 452;
+      rr(ctx, dx, dy, dw, dh, 30);
+      ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.26)'; ctx.stroke();
+
+      var rows = [
+        ['요청 번호', wd.no],
+        ['요청일 · 예정일', fmtDateKR(wd.date) + ' → ' + wd.dueDate],
+        ['출금 수수료 (' + wd.feeRate + '%)', '-' + num(wd.fee) + 'P'],
+        ['원천징수 (' + wd.taxRate + '% · ' + wd.taxKind + ')', '-' + num(wd.tax) + 'P'],
+        ['입금 계좌', wd.bank + ' ' + wd.numberMasked + (wd.owner ? ' · ' + wd.owner : '')]
+      ];
+      ctx.save();
+      ctx.textBaseline = 'alphabetic';
+      for (var i = 0; i < rows.length; i++) {
+        var ry = dy + 62 + i * 64;
+        ctx.textAlign = 'left'; ctx.font = '600 25px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.72)';
+        ctx.fillText(rows[i][0], dx + 30, ry);
+        ctx.textAlign = 'right'; ctx.font = '700 27px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+        var rl = wrapLines(ctx, rows[i][1], 560, 1);
+        ctx.fillText(rl[0] || '', dx + dw - 30, ry);
+        ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(dx + 30, ry + 20); ctx.lineTo(dx + dw - 30, ry + 20); ctx.stroke();
+      }
+      ctx.textAlign = 'left'; ctx.font = '800 28px ' + FONT_KO; ctx.fillStyle = '#ffffff';
+      ctx.fillText('실수령 예정액', dx + 30, dy + dh - 54);
+      ctx.textAlign = 'right'; ctx.font = '700 54px ' + FONT_NUM; ctx.fillStyle = '#ffe27a';
+      ctx.fillText(num(wd.net) + 'P', dx + dw - 30, dy + dh - 44);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '700 28px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.fillText('내 보유 캐시', 66, 1010);
+    ctx.font = '700 66px ' + FONT_NUM; ctx.fillStyle = '#ffffff';
+    ctx.fillText(num(state.cash) + 'P', 62, 1086);
+    ctx.textAlign = 'right'; ctx.font = '600 22px ' + FONT_KO; ctx.fillStyle = 'rgba(255,255,255,.66)';
+    ctx.fillText('※ 모의 정산 기록이며 실제 입금은 되지 않아요.', W - 62, 1086);
+    ctx.restore();
+
+    cardFooter(ctx, W, H);
+  }
+  function drawCard() {
+    var canvas = $('#card-canvas'); if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var W = CARD_W, H = CARD_H;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var tpl = state.cardTpl === 'payout' ? 'payout' : 'reward';
+    loadImg(coverSrc(), function (cover) {
+      loadImg(avatarSrc(), function (avatar) {
+        var im = { cover: cover, avatar: avatar };
+        if (tpl === 'payout') drawPayoutCard(ctx, W, H, im, latestWithdrawal());
+        else drawRewardCard(ctx, W, H, im);
+      });
+    });
+  }
+  function openCardSheet(tpl) {
+    if (tpl === 'reward' || tpl === 'payout') state.cardTpl = tpl;
+    renderCardNote();
+    openScrim('sheet-card');
+    drawCard();
+    persist();
+  }
+  function cardDataUrl() {
+    var canvas = $('#card-canvas'); if (!canvas) return '';
+    try { return canvas.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  function cardFilename() {
+    var t = todayStr().replace(/-/g, '');
+    return 'SweetSeonu_MoneyFit_' + (state.cardTpl === 'payout' ? 'payout' : 'reward') + '_' + t + '.png';
+  }
+  function downloadDataUrl(dataUrl, filename) {
+    var a = document.createElement('a');
+    a.href = dataUrl; a.download = filename; a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+  }
+  function cardShareText() {
+    if (state.cardTpl === 'payout') {
+      var w = latestWithdrawal();
+      return '스위트서누 머니핏 💰\n정산 인증 카드(모의)' + (w ? ' · ' + w.no + ' · ' + num(w.amount) + 'P → 실수령 ' + num(w.net) + 'P' : '') + '\n' + APP_URL;
+    }
+    return '스위트서누 머니핏 💰\n오늘 ' + num(state.today.steps) + '보 걸었어요 · 보유 캐시 ' + num(state.cash) + 'P\n' + APP_URL;
+  }
+  function saveCard() {
+    var dataUrl = cardDataUrl();
+    if (!dataUrl) { toast('카드를 만들지 못했어요'); return; }
+    var filename = cardFilename();
+    var b = bridge();
+    if (b && b.saveFile) { try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요'); return; } catch (e) {} }
+    downloadDataUrl(dataUrl, filename);
+    toast('PNG를 저장했어요');
+  }
+  function shareCard() {
+    var dataUrl = cardDataUrl();
+    if (!dataUrl) { toast('카드를 만들지 못했어요'); return; }
+    var filename = cardFilename();
+    var text = cardShareText();
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    var fallback = function () { downloadDataUrl(dataUrl, filename); openShareFallback(text); toast('PNG를 저장하고 공유 문구를 열었어요'); };
+    try {
+      if (navigator.canShare && window.File && $('#card-canvas').toBlob) {
+        $('#card-canvas').toBlob(function (blob) {
+          if (!blob) return fallback();
+          try {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: APP_NAME, text: text }).catch(function () {});
+            else fallback();
+          } catch (e) { fallback(); }
+        }, 'image/png');
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
+  /* ── 공유 ──────────────────────────────────────────────────── */
+  function shareApp() {
+    var text = APP_NAME + ' 💰\n걷고 운동하고 캐시를 모으세요. 만보기 · 운동 챌린지 · 오늘의 미션 · 보물상자!\n' + APP_URL;
+    var b = bridge();
+    if (b && b.share) { try { b.share(APP_NAME, text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: APP_NAME, text: text, url: APP_URL });
+        if (p && p.catch) p.catch(function () { openShareFallback(text); });
+        return;
+      } catch (e) {}
+    }
+    openShareFallback(text);
+  }
+  function openShareFallback(text) {
+    var el = $('#share-fallback-text'); if (el) el.value = text;
+    openScrim('sheet-share');
+  }
+  function copyShareText() {
+    var ta = $('#share-fallback-text'); if (!ta) return;
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(ta.value); toast('복사했어요'); return; } catch (e) {} }
+    try { ta.focus(); ta.select(); } catch (e) {}
+    toast('문구를 길게 눌러 복사해 주세요');
+  }
+
+  /* ── 스크림 (시트) ─────────────────────────────────────────── */
+  function openScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.add('is-on');
+    document.body.classList.add('modal-open');
+  }
+  function closeScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.remove('is-on');
+    if (id === 'sheet-confirm') confirmCb = null;
+    if (id === 'sheet-timer') { stopTimerIv(); timer.ch = null; timer.running = false; timer.done = false; }
+    if (!document.querySelector('.scrim.is-on')) document.body.classList.remove('modal-open');
+  }
+  function closeAllScrims() {
+    $$('.scrim.is-on').forEach(function (el) { el.classList.remove('is-on'); });
+    stopTimerIv(); timer.ch = null; timer.running = false; timer.done = false;
+    confirmCb = null;
+    document.body.classList.remove('modal-open');
+  }
+
+  /* ── 탭 ────────────────────────────────────────────────────── */
+  var activeTab = 'today';
+  function switchTab(name) {
+    activeTab = name;
+    $$('#tabbar .tab').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-tab') === name); });
+    $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+    if (name === 'records') fillProfileForm();
+    renderAll();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── 이벤트 바인딩 ─────────────────────────────────────────── */
+  function cycleTheme() {
+    var order = ['auto', 'light', 'dark'];
+    var i = order.indexOf(state.settings.theme);
+    state.settings.theme = order[(i + 1) % order.length];
+    persist(); applyTheme();
+    toast('테마: ' + ({ auto: '자동', light: '라이트', dark: '다크' })[state.settings.theme]);
+  }
+
+  function bind() {
+    $$('#tabbar .tab').forEach(function (b) {
+      b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+    });
+    var tb = $('#theme-btn'); if (tb) tb.addEventListener('click', cycleTheme);
+    $$('#theme-seg button').forEach(function (b) {
+      b.addEventListener('click', function () { state.settings.theme = b.getAttribute('data-theme-opt'); persist(); applyTheme(); });
+    });
+    var sb = $('#share-btn'); if (sb) sb.addEventListener('click', shareApp);
+
+    // 걸음
+    $$('[data-step]').forEach(function (b) {
+      b.addEventListener('click', function () { addSteps(Number(b.getAttribute('data-step'))); });
+    });
+    var scb = $('#step-custom-btn'); if (scb) scb.addEventListener('click', openStepsSheet);
+    var sab = $('#step-add-btn'); if (sab) sab.addEventListener('click', submitSteps);
+    var si = $('#step-input'); if (si) si.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitSteps(); } });
+
+    // 보물상자
+    var cb = $('#chest-btn'); if (cb) cb.addEventListener('click', openChest);
+
+    // 미션
+    var ml = $('#mission-list');
+    if (ml) ml.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-mission-btn]') : null;
+      if (!btn || btn.disabled) return;
+      completeMission(btn.getAttribute('data-mission-btn'));
+    });
+
+    // 출석
+    var ab = $('#attend-btn'); if (ab) ab.addEventListener('click', attendToday);
+
+    // 내 프로필 카드 [편집] → 프로필 시트
+    var meb = $('#my-edit-btn'); if (meb) meb.addEventListener('click', openProfileSheet);
+    var pfs = $('#pf-save'); if (pfs) pfs.addEventListener('click', submitProfileSheet);
+
+    // 프사 · 표지
+    var avaInput = $('#ava-input'), avaBtn = $('#ava-change-btn'), recAvaBtn = $('#rec-ava-btn');
+    var pickAva = function () { if (avaInput) avaInput.click(); };
+    if (avaBtn) avaBtn.addEventListener('click', pickAva);
+    if (recAvaBtn) recAvaBtn.addEventListener('click', pickAva);
+    if (avaInput) avaInput.addEventListener('change', function () {
+      var f = avaInput.files && avaInput.files[0];
+      avaInput.value = '';
+      if (!f) return;
+      handlePhotoFile(f, { w: 640, h: 640, fy: 0.5 }, applyAvatar);
+    });
+    var coverInput = $('#cover-input'), coverBtn = $('#rec-cover-btn'), coverReset = $('#rec-cover-reset');
+    if (coverBtn) coverBtn.addEventListener('click', function () { if (coverInput) coverInput.click(); });
+    if (coverInput) coverInput.addEventListener('change', function () {
+      var f = coverInput.files && coverInput.files[0];
+      coverInput.value = '';
+      if (!f) return;
+      handlePhotoFile(f, { w: 1120, h: 1400, fy: 0.38 }, applyCover);
+    });
+    if (coverReset) coverReset.addEventListener('click', resetCover);
+
+    // 기록 탭 프로필 폼
+    var psv = $('#prof-save-btn'); if (psv) psv.addEventListener('click', saveProfileFromTab);
+    var prs = $('#prof-reset-btn'); if (prs) prs.addEventListener('click', resetProfileFromTab);
+
+    // 챌린지
+    var delegateChallenge = function (e) {
+      var del = e.target.closest ? e.target.closest('[data-custom-del]') : null;
+      if (del) { askDeleteCustom(del.getAttribute('data-custom-del')); return; }
+      var st = e.target.closest ? e.target.closest('[data-ch-start]') : null;
+      if (!st || st.disabled) return;
+      openTimer(findChallenge(st.getAttribute('data-ch-start')));
+    };
+    var chl = $('#ch-list'); if (chl) chl.addEventListener('click', delegateChallenge);
+    var cul = $('#custom-list'); if (cul) cul.addEventListener('click', delegateChallenge);
+    var cab = $('#custom-add-btn'); if (cab) cab.addEventListener('click', openCustomSheet);
+    var cfs = $('#cf-save'); if (cfs) cfs.addEventListener('click', submitCustom);
+
+    // 타이머
+    var tt = $('#tr-toggle'); if (tt) tt.addEventListener('click', toggleTimer);
+    var td = $('#tr-done'); if (td) td.addEventListener('click', finishTimer);
+    var tq = $('#tr-quit'); if (tq) tq.addEventListener('click', quitTimer);
+    var tc = $('#tr-close'); if (tc) tc.addEventListener('click', quitTimer);
+
+    // 숍 · 출금
+    var sg = $('#shop-grid');
+    if (sg) sg.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-shop]') : null;
+      if (!btn) return;
+      askRedeem(btn.getAttribute('data-shop'));
+    });
+    var wdAmt = $('#wd-amount'); if (wdAmt) wdAmt.addEventListener('input', renderWithdrawCalc);
+    var wdc = $('#wd-chips');
+    if (wdc) wdc.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-wd]') : null; if (!btn) return;
+      var v = btn.getAttribute('data-wd');
+      var amt = v === 'all' ? Math.floor(state.cash / 100) * 100 : Number(v);
+      if (v !== 'all' && amt > state.cash) amt = Math.floor(state.cash / 100) * 100;
+      if (wdAmt) { wdAmt.value = String(amt); renderWithdrawCalc(); }
+    });
+    var wdFee = $('#wd-fee');
+    if (wdFee) wdFee.addEventListener('change', function () {
+      state.settings.feeRate = Number(wdFee.value); persist(); renderWithdrawCalc();
+    });
+    var wdTax = $('#wd-tax');
+    if (wdTax) wdTax.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-tax]') : null; if (!btn) return;
+      state.settings.taxKind = btn.getAttribute('data-tax') === '사업자' ? '사업자' : '개인';
+      persist(); renderWithdrawCalc();
+    });
+    var wdr = $('#wd-request-btn'); if (wdr) wdr.addEventListener('click', askWithdraw);
+    var wdan = $('#wd-acc-new'); if (wdan) wdan.addEventListener('click', function () { openAccountSheet(); });
+    var wdl = $('#wd-list');
+    if (wdl) wdl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-wd-act]') : null; if (!btn) return;
+      var item = e.target.closest('[data-wd-id]'); var id = item && item.getAttribute('data-wd-id'); if (!id) return;
+      var act = btn.getAttribute('data-wd-act');
+      if (act === 'status') advanceWithdrawal(id);
+      else if (act === 'card') openCardSheet('payout');
+    });
+
+    // 정산 계좌
+    var aab = $('#acc-add-btn'); if (aab) aab.addEventListener('click', function () { openAccountSheet(); });
+    var aal = $('#acc-list'); if (aal) aal.addEventListener('click', handleAccListClick);
+    var abs = $('#acc-bank'); if (abs) abs.addEventListener('change', syncBankCustom);
+    var asv = $('#acc-save'); if (asv) asv.addEventListener('click', saveAccount);
+
+    // 링크
+    var lsb = $('#link-set-btn'); if (lsb) lsb.addEventListener('click', function () { openLinkSheet(); });
+    var lsv = $('#link-save'); if (lsv) lsv.addEventListener('click', function () { saveLinks(null, null, true); });
+    var ltb = $('#link-toss-btn'); if (ltb) ltb.addEventListener('click', function () { openLink('toss'); });
+    var lkb = $('#link-kakao-btn'); if (lkb) lkb.addEventListener('click', function () { openLink('kakao'); });
+    var stb = $('#sup-toss-btn'); if (stb) stb.addEventListener('click', function () { openLink('toss'); });
+    var skb = $('#sup-kakao-btn'); if (skb) skb.addEventListener('click', function () { openLink('kakao'); });
+    var slb = $('#sup-link-set-btn'); if (slb) slb.addEventListener('click', function () { openLinkSheet(); });
+
+    // 카드
+    var cob = $('#card-open-btn'); if (cob) cob.addEventListener('click', function () { openCardSheet('reward'); });
+    var ctabs = $('#card-tabs');
+    if (ctabs) ctabs.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-card]') : null; if (!btn) return;
+      state.cardTpl = btn.getAttribute('data-card') === 'payout' ? 'payout' : 'reward';
+      renderCardNote(); drawCard(); persist();
+    });
+    var csb = $('#card-save-btn'); if (csb) csb.addEventListener('click', saveCard);
+    var cshb = $('#card-share-btn'); if (cshb) cshb.addEventListener('click', shareCard);
+
+    // 공유 폴백
+    var sfc = $('#share-fallback-copy'); if (sfc) sfc.addEventListener('click', copyShareText);
+    var sfok = $('#share-fallback-ok'); if (sfok) sfok.addEventListener('click', function () { closeScrim('sheet-share'); });
+
+    // 확인 시트
+    var cok = $('#cfm-ok'); if (cok) cok.addEventListener('click', handleConfirmOk);
+    var ccan = $('#cfm-cancel'); if (ccan) ccan.addEventListener('click', function () { confirmCb = null; closeScrim('sheet-confirm'); });
+
+    // data-close · 배경 클릭 · ESC
+    document.addEventListener('click', function (e) {
+      var closeBtn = e.target.closest ? e.target.closest('[data-close]') : null;
+      if (closeBtn) {
+        var sc = closeBtn.closest('.scrim');
+        if (sc) {
+          if (sc.id === 'sheet-timer') quitTimer();
+          else if (sc.id === 'sheet-confirm') { confirmCb = null; closeScrim(sc.id); }
+          else closeScrim(sc.id);
+        }
+        return;
+      }
+      if (e.target.classList && e.target.classList.contains('scrim') && e.target.classList.contains('is-on')) {
+        if (e.target.id === 'sheet-timer') quitTimer();
+        else if (e.target.id === 'sheet-confirm') { confirmCb = null; closeScrim(e.target.id); }
+        else closeScrim(e.target.id);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = $$('.scrim.is-on');
+      if (!open.length) return;
+      var top = open[open.length - 1];
+      if (top.id === 'sheet-timer') quitTimer();
+      else if (top.id === 'sheet-confirm') { confirmCb = null; closeScrim(top.id); }
+      else closeScrim(top.id);
+    });
+  }
+
+  /* ── 뒤로가기 (앱 하드웨어 백 버튼) ─────────────────────────── */
+  function handleBack() {
+    var open = $$('.scrim.is-on');
+    if (open.length) {
+      var top = open[open.length - 1];
+      if (top.id === 'sheet-timer') quitTimer();
+      else if (top.id === 'sheet-confirm') { confirmCb = null; closeScrim(top.id); }
+      else closeScrim(top.id);
+      return true;
+    }
+    if (activeTab !== 'today') { switchTab('today'); return true; }
+    return false;
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────────── */
+  function boot() {
+    loadState();
+    applyTheme();
+    bind();
+    renderAll();
+    fillProfileForm();
+    resolveMediaRefs();
+    window.__moneyfit = {
+      version: VERSION, company: COMPANY, handle: HANDLE, url: APP_URL,
+      state: function () { return state; },
+      go: switchTab,
+      addSteps: addSteps, submitSteps: submitSteps, openSteps: openStepsSheet,
+      openChest: openChest, completeMission: completeMission, attendToday: attendToday,
+      openProfile: openProfileSheet, submitProfile: submitProfileSheet,
+      saveProfile: saveProfileFromTab, resetProfile: resetProfileFromTab,
+      openCustom: openCustomSheet, submitCustom: submitCustom,
+      openTimer: function (id) { return openTimer(findChallenge(id)); },
+      toggleTimer: toggleTimer, timerSkip: timerSkip, finishTimer: finishTimer, quitTimer: quitTimer,
+      askRedeem: askRedeem, doRedeem: doRedeem, gotoWithdraw: gotoWithdraw,
+      askWithdraw: askWithdraw, doWithdraw: doWithdraw, advanceWithdrawal: advanceWithdrawal,
+      calcWithdraw: calcWithdraw, confirmOk: handleConfirmOk,
+      openAccount: openAccountSheet, saveAccount: saveAccount,
+      openLink: openLink, openLinkSheet: openLinkSheet, saveLinks: saveLinks,
+      openCard: openCardSheet, drawCard: drawCard, saveCard: saveCard, shareCard: shareCard,
+      cardDataUrl: cardDataUrl, shareApp: shareApp,
+      createState: seedState, maskAccount: maskAccount,
+      DEFAULT_TOSS_URL: DEFAULT_TOSS_URL, DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL
+    };
+    window.__handleBack = handleBack;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
