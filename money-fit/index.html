@@ -1646,6 +1646,10 @@ textarea{resize:vertical;line-height:1.5}
   var accEditId = null;
   function renderAccounts() {
     var list = $('#acc-list'); if (!list) return;
+    var bsel = $('#acc-bank');
+    if (bsel && !bsel.options.length) {
+      bsel.innerHTML = BANKS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
+    }
     var arr = state.accounts;
     var empty = $('#acc-empty'); if (empty) empty.hidden = arr.length > 0;
     list.innerHTML = arr.map(function (a) {
