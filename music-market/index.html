@@ -295,6 +295,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);
   padding:10px 12px;font-size:14px;font-weight:500;color:var(--ink);outline:none;
 }
+.field textarea{min-height:104px;resize:vertical;line-height:1.7}
 .field input:focus,.field select:focus{border-color:var(--peach)}
 .select{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--ink);outline:none}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);min-height:36px}
@@ -339,6 +340,46 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .guide-list{display:flex;flex-direction:column;gap:8px}
 .guide-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
 .guide-list b{color:var(--ink);font-weight:800}
+
+/* ── 정산 계좌 · 수수료/세금 · 정산 명세서 ───────────── */
+.acc-privacy{font-size:11px;line-height:1.55;color:var(--ink-2);background:var(--sky-soft);border:1px solid color-mix(in srgb,var(--sky) 35%, transparent);border-radius:14px;padding:9px 11px;font-weight:600}
+.acc-list{display:flex;flex-direction:column;gap:8px}
+.acc-card{border:1px solid var(--line);border-radius:16px;background:var(--panel-2);padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.acc-card.is-default{border-color:color-mix(in srgb, var(--peach) 60%, var(--line));background:linear-gradient(180deg,var(--peach-soft),var(--panel) 58%)}
+.acc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.acc-bank{font-weight:800;font-size:13.5px}
+.acc-num{font-family:var(--font-num);font-size:20px;font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-sub{font-size:11px;color:var(--ink-3);font-weight:700;line-height:1.5}
+.acc-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.acc-kind-note{font-size:11px;color:var(--ink-3);font-weight:700;line-height:1.5}
+.payout-acct{font-size:11.5px;font-weight:800;color:var(--ink-2);background:var(--panel-2);border:1px dashed var(--line);border-radius:13px;padding:8px 11px;line-height:1.5}
+.payout-acct b{color:var(--peach-2)}
+.payout-acct.is-empty{color:var(--rose-2);border-color:color-mix(in srgb, var(--rose) 45%, transparent);background:var(--rose-soft)}
+.settle-break{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2);padding:10px 12px}
+.settle-break > div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.settle-break > div b{font-family:var(--font-num);font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.settle-break > div.is-off{opacity:.55}
+.settle-break > div.is-net{margin-top:3px;padding-top:8px;border-top:1px dashed var(--line);color:var(--peach-2);font-size:12.5px;font-weight:800}
+.settle-break > div.is-net b{font-size:24px;color:var(--peach-2)}
+.pay-status{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--amber-soft);color:var(--amber-2);margin-left:4px;vertical-align:middle}
+.pay-status.is-review{background:var(--sky-soft);color:var(--sky-2)}
+.pay-status.is-done{background:var(--mint-soft);color:var(--mint-2)}
+.pay-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pay-item .led-amt{align-self:flex-start;margin-top:3px}
+.stmt-brand{font-family:var(--font-num);font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--ink-3)}
+.stmt-kind{font-family:var(--font-display);font-size:19px;color:var(--ink);margin-top:2px}
+.stmt-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--panel-2);padding:4px 12px}
+.stmt-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.stmt-list li:last-child{border-bottom:0}
+.stmt-list span{color:var(--ink-2);font-weight:700;flex:none}
+.stmt-list b{font-weight:800;color:var(--ink);text-align:right;word-break:break-all}
+.stmt-list li.is-net{margin:2px -12px;padding:10px 12px;background:var(--peach-soft);border-radius:0 0 15px 15px;border-bottom:0}
+.stmt-list li.is-net span{color:var(--peach-2);font-size:13px;font-weight:800}
+.stmt-list li.is-net b{font-family:var(--font-num);font-size:22px;color:var(--peach-2)}
+.stmt-foot{font-size:10.5px;color:var(--ink-3);font-weight:700;line-height:1.6;text-align:center}
+.lyr-box{border:1px solid var(--line);border-radius:18px;background:var(--panel-2);padding:14px 14px;max-height:44vh;overflow-y:auto}
+.lyr-text{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--font-body);font-size:16px;line-height:1.9;font-weight:600;color:var(--ink);-webkit-user-select:text;user-select:text}
+.pl-lyr{height:32px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11px;font-weight:800;flex:none}
 
 /* ── studio ──────────────────────────────────────────── */
 .mine-list,.bought-list{display:flex;flex-direction:column;gap:8px}
@@ -595,7 +636,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           <label class="chk"><input type="checkbox" id="up-lic-exclusive"> 단독 저작권 (8×)</label>
           <p class="mini-hint">배수는 기본 가격 기준이고, 구매 시트에서 라이선스별 금액이 자동 계산돼요.</p>
         </div>
-        <label class="field">외부 후원/결제 링크<input id="up-link" type="text" maxlength="200" placeholder="예: https://youtu.be/... · 포스타입 · 계좌 안내" autocomplete="off"></label>
+        <div class="field">외부 후원/결제 링크
+          <input id="up-link" type="text" maxlength="200" placeholder="예: https://youtu.be/... · 포스타입 · 계좌 안내" autocomplete="off">
+          <button class="btn tiny" id="up-link-acc" type="button">등록된 계좌 안내 넣기</button>
+        </div>
+        <label class="field">가사 (여러 줄 입력 · 선택)
+          <textarea id="up-lyrics" rows="5" maxlength="2000" placeholder="노래 가사를 여러 줄로 입력해 보세요"></textarea>
+        </label>
       </div>
 
       <button class="btn primary big block" id="up-publish" type="button">🎧 마켓에 바로 올리기</button>
@@ -645,10 +692,54 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <ul class="ledger" id="ledger-list"></ul>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="acc-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">정산 계좌 관리 <small id="acc-count">0/5</small></h3>
+          <button class="btn tiny primary" id="acc-add-btn" type="button">+ 계좌 등록</button>
+        </div>
+        <p class="acc-privacy" id="acc-privacy">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p>
+        <ul class="acc-list" id="acc-list"></ul>
+        <div class="empty" id="acc-empty">아직 등록된 정산 계좌가 없어요. [+ 계좌 등록]으로 첫 정산 계좌를 추가해 보세요.</div>
+        <button class="btn block" id="acc-guide-btn" type="button">후원 계좌 안내 문구 복사</button>
+        <p class="mini-hint">첫 계좌는 기본 정산 계좌로 자동 지정되고, 최대 5개까지 등록할 수 있어요. 계좌번호는 가운데가 가려진 채(예: 123-****-5678) 보이고 [번호 보기]로만 전체를 확인해요.</p>
+      </div>
+
+      <div class="panel" id="settle-calc-panel">
+        <div class="panel-head"><h3 class="panel-title">정산 계산 설정</h3><span class="panel-note">수수료 · 세금 자동 계산</span></div>
+        <div class="slider-row">
+          <div class="slider-top"><span>플랫폼/PG 수수료율</span><b id="fee-rate-v">3.3%</b></div>
+          <input type="range" id="fee-rate" min="0" max="30" step="0.1" value="3.3" aria-label="플랫폼/PG 수수료율">
+          <div class="chips" id="fee-chips">
+            <button class="chip soft" data-fee="0" type="button">0%</button>
+            <button class="chip soft" data-fee="3.3" type="button">3.3%</button>
+            <button class="chip soft" data-fee="5" type="button">5%</button>
+            <button class="chip soft" data-fee="10" type="button">10%</button>
+            <button class="chip soft" data-fee="15" type="button">15%</button>
+            <button class="chip soft" data-fee="30" type="button">30%</button>
+          </div>
+        </div>
+        <div class="field">원천징수 선택
+          <div class="seg two" id="wh-seg">
+            <button data-wh="개인" type="button" class="is-on">개인 3.3%</button>
+            <button data-wh="사업자·법인" type="button">사업자·법인 0%</button>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="vat-chk"> 부가세 10% 포함 (플랫폼 수수료에 대한 부가세)</label>
+        <div class="settle-break" id="settle-break">
+          <div><span>총 정산 신청 금액</span><b id="st-gross">₩0</b></div>
+          <div><span>플랫폼/PG 수수료 (<span id="st-fee-rate">3.3%</span>)</span><b id="st-fee">-₩0</b></div>
+          <div id="st-vat-row"><span>부가세 (<span id="st-vat-rate">10%</span> · 수수료 기준)</span><b id="st-vat">미적용</b></div>
+          <div><span>원천징수 (<span id="st-wh-rate">3.3%</span> · <span id="st-wh-kind">개인</span>)</span><b id="st-wh">-₩0</b></div>
+          <div class="is-net"><span>실수령 예정액</span><b id="st-net">₩0</b></div>
+        </div>
+        <p class="mini-hint">기본 정산 계좌의 사업자 구분(개인 / 개인사업자 / 법인)에 맞춰 원천징수·부가세 기본값이 자동 설정돼요. 직접 바꿀 수도 있고, 모든 금액은 모의 계산이에요.</p>
+      </div>
+
+      <div class="panel" id="payout-panel">
         <div class="panel-head"><h3 class="panel-title">정산</h3><span class="panel-note" id="payout-avail">출금 가능 ₩0</span></div>
+        <p class="payout-acct" id="payout-acct">기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요</p>
         <button class="btn amber block" id="payout-btn" type="button">출금(정산) 요청 모의 체험</button>
-        <p class="mini-hint">버튼을 누르면 출금 가능 금액 전액을 데모 정산 요청으로 기록해요. 실제 입금은 일어나지 않아요.</p>
+        <p class="mini-hint">버튼을 누르면 출금 가능 금액 전액을 기본 정산 계좌 앞으로 데모 정산 요청하고, 수수료·세금을 뺀 실수령 예정액과 정산 명세서를 기록해요. 실제 입금·이체는 일어나지 않아요.</p>
         <ul class="ledger" id="payout-list"></ul>
       </div>
 
@@ -710,6 +801,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       </div>
 
       <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">정산 계좌</h3><span class="panel-note" id="studio-acc-note">미등록</span></div>
+        <p class="mini-hint" id="studio-acc-line">등록된 정산 계좌가 없어요. 계좌를 등록하면 정산 요청에 자동으로 쓰여요.</p>
+        <button class="btn block" id="studio-acc-btn" type="button">수익 &amp; 정산에서 정산 계좌 관리</button>
+      </div>
+
+      <div class="panel">
         <div class="panel-head"><h3 class="panel-title">화면 테마 &amp; 정보</h3></div>
         <div class="seg" id="theme-seg">
           <button data-theme-opt="auto" type="button">자동</button>
@@ -717,7 +814,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.0.0</b></li>
+          <li><span>버전</span><b id="app-ver">1.1.0</b></li>
           <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -741,6 +838,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <div class="pl-bar"><span id="pl-fill"></span></div>
       <p class="pl-meta"><span id="pl-time">0:00</span> / <span id="pl-dur">0:00</span></p>
     </div>
+    <button class="pl-lyr" id="pl-lyrics" type="button" aria-label="가사">가사</button>
     <button class="pl-btn" id="pl-toggle" type="button" aria-label="재생/일시정지">⏸</button>
     <button class="pl-close" id="pl-close" type="button" aria-label="플레이어 닫기">✕</button>
   </div>
@@ -813,6 +911,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <label class="field">아티스트 이름<input id="pf-name" type="text" maxlength="16" autocomplete="off"></label>
       <label class="field">한 줄 소개<input id="pf-bio" type="text" maxlength="50" autocomplete="off"></label>
       <div class="mini-hint">프사·표지 사진은 첫 화면 [프사 변경] 또는 스튜디오에서 바꿀 수 있어요.</div>
+      <button class="btn tiny" id="pf-acc-btn" type="button">정산 계좌 관리로 이동</button>
     </div>
     <div class="sheet-foot">
       <button class="btn" type="button" data-close>취소</button>
@@ -868,6 +967,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <label class="field">분위기 태그<input id="et-mood" type="text" maxlength="40" autocomplete="off"></label>
       </div>
       <label class="field">한 줄 소개<input id="et-desc" type="text" maxlength="70" autocomplete="off"></label>
+      <label class="field">가사 (여러 줄)<textarea id="et-lyrics" rows="5" maxlength="2000"></textarea></label>
       <label class="field">판매 가격(원) — 0=무료<input id="et-price" type="number" min="0" max="50000" step="100" inputmode="numeric"></label>
       <div class="field">제공 라이선스
         <label class="chk"><input type="checkbox" id="et-lic-personal"> 개인 소장 (1×)</label>
@@ -880,6 +980,123 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <div class="sheet-foot">
       <button class="btn" type="button" data-close>취소</button>
       <button class="btn primary" id="et-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 정산 계좌 등록 · 수정 시트 ═══════════════════════ -->
+<div class="scrim" id="sheet-account" role="dialog" aria-modal="true" aria-labelledby="acc-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="acc-title">정산 계좌 등록</h2><p class="sub" id="acc-sub">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">은행명
+        <select id="acc-bank">
+          <option value="카카오뱅크">카카오뱅크</option>
+          <option value="토스뱅크">토스뱅크</option>
+          <option value="케이뱅크">케이뱅크</option>
+          <option value="국민">국민</option>
+          <option value="신한">신한</option>
+          <option value="우리">우리</option>
+          <option value="하나">하나</option>
+          <option value="농협">농협</option>
+          <option value="기업">기업</option>
+          <option value="SC제일">SC제일</option>
+          <option value="부산">부산</option>
+          <option value="대구">대구</option>
+          <option value="기타">기타 (직접 입력)</option>
+        </select>
+      </label>
+      <label class="field" id="acc-bank-custom-field" hidden>은행 이름 (직접 입력)
+        <input id="acc-bank-custom" type="text" maxlength="20" placeholder="예: 광주은행" autocomplete="off">
+      </label>
+      <label class="field">예금주명 (선택)
+        <input id="acc-owner" type="text" maxlength="20" placeholder="예: 박선우" autocomplete="off">
+      </label>
+      <label class="field">계좌번호 *
+        <input id="acc-number" type="text" maxlength="30" inputmode="numeric" placeholder="예: 3333-01-1234567 (숫자 8~20자리)" autocomplete="off">
+      </label>
+      <div class="field">사업자 구분
+        <div class="seg" id="acc-kind">
+          <button data-acc-kind="개인" type="button" class="is-on">개인</button>
+          <button data-acc-kind="개인사업자" type="button">개인사업자</button>
+          <button data-acc-kind="법인" type="button">법인</button>
+        </div>
+        <p class="acc-kind-note" id="acc-kind-note">개인 명의 계좌로 정산받아요</p>
+      </div>
+      <label class="field">정산 메모 (선택)
+        <input id="acc-memo" type="text" maxlength="40" placeholder="예: 개인 정산용 · 분기 정산" autocomplete="off">
+      </label>
+      <div class="acc-privacy" id="acc-privacy-sheet">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</div>
+      <div class="err" id="acc-err" hidden></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="acc-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 후원 계좌 안내 문구 시트 ═════════════════════════ -->
+<div class="scrim" id="sheet-acc-guide" role="dialog" aria-modal="true" aria-labelledby="ag-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="ag-title">후원 계좌 안내 문구</h2><p class="sub">아래 문구를 선택해 길게 눌러 복사해 보내 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <textarea class="share-text" id="acc-guide-text" readonly></textarea>
+      <p class="mini-hint">[복사]를 누르면 문구가 선택돼요. 길게 눌러 복사해 주세요. (앱에서는 클립보드에 바로 복사돼요)</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="acc-guide-copy" type="button">복사</button>
+      <button class="btn primary" id="acc-guide-ok" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 정산 명세서(영수증) 시트 ═════════════════════════ -->
+<div class="scrim" id="sheet-statement" role="dialog" aria-modal="true" aria-labelledby="stmt-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="stmt-title">정산 명세서</h2><p class="sub" id="stmt-sub">모의 정산 명세서 · 실제 입금 없음</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div>
+        <p class="stmt-brand">SWEET SEONU MUSIC MARKET</p>
+        <p class="stmt-kind">🎧 정산 명세서 (모의)</p>
+      </div>
+      <ul class="stmt-list" id="stmt-meta"></ul>
+      <ul class="stmt-list" id="stmt-amt"></ul>
+      <p class="mode-note">이 명세서는 모의 정산 기록이에요. 실제 은행 이체·입금은 일어나지 않으며, 자동 정산·입금은 서버/PG 연동 후 가능해요.</p>
+      <p class="stmt-foot">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
+      <canvas id="stmt-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn amber" id="stmt-share" type="button">공유</button>
+      <button class="btn primary" id="stmt-save" type="button">명세서 PNG 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 가사 시트 ════════════════════════════════════════ -->
+<div class="scrim" id="sheet-lyrics" role="dialog" aria-modal="true" aria-labelledby="lyr-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="lyr-title">가사</h2><p class="sub" id="lyr-sub">–</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="lyr-box"><pre class="lyr-text" id="lyr-body"></pre></div>
+      <p class="mini-hint">가사를 길게 눌러 선택해 복사할 수도 있어요. [복사]는 가사를 선택해 줘요.</p>
+      <button class="btn amber block" id="lyr-download" type="button">⬇ 노래 다운로드</button>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="lyr-copy" type="button">복사</button>
+      <button class="btn primary" id="lyr-save" type="button">가사 .txt 저장</button>
     </div>
   </div>
 </div>
@@ -906,14 +1123,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <script>
 /* ═════════════════════════════════════════════════════════════
-   스위트서누 뮤직 마켓 v1.0.0 — app logic
+   스위트서누 뮤직 마켓 v1.1.0 — app logic
    인디 뮤직 업로드 · 판매(모의) · 후원(모의) · 수익 대시보드 · 카드 PNG
+   + 정산 계좌 관리(마스킹) · 수수료/세금 자동 계산 · 정산 명세서 PNG
    ═════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
   var APP_NAME = '스위트서누 뮤직 마켓';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var APP_URL = 'https://sweetseoun.github.io/music-market/';
   var APP_PATH = 'sweetseoun.github.io/music-market/';
   var HANDLE = '@sweetseoun';
@@ -928,42 +1146,59 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     { id: 'exclusive', name: '단독 저작권', mult: 8, desc: '곡의 저작권을 단독으로 양도 (8×)' }
   ];
 
+  /* ── 정산 계좌 · 수수료/세금 설정 ──────────────────────── */
+  var BANKS = ['카카오뱅크', '토스뱅크', '케이뱅크', '국민', '신한', '우리', '하나', '농협', '기업', 'SC제일', '부산', '대구', '기타'];
+  var ACCOUNT_KINDS = ['개인', '개인사업자', '법인'];
+  var MAX_ACCOUNTS = 5;
+  var PAY_STATUSES = ['요청됨', '검토중', '완료(모의)'];
+  var DEFAULT_FEE_RATE = 3.3;     // 플랫폼/PG 수수료 기본 3.3% (0~30% 조절)
+  var WH_RATE_INDIVIDUAL = 3.3;   // 개인 원천징수 3.3% · 사업자/법인 0%
+  var VAT_RATE = 10;              // 플랫폼 수수료에 대한 부가세 10% (토글)
+  var SETTLE_DAYS = 7;            // 정산 예정일 D+7
+  var PRIVACY_TEXT = '입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.';
+
   /* ── 내장 비트 패턴 (Web Audio로 실제 재생) ─────────────── */
   var DEMO_TRACKS = [
     {
       id: 'demo-pop1', title: '여름 당도', artist: '서누', genre: '팝', price: 3200,
       mood: ['여름', '설렘'], desc: '피치 소다처럼 톡 쏘는 여름 팝', plays: 1284, likes: 86,
       color: '#f08a5d',
+      lyrics: '피치 소다 같은 햇살 아래\n너의 웃음이 톡 터져\n한 모금 마신 여름의 끝은\n달콤한 네 이름\n\n여름아 천천히 녹아 줘\n이 순간을 닮은 멜로디',
       pattern: { root: 64, bpm: 112, wave: 'triangle', notes: [0, 4, 7, 9, 12, 9, 7, 4, 0, 4, 7, 9, 14, 12, 9, 7], bass: [0, 0, 7, 7, 5, 5, 7, 7] }
     },
     {
       id: 'demo-ballad1', title: '늦은 고백', artist: '서누', genre: '발라드', price: 2800,
       mood: ['새벽', '고백'], desc: '조용한 피아노 같은 수줍은 고백', plays: 942, likes: 71,
       color: '#e8637e',
+      lyrics: '새벽 세 시, 커진 글씨\n지우다 만 너의 이름\n용기 내어 건넨 한 마디\n오래전부터 좋아했어\n\n늦었지만 들려줄게\n이 마음을 담은 노래',
       pattern: { root: 62, bpm: 78, wave: 'sine', notes: [0, 3, 5, 7, 10, 7, 5, 3, 0, 3, 7, 10, 12, 10, 7, 5], bass: [0, 0, 5, 5, 3, 3, 7, 7] }
     },
     {
       id: 'demo-city1', title: '네온 한강', artist: '서누', genre: '시티팝', price: 3500,
       mood: ['야경', '드라이브'], desc: '한강 바람을 타고 달리는 시티팝', plays: 1576, likes: 118,
       color: '#3a9fd8',
+      lyrics: '네온 불빛 아래 달리는 창문\n한강 바람이 머리를 스쳐\n라디오에 흐르는 우리 노래\n멈추지 마, 이 밤을 달려\n\n푸른 불빛이 길을 그려\n우리는 오늘을 달리고 있어',
       pattern: { root: 63, bpm: 106, wave: 'sawtooth', notes: [0, 2, 5, 7, 9, 7, 5, 2, 0, 2, 5, 9, 12, 9, 7, 5], bass: [0, 0, 7, 7, 2, 2, 5, 5] }
     },
     {
       id: 'demo-lofi1', title: '비 오는 스튜디오', artist: '서누', genre: '로파이', price: 2200,
       mood: ['비', '집중'], desc: '빗소리와 함께 공부·작업에 어울리는 로파이', plays: 2110, likes: 164,
       color: '#7b8fa8',
+      lyrics: '빗소리 위로 쌓이는 비트\n식은 커피와 흐른 시간\n오늘도 한 소절을 쓰고\n창밖의 빗줄기에 맞춰\n\n천천히, 천천히 흘러가\n이 밤은 조금 더 길어도 좋아',
       pattern: { root: 57, bpm: 74, wave: 'triangle', notes: [0, 3, 7, 10, 7, 3, 5, 3, 0, 3, 7, 12, 10, 7, 5, 3], bass: [0, 0, 5, 5, 3, 3, 0, 0] }
     },
     {
       id: 'demo-bgm1', title: '카페 라떼 루프', artist: '서누', genre: 'BGM/비트', price: 1800,
       mood: ['카페', '여유'], desc: '카페 브이로그에 딱 맞는 산뜻한 루프', plays: 863, likes: 52,
       color: '#f0a52e',
+      lyrics: '라떼 거품 위에 남은 오후\n노트북 화면과 가벼운 리듬\n한 모금, 또 한 모금\n오늘은 이대로 좋아\n\n창가에 내린 햇살처럼\n부드럽게 흘러가는 하루',
       pattern: { root: 65, bpm: 96, wave: 'triangle', notes: [0, 4, 7, 4, 2, 4, 7, 9, 0, 4, 7, 4, 2, 2, 4, 7], bass: [0, 0, 0, 0, 5, 5, 3, 3] }
     },
     {
       id: 'demo-pop2', title: '별빛 산책', artist: '서누', genre: '팝', price: 3000,
       mood: ['밤', '산책'], desc: '별을 세며 걷는 밤 산책 팝', plays: 1102, likes: 95,
       color: '#8a7be8',
+      lyrics: '별을 세며 걷는 밤길\n네 손끝이 내 손에 닿아\n천천히, 조금 더 천천히\n이 밤이 길었으면\n\n별빛이 우리를 비추면\n오늘을 오래 기억해',
       pattern: { root: 66, bpm: 122, wave: 'triangle', notes: [0, 2, 4, 7, 9, 7, 4, 2, 0, 2, 4, 9, 12, 9, 7, 4], bass: [0, 0, 7, 7, 9, 9, 5, 5] }
     }
   ];
@@ -1027,6 +1262,60 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
   function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
 
+  /* ── 정산 도우미 ───────────────────────────────────────── */
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+  function pad3(n) { return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n); }
+  function addDays(dateStr, days) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+    var d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+    d.setDate(d.getDate() + (Number(days) || 0));
+    return ymd(d);
+  }
+  function maskAccount(num) {
+    var d = digitsOf(num);
+    if (d.length <= 4) return '****';
+    return d.slice(0, 3) + '-****-' + d.slice(-4);
+  }
+  function accBankLabel(a) {
+    if (!a) return '';
+    return a.bank === '기타' ? (a.bankName || '기타 은행') : a.bank;
+  }
+  function findAccount(id) {
+    for (var i = 0; i < state.accounts.length; i++) if (state.accounts[i].id === id) return state.accounts[i];
+    return null;
+  }
+  function defaultAccount() {
+    if (!state.accounts.length) return null;
+    var a = state.defaultAccountId ? findAccount(state.defaultAccountId) : null;
+    if (a) return a;
+    state.defaultAccountId = state.accounts[0].id;
+    return state.accounts[0];
+  }
+  function settleConfig() {
+    if (!state.settings.settle) state.settings.settle = { feeRate: DEFAULT_FEE_RATE, whKind: '개인', vat: false };
+    return state.settings.settle;
+  }
+  function fmtRate(n) { return String(Math.round((Number(n) || 0) * 10) / 10); }
+  function settleCalc(gross, cfg) {
+    gross = Math.max(0, Math.round(Number(gross) || 0));
+    cfg = cfg || settleConfig();
+    var feeRate = clamp(Number(cfg.feeRate) || 0, 0, 30);
+    var fee = Math.round(gross * feeRate / 100);
+    var vatOn = !!cfg.vat;
+    var vat = vatOn ? Math.round(fee * VAT_RATE / 100) : 0;
+    var whKind = cfg.whKind === '사업자·법인' ? '사업자·법인' : '개인';
+    var whRate = whKind === '개인' ? WH_RATE_INDIVIDUAL : 0;
+    var wh = Math.round(gross * whRate / 100);
+    var net = Math.max(0, gross - fee - vat - wh);
+    return { gross: gross, feeRate: feeRate, fee: fee, vatOn: vatOn, vat: vat, whKind: whKind, whRate: whRate, wh: wh, net: net };
+  }
+  function syncSettleWithAccount(a) {
+    if (!a) return;
+    var s = settleConfig();
+    if (a.kind === '개인') { s.whKind = '개인'; s.vat = false; }
+    else { s.whKind = '사업자·법인'; s.vat = true; }
+  }
+
   /* ── 상태 ──────────────────────────────────────────────── */
   var state = null;
 
@@ -1037,7 +1326,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     return {
       v: 1,
       me: defaultMe(),
-      settings: { theme: 'auto', cardKind: 'album' },
+      settings: { theme: 'auto', cardKind: 'album', settle: { feeRate: DEFAULT_FEE_RATE, whKind: '개인', vat: false } },
+      accounts: [],
+      defaultAccountId: null,
       tracks: [],
       likes: {},
       purchases: [],
@@ -1074,6 +1365,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     if (p.settings && typeof p.settings === 'object') {
       if (['auto', 'light', 'dark'].indexOf(p.settings.theme) >= 0) s.settings.theme = p.settings.theme;
       if (['album', 'report'].indexOf(p.settings.cardKind) >= 0) s.settings.cardKind = p.settings.cardKind;
+      if (p.settings.settle && typeof p.settings.settle === 'object') {
+        var fr = Number(p.settings.settle.feeRate);
+        if (isFinite(fr)) s.settings.settle.feeRate = clamp(Math.round(fr * 10) / 10, 0, 30);
+        if (p.settings.settle.whKind === '사업자·법인' || p.settings.settle.whKind === '개인') s.settings.settle.whKind = p.settings.settle.whKind;
+        s.settings.settle.vat = !!p.settings.settle.vat;
+      }
+    }
+    if (Array.isArray(p.accounts)) {
+      s.accounts = p.accounts.filter(function (a) { return a && typeof a === 'object'; }).map(function (a) {
+        var bank = BANKS.indexOf(a.bank) >= 0 ? a.bank : '기타';
+        return {
+          id: String(a.id || uid('acc')),
+          bank: bank,
+          bankName: bank === '기타' ? String(a.bankName || '').slice(0, 20) : '',
+          owner: String(a.owner || '').slice(0, 20),
+          number: String(a.number || '').slice(0, 30),
+          kind: ACCOUNT_KINDS.indexOf(a.kind) >= 0 ? a.kind : '개인',
+          memo: String(a.memo || '').slice(0, 40),
+          ts: Number(a.ts) || Date.now()
+        };
+      }).filter(function (a) { var n = digitsOf(a.number).length; return n >= 8 && n <= 20; }).slice(0, MAX_ACCOUNTS);
+      if (p.defaultAccountId && s.accounts.some(function (a) { return a.id === p.defaultAccountId; })) s.defaultAccountId = p.defaultAccountId;
+      else if (s.accounts.length) s.defaultAccountId = s.accounts[0].id;
     }
     if (Array.isArray(p.tracks)) {
       s.tracks = p.tracks.filter(function (t) { return t && typeof t === 'object'; }).map(function (t) {
@@ -1089,6 +1403,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           price: price,
           licenses: lics,
           link: String(t.link || '').slice(0, 200),
+          lyrics: trimLyrics(t.lyrics || ''),
           cover: t.cover ? String(t.cover) : null,
           audioKey: t.audioKey ? String(t.audioKey) : null,
           preset: t.preset ? String(t.preset) : null,
@@ -1122,9 +1437,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     }
     if (Array.isArray(p.payouts)) {
       s.payouts = p.payouts.filter(function (x) { return x; }).map(function (x) {
+        var amount = Math.max(0, Number(x.amount) || 0);
+        var date = /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : todayStr();
+        var whKind = x.whKind === '사업자·법인' ? '사업자·법인' : '개인';
+        var net = (x.net == null || x.net === '' || !isFinite(Number(x.net))) ? amount : Math.max(0, Number(x.net));
         return {
-          id: String(x.id || uid('pay')), amount: Math.max(0, Number(x.amount) || 0),
-          date: String(x.date || todayStr()), ts: Number(x.ts) || Date.now()
+          id: String(x.id || uid('pay')), no: String(x.no || ''), amount: amount,
+          feeRate: clamp(Number(x.feeRate) || 0, 0, 30), fee: Math.max(0, Number(x.fee) || 0),
+          vatOn: !!x.vatOn, vat: Math.max(0, Number(x.vat) || 0),
+          whKind: whKind, whRate: whKind === '개인' ? (x.whRate != null && x.whRate !== '' && isFinite(Number(x.whRate)) ? Number(x.whRate) : WH_RATE_INDIVIDUAL) : 0,
+          wh: Math.max(0, Number(x.wh) || 0), net: net,
+          status: PAY_STATUSES.indexOf(x.status) >= 0 ? x.status : '요청됨',
+          date: date, dueDate: /^\d{4}-\d{2}-\d{2}$/.test(x.dueDate || '') ? x.dueDate : addDays(date, SETTLE_DAYS), ts: Number(x.ts) || Date.now(),
+          accountId: x.accountId ? String(x.accountId) : '', bank: String(x.bank || '').slice(0, 20),
+          numberMasked: String(x.numberMasked || '').slice(0, 30), owner: String(x.owner || '').slice(0, 20),
+          accountKind: ACCOUNT_KINDS.indexOf(x.accountKind) >= 0 ? x.accountKind : ''
         };
       });
     }
@@ -1157,6 +1484,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   var mediaCache = {};       // key -> dataUrl (images)
   var audioUrlCache = {};    // key -> objectURL
   var memAudio = {};         // key -> objectURL (IDB 없을 때)
+  var memAudioBlob = {};     // key -> Blob (IDB 없을 때 다운로드용)
   var mediaDb = null, mediaOpening = false, mediaQueue = [];
   function mediaFlush(db) {
     var q = mediaQueue.slice(); mediaQueue = []; mediaOpening = false;
@@ -1226,8 +1554,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
   function storeAudio(key, blob, done) {
     withMediaDb(function (db) {
-      if (!db) { var u0 = makeObjectUrl(blob); if (u0) memAudio[key] = u0; return done({ store: 'mem', key: key }); }
-      var fail = function () { var u = makeObjectUrl(blob); if (u) memAudio[key] = u; done({ store: 'mem', key: key }); };
+      if (!db) { var u0 = makeObjectUrl(blob); if (u0) memAudio[key] = u0; memAudioBlob[key] = blob; return done({ store: 'mem', key: key }); }
+      var fail = function () { var u = makeObjectUrl(blob); if (u) memAudio[key] = u; memAudioBlob[key] = blob; done({ store: 'mem', key: key }); };
       try {
         var tx = db.transaction('media', 'readwrite');
         tx.objectStore('media').put(blob, 'aud:' + key);
@@ -1235,6 +1563,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         tx.onerror = fail;
         tx.onabort = fail;
       } catch (e) { fail(); }
+    });
+  }
+  function getAudioBlob(ref, cb) {
+    if (!ref) return cb(null);
+    var i = String(ref).indexOf(':');
+    if (i < 0) return cb(null);
+    var store = ref.slice(0, i), key = ref.slice(i + 1);
+    if (store === 'mem') return cb(memAudioBlob[key] || null);
+    withMediaDb(function (db) {
+      if (!db) return cb(null);
+      try {
+        var g = db.transaction('media', 'readonly').objectStore('media').get('aud:' + key);
+        g.onsuccess = function () { cb(g.result || null); };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
     });
   }
   function getAudioUrl(ref, cb) {
@@ -1268,7 +1611,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         plays: t.plays + (state.demoPlays[t.id] || 0),
         likes: t.likes + (liked ? 1 : 0), liked: liked, mine: false, demo: true,
         cover: null, licenses: ['personal', 'commercial', 'exclusive'], link: null,
-        pattern: t.pattern
+        lyrics: t.lyrics || '', pattern: t.pattern
       };
     }
     return {
@@ -1276,7 +1619,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       mood: t.mood || [], desc: t.desc || '', color: '#f08a5d',
       plays: t.plays || 0, likes: (t.likes || 0) + (liked ? 1 : 0), liked: liked, mine: true, demo: false,
       cover: t.cover || null, licenses: t.licenses || ['personal'], link: t.link || '',
-      audioKey: t.audioKey || null, preset: t.preset || null, pattern: null, raw: t
+      lyrics: t.lyrics || '', audioKey: t.audioKey || null, preset: t.preset || null, pattern: null, raw: t
     };
   }
   function getTrack(id) {
@@ -1614,6 +1957,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
             '<button class="btn tiny like' + (t.liked ? ' is-on' : '') + '" type="button" data-act="like">♥ ' + fmtNum(t.likes) + '</button>' +
             '<button class="btn tiny amber" type="button" data-act="buy">' + (t.price > 0 ? '구매' : '무료 받기') + '</button>' +
             '<button class="btn tiny" type="button" data-act="tip">후원</button>' +
+            '<button class="btn tiny" type="button" data-act="lyrics">가사</button>' +
+            '<button class="btn tiny" type="button" data-act="download">⬇ 다운로드</button>' +
           '</div>' + linkHtml +
         '</div>' +
       '</article>';
@@ -1693,10 +2038,93 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     if (pl) {
       if (!state.payouts.length) pl.innerHTML = '<li class="led-empty">아직 정산 요청이 없어요.</li>';
       else pl.innerHTML = state.payouts.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (p) {
-        return '<li class="led-item"><span class="led-ico" aria-hidden="true">🏦</span><div class="led-main"><p class="led-title">정산 요청 (데모)</p><p class="led-sub">' + esc(p.date) + ' · 입금 없음</p></div><b class="led-amt small">' + won(p.amount) + '</b></li>';
+        var stIdx = PAY_STATUSES.indexOf(p.status); if (stIdx < 0) stIdx = 0;
+        var stCls = stIdx === 2 ? ' is-done' : (stIdx === 1 ? ' is-review' : '');
+        var nextLabel = stIdx === 0 ? '검토중으로' : (stIdx === 1 ? '완료(모의)로' : '');
+        return '<li class="led-item pay-item" data-pay-id="' + esc(p.id) + '">' +
+          '<span class="led-ico" aria-hidden="true">🏦</span>' +
+          '<div class="led-main">' +
+            '<p class="led-title">정산 요청 (데모) <span class="pay-status' + stCls + '">' + esc(p.status) + '</span></p>' +
+            '<p class="led-sub">' + esc(p.date) + ' · ' + esc(payoutWhere(p)) + ' · 입금 없음</p>' +
+            '<p class="led-sub">총 ' + won(p.amount) + ' → 실수령 ' + won(p.net) + ' · 예정일 ' + esc(p.dueDate) + '</p>' +
+            '<div class="pay-acts">' +
+              (nextLabel ? '<button class="link-btn" type="button" data-pact="status">' + nextLabel + '</button>' : '') +
+              '<button class="link-btn warm" type="button" data-pact="statement">정산 명세서</button>' +
+            '</div>' +
+          '</div>' +
+          '<b class="led-amt small">' + won(p.amount) + '</b></li>';
       }).join('');
     }
+    renderSettleUI();
     updateCalc();
+  }
+
+  function renderAccounts() {
+    var list = state.accounts || [];
+    var def = defaultAccount();
+    var host = $('#acc-list');
+    if (host) {
+      host.innerHTML = list.map(function (a) {
+        var isDef = !!def && def.id === a.id;
+        var show = !!revealedAccounts[a.id];
+        var armed = armedAccId === a.id;
+        var bits = [a.owner ? ('예금주 ' + a.owner) : '예금주 미입력'];
+        if (a.kind === '법인') bits.push('법인(주식회사 스위트서누)');
+        else if (a.kind) bits.push(a.kind);
+        if (a.memo) bits.push(a.memo);
+        return '<li class="acc-card' + (isDef ? ' is-default' : '') + '" data-acc-id="' + esc(a.id) + '">' +
+          '<div class="acc-top"><b class="acc-bank">' + esc(accBankLabel(a)) + '</b>' +
+            (isDef ? '<span class="badge peach">기본 정산 계좌</span>' : '') +
+            '<span class="badge">' + esc(a.kind || '개인') + '</span></div>' +
+          '<p class="acc-num" data-acc-num>' + esc(show ? a.number : maskAccount(a.number)) + '</p>' +
+          '<p class="acc-sub">' + esc(bits.join(' · ')) + '</p>' +
+          '<div class="acc-acts">' +
+            '<button class="link-btn" type="button" data-aact="reveal">' + (show ? '번호 숨기기' : '번호 보기') + '</button>' +
+            (isDef ? '' : '<button class="link-btn warm" type="button" data-aact="default">기본 지정</button>') +
+            '<button class="link-btn" type="button" data-aact="edit">수정</button>' +
+            '<button class="link-btn danger' + (armed ? ' is-armed' : '') + '" type="button" data-aact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+    }
+    var cnt = $('#acc-count'); if (cnt) cnt.textContent = list.length + '/' + MAX_ACCOUNTS;
+    var emp = $('#acc-empty'); if (emp) emp.hidden = list.length > 0;
+    var pa = $('#payout-acct');
+    if (pa) {
+      if (def) {
+        pa.classList.remove('is-empty');
+        pa.innerHTML = '기본 정산 계좌 · <b>' + esc(accBankLabel(def)) + ' ' + esc(maskAccount(def.number)) + '</b>' + (def.owner ? ' (' + esc(def.owner) + ')' : '');
+      } else {
+        pa.classList.add('is-empty');
+        pa.textContent = '기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요';
+      }
+    }
+    var sn = $('#studio-acc-note'); if (sn) sn.textContent = def ? (accBankLabel(def) + ' · ' + list.length + '개') : '미등록';
+    var sl = $('#studio-acc-line');
+    if (sl) sl.textContent = def ? (accBankLabel(def) + ' ' + maskAccount(def.number) + (def.owner ? ' · 예금주 ' + def.owner : '') + ' (기본 정산 계좌)') : '등록된 정산 계좌가 없어요. 계좌를 등록하면 정산 요청에 자동으로 쓰여요.';
+    var ab = $('#acc-add-btn'); if (ab) ab.disabled = false;
+  }
+
+  function renderSettleUI() {
+    var cfg = settleConfig();
+    var rEl = $('#fee-rate');
+    if (rEl && Number(rEl.value) !== Number(cfg.feeRate)) rEl.value = String(cfg.feeRate);
+    var rv = $('#fee-rate-v'); if (rv) rv.textContent = fmtRate(cfg.feeRate) + '%';
+    $$('#fee-chips [data-fee]').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-fee')) === Number(cfg.feeRate)); });
+    $$('#wh-seg [data-wh]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-wh') === cfg.whKind); });
+    var vc = $('#vat-chk'); if (vc) vc.checked = !!cfg.vat;
+    var c = settleCalc(availableRevenue(), cfg);
+    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+    set('#st-gross', won(c.gross));
+    set('#st-fee-rate', fmtRate(c.feeRate) + '%');
+    set('#st-fee', '-' + won(c.fee));
+    set('#st-vat', c.vatOn ? ('-' + won(c.vat)) : '미적용');
+    var vr = $('#st-vat-row'); if (vr) vr.classList.toggle('is-off', !c.vatOn);
+    set('#st-vat-rate', VAT_RATE + '%');
+    set('#st-wh-rate', fmtRate(c.whRate) + '%');
+    set('#st-wh-kind', c.whKind);
+    set('#st-wh', '-' + won(c.wh));
+    set('#st-net', won(c.net));
   }
 
   function updateCalc() {
@@ -1748,6 +2176,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           '<div class="led-main"><p class="led-title">' + esc(p.title) + '</p><p class="led-sub">' + esc(licById(p.license).name) + ' · ' + esc(p.date) + '</p></div>' +
           '<b class="led-amt small">' + won(p.price) + '</b>' +
           '<button class="link-btn" type="button" data-bact="play" data-id="' + esc(p.trackId) + '">▶</button>' +
+          '<button class="link-btn warm" type="button" data-bact="download" data-id="' + esc(p.trackId) + '">⬇ 다운로드</button>' +
         '</li>';
       }).join('');
     }
@@ -1776,6 +2205,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     renderProfile();
     renderMarket();
     renderRevenue();
+    renderAccounts();
     renderStudio();
     updatePlayerUI();
     applyTheme();
@@ -1983,7 +2413,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
   function resetUploadForm() {
     pending = { audioKey: null, audioName: '', preset: null, coverRef: null, coverData: null };
-    var ids = ['#up-title', '#up-mood', '#up-desc', '#up-link'];
+    var ids = ['#up-title', '#up-mood', '#up-desc', '#up-link', '#up-lyrics'];
     ids.forEach(function (s) { var el = $(s); if (el) el.value = ''; });
     var g = $('#up-genre'); if (g) g.value = '팝';
     var pr = $('#up-price'); if (pr) pr.value = '3000';
@@ -2024,6 +2454,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       desc: trim(($('#up-desc') || {}).value || '').slice(0, 70),
       price: pv.price, licenses: lics,
       link: trim(($('#up-link') || {}).value || '').slice(0, 200),
+      lyrics: trimLyrics(($('#up-lyrics') || {}).value || ''),
       cover: pending.coverRef || null, audioKey: pending.audioKey || null, preset: pending.preset || null,
       plays: 0, likes: 0, ts: Date.now(), date: todayStr()
     };
@@ -2052,6 +2483,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     var v = function (sel, val) { var el = $(sel); if (el) el.value = val; };
     v('#et-title', t.title); v('#et-genre', t.genre); v('#et-mood', (t.mood || []).join(', '));
     v('#et-desc', t.desc || ''); v('#et-price', String(t.price)); v('#et-link', t.link || '');
+    v('#et-lyrics', t.lyrics || '');
     var ck = function (sel, b) { var el = $(sel); if (el) el.checked = !!b; };
     ck('#et-lic-personal', t.licenses.indexOf('personal') >= 0);
     ck('#et-lic-commercial', t.licenses.indexOf('commercial') >= 0);
@@ -2081,6 +2513,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     t.genre = genre;
     t.mood = trim(($('#et-mood') || {}).value || '').split(',').map(trim).filter(function (x) { return !!x; }).slice(0, 4);
     t.desc = trim(($('#et-desc') || {}).value || '').slice(0, 70);
+    t.lyrics = trimLyrics(($('#et-lyrics') || {}).value || '');
     t.price = pv.price;
     t.licenses = lics;
     t.link = trim(($('#et-link') || {}).value || '').slice(0, 200);
@@ -2533,15 +2966,713 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     return false;
   }
   function requestPayout() {
+    var acc = defaultAccount();
+    if (!acc) { toast('정산 계좌를 먼저 등록해 주세요'); openAccountSheet(); return null; }
     var avail = availableRevenue();
-    if (avail <= 0) { toast('출금할 수익이 없어요 · 먼저 판매·후원 내역을 만들어 보세요'); return null; }
-    var rec = { id: uid('pay'), amount: avail, date: todayStr(), ts: Date.now() };
+    if (avail <= 0) { toast('출금할 수 있는 수익이 없어요 · 먼저 판매·후원 내역을 만들어 보세요'); return null; }
+    var calc = settleCalc(avail);
+    var date = todayStr();
+    var seq = 1;
+    state.payouts.forEach(function (p) { if (p.date === date) seq++; });
+    var rec = {
+      id: uid('pay'), no: 'SET-' + date.replace(/-/g, '') + '-' + pad3(seq),
+      amount: avail, feeRate: calc.feeRate, fee: calc.fee, vatOn: calc.vatOn, vat: calc.vat,
+      whKind: calc.whKind, whRate: calc.whRate, wh: calc.wh, net: calc.net,
+      status: '요청됨', date: date, dueDate: addDays(date, SETTLE_DAYS), ts: Date.now(),
+      accountId: acc.id, bank: accBankLabel(acc), numberMasked: maskAccount(acc.number),
+      owner: acc.owner || '', accountKind: acc.kind || '개인'
+    };
     state.payouts.push(rec);
     persist();
     renderRevenue();
-    toast('출금(정산) 요청 모의 체험 완료 · ' + won(avail) + ' (실제 입금 없음)');
+    renderAccounts();
+    toast('출금(정산) 요청 모의 체험 완료 · 총 ' + won(avail) + ' → 실수령 예정 ' + won(calc.net) + ' (실제 입금 없음)');
     return rec;
   }
+
+  /* ══════════════════════════════════════════════════════════
+     정산 계좌 관리 — 등록 · 수정 · 기본 계좌 · 마스킹 · 2단계 삭제
+     ══════════════════════════════════════════════════════════ */
+  var revealedAccounts = {};
+  var armedAccId = null, armedAccTimer = null;
+  var accEditId = null, accKind = '개인';
+
+  function showAccErr(msg) {
+    var el = $('#acc-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg;
+    return false;
+  }
+  function accKindNote(kind) {
+    if (kind === '법인') return '법인(주식회사 스위트서누 · 사업자등록번호 350-34-00458) 명의 계좌로 정산받아요';
+    if (kind === '개인사업자') return '개인사업자 명의 계좌로 정산받아요';
+    return '개인 명의 계좌로 정산받아요';
+  }
+  function selectAccKind(kind) {
+    if (ACCOUNT_KINDS.indexOf(kind) < 0) kind = '개인';
+    accKind = kind;
+    $$('#acc-kind [data-acc-kind]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-acc-kind') === kind); });
+    var nt = $('#acc-kind-note'); if (nt) nt.textContent = accKindNote(kind);
+    return kind;
+  }
+  function syncBankCustom() {
+    var sel = $('#acc-bank');
+    var show = !!sel && sel.value === '기타';
+    var f = $('#acc-bank-custom-field'); if (f) f.hidden = !show;
+    return show;
+  }
+  function openAccountSheet(id) {
+    var a = id ? findAccount(id) : null;
+    accEditId = a ? a.id : null;
+    var title = $('#acc-title'); if (title) title.textContent = a ? '정산 계좌 수정' : '정산 계좌 등록';
+    var sub = $('#acc-sub'); if (sub) sub.textContent = PRIVACY_TEXT;
+    var v = function (sel, val) { var el = $(sel); if (el) el.value = val; };
+    v('#acc-bank', a ? a.bank : '카카오뱅크');
+    v('#acc-bank-custom', a ? (a.bankName || '') : '');
+    v('#acc-owner', a ? (a.owner || '') : '');
+    v('#acc-number', a ? a.number : '');
+    v('#acc-memo', a ? (a.memo || '') : '');
+    selectAccKind(a ? a.kind : '개인');
+    syncBankCustom();
+    showAccErr('');
+    openScrim('sheet-account');
+    return a;
+  }
+  function saveAccount() {
+    var bank = ($('#acc-bank') || {}).value || '카카오뱅크';
+    if (BANKS.indexOf(bank) < 0) bank = '카카오뱅크';
+    var bankName = trim(($('#acc-bank-custom') || {}).value || '').slice(0, 20);
+    if (bank === '기타' && !bankName) return showAccErr('기타 은행은 은행 이름을 직접 입력해 주세요.');
+    var owner = trim(($('#acc-owner') || {}).value || '').slice(0, 20);
+    var numberRaw = trim(($('#acc-number') || {}).value || '');
+    if (!numberRaw) return showAccErr('계좌번호를 입력해 주세요.');
+    if (/[^0-9\-]/.test(numberRaw)) return showAccErr('계좌번호는 숫자와 하이픈(-)만 입력할 수 있어요.');
+    var digits = digitsOf(numberRaw);
+    if (digits.length < 8 || digits.length > 20) return showAccErr('계좌번호는 숫자 8~20자리로 입력해 주세요. (현재 ' + digits.length + '자리)');
+    var kind = ACCOUNT_KINDS.indexOf(accKind) >= 0 ? accKind : '개인';
+    var memo = trim(($('#acc-memo') || {}).value || '').slice(0, 40);
+    for (var i = 0; i < state.accounts.length; i++) {
+      var x = state.accounts[i];
+      if (x.id !== accEditId && digitsOf(x.number) === digits) return showAccErr('이미 등록된 계좌번호예요.');
+    }
+    if (accEditId) {
+      var target = findAccount(accEditId);
+      if (!target) return showAccErr('계좌를 찾을 수 없어요.');
+      target.bank = bank; target.bankName = bank === '기타' ? bankName : '';
+      target.owner = owner; target.number = numberRaw; target.kind = kind; target.memo = memo;
+      delete revealedAccounts[target.id];
+      if (state.defaultAccountId === target.id) syncSettleWithAccount(target);
+      persist();
+      closeScrim('sheet-account');
+      renderAll();
+      toast('정산 계좌를 수정했어요');
+      accEditId = null;
+      return true;
+    }
+    if (state.accounts.length >= MAX_ACCOUNTS) return showAccErr('정산 계좌는 최대 ' + MAX_ACCOUNTS + '개까지 등록할 수 있어요.');
+    var acc = { id: uid('acc'), bank: bank, bankName: bank === '기타' ? bankName : '', owner: owner, number: numberRaw, kind: kind, memo: memo, ts: Date.now() };
+    state.accounts.push(acc);
+    var becameDefault = false;
+    if (!state.defaultAccountId || !findAccount(state.defaultAccountId)) { state.defaultAccountId = acc.id; becameDefault = true; }
+    if (becameDefault) syncSettleWithAccount(acc);
+    persist();
+    closeScrim('sheet-account');
+    renderAll();
+    toast('정산 계좌를 등록했어요 · ' + accBankLabel(acc) + ' ' + maskAccount(acc.number));
+    accEditId = null;
+    return true;
+  }
+  function setDefaultAccount(id) {
+    var a = findAccount(id); if (!a) return false;
+    if (state.defaultAccountId === id) return true;
+    state.defaultAccountId = id;
+    syncSettleWithAccount(a);
+    persist();
+    renderAll();
+    toast('기본 정산 계좌로 지정했어요 · ' + accBankLabel(a) + ' ' + maskAccount(a.number));
+    return true;
+  }
+  function toggleAccReveal(id) {
+    var a = findAccount(id); if (!a) return false;
+    if (revealedAccounts[id]) delete revealedAccounts[id]; else revealedAccounts[id] = true;
+    renderAccounts();
+    return !!revealedAccounts[id];
+  }
+  function armOrDeleteAccount(id) {
+    if (armedAccId === id) {
+      var a = findAccount(id); if (!a) return false;
+      state.accounts = state.accounts.filter(function (x) { return x.id !== id; });
+      delete revealedAccounts[id];
+      armedAccId = null;
+      if (armedAccTimer) { clearTimeout(armedAccTimer); armedAccTimer = null; }
+      var wasDefault = state.defaultAccountId === id || !findAccount(state.defaultAccountId);
+      var changedTo = null;
+      if (wasDefault) {
+        state.defaultAccountId = state.accounts.length ? state.accounts[0].id : null;
+        if (state.defaultAccountId) { changedTo = findAccount(state.defaultAccountId); syncSettleWithAccount(changedTo); }
+      }
+      persist();
+      renderAll();
+      toast('정산 계좌를 삭제했어요' + (changedTo ? ' · 기본 계좌를 ' + accBankLabel(changedTo) + ' ' + maskAccount(changedTo.number) + '로 바꿨어요' : ''));
+      return true;
+    }
+    armedAccId = id;
+    if (armedAccTimer) clearTimeout(armedAccTimer);
+    armedAccTimer = setTimeout(function () { armedAccId = null; renderAccounts(); }, 3200);
+    renderAccounts();
+    toast('한 번 더 누르면 삭제돼요');
+    return false;
+  }
+
+  function accountGuideText(a) {
+    if (!a) return '';
+    var lines = [];
+    lines.push('🎧 스위트서누 뮤직 마켓 · 후원 계좌 안내');
+    lines.push(accBankLabel(a) + ' ' + a.number);
+    lines.push('예금주: ' + (a.owner || '미입력'));
+    if (a.kind === '법인') lines.push('사업자 구분: 법인(주식회사 스위트서누)');
+    else if (a.kind) lines.push('사업자 구분: ' + a.kind);
+    if (a.memo) lines.push('메모: ' + a.memo);
+    return lines.join('\n');
+  }
+  function accountShortLine(a) {
+    if (!a) return '';
+    return '후원 계좌: ' + accBankLabel(a) + ' ' + a.number + (a.owner ? ' (예금주 ' + a.owner + ')' : '');
+  }
+  function copyAccGuide() {
+    var acc = defaultAccount();
+    if (!acc) { toast('정산 계좌를 먼저 등록해 주세요'); openAccountSheet(); return false; }
+    var text = accountGuideText(acc);
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(text); toast('후원 계좌 안내 문구를 복사했어요'); return true; } catch (e) {} }
+    var ta = $('#acc-guide-text'); if (ta) ta.value = text;
+    openScrim('sheet-acc-guide');
+    return true;
+  }
+  function copyAccGuideText() {
+    var ta = $('#acc-guide-text'); if (!ta) return;
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(ta.value); toast('복사했어요'); return; } catch (e) {} }
+    try { ta.focus(); ta.select(); } catch (e) {}
+    toast('문구를 길게 눌러 복사해 주세요');
+  }
+  function fillTrackLinkFromAccount() {
+    var acc = defaultAccount();
+    if (!acc) { toast('정산 계좌를 먼저 등록해 주세요'); openAccountSheet(); return false; }
+    var el = $('#up-link'); if (el) el.value = accountShortLine(acc).slice(0, 200);
+    toast('기본 정산 계좌를 후원 안내 문구에 넣었어요');
+    return true;
+  }
+  function goAccountSection() {
+    closeScrim('sheet-profile');
+    switchTab('revenue');
+    try { var el = $('#acc-panel'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    return activeTab;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     정산 상태 · 정산 명세서(영수증) 시트 & 1080×1350 PNG
+     ══════════════════════════════════════════════════════════ */
+  var stmtId = null, stmtDrawStamp = 0;
+
+  function findPayout(id) {
+    for (var i = 0; i < state.payouts.length; i++) if (state.payouts[i].id === id) return state.payouts[i];
+    return null;
+  }
+  function payoutWhere(p) {
+    return (p.bank || p.numberMasked) ? ((p.bank || '계좌') + ' ' + (p.numberMasked || '')) : '계좌 미지정';
+  }
+  function advancePayoutStatus(id) {
+    var p = findPayout(id); if (!p) return null;
+    var i = PAY_STATUSES.indexOf(p.status); if (i < 0) i = 0;
+    if (i >= PAY_STATUSES.length - 1) { toast('이미 완료(모의) 상태예요'); return p.status; }
+    p.status = PAY_STATUSES[i + 1];
+    persist();
+    renderRevenue();
+    toast('정산 상태를 "' + p.status + '"(으)로 바꿨어요');
+    return p.status;
+  }
+  function statementRows(p) {
+    return {
+      meta: [
+        ['정산 번호', p.no || '—'],
+        ['일자', p.date],
+        ['정산 예정일', p.dueDate],
+        ['상태', p.status],
+        ['은행', p.bank || '—'],
+        ['예금주', p.owner || '미입력'],
+        ['계좌', p.numberMasked || '—'],
+        ['사업자 구분', p.accountKind || '—']
+      ],
+      amt: [
+        ['총 정산 금액', won(p.amount)],
+        ['플랫폼/PG 수수료 (' + fmtRate(p.feeRate) + '%)', '-' + won(p.fee)],
+        ['부가세 (' + VAT_RATE + '%' + (p.vatOn ? '' : ' · 미적용') + ')', p.vatOn ? '-' + won(p.vat) : '미적용'],
+        ['원천징수 (' + fmtRate(p.whRate) + '% · ' + p.whKind + ')', '-' + won(p.wh)],
+        ['실수령 예정액', won(p.net)]
+      ]
+    };
+  }
+  function renderStatement(p) {
+    var rows = statementRows(p);
+    var m = $('#stmt-meta');
+    if (m) m.innerHTML = rows.meta.map(function (r) {
+      return '<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>';
+    }).join('');
+    var a = $('#stmt-amt');
+    if (a) a.innerHTML = rows.amt.map(function (r, i) {
+      return '<li' + (i === rows.amt.length - 1 ? ' class="is-net"' : '') + '><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>';
+    }).join('');
+    var sub = $('#stmt-sub'); if (sub) sub.textContent = '모의 정산 명세서 · ' + (p.no || p.date) + ' · 실제 입금 없음';
+  }
+  function openStatement(id) {
+    var p = findPayout(id); if (!p) return null;
+    stmtId = id;
+    renderStatement(p);
+    drawStatement(p);
+    openScrim('sheet-statement');
+    return p;
+  }
+  function drawStatement(p) {
+    var canvas = $('#stmt-canvas'); if (!canvas || !p) return;
+    var ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return;
+    loadImg(coverSrc(), function (bg) {
+      try {
+        ctx.clearRect(0, 0, CARD_W, CARD_H);
+        paintStatementCard(ctx, p, bg);
+      } catch (e) {}
+      stmtDrawStamp = Date.now();
+    });
+  }
+  function drawFit(ctx, text, x, y, maxW, base, weight, color, align) {
+    var size = base, w = 0;
+    for (var i = 0; i < 18; i++) {
+      ctx.font = (weight || 'bold') + ' ' + size + 'px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      try { w = ctx.measureText(String(text)).width; } catch (e) { w = 0; }
+      if (w <= maxW || size <= 18) break;
+      size -= 2;
+    }
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(String(text), x, y);
+  }
+  function paintStatementCard(ctx, p, bg) {
+    paintBackdrop(ctx, bg);
+    paintTopPill(ctx);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 74px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('정산 명세서', 64, 236);
+    ctx.fillStyle = '#ffd08a';
+    ctx.font = 'bold 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('모의 · 실제 입금 없음', 1016, 232);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '600 28px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText((p.no || '—') + ' · ' + p.date, 66, 288);
+
+    var meta = [
+      ['정산번호', p.no || '—'],
+      ['일자 / 예정일', p.date + ' / ' + p.dueDate],
+      ['상태', p.status],
+      ['은행 · 예금주', (p.bank || '—') + ' · ' + (p.owner || '미입력')],
+      ['계좌 (마스킹)', p.numberMasked || '—'],
+      ['사업자 구분', p.accountKind || '—']
+    ];
+    for (var i = 0; i < meta.length; i++) {
+      var yy = 356 + i * 46;
+      ctx.fillStyle = 'rgba(255,255,255,0.68)';
+      ctx.font = '600 28px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(meta[i][0], 66, yy);
+      drawFit(ctx, meta[i][1], 350, yy, 668, 30, 'bold', '#ffffff', 'left');
+    }
+
+    rrectPath(ctx, 62, 648, 956, 372, 30);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+    rrectPath(ctx, 62, 648, 956, 372, 30); ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = '600 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('총 정산 금액', 92, 712);
+    drawFit(ctx, won(p.amount), 988, 714, 420, 46, 'bold', '#ffffff', 'right');
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(92, 744); ctx.lineTo(988, 744); ctx.stroke();
+
+    var rows = [
+      ['플랫폼/PG 수수료 (' + fmtRate(p.feeRate) + '%)', '-' + won(p.fee)],
+      ['부가세 (' + VAT_RATE + '%' + (p.vatOn ? '' : ' · 미적용') + ')', p.vatOn ? '-' + won(p.vat) : '미적용'],
+      ['원천징수 (' + fmtRate(p.whRate) + '% · ' + p.whKind + ')', '-' + won(p.wh)]
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      var ry = 796 + r * 46;
+      drawFit(ctx, rows[r][0], 92, ry, 560, 28, '600', 'rgba(255,255,255,0.82)', 'left');
+      drawFit(ctx, rows[r][1], 988, ry, 280, 30, 'bold', '#ffffff', 'right');
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(92, 922); ctx.lineTo(988, 922); ctx.stroke();
+    ctx.fillStyle = '#ffd08a';
+    drawFit(ctx, '실수령 예정액', 92, 982, 420, 38, 'bold', '#ffd08a', 'left');
+    drawFit(ctx, won(p.net), 988, 986, 440, 66, 'bold', '#ffd08a', 'right');
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '600 26px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('모의 정산 명세서예요. 실제 은행 이체·입금은 없어요.', 66, 1078);
+    ctx.fillStyle = 'rgba(255,255,255,0.66)';
+    ctx.font = '600 24px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('자동 정산·입금은 서버/PG 연동 후 가능해요.', 66, 1116);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(120, 1176); ctx.lineTo(CARD_W - 120, 1176); ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = 'bold 34px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(HANDLE, CARD_W / 2, 1242);
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+    ctx.font = '600 25px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458', CARD_W / 2, 1288);
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.font = '600 22px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(APP_PATH, CARD_W / 2, 1324);
+  }
+  function statementDataUrl() {
+    var c = $('#stmt-canvas');
+    try { return c.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  function statementFilename(p) {
+    return 'SweetSeonu_MusicMarket_statement_' + (p && p.no ? p.no : todayStr()) + '.png';
+  }
+  function statementShareText(p) {
+    return APP_NAME + ' 🎧\n정산 명세서 (모의) · ' + (p.no || p.date) + '\n총 ' + won(p.amount) + ' → 실수령 예정 ' + won(p.net) + ' · ' + payoutWhere(p) + '\n' + APP_URL;
+  }
+  function saveStatementPng() {
+    var p = findPayout(stmtId); if (!p) { toast('정산 내역을 찾을 수 없어요'); return; }
+    var dataUrl = statementDataUrl();
+    if (!dataUrl) { toast('명세서를 만들지 못했어요'); return; }
+    var filename = statementFilename(p);
+    var b = bridge();
+    if (b && b.saveFile) { try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요'); return; } catch (e) {} }
+    downloadDataUrl(dataUrl, filename);
+    toast('명세서 PNG를 저장했어요');
+  }
+  function shareStatementPng() {
+    var p = findPayout(stmtId); if (!p) { toast('정산 내역을 찾을 수 없어요'); return; }
+    var dataUrl = statementDataUrl();
+    if (!dataUrl) { toast('명세서를 만들지 못했어요'); return; }
+    var filename = statementFilename(p);
+    var text = statementShareText(p);
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    var fallback = function () {
+      downloadDataUrl(dataUrl, filename);
+      openShareFallback(text);
+      toast('명세서 PNG를 저장하고 공유 문구를 열었어요');
+    };
+    try {
+      if (navigator.canShare && window.File && $('#stmt-canvas').toBlob) {
+        $('#stmt-canvas').toBlob(function (blob) {
+          if (!blob) return fallback();
+          try {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: APP_NAME, text: text }).catch(function () {});
+            else fallback();
+          } catch (e) { fallback(); }
+        }, 'image/png');
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     가사 — 보기 · 복사 폴백 · .txt 저장
+     ══════════════════════════════════════════════════════════ */
+  var lyrId = null;
+
+  function trimLyrics(s) {
+    return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/^\s+|\s+$/g, '').slice(0, 2000);
+  }
+  function sanitizeFilenamePart(s) {
+    var out = String(s == null ? '' : s).replace(/[\\/:*?"<>|\r\n]/g, '_').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 40);
+    return out || 'track';
+  }
+  function lyricsFileText(t) {
+    return [
+      t.title + ' — ' + t.artist,
+      t.genre + ' · ' + APP_NAME,
+      '',
+      trimLyrics(t.lyrics),
+      '',
+      '@sweetseoun · ' + APP_PATH
+    ].join('\n');
+  }
+  function textToDataUrl(text) {
+    var b64 = '';
+    try { b64 = window.btoa(unescape(encodeURIComponent(text))); }
+    catch (e) {
+      try {
+        if (window.TextEncoder) {
+          var bytes = new TextEncoder().encode(text), bin = '';
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          b64 = window.btoa(bin);
+        }
+      } catch (e2) { b64 = ''; }
+    }
+    return 'data:text/plain;charset=utf-8;base64,' + b64;
+  }
+  function openLyrics(id) {
+    var t = getTrack(id); if (!t) return null;
+    lyrId = id;
+    var title = $('#lyr-title'); if (title) title.textContent = t.title;
+    var sub = $('#lyr-sub'); if (sub) sub.textContent = t.artist + ' · ' + t.genre + ' · 가사';
+    var lyr = trimLyrics(t.lyrics);
+    var body = $('#lyr-body');
+    if (body) body.textContent = lyr || '아직 등록된 가사가 없어요.\n[곡 올리기]나 [수정]에서 가사를 입력해 보세요.';
+    var sv = $('#lyr-save'); if (sv) sv.disabled = !lyr;
+    openScrim('sheet-lyrics');
+    return t;
+  }
+  function copyLyrics() {
+    var body = $('#lyr-body'); if (!body) return;
+    var t = getTrack(lyrId); var lyr = t ? trimLyrics(t.lyrics) : '';
+    if (!lyr) { toast('복사할 가사가 없어요'); return; }
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(lyr); toast('가사를 복사했어요'); return; } catch (e) {} }
+    try {
+      var range = document.createRange(); range.selectNodeContents(body);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    } catch (e) {}
+    toast('가사를 길게 눌러 복사해 주세요');
+  }
+  function saveLyricsTxt() {
+    var t = getTrack(lyrId); if (!t) return false;
+    var lyr = trimLyrics(t.lyrics);
+    if (!lyr) { toast('저장할 가사가 없어요'); return false; }
+    var text = lyricsFileText(t);
+    var filename = 'SweetSeonu_Lyrics_' + sanitizeFilenamePart(t.title) + '.txt';
+    var b = bridge();
+    if (b && b.saveFile) {
+      try { b.saveFile(textToDataUrl(text), filename, 'text/plain'); toast('가사 .txt를 다운로드 폴더에 저장했어요'); return true; } catch (e) {}
+    }
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { a.parentNode && a.parentNode.removeChild(a); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e) {} }, 800);
+      toast('가사 .txt 저장 · ' + filename);
+      return true;
+    } catch (e) { toast('가사를 저장하지 못했어요'); return false; }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     노래 다운로드 — 내 음원(IndexedDB) 그대로 · 데모/내장 비트는 WAV 렌더
+     ══════════════════════════════════════════════════════════ */
+  function patternForDownload(t) {
+    if (t.demo && t.pattern) return t.pattern;
+    if (t.preset) {
+      for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === t.preset) return PRESETS[i].pattern;
+    }
+    return PRESETS[0].pattern;
+  }
+  function extForMime(mime) {
+    var m = String(mime || '').toLowerCase();
+    if (m.indexOf('mpeg') >= 0 || m.indexOf('mp3') >= 0) return 'mp3';
+    if (m.indexOf('wav') >= 0) return 'wav';
+    if (m.indexOf('mp4') >= 0 || m.indexOf('m4a') >= 0) return 'm4a';
+    if (m.indexOf('ogg') >= 0 || m.indexOf('opus') >= 0) return 'ogg';
+    if (m.indexOf('flac') >= 0) return 'flac';
+    if (m.indexOf('aac') >= 0) return 'aac';
+    return 'audio';
+  }
+  function downloadBlobFile(blob, filename, okMsg) {
+    var b = bridge();
+    if (b && b.saveFile) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () {
+          try {
+            b.saveFile(String(fr.result || ''), filename, blob.type || 'application/octet-stream');
+            toast(okMsg || ('다운로드 · ' + filename));
+          } catch (e) { toast('다운로드하지 못했어요'); }
+        };
+        fr.onerror = function () { toast('파일을 읽지 못했어요'); };
+        fr.readAsDataURL(blob);
+        return true;
+      } catch (e) {}
+    }
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { a.parentNode && a.parentNode.removeChild(a); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e) {} }, 800);
+      toast(okMsg || ('다운로드 시작 · ' + filename));
+      return true;
+    } catch (e) { toast('다운로드하지 못했어요'); return false; }
+  }
+  function writeAscii(dv, off, str) {
+    for (var i = 0; i < str.length; i++) dv.setUint8(off + i, str.charCodeAt(i));
+  }
+  function encodeWav(samples, sampleRate) {
+    var n = samples.length;
+    var buf = new ArrayBuffer(44 + n * 2);
+    var dv = new DataView(buf);
+    writeAscii(dv, 0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); writeAscii(dv, 8, 'WAVE');
+    writeAscii(dv, 12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, sampleRate, true); dv.setUint32(28, sampleRate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    writeAscii(dv, 36, 'data'); dv.setUint32(40, n * 2, true);
+    var off = 44;
+    for (var i = 0; i < n; i++) {
+      var s = Math.max(-1, Math.min(1, samples[i]));
+      dv.setInt16(off, Math.round(s * 32767), true);
+      off += 2;
+    }
+    return buf;
+  }
+  function encodeWavFromBuffer(audioBuf) {
+    var ch = audioBuf.getChannelData(0);
+    return encodeWav(ch, audioBuf.sampleRate);
+  }
+  function oscSample(wave, phase) {
+    var p = phase - Math.floor(phase);
+    if (wave === 'sine') return Math.sin(2 * Math.PI * p);
+    if (wave === 'sawtooth') return 2 * p - 1;
+    if (wave === 'square') return p < 0.5 ? 1 : -1;
+    return 4 * Math.abs(p - 0.5) - 1;
+  }
+  function addTone(out, sr, t0, durSec, freq, wave, amp) {
+    var start = Math.max(0, Math.floor(t0 * sr));
+    var len = Math.floor(durSec * sr);
+    var end = Math.min(out.length, start + len);
+    var attack = Math.max(1, Math.floor(0.015 * sr));
+    if (end <= start) return;
+    for (var k = start; k < end; k++) {
+      var idx = k - start;
+      var env = idx < attack ? (idx / attack) : Math.exp(-3.2 * (idx - attack) / Math.max(1, len - attack));
+      out[k] += amp * env * oscSample(wave, freq * (k / sr));
+    }
+  }
+  function synthPcm(pattern, sr, dur) {
+    var n = Math.floor(sr * dur);
+    var out = new Float32Array(n);
+    var stepDur = 60 / pattern.bpm / 2;
+    var steps = Math.ceil(dur / stepDur);
+    var notes = pattern.notes || [0];
+    var bass = pattern.bass || [0];
+    var MASTER = 0.22;
+    for (var i = 0; i < steps; i++) {
+      var t0 = i * stepDur;
+      var note = notes[i % notes.length];
+      if (note != null) addTone(out, sr, t0, stepDur * 0.95, midiFreq(pattern.root + note), pattern.wave || 'triangle', 0.75 * MASTER);
+      if (i % 2 === 0) {
+        var b = bass[(i >> 1) % bass.length] || 0;
+        addTone(out, sr, t0, stepDur * 1.8, midiFreq(pattern.root - 24 + b), 'sine', 0.5 * MASTER);
+      }
+    }
+    return out;
+  }
+  function schedulePatternOffline(ctx, pattern, master, dur) {
+    var stepDur = 60 / pattern.bpm / 2;
+    var steps = Math.ceil(dur / stepDur);
+    var notes = pattern.notes || [0];
+    var bass = pattern.bass || [0];
+    for (var i = 0; i < steps; i++) {
+      var when = i * stepDur + 0.01;
+      var n = notes[i % notes.length];
+      try {
+        if (n != null) {
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = pattern.wave || 'triangle';
+          osc.frequency.setValueAtTime(midiFreq(pattern.root + n), when);
+          g.gain.setValueAtTime(0.0001, when);
+          g.gain.linearRampToValueAtTime(0.75, when + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, when + stepDur * 0.95);
+          osc.connect(g); g.connect(master);
+          osc.start(when); osc.stop(when + stepDur);
+        }
+        if (i % 2 === 0) {
+          var b = bass[(i >> 1) % bass.length] || 0;
+          var o2 = ctx.createOscillator();
+          var g2 = ctx.createGain();
+          o2.type = 'sine';
+          o2.frequency.setValueAtTime(midiFreq(pattern.root - 24 + b), when);
+          g2.gain.setValueAtTime(0.0001, when);
+          g2.gain.linearRampToValueAtTime(0.5, when + 0.02);
+          g2.gain.exponentialRampToValueAtTime(0.001, when + stepDur * 1.8);
+          o2.connect(g2); g2.connect(master);
+          o2.start(when); o2.stop(when + stepDur * 2);
+        }
+      } catch (e) {}
+    }
+  }
+  var WAV_SR = 22050;
+  function renderPatternWav(pattern, cb) {
+    var dur = SYNTH_DUR;
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (OAC) {
+      try {
+        var octx = new OAC(1, Math.floor(WAV_SR * dur), WAV_SR);
+        var master = octx.createGain();
+        master.gain.value = 0.22;
+        master.connect(octx.destination);
+        schedulePatternOffline(octx, pattern, master, dur);
+        var done = false;
+        var finish = function (buf) {
+          if (done) return; done = true;
+          try { cb(encodeWavFromBuffer(buf)); }
+          catch (e) { cb(encodeWav(synthPcm(pattern, WAV_SR, dur), WAV_SR)); }
+        };
+        var pr = octx.startRendering();
+        if (pr && pr.then) {
+          pr.then(function (buf) { finish(buf); })
+            .catch(function () { if (!done) { done = true; cb(encodeWav(synthPcm(pattern, WAV_SR, dur), WAV_SR)); } });
+        } else if (pr && typeof pr === 'object') {
+          pr.oncomplete = function (e) { finish(e.renderedBuffer); };
+        } else {
+          done = true;
+          cb(encodeWav(synthPcm(pattern, WAV_SR, dur), WAV_SR));
+        }
+        return;
+      } catch (e) {}
+    }
+    cb(encodeWav(synthPcm(pattern, WAV_SR, dur), WAV_SR));
+  }
+  function renderTrackWav(t, cb) {
+    renderPatternWav(patternForDownload(t), function (wavBuf) { cb(wavBuf); });
+  }
+  function downloadTrack(id) {
+    var t = getTrack(id); if (!t) return false;
+    var title = sanitizeFilenamePart(t.title);
+    if (t.mine && t.audioKey && String(t.audioKey).indexOf(':') > 0) {
+      getAudioBlob(t.audioKey, function (blob) {
+        if (blob && blob.size) {
+          var fn = 'SweetSeonu_Track_' + title + '.' + extForMime(blob.type);
+          downloadBlobFile(blob, fn, '내 음원 다운로드 · ' + fn);
+        } else {
+          renderTrackWav(t, function (wavBuf) {
+            var fn2 = 'SweetSeonu_Track_' + title + '.wav';
+            downloadBlobFile(new Blob([wavBuf], { type: 'audio/wav' }), fn2, 'WAV 다운로드 · ' + fn2);
+          });
+        }
+      });
+      return true;
+    }
+    renderTrackWav(t, function (wavBuf) {
+      var fn = 'SweetSeonu_Track_' + title + '.wav';
+      downloadBlobFile(new Blob([wavBuf], { type: 'audio/wav' }), fn, 'WAV 다운로드 · ' + fn);
+    });
+    return true;
+  }
+
   function cycleTheme() {
     var order = ['auto', 'light', 'dark'];
     var cur = order.indexOf(state.settings.theme || 'auto');
@@ -2584,6 +3715,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         else if (act === 'like') toggleLike(id);
         else if (act === 'buy') openPurchase(id);
         else if (act === 'tip') openTip(id);
+        else if (act === 'lyrics') openLyrics(id);
+        else if (act === 'download') downloadTrack(id);
         return;
       }
       var a = e.target.closest ? e.target.closest('a.tlink') : null;
@@ -2600,6 +3733,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       if (player.playing) pausePlayback(); else resumePlayback();
     });
     var pc = $('#pl-close'); if (pc) pc.addEventListener('click', closePlayer);
+    var pll = $('#pl-lyrics'); if (pll) pll.addEventListener('click', function () { if (player.trackId) openLyrics(player.trackId); });
 
     // 프사 변경 (첫 화면)
     var ab = $('#ava-change-btn'); var af = $('#my-ava-file');
@@ -2654,6 +3788,85 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     });
     var pbtn = $('#payout-btn'); if (pbtn) pbtn.addEventListener('click', requestPayout);
 
+    // 정산 계좌 관리
+    var accAdd = $('#acc-add-btn');
+    if (accAdd) accAdd.addEventListener('click', function () {
+      if (state.accounts.length >= MAX_ACCOUNTS) { toast('정산 계좌는 최대 ' + MAX_ACCOUNTS + '개까지 등록할 수 있어요'); return; }
+      openAccountSheet();
+    });
+    var accList = $('#acc-list');
+    if (accList) accList.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-aact]') : null;
+      if (!b) return;
+      var li = b.closest('.acc-card'); if (!li) return;
+      var id = li.getAttribute('data-acc-id');
+      var act = b.getAttribute('data-aact');
+      if (act === 'reveal') toggleAccReveal(id);
+      else if (act === 'default') setDefaultAccount(id);
+      else if (act === 'edit') openAccountSheet(id);
+      else if (act === 'del') armOrDeleteAccount(id);
+    });
+    var accBank = $('#acc-bank'); if (accBank) accBank.addEventListener('change', syncBankCustom);
+    var accKindEl = $('#acc-kind');
+    if (accKindEl) accKindEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-acc-kind]') : null;
+      if (b) selectAccKind(b.getAttribute('data-acc-kind'));
+    });
+    var accSaveEl = $('#acc-save'); if (accSaveEl) accSaveEl.addEventListener('click', saveAccount);
+    var accGuideBtn = $('#acc-guide-btn'); if (accGuideBtn) accGuideBtn.addEventListener('click', copyAccGuide);
+    var accGuideCopy = $('#acc-guide-copy'); if (accGuideCopy) accGuideCopy.addEventListener('click', copyAccGuideText);
+    var accGuideOk = $('#acc-guide-ok'); if (accGuideOk) accGuideOk.addEventListener('click', function () { closeScrim('sheet-acc-guide'); });
+    var upLinkAcc = $('#up-link-acc'); if (upLinkAcc) upLinkAcc.addEventListener('click', fillTrackLinkFromAccount);
+    var studioAccBtn = $('#studio-acc-btn'); if (studioAccBtn) studioAccBtn.addEventListener('click', goAccountSection);
+    var pfAccBtn = $('#pf-acc-btn'); if (pfAccBtn) pfAccBtn.addEventListener('click', goAccountSection);
+
+    // 정산 계산 설정 (수수료율 · 원천징수 · 부가세)
+    var feeRateEl = $('#fee-rate');
+    if (feeRateEl) feeRateEl.addEventListener('input', function () {
+      var v = Number(feeRateEl.value);
+      if (!isFinite(v)) v = DEFAULT_FEE_RATE;
+      settleConfig().feeRate = clamp(Math.round(v * 10) / 10, 0, 30);
+      persist(); renderSettleUI();
+    });
+    var feeChips = $('#fee-chips');
+    if (feeChips) feeChips.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-fee]') : null;
+      if (!b) return;
+      settleConfig().feeRate = clamp(Number(b.getAttribute('data-fee')) || 0, 0, 30);
+      persist(); renderSettleUI();
+    });
+    var whSeg = $('#wh-seg');
+    if (whSeg) whSeg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-wh]') : null;
+      if (!b) return;
+      settleConfig().whKind = b.getAttribute('data-wh') === '사업자·법인' ? '사업자·법인' : '개인';
+      persist(); renderSettleUI();
+    });
+    var vatChk = $('#vat-chk');
+    if (vatChk) vatChk.addEventListener('change', function () {
+      settleConfig().vat = !!vatChk.checked;
+      persist(); renderSettleUI();
+    });
+
+    // 정산 내역: 상태 변경 · 명세서
+    var plEl = $('#payout-list');
+    if (plEl) plEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-pact]') : null;
+      if (!b) return;
+      var li = b.closest('.pay-item'); if (!li) return;
+      var id = li.getAttribute('data-pay-id');
+      var act = b.getAttribute('data-pact');
+      if (act === 'status') advancePayoutStatus(id);
+      else if (act === 'statement') openStatement(id);
+    });
+    var stmtSave = $('#stmt-save'); if (stmtSave) stmtSave.addEventListener('click', saveStatementPng);
+    var stmtShareEl = $('#stmt-share'); if (stmtShareEl) stmtShareEl.addEventListener('click', shareStatementPng);
+
+    // 가사 시트 · 노래 다운로드
+    var lyrCopy = $('#lyr-copy'); if (lyrCopy) lyrCopy.addEventListener('click', copyLyrics);
+    var lyrSave = $('#lyr-save'); if (lyrSave) lyrSave.addEventListener('click', saveLyricsTxt);
+    var lyrDownload = $('#lyr-download'); if (lyrDownload) lyrDownload.addEventListener('click', function () { if (lyrId) downloadTrack(lyrId); });
+
     // 스튜디오: 내 곡 관리
     var mt = $('#my-tracks');
     if (mt) mt.addEventListener('click', function (e) {
@@ -2668,8 +3881,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     });
     var bt = $('#bought-list');
     if (bt) bt.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-bact="play"]') : null;
-      if (b) togglePlay(b.getAttribute('data-id'));
+      var b = e.target.closest ? e.target.closest('[data-bact]') : null;
+      if (!b) return;
+      if (b.getAttribute('data-bact') === 'play') togglePlay(b.getAttribute('data-id'));
+      else if (b.getAttribute('data-bact') === 'download') downloadTrack(b.getAttribute('data-id'));
     });
 
     // 카드
@@ -2771,6 +3986,50 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       updateCalc: updateCalc,
       calcResult: updateCalc,
       requestPayout: requestPayout,
+      openAccountSheet: openAccountSheet,
+      saveAccount: saveAccount,
+      accounts: function () { return state.accounts; },
+      defaultAccount: defaultAccount,
+      settleConfig: settleConfig,
+      settleCalc: settleCalc,
+      maskAccount: maskAccount,
+      setSettle: function (cfg) {
+        var s = settleConfig();
+        if (cfg && typeof cfg === 'object') {
+          if (cfg.feeRate != null && isFinite(Number(cfg.feeRate))) s.feeRate = clamp(Math.round(Number(cfg.feeRate) * 10) / 10, 0, 30);
+          if (cfg.whKind === '개인' || cfg.whKind === '사업자·법인') s.whKind = cfg.whKind;
+          if (cfg.vat != null) s.vat = !!cfg.vat;
+        }
+        persist(); renderSettleUI();
+        return s;
+      },
+      setDefaultAccount: setDefaultAccount,
+      toggleAccReveal: toggleAccReveal,
+      armOrDeleteAccount: armOrDeleteAccount,
+      copyAccGuide: copyAccGuide,
+      copyAccGuideText: copyAccGuideText,
+      accountGuideText: function (id) { return accountGuideText(id ? findAccount(id) : defaultAccount()); },
+      fillTrackLinkFromAccount: fillTrackLinkFromAccount,
+      goAccountSection: goAccountSection,
+      advancePayoutStatus: advancePayoutStatus,
+      openStatement: openStatement,
+      statementDataUrl: statementDataUrl,
+      statementFilename: function () { return statementFilename(findPayout(stmtId)); },
+      statementRows: function () { var p = findPayout(stmtId); return p ? statementRows(p) : null; },
+      statementDrawStamp: function () { return stmtDrawStamp; },
+      saveStatementPng: saveStatementPng,
+      shareStatementPng: shareStatementPng,
+      openLyrics: openLyrics,
+      copyLyrics: copyLyrics,
+      saveLyricsTxt: saveLyricsTxt,
+      lyricsFileText: function () { var t = getTrack(lyrId); return t ? lyricsFileText(t) : ''; },
+      downloadTrack: downloadTrack,
+      renderTrackWavData: function (id, cb) {
+        var t = getTrack(id);
+        if (!t) return cb && cb(null);
+        renderTrackWav(t, function (buf) { if (cb) cb(buf); });
+      },
+      lyricOf: function (id) { var t = getTrack(id); return t ? trimLyrics(t.lyrics) : ''; },
       openTrackEdit: openTrackEdit,
       saveTrackEdit: saveTrackEdit,
       openPrice: openPrice,
