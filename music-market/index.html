@@ -2588,11 +2588,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       }
       var a = e.target.closest ? e.target.closest('a.tlink') : null;
       if (a && /^https?:/i.test(a.getAttribute('href') || '')) {
-        e.preventDefault();
         var url = a.getAttribute('href');
         var br = bridge();
-        if (br && br.openUrl) { try { br.openUrl(url); return; } catch (er) {} }
-        try { window.open(url, '_blank', 'noopener'); } catch (er) {}
+        if (br && br.openUrl) { try { e.preventDefault(); br.openUrl(url); } catch (er) {} }
       }
     });
 
