@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f0e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0b12" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 뮤비 스튜디오 — 비트와 멜로디를 만들고, 가사 한꺼번에 붙여넣기·LRC 불러오기/내보내기·가사 스타일 커스텀으로 뮤직비디오를 완성하는 스튜디오 · 후원·정산 탭(카카오페이·토스 후원 링크·응원 수익·정산 계좌·모의 정산 명세서 카드)">
+<meta name="description" content="스위트서누 뮤비 스튜디오 v1.3.0 — 장르·무드 프리셋 12종·키/조성·리버브·밸런스·비트 WAV 저장·랜덤 곡 조합, 장면 12장·전환 8종·화면 필터 8종·파티클·자막 스타일 5종·랜덤 뮤비 스타일, 가사 한꺼번에 붙여넣기·LRC·가사 스타일, 후원·정산 탭(카카오페이·토스 후원 링크·응원 수익·정산 계좌·모의 정산 명세서 카드)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23140f1c'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23e9ad48' stroke-width='4'/%3E%3Cpath d='M27 20l18 12-18 12z' fill='%23e2544c'/%3E%3C/svg%3E">
 <title>스위트서누 뮤비 스튜디오</title>
 <style>
@@ -587,6 +587,31 @@ select.text-input{padding:0 8px}
   .tab .tab-n{padding:1px 4px;font-size:9.5px}
 }
 
+/* ── v1.3.0 노래·뮤비 확장 ───────────────────────────────── */
+.scene-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.scene-topbar .sec-count b{color:var(--accent-2);font-family:var(--font-num)}
+.cap-card{background:var(--panel-2);border:1px solid var(--line-2);border-radius:18px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;margin-bottom:11px}
+.cap-card .ls-head h4{margin:0;font-family:var(--font-display);font-size:14px;font-weight:900}
+.scene-sel{min-height:36px;font-size:12px;font-weight:700;flex:1 1 0;min-width:0;padding:0 6px;border-radius:9px}
+.scene-title-in{font-weight:800}
+.key-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.key-row .ls-lbl{min-width:52px}
+.key-chip{min-height:34px;min-width:38px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:800;color:var(--ink-2);font-family:var(--font-num)}
+.key-chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.key-chip:active{transform:scale(.95)}
+.mood-note{font-size:11px;color:var(--ink-3);margin:7px 2px 0;line-height:1.5}
+.mood-note b{color:var(--ink-2)}
+.rand-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.rand-row .btn{flex:1 1 44%}
+.bass-note{font-size:10.5px;font-weight:800;color:var(--ink-3);margin-left:4px}
+.mix-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.mix-row label{font-size:11.5px;font-weight:800;color:var(--ink-2);flex:none;width:78px}
+.mix-row .mix-val{font-family:var(--font-num);font-size:12px;font-weight:800;color:var(--accent-2);min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.mix-row .ls-small{flex:none}
+.mix-seg{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.add-scene[disabled]{opacity:.55;pointer-events:none}
+.scene-dup-note{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+
 /* ── modal ──────────────────────────────────────────────── */
 .modal{position:fixed;inset:0;z-index:90;background:rgba(8,6,14,.58);display:flex;align-items:flex-end;justify-content:center;padding:0}
 @media (min-width:640px){ .modal{align-items:center;padding:20px} }
@@ -735,7 +760,7 @@ select.text-input{padding:0 8px}
     <div class="footer-links">
       <a href="https://sweetseoun.github.io/mv/" target="_blank" rel="noopener">웹에서 열기 · sweetseoun.github.io/mv</a>
     </div>
-    <div>© 주식회사 스위트서누 · SWEETSEONU MV STUDIO · v1.2.0</div>
+    <div>© 주식회사 스위트서누 · SWEETSEONU MV STUDIO · v1.3.0</div>
   </footer>
 </main>
 
@@ -783,8 +808,45 @@ select.text-input{padding:0 8px}
   };
   var DEFAULT_SETTINGS = { theme: 'auto', ratio: '16:9', tab: 'music', lastProject: '' };
 
-  /* ── v1.2.0 후원 · 정산 상수 ─────────────────────────────── */
-  var VERSION = '1.2.0';
+  /* ── v1.2.0 후원 · 정산 상수 · v1.3.0 노래·뮤비 확장 상수 ── */
+  var VERSION = '1.3.0';
+  var MAX_SCENES = 12;
+  var KEYS = [
+    { id: 'C', label: 'C', semis: 0 },
+    { id: 'D', label: 'D', semis: 2 },
+    { id: 'E', label: 'E', semis: 4 },
+    { id: 'F', label: 'F', semis: 5 },
+    { id: 'G', label: 'G', semis: 7 },
+    { id: 'A', label: 'A', semis: 9 },
+    { id: 'Bb', label: 'B♭', semis: 10 }
+  ];
+  var TRANSITIONS = [
+    { id: 'fade', label: '페이드' },
+    { id: 'slide', label: '슬라이드' },
+    { id: 'zoomIn', label: '줌인' },
+    { id: 'zoomOut', label: '줌아웃' },
+    { id: 'blur', label: '블러' },
+    { id: 'wipe', label: '와이프' },
+    { id: 'flash', label: '플래시' },
+    { id: 'rotate', label: '회전' }
+  ];
+  var FILTERS = [
+    { id: 'none', label: '없음' },
+    { id: 'film', label: '필름' },
+    { id: 'neon', label: '네온' },
+    { id: 'lavender', label: '라벤더' },
+    { id: 'sunset', label: '웜선셋' },
+    { id: 'mono', label: '모노' },
+    { id: 'glitch', label: '글리치' },
+    { id: 'vignette', label: '비네트' }
+  ];
+  var CAPTION_PRESETS = [
+    { id: 'cinematic', label: '영화' },
+    { id: 'neon', label: '네온' },
+    { id: 'hand', label: '손글씨' },
+    { id: 'karaoke', label: '가라오케' },
+    { id: 'simple', label: '심플' }
+  ];
   var APP_URL = 'https://sweetseoun.github.io/mv/';
   var DEFAULT_TOSS_URL = '';
   var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
@@ -808,12 +870,15 @@ select.text-input{padding:0 8px}
     { id: 'bounce', label: '비트 바운스' }
   ];
   var EFFECTS = [
-    { id: 'snow', label: '눈 내림' },
+    { id: 'none', label: '없음' },
+    { id: 'snow', label: '눈' },
+    { id: 'blossom', label: '벚꽃' },
     { id: 'sparkle', label: '반짝이' },
     { id: 'heart', label: '하트' },
+    { id: 'note', label: '음표' },
+    { id: 'rain', label: '빗방울' },
     { id: 'grain', label: '필름 그레인' },
-    { id: 'glow', label: '글로우' },
-    { id: 'none', label: '없음' }
+    { id: 'glow', label: '글로우' }
   ];
   var LYRIC_STYLE_PRESETS = [
     { id: 'clean', label: '클린 자막' },
@@ -861,17 +926,18 @@ select.text-input{padding:0 8px}
   var CHARS_BY_SRC = {};
   CHARS.forEach(function (c) { CHARS_BY_SRC[c.src] = c; });
 
-  /* ── 내장 비트 프리셋 5종 ───────────────────────────────── */
+  /* ── 내장 비트 프리셋 12종 (v1.3.0) + 이전 프리셋 3종(하위 호환) ── */
   var MOODS = [
     {
-      id: 'xmas', name: '크리스마스 로파이', color: '#d9534f', bpm: 84, wave: 'triangle', leadWave: 'sine',
-      chords: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]],
-      melody: [76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 72, 0, 74, 0, 76, 0],
-      kick: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      id: 'lofi', name: '로파이', color: '#d9a441', bpm: 78, wave: 'triangle', leadWave: 'sine',
+      chords: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]],
+      melody: [72, 0, 0, 76, 0, 0, 74, 0, 72, 0, 0, 69, 0, 0, 72, 0],
+      kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
       snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
       hat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
       chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-      lead: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1]
+      lead: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0]
     },
     {
       id: 'citypop', name: '시티팝', color: '#e08a4a', bpm: 108, wave: 'triangle', leadWave: 'square',
@@ -880,6 +946,7 @@ select.text-input{padding:0 8px}
       kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
       snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
       hat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1],
+      bass: [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0],
       chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
       lead: [1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0]
     },
@@ -890,8 +957,125 @@ select.text-input{padding:0 8px}
       kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
       snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
       hat: [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      bass: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0],
       chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
       lead: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]
+    }
+  ];
+  /* v1.3.0 신규 프리셋 9종 (시티팝·발라드는 위 기존 데이터 그대로) */
+  MOODS.push(
+    {
+      id: 'synthwave', name: '신스웨이브', color: '#b06bd6', bpm: 116, wave: 'sawtooth', leadWave: 'square',
+      chords: [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]],
+      melody: [69, 0, 72, 0, 76, 0, 72, 0, 74, 0, 0, 71, 72, 0, 76, 0],
+      kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      bass: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      lead: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0]
+    },
+    {
+      id: 'acoustic', name: '어쿠스틱', color: '#c08a5a', bpm: 92, wave: 'triangle', leadWave: 'triangle',
+      chords: [[48, 52, 55, 60], [43, 47, 50, 55], [45, 48, 52, 57], [41, 45, 48, 53]],
+      melody: [72, 0, 76, 0, 74, 0, 72, 0, 69, 0, 72, 0, 74, 0, 0, 0],
+      kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      chord: [1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      lead: [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0]
+    },
+    {
+      id: 'kpop', name: 'K-POP 댄스', color: '#e0568a', bpm: 122, wave: 'square', leadWave: 'sawtooth',
+      chords: [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 65]],
+      melody: [76, 0, 0, 76, 79, 0, 76, 0, 74, 0, 0, 74, 72, 0, 74, 0],
+      kick: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+      hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      bass: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+      chord: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+      lead: [1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1]
+    },
+    {
+      id: 'trap', name: '트랩/힙합', color: '#6c9a6a', bpm: 88, wave: 'triangle', leadWave: 'square',
+      chords: [[50, 53, 57, 60], [46, 50, 53, 57], [53, 56, 60, 63], [48, 52, 55, 60]],
+      melody: [74, 0, 0, 77, 0, 0, 74, 0, 72, 0, 0, 69, 0, 0, 72, 0],
+      kick: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0],
+      hat: [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+      bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      chord: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      lead: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]
+    },
+    {
+      id: 'dreampop', name: '드림팝', color: '#8f9be8', bpm: 96, wave: 'sine', leadWave: 'sine',
+      chords: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 66]],
+      melody: [76, 0, 0, 0, 79, 0, 0, 76, 0, 0, 72, 0, 74, 0, 0, 0],
+      kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      bass: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0],
+      chord: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0],
+      lead: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+    },
+    {
+      id: 'bossa', name: '보사노바', color: '#d4b45a', bpm: 102, wave: 'sine', leadWave: 'triangle',
+      chords: [[55, 59, 62, 65], [53, 57, 60, 64], [50, 53, 57, 60], [48, 52, 55, 59]],
+      melody: [71, 0, 72, 0, 74, 0, 0, 72, 69, 0, 72, 0, 74, 0, 0, 0],
+      kick: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      bass: [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+      chord: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+      lead: [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0]
+    },
+    {
+      id: 'rock', name: '락', color: '#d9534f', bpm: 128, wave: 'sawtooth', leadWave: 'sawtooth',
+      chords: [[52, 59, 64, 67], [48, 55, 60, 64], [55, 62, 67, 71], [50, 57, 62, 66]],
+      melody: [76, 0, 76, 0, 79, 0, 76, 0, 74, 0, 76, 0, 79, 0, 0, 0],
+      kick: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      bass: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      chord: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+      lead: [1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0]
+    },
+    {
+      id: 'jazz', name: '재즈', color: '#c8953a', bpm: 112, wave: 'triangle', leadWave: 'sine',
+      chords: [[53, 57, 60, 64], [50, 53, 57, 60], [55, 59, 62, 65], [48, 52, 55, 59]],
+      melody: [72, 0, 74, 76, 79, 0, 76, 0, 74, 0, 72, 0, 69, 0, 72, 0],
+      kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+      chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      lead: [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0]
+    },
+    {
+      id: 'edm', name: 'EDM', color: '#3fa7d6', bpm: 132, wave: 'sawtooth', leadWave: 'square',
+      chords: [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [55, 59, 62, 67]],
+      melody: [69, 0, 69, 0, 72, 0, 76, 0, 74, 0, 72, 0, 69, 0, 72, 0],
+      kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      bass: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      lead: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+    }
+  );
+  /* 이전 v1.0.0~v1.2.0 프리셋 — 기존 프로젝트 소리를 그대로 유지한다 */
+  var LEGACY_MOODS = [
+    {
+      id: 'xmas', name: '크리스마스 로파이', color: '#d9534f', bpm: 84, wave: 'triangle', leadWave: 'sine',
+      chords: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]],
+      melody: [76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 72, 0, 74, 0, 76, 0],
+      kick: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      hat: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+      bass: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      lead: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1]
     },
     {
       id: 'synthpop', name: '신스팝', color: '#b06bd6', bpm: 124, wave: 'sawtooth', leadWave: 'square',
@@ -900,6 +1084,7 @@ select.text-input{padding:0 8px}
       kick: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
       snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
       hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+      bass: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
       chord: [1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0],
       lead: [1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1]
     },
@@ -910,17 +1095,20 @@ select.text-input{padding:0 8px}
       kick: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
       snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
       hat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+      bass: [1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
       chord: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0],
       lead: [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0]
     }
   ];
   var MOODS_BY_ID = {};
   MOODS.forEach(function (m) { MOODS_BY_ID[m.id] = m; });
+  LEGACY_MOODS.forEach(function (m) { MOODS_BY_ID[m.id] = m; });
 
   var ROWS = [
     { key: 'kick', label: '킥', color: '#e0564f' },
     { key: 'snare', label: '스네어', color: '#d9a441' },
     { key: 'hat', label: '하이햇', color: '#4f9e97' },
+    { key: 'bass', label: '베이스', color: '#5a7fd6' },
     { key: 'chord', label: '코드', color: '#8e6fd0' },
     { key: 'lead', label: '멜로디', color: '#e58f5a' }
   ];
@@ -980,7 +1168,7 @@ select.text-input{padding:0 8px}
   var copyPayload = null;
 
   var AC = window.AudioContext || window.webkitAudioContext || null;
-  var audio = { ctx: null, master: null, analyser: null, recDest: null, freq: null, noise: null };
+  var audio = { ctx: null, master: null, analyser: null, recDest: null, freq: null, noise: null, conv: null, wet: null, balDrum: 1, balMel: 1 };
   var seq = { on: false, preview: false, timer: null, hlTimer: null, nextTime: 0, step: 0, ctxStart: 0, perfStart: 0 };
   var playback = {
     on: false, t: 0, anchorCtx: 0, anchorPerf: 0, raf: 0, recording: false,
@@ -1078,9 +1266,23 @@ select.text-input{padding:0 8px}
   function patternFromMood(moodId) {
     var m = MOODS_BY_ID[moodId] || MOODS[0];
     return {
-      kick: m.kick.slice(), snare: m.snare.slice(), hat: m.hat.slice(),
+      kick: m.kick.slice(), snare: m.snare.slice(), hat: m.hat.slice(), bass: (m.bass || m.kick).slice(),
       chord: m.chord.slice(), lead: m.lead.slice()
     };
+  }
+  function keySemisOf(P) {
+    var id = P && P.key;
+    for (var i = 0; i < KEYS.length; i++) if (KEYS[i].id === id) return KEYS[i].semis;
+    return 0;
+  }
+  var NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  function noteNameOf(m) { return NOTE_NAMES[((m % 12) + 12) % 12]; }
+  function chordProgLabel(mood, ks) {
+    return mood.chords.map(function (c) { return noteNameOf(c[0] + (ks || 0)) + (c.length > 3 ? '7' : ''); }).join(' → ');
+  }
+  function hasId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return true;
+    return false;
   }
   function seedProjects() {
     var now = new Date().toISOString();
@@ -1164,9 +1366,10 @@ select.text-input{padding:0 8px}
     var now = new Date().toISOString();
     return {
       id: uid('p-'), title: '새 뮤비', artist: me.name || '스위트서누',
-      bpm: 104, mood: 'citypop', steps: 16, pattern: patternFromMood('citypop'),
+      bpm: 104, mood: 'citypop', steps: 16, key: 'C', reverb: 25, balance: 0, captionPreset: 'cinematic',
+      pattern: patternFromMood('citypop'),
       music: { type: 'beat', key: null, name: '' },
-      scenes: [{ id: uid('s-'), src: 'cover.jpg', key: null, motion: 'zoomIn', effect: 'sparkle', duration: 6, caption: '' }],
+      scenes: [{ id: uid('s-'), src: 'cover.jpg', key: null, motion: 'zoomIn', trans: 'fade', filter: 'none', effect: 'sparkle', duration: 6, title: '', caption: '' }],
       lyrics: [], lyricStyle: copy(DEFAULT_LYRIC_STYLE), createdAt: now, updatedAt: now
     };
   }
@@ -1176,8 +1379,12 @@ select.text-input{padding:0 8px}
     p.title = String(p.title || '새 뮤비');
     p.artist = String(p.artist || (me && me.name) || '스위트서누');
     p.mood = MOODS_BY_ID[p.mood] ? p.mood : 'citypop';
-    p.bpm = clamp(Number(p.bpm) || (MOODS_BY_ID[p.mood] || MOODS[0]).bpm, 70, 160);
+    p.bpm = clamp(Number(p.bpm) || (MOODS_BY_ID[p.mood] || MOODS[0]).bpm, 60, 160);
     p.steps = (Number(p.steps) === 8) ? 8 : 16;
+    p.key = hasId(KEYS, p.key) ? p.key : 'C';
+    var rv = Number(p.reverb); p.reverb = clamp(isFinite(rv) ? rv : 25, 0, 100);
+    var bv = Number(p.balance); p.balance = clamp(isFinite(bv) ? bv : 0, -50, 50);
+    p.captionPreset = hasId(CAPTION_PRESETS, p.captionPreset) ? p.captionPreset : 'cinematic';
     p.pattern = ensurePattern(p);
     p.music = (p.music && p.music.type === 'file' && p.music.key) ? p.music : { type: 'beat', key: null, name: '' };
     if (!Array.isArray(p.scenes)) p.scenes = [];
@@ -1187,8 +1394,11 @@ select.text-input{padding:0 8px}
         id: s.id || uid('s-'),
         src: s.src || '', key: s.key || null,
         motion: MOTIONS.some(function (m) { return m.id === s.motion; }) ? s.motion : 'zoomIn',
+        trans: hasId(TRANSITIONS, s.trans) ? s.trans : 'fade',
+        filter: hasId(FILTERS, s.filter) ? s.filter : 'none',
         effect: EFFECTS.some(function (e) { return e.id === s.effect; }) ? s.effect : 'none',
         duration: clamp(Number(s.duration) || 6, 2, 20),
+        title: String(s.title || ''),
         caption: String(s.caption || '')
       };
     });
@@ -1211,6 +1421,16 @@ select.text-input{padding:0 8px}
       p.pattern[r.key] = arr.slice(0, 16).map(function (v) { return v ? 1 : 0; });
     });
     return p.pattern;
+  }
+  function keyInUse(key) {
+    if (!key) return false;
+    for (var i = 0; i < projects.length; i++) {
+      var p = projects[i];
+      if (p.music && p.music.key === key) return true;
+      var sc = p.scenes || [];
+      for (var j = 0; j < sc.length; j++) if (sc[j] && sc[j].key === key) return true;
+    }
+    return false;
   }
 
   /* ── IndexedDB / 미디어 ─────────────────────────────────── */
@@ -1414,6 +1634,16 @@ select.text-input{padding:0 8px}
 
   /* ── Web Audio: 비트 합성기 ─────────────────────────────── */
   function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function makeImpulseBuffer(ctx, seconds, decay) {
+    var rate = ctx.sampleRate || 44100;
+    var len = Math.max(1, Math.floor(rate * seconds));
+    var buf = ctx.createBuffer(2, len, rate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
   function ensureAudio() {
     if (!AC) return null;
     if (audio.ctx) {
@@ -1427,73 +1657,104 @@ select.text-input{padding:0 8px}
       master.connect(analyser); analyser.connect(ctx.destination);
       var recDest = null;
       try { recDest = ctx.createMediaStreamDestination(); master.connect(recDest); } catch (e) { recDest = null; }
+      // v1.3.0 리버브(합성 임펄스 컨볼버) — 기본 wet 0, 프로젝트의 리버브 값으로 조절
+      var conv = null, wet = null;
+      try {
+        conv = ctx.createConvolver();
+        conv.buffer = makeImpulseBuffer(ctx, 1.5, 2.6);
+        wet = ctx.createGain(); wet.gain.value = 0;
+        master.connect(conv); conv.connect(wet); wet.connect(analyser);
+        if (recDest) wet.connect(recDest);
+      } catch (e) { conv = null; wet = null; }
       var buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1.2), ctx.sampleRate);
       var data = buf.getChannelData(0);
       for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-      audio = { ctx: ctx, master: master, analyser: analyser, recDest: recDest, freq: new Uint8Array(analyser.frequencyBinCount), noise: buf };
+      audio = { ctx: ctx, master: master, analyser: analyser, recDest: recDest, freq: new Uint8Array(analyser.frequencyBinCount), noise: buf, conv: conv, wet: wet, balDrum: 1, balMel: 1 };
+      applyMix(cur());
       return ctx;
     } catch (e) { return null; }
   }
+  function applyMix(P) {
+    var rev = P ? clamp(Number(P.reverb) || 0, 0, 100) : 25;
+    if (audio.wet) { try { audio.wet.gain.value = rev / 100 * 0.9; } catch (e) {} }
+    var bal = P ? clamp(Number(P.balance) || 0, -50, 50) / 50 : 0;
+    audio.balDrum = 1 - bal * 0.5;
+    audio.balMel = 1 + bal * 0.5;
+  }
   function playKick(when) {
     var c = audio.ctx, o = c.createOscillator(), g = c.createGain();
+    var mul = audio.balDrum || 1;
     o.type = 'sine';
     o.frequency.setValueAtTime(150, when);
     o.frequency.exponentialRampToValueAtTime(44, when + 0.12);
     g.gain.setValueAtTime(0.0001, when);
-    g.gain.linearRampToValueAtTime(0.95, when + 0.004);
+    g.gain.linearRampToValueAtTime(0.95 * mul, when + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, when + 0.3);
     o.connect(g); g.connect(audio.master);
     o.start(when); o.stop(when + 0.34);
   }
   function playSnare(when) {
-    var c = audio.ctx;
+    var c = audio.ctx, mul = audio.balDrum || 1;
     var s = c.createBufferSource(); s.buffer = audio.noise;
     var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.7;
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, when);
-    g.gain.linearRampToValueAtTime(0.42, when + 0.003);
+    g.gain.linearRampToValueAtTime(0.42 * mul, when + 0.003);
     g.gain.exponentialRampToValueAtTime(0.0001, when + 0.18);
     s.connect(bp); bp.connect(g); g.connect(audio.master);
     s.start(when); s.stop(when + 0.22);
     var o = c.createOscillator(), og = c.createGain();
     o.type = 'triangle'; o.frequency.setValueAtTime(190, when); o.frequency.exponentialRampToValueAtTime(110, when + 0.08);
-    og.gain.setValueAtTime(0.25, when); og.gain.exponentialRampToValueAtTime(0.0001, when + 0.1);
+    og.gain.setValueAtTime(0.25 * mul, when); og.gain.exponentialRampToValueAtTime(0.0001, when + 0.1);
     o.connect(og); og.connect(audio.master); o.start(when); o.stop(when + 0.12);
   }
   function playHat(when) {
-    var c = audio.ctx;
+    var c = audio.ctx, mul = audio.balDrum || 1;
     var s = c.createBufferSource(); s.buffer = audio.noise;
     var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7200;
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, when);
-    g.gain.linearRampToValueAtTime(0.2, when + 0.002);
+    g.gain.linearRampToValueAtTime(0.2 * mul, when + 0.002);
     g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
     s.connect(hp); hp.connect(g); g.connect(audio.master);
     s.start(when); s.stop(when + 0.07);
   }
   function playChord(when, notes, dur, wave) {
-    var c = audio.ctx;
+    var c = audio.ctx, mul = audio.balMel || 1;
     for (var i = 0; i < notes.length; i++) {
       var o = c.createOscillator(), g = c.createGain();
       o.type = wave || 'triangle';
       o.frequency.value = midiHz(notes[i]);
       o.detune.value = (i - 1.5) * 4;
       g.gain.setValueAtTime(0.0001, when);
-      g.gain.linearRampToValueAtTime(0.075, when + 0.035);
+      g.gain.linearRampToValueAtTime(0.075 * mul, when + 0.035);
       g.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(0.4, dur));
       o.connect(g); g.connect(audio.master);
       o.start(when); o.stop(when + Math.max(0.5, dur) + 0.1);
     }
   }
   function playLead(when, midi, wave, sd) {
-    var c = audio.ctx;
+    var c = audio.ctx, mul = audio.balMel || 1;
     var o = c.createOscillator(), g = c.createGain();
     o.type = wave || 'sine';
     o.frequency.setValueAtTime(midiHz(midi), when);
     var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3200;
     var len = Math.max(0.14, sd * 1.6);
     g.gain.setValueAtTime(0.0001, when);
-    g.gain.linearRampToValueAtTime(wave === 'sawtooth' ? 0.07 : 0.11, when + 0.012);
+    g.gain.linearRampToValueAtTime((wave === 'sawtooth' ? 0.07 : 0.11) * mul, when + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+    o.connect(f); f.connect(g); g.connect(audio.master);
+    o.start(when); o.stop(when + len + 0.05);
+  }
+  function playBass(when, midi, sd) {
+    var c = audio.ctx, mul = audio.balMel || 1;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(midiHz(midi), when);
+    var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.8;
+    var len = Math.max(0.2, sd * 1.8);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(0.17 * mul, when + 0.015);
     g.gain.exponentialRampToValueAtTime(0.0001, when + len);
     o.connect(f); f.connect(g); g.connect(audio.master);
     o.start(when); o.stop(when + len + 0.05);
@@ -1502,11 +1763,12 @@ select.text-input{padding:0 8px}
   /* ── 시퀀서 ─────────────────────────────────────────────── */
   function stepDurNow() {
     var P = cur();
-    return (60 / clamp(Number(P && P.bpm) || 100, 70, 160)) / 4;
+    return (60 / clamp(Number(P && P.bpm) || 100, 60, 160)) / 4;
   }
   function startSequencer(previewOnly) {
     var ctx = ensureAudio();
     stopSequencer(true);
+    applyMix(cur());
     seq.on = true;
     seq.preview = !!previewOnly;
     seq.step = 0;
@@ -1549,16 +1811,22 @@ select.text-input{padding:0 8px}
     var steps = P.steps === 8 ? 8 : 16;
     var s = step % steps;
     var sd = stepDurNow();
+    var ks = keySemisOf(P);
     if (pat.kick[s]) playKick(when);
     if (pat.snare[s]) playSnare(when);
     if (pat.hat[s]) playHat(when);
     var group = Math.max(2, Math.round(steps / 4));
     var chordIdx = Math.floor(s / group) % mood.chords.length;
-    if (pat.chord[s]) playChord(when, mood.chords[chordIdx], Math.max(0.5, sd * group * 1.5), mood.wave);
+    var chord = mood.chords[chordIdx];
+    if (pat.bass && pat.bass[s]) playBass(when, chord[0] - 12 + ks, sd);
+    if (pat.chord[s]) {
+      var cnotes = chord.map(function (n) { return n + ks; });
+      playChord(when, cnotes, Math.max(0.5, sd * group * 1.5), mood.wave);
+    }
     if (pat.lead[s]) {
       var note = mood.melody[s % mood.melody.length];
       if (!note) { var nz = mood.melody.filter(function (x) { return x; }); note = nz[0] || 72; }
-      playLead(when, note, mood.leadWave, sd);
+      playLead(when, note + ks, mood.leadWave, sd);
     }
   }
   function startStepHL() {
@@ -1604,11 +1872,69 @@ select.text-input{padding:0 8px}
   }
   function setBpm(v) {
     var P = cur(); if (!P) return;
-    P.bpm = clamp(Math.round(Number(v) || 100), 70, 160);
+    P.bpm = clamp(Math.round(Number(v) || 100), 60, 160);
     P.updatedAt = new Date().toISOString();
     var val = $('#bpm-val'); if (val) val.textContent = String(P.bpm);
-    var rng = $('#bpm-range'); if (rng) rng.style.setProperty('--pct', Math.round((P.bpm - 70) / 90 * 100) + '%');
+    var rng = $('#bpm-range'); if (rng) rng.style.setProperty('--pct', Math.round((P.bpm - 60) / 100 * 100) + '%');
     saveSoon();
+  }
+  function keyLabel(id) {
+    for (var i = 0; i < KEYS.length; i++) if (KEYS[i].id === id) return KEYS[i].label;
+    return 'C';
+  }
+  function setKey(keyId) {
+    var P = cur(); if (!P || !hasId(KEYS, keyId)) return;
+    P.key = keyId; P.updatedAt = new Date().toISOString();
+    saveProjects();
+    if (state.tab === 'music') renderPanel();
+    toast('조성: ' + keyLabel(keyId) + '키');
+  }
+  function setReverb(v) {
+    var P = cur(); if (!P) return;
+    P.reverb = clamp(Math.round(Number(v) || 0), 0, 100);
+    applyMix(P);
+    var val = $('#reverb-val'); if (val) val.textContent = P.reverb + '%';
+    var rng = $('#reverb-range'); if (rng) rng.style.setProperty('--pct', P.reverb + '%');
+    saveSoon();
+  }
+  function setBalance(v) {
+    var P = cur(); if (!P) return;
+    P.balance = clamp(Math.round(Number(v) || 0), -50, 50);
+    applyMix(P);
+    var val = $('#balance-val'); if (val) val.textContent = (P.balance > 0 ? '+' : '') + P.balance;
+    var rng = $('#balance-range'); if (rng) rng.style.setProperty('--pct', Math.round((P.balance + 50)) + '%');
+    saveSoon();
+  }
+  function randomBeat() {
+    var P = cur(); if (!P) return null;
+    if (playback.on) pausePlayback();
+    if (seq.on) stopSequencer();
+    var m = MOODS[Math.floor(Math.random() * MOODS.length)];
+    P.mood = m.id;
+    P.bpm = clamp(m.bpm + Math.floor(Math.random() * 13) - 6, 60, 160);
+    P.key = KEYS[Math.floor(Math.random() * KEYS.length)].id;
+    P.reverb = 10 + Math.floor(Math.random() * 46);
+    P.balance = Math.floor(Math.random() * 41) - 20;
+    var pat = patternFromMood(m.id);
+    ROWS.forEach(function (r) {
+      var arr = pat[r.key];
+      var flips = (r.key === 'kick' || r.key === 'snare') ? 2 : 3;
+      for (var f = 0; f < flips; f++) {
+        var i = Math.floor(Math.random() * 16);
+        arr[i] = arr[i] ? 0 : 1;
+      }
+      var any = 0, j;
+      for (j = 0; j < 16; j++) any += arr[j];
+      if (!any) arr[r.key === 'kick' ? 0 : (r.key === 'snare' ? 4 : 2)] = 1;
+    });
+    P.pattern = pat;
+    P.updatedAt = new Date().toISOString();
+    saveProjects();
+    renderShelf(); updateTabs();
+    if (state.tab === 'music') renderPanel();
+    drawFrame(playback.t);
+    toast('🎲 ' + m.name + ' · ' + P.bpm + ' BPM · ' + keyLabel(P.key) + '키 조합이에요');
+    return { mood: P.mood, bpm: P.bpm, key: P.key, reverb: P.reverb, balance: P.balance };
   }
   function setSteps(n) {
     var P = cur(); if (!P) return;
@@ -2009,10 +2335,64 @@ select.text-input{padding:0 8px}
     c.fillStyle = g2; c.fillRect(0, 0, W, H);
     c.restore();
   }
+  function fxBlossom(c, W, H, t) {
+    c.save();
+    var n = 26, base = Math.min(W, H);
+    for (var i = 0; i < n; i++) {
+      var seed = i + 301;
+      var sp = H * (0.05 + rnd(seed * 2.7) * 0.07);
+      var y = ((rnd(seed * 5.1) * (H + 60) + t * sp) % (H + 60)) - 30;
+      var x = rnd(seed * 1.3) * W + Math.sin(t * 0.9 + seed) * W * 0.04;
+      var rot = t * (0.6 + rnd(seed) * 0.8) + seed;
+      var r = base * (0.008 + rnd(seed * 4.3) * 0.008);
+      c.save(); c.translate(x, y); c.rotate(rot);
+      c.globalAlpha = 0.5 + rnd(seed * 2.1) * 0.4;
+      c.fillStyle = i % 3 === 0 ? '#ffd3e0' : (i % 3 === 1 ? '#ffb7cf' : '#fff0f5');
+      c.beginPath(); c.ellipse(0, 0, r, r * 0.6, 0, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+    c.restore();
+  }
+  function fxNote(c, W, H, t) {
+    c.save();
+    var n = 16, base = Math.min(W, H);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    var cols = ['#ffe7a8', '#ffb4c8', '#bfe3ff', '#ffffff'];
+    for (var i = 0; i < n; i++) {
+      var seed = i + 401;
+      var sp = H * (0.04 + rnd(seed * 3.1) * 0.05);
+      var y = H + 40 - ((rnd(seed * 5.7) * (H + 80) + t * sp) % (H + 80));
+      var x = rnd(seed * 2.3) * W + Math.sin(t * 1.2 + seed) * W * 0.03;
+      var r = base * (0.018 + rnd(seed * 6.3) * 0.016);
+      c.globalAlpha = 0.45 + rnd(seed * 2.9) * 0.45;
+      c.fillStyle = cols[i % cols.length];
+      c.font = '700 ' + Math.round(r * 2) + 'px Georgia, serif';
+      c.fillText(i % 2 === 0 ? '♪' : '♫', x, y);
+    }
+    c.restore();
+  }
+  function fxRain(c, W, H, t) {
+    c.save();
+    var n = 70; c.lineCap = 'round';
+    c.strokeStyle = '#cfe6ff'; c.lineWidth = Math.max(1, Math.min(W, H) * 0.0016);
+    for (var i = 0; i < n; i++) {
+      var seed = i + 501;
+      var sp = H * (0.55 + rnd(seed * 2.9) * 0.6);
+      var y = ((rnd(seed * 5.3) * (H + 80) + t * sp) % (H + 80)) - 40;
+      var x = rnd(seed * 1.7) * (W + 120) - 60 - y * 0.12;
+      var len = H * (0.03 + rnd(seed * 4.7) * 0.04);
+      c.globalAlpha = 0.22 + rnd(seed * 3.1) * 0.35;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x - len * 0.2, y + len); c.stroke();
+    }
+    c.restore();
+  }
   function drawEffect(c, W, H, effect, t) {
     if (effect === 'snow') fxSnow(c, W, H, t);
     else if (effect === 'sparkle') fxSparkle(c, W, H, t);
     else if (effect === 'heart') fxHeart(c, W, H, t);
+    else if (effect === 'blossom') fxBlossom(c, W, H, t);
+    else if (effect === 'note') fxNote(c, W, H, t);
+    else if (effect === 'rain') fxRain(c, W, H, t);
     else if (effect === 'grain') fxGrain(c, W, H, t);
     else if (effect === 'glow') fxGlow(c, W, H, t);
   }
@@ -2267,6 +2647,127 @@ select.text-input{padding:0 8px}
     c.restore();
   }
 
+  /* ── v1.3.0 전환 8종 · 화면 필터 8종 · 자막 스타일 5종 ────── */
+  function filterCanvas(fid) {
+    if (fid === 'film') return 'sepia(0.35) contrast(1.08) saturate(0.92)';
+    if (fid === 'neon') return 'saturate(1.45) contrast(1.1) hue-rotate(-18deg)';
+    if (fid === 'lavender') return 'saturate(1.15) hue-rotate(20deg) brightness(1.03)';
+    if (fid === 'sunset') return 'saturate(1.2) sepia(0.25) contrast(1.05)';
+    if (fid === 'mono') return 'grayscale(1) contrast(1.15)';
+    if (fid === 'glitch') return 'saturate(1.3) contrast(1.12)';
+    return '';
+  }
+  function drawSceneWithFilter(c, W, H, sc, p, pulse, alpha, fid, extraFilter) {
+    var f = filterCanvas(fid || sc.filter);
+    if (extraFilter) f = extraFilter + (f ? ' ' + f : '');
+    c.save();
+    if (f) { try { c.filter = f; } catch (e) {} }
+    drawSceneLayer(c, getImg(sceneSrc(sc)), W, H, sc.motion, p, pulse, alpha);
+    c.restore();
+  }
+  function applyFilterOverlay(c, W, H, fid, t) {
+    if (!fid || fid === 'none') return;
+    c.save();
+    if (fid === 'film') {
+      c.fillStyle = 'rgba(255,214,150,0.10)'; c.fillRect(0, 0, W, H);
+      var fg = c.createLinearGradient(0, 0, 0, H);
+      fg.addColorStop(0, 'rgba(30,20,10,0.18)'); fg.addColorStop(0.5, 'rgba(30,20,10,0)'); fg.addColorStop(1, 'rgba(30,20,10,0.22)');
+      c.fillStyle = fg; c.fillRect(0, 0, W, H);
+    } else if (fid === 'neon') {
+      var ng = c.createLinearGradient(0, 0, W, H);
+      ng.addColorStop(0, 'rgba(255,60,180,0.26)'); ng.addColorStop(0.5, 'rgba(120,60,255,0.10)'); ng.addColorStop(1, 'rgba(40,220,255,0.24)');
+      try { c.globalCompositeOperation = 'screen'; } catch (e) {}
+      c.fillStyle = ng; c.fillRect(0, 0, W, H);
+    } else if (fid === 'lavender') {
+      c.fillStyle = 'rgba(170,130,255,0.14)'; c.fillRect(0, 0, W, H);
+      var lg = c.createRadialGradient(W / 2, H * 0.35, 10, W / 2, H * 0.35, Math.max(W, H) * 0.75);
+      lg.addColorStop(0, 'rgba(220,200,255,0.12)'); lg.addColorStop(1, 'rgba(90,60,160,0.18)');
+      c.fillStyle = lg; c.fillRect(0, 0, W, H);
+    } else if (fid === 'sunset') {
+      var sg = c.createLinearGradient(0, 0, 0, H);
+      sg.addColorStop(0, 'rgba(255,150,80,0.20)'); sg.addColorStop(0.55, 'rgba(255,110,120,0.12)'); sg.addColorStop(1, 'rgba(120,50,90,0.24)');
+      c.fillStyle = sg; c.fillRect(0, 0, W, H);
+    } else if (fid === 'glitch') {
+      var fr = Math.floor(t * 7);
+      if (fr % 4 === 0) {
+        for (var gi = 0; gi < 4; gi++) {
+          var by = prnd(gi + 11, fr) * H, bh = H * (0.02 + prnd(gi + 31, fr) * 0.06);
+          var dx = (prnd(gi + 51, fr) - 0.5) * W * 0.08;
+          c.globalAlpha = 0.35;
+          c.fillStyle = gi % 2 === 0 ? 'rgba(255,70,120,0.35)' : 'rgba(60,220,255,0.32)';
+          c.fillRect(dx, by, W, bh);
+        }
+      }
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(120,80,255,0.07)'; c.fillRect(0, 0, W, H);
+    } else if (fid === 'vignette') {
+      var vg2 = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.18, W / 2, H / 2, Math.max(W, H) * 0.72);
+      vg2.addColorStop(0, 'rgba(0,0,0,0)'); vg2.addColorStop(0.62, 'rgba(0,0,0,0.18)'); vg2.addColorStop(1, 'rgba(0,0,0,0.78)');
+      c.fillStyle = vg2; c.fillRect(0, 0, W, H);
+    }
+    c.restore();
+  }
+  function drawSceneTransition(c, W, H, sc, p, pulse, k, trans) {
+    var e = easeOutCubic(k);
+    if (trans === 'slide') {
+      c.save(); c.translate(W * (1 - e), 0);
+      drawSceneWithFilter(c, W, H, sc, p, pulse, 1, sc.filter);
+      c.restore();
+      c.save(); c.fillStyle = 'rgba(240,196,106,0.45)'; c.fillRect(W * (1 - e) - 2, 0, 3, H); c.restore();
+    } else if (trans === 'zoomIn') {
+      var s1 = 1.14 - 0.14 * e;
+      c.save(); c.translate(W / 2, H / 2); c.scale(s1, s1); c.translate(-W / 2, -H / 2);
+      drawSceneWithFilter(c, W, H, sc, p, pulse, e, sc.filter);
+      c.restore();
+    } else if (trans === 'zoomOut') {
+      var s2 = 0.84 + 0.16 * e;
+      c.save(); c.translate(W / 2, H / 2); c.scale(s2, s2); c.translate(-W / 2, -H / 2);
+      drawSceneWithFilter(c, W, H, sc, p, pulse, e, sc.filter);
+      c.restore();
+    } else if (trans === 'blur') {
+      var blurPx = Math.round((1 - e) * 18);
+      drawSceneWithFilter(c, W, H, sc, p, pulse, Math.min(1, e * 1.4), sc.filter, blurPx > 0 ? ('blur(' + blurPx + 'px)') : '');
+    } else if (trans === 'wipe') {
+      c.save();
+      c.beginPath(); c.rect(0, 0, W * e, H); c.closePath(); c.clip();
+      drawSceneWithFilter(c, W, H, sc, p, pulse, 1, sc.filter);
+      c.restore();
+      c.save(); c.fillStyle = 'rgba(240,196,106,0.7)'; c.fillRect(W * e - 3, 0, 5, H); c.restore();
+    } else if (trans === 'flash') {
+      drawSceneWithFilter(c, W, H, sc, p, pulse, e, sc.filter);
+      c.save(); c.globalAlpha = Math.sin(e * Math.PI) * 0.88; c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); c.restore();
+    } else if (trans === 'rotate') {
+      var ang = (1 - e) * -0.18, s3 = 0.88 + 0.12 * e;
+      c.save(); c.translate(W / 2, H / 2); c.rotate(ang); c.scale(s3, s3); c.translate(-W / 2, -H / 2);
+      drawSceneWithFilter(c, W, H, sc, p, pulse, e, sc.filter);
+      c.restore();
+    } else {
+      drawSceneWithFilter(c, W, H, sc, p, pulse, 1, sc.filter);
+    }
+  }
+  function drawSceneTitle(c, W, H, scene, local, sceneDur) {
+    var txt = String((scene && scene.title) || '').trim();
+    if (!txt) return;
+    var ratio = W / H;
+    var fs = Math.max(13, Math.round(W * (ratio >= 1.4 ? 0.030 : (ratio >= 0.9 ? 0.036 : 0.046))));
+    var aIn = clamp(local / 0.5, 0, 1);
+    var aOut = clamp((sceneDur - local) / 0.5, 0, 1);
+    var alpha = Math.min(aIn, aOut, 1);
+    if (alpha <= 0.01) return;
+    c.save();
+    c.globalAlpha = alpha * 0.92;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '700 ' + fs + 'px "Hahmlet", "Nanum Myeongjo", serif';
+    c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = fs * 0.6; c.shadowOffsetY = fs * 0.08;
+    c.fillStyle = '#ffe9bd';
+    c.fillText(txt, W / 2, H * 0.118);
+    var w = c.measureText(txt).width;
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
+    c.fillStyle = 'rgba(240,196,106,0.55)';
+    c.fillRect(W / 2 - w / 2, H * 0.118 + fs * 0.85, w, Math.max(1, fs * 0.06));
+    c.restore();
+  }
+
   function drawCaptions(c, W, H, P, t, scene, st, en) {
     var ratio = W / H;
     var baseFs = Math.round(W * (ratio >= 1.4 ? 0.043 : (ratio >= 0.9 ? 0.052 : 0.07)));
@@ -2276,29 +2777,107 @@ select.text-input{padding:0 8px}
       drawLyricOverlay(c, W, H, P, t, act, baseFs, stl);
       return;
     }
+    var preset = hasId(CAPTION_PRESETS, P.captionPreset) ? P.captionPreset : 'cinematic';
     var fs = baseFs;
     var cy = H * (ratio < 0.9 ? 0.80 : 0.815);
-    var text = '', alpha = 1;
+    var text = '', alpha = 1, prog = 0;
     if (scene && String(scene.caption || '').trim()) {
       var ls = t - st;
       alpha = Math.min(clamp(ls / 0.5, 0, 1), clamp((en - t) / 0.4, 0, 1), 1) * 0.86;
       text = String(scene.caption || '').trim();
       fs = Math.round(baseFs * 0.78);
+      prog = clamp(ls / Math.max(0.01, en - st), 0, 1);
     }
     if (!text || alpha <= 0.01) return;
+    var lines, lh, startY, i;
     c.save();
     c.globalAlpha = alpha;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
+    if (preset === 'simple') {
+      c.font = '700 ' + Math.round(fs * 0.92) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+      lines = wrapLines(c, text, W * 0.82);
+      lh = fs * 1.28;
+      startY = cy - (lines.length - 1) * lh / 2;
+      var maxW = 0;
+      for (i = 0; i < lines.length; i++) maxW = Math.max(maxW, c.measureText(lines[i]).width);
+      var padX = fs * 0.55, padY = fs * 0.38;
+      c.fillStyle = 'rgba(8,6,14,0.62)';
+      rr(c, W / 2 - maxW / 2 - padX, startY - lh / 2 - padY + 2, maxW + padX * 2, lines.length * lh + padY * 2, Math.max(8, fs * 0.4));
+      c.fill();
+      c.fillStyle = '#fffdf8';
+      for (i = 0; i < lines.length; i++) c.fillText(lines[i], W / 2, startY + i * lh);
+      c.restore();
+      return;
+    }
+    if (preset === 'hand') {
+      c.translate(W / 2, cy); c.rotate(-0.035); c.translate(-W / 2, -cy);
+      c.font = 'italic 700 ' + fs + 'px "Hahmlet", "Nanum Myeongjo", cursive, serif';
+      c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = fs * 0.45; c.shadowOffsetY = fs * 0.08;
+      c.fillStyle = '#fff1d6';
+      lines = wrapLines(c, text, W * 0.84);
+      lh = fs * 1.3;
+      startY = cy - (lines.length - 1) * lh / 2;
+      for (i = 0; i < lines.length; i++) c.fillText(lines[i], W / 2, startY + i * lh);
+      c.restore();
+      return;
+    }
+    if (preset === 'neon') {
+      c.font = '700 ' + fs + 'px "Hahmlet", "Nanum Myeongjo", serif';
+      lines = wrapLines(c, text, W * 0.86);
+      lh = fs * 1.28;
+      startY = cy - (lines.length - 1) * lh / 2;
+      for (i = 0; i < lines.length; i++) {
+        c.shadowColor = 'rgba(255,80,200,0.95)'; c.shadowBlur = fs * 0.95;
+        c.fillStyle = '#ffd9f4';
+        c.fillText(lines[i], W / 2, startY + i * lh);
+        c.shadowColor = 'rgba(60,220,255,0.9)'; c.shadowBlur = fs * 0.7;
+        c.fillStyle = '#e8fbff';
+        c.fillText(lines[i], W / 2, startY + i * lh);
+      }
+      c.restore();
+      return;
+    }
+    if (preset === 'karaoke') {
+      c.font = '700 ' + fs + 'px "Hahmlet", "Nanum Myeongjo", serif';
+      lines = wrapLines(c, text, W * 0.86);
+      lh = fs * 1.28;
+      startY = cy - (lines.length - 1) * lh / 2;
+      var totalChars = 0;
+      for (i = 0; i < lines.length; i++) totalChars += Math.max(1, lines[i].length);
+      var acc = 0;
+      for (i = 0; i < lines.length; i++) {
+        var ky = startY + i * lh;
+        var lineLen = Math.max(1, lines[i].length);
+        var p0 = acc / totalChars, p1 = (acc + lineLen) / totalChars;
+        var sw = clamp((prog - p0) / Math.max(0.0001, p1 - p0), 0, 1);
+        acc += lineLen;
+        c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = fs * 0.45; c.shadowOffsetY = fs * 0.05;
+        c.fillStyle = 'rgba(255,253,248,0.42)';
+        c.fillText(lines[i], W / 2, ky);
+        if (sw > 0) {
+          var w2 = c.measureText(lines[i]).width;
+          c.save();
+          c.beginPath(); c.rect(W / 2 - w2 / 2 - 2, ky - fs, w2 * sw + 2, fs * 2); c.closePath(); c.clip();
+          c.shadowColor = 'rgba(201,67,63,0.9)'; c.shadowBlur = fs * 0.4;
+          c.fillStyle = '#ffd166';
+          c.fillText(lines[i], W / 2, ky);
+          c.restore();
+        }
+      }
+      c.restore();
+      return;
+    }
+    /* cinematic (영화) — v1.0.0~v1.2.0 기본 자막 그대로 */
     c.font = '700 ' + fs + 'px "Hahmlet", "Nanum Myeongjo", serif';
     c.shadowColor = 'rgba(0,0,0,0.78)';
     c.shadowBlur = fs * 0.55;
     c.shadowOffsetY = fs * 0.06;
     c.fillStyle = '#fffdf8';
-    var lines = wrapLines(c, text, W * 0.86);
-    var lh = fs * 1.26;
-    var startY = cy - (lines.length - 1) * lh / 2;
-    for (var i = 0; i < lines.length; i++) c.fillText(lines[i], W / 2, startY + i * lh);
+    lines = wrapLines(c, text, W * 0.86);
+    lh = fs * 1.26;
+    startY = cy - (lines.length - 1) * lh / 2;
+    for (i = 0; i < lines.length; i++) c.fillText(lines[i], W / 2, startY + i * lh);
     c.restore();
   }
 
@@ -2317,25 +2896,40 @@ select.text-input{padding:0 8px}
     var item = tl[idx], sc = item.scene;
     var p = clamp((t - item.start) / Math.max(0.01, item.end - item.start), 0, 1);
     var pulse = beatPulse(t, P);
-    drawSceneLayer(c, getImg(sceneSrc(sc)), W, H, sc.motion, p, pulse, 1);
-    // 장면 전환 크로스페이드
     var FADE = 0.6;
     var local = t - item.start;
-    if (idx > 0 && local < FADE) {
-      var prev = tl[idx - 1].scene;
-      drawSceneLayer(c, getImg(sceneSrc(prev)), W, H, prev.motion, 1, pulse, 1 - local / FADE);
+    var prevItem = idx > 0 ? tl[idx - 1] : null;
+    var prevSc = prevItem ? prevItem.scene : null;
+    var trans = hasId(TRANSITIONS, sc.trans) ? sc.trans : 'fade';
+    if (prevSc && local < FADE) {
+      var k = clamp(local / FADE, 0, 1);
+      if (trans === 'fade') {
+        /* 기존 크로스페이드(페이드): 새 장면 위로 이전 장면이 옅어짐 */
+        drawSceneWithFilter(c, W, H, sc, p, pulse, 1, sc.filter);
+        drawSceneWithFilter(c, W, H, prevSc, 1, pulse, 1 - k, prevSc.filter);
+      } else {
+        var prevP = clamp((t - prevItem.start) / Math.max(0.01, prevItem.end - prevItem.start), 0, 1);
+        drawSceneWithFilter(c, W, H, prevSc, prevP, pulse, 1, prevSc.filter);
+        drawSceneTransition(c, W, H, sc, p, pulse, k, trans);
+      }
+    } else {
+      drawSceneWithFilter(c, W, H, sc, p, pulse, 1, sc.filter);
     }
     drawEffect(c, W, H, sc.effect, t);
+    applyFilterOverlay(c, W, H, sc.filter, t);
     // 비네트
-    var vg = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.36, W / 2, H / 2, Math.max(W, H) * 0.78);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.42)');
-    c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    if (sc.filter !== 'vignette') {
+      var vg = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.36, W / 2, H / 2, Math.max(W, H) * 0.78);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+      c.fillStyle = vg; c.fillRect(0, 0, W, H);
+    }
     // 아래쪽 그라데이션
     var bg = c.createLinearGradient(0, H * 0.52, 0, H);
     bg.addColorStop(0, 'rgba(8,6,14,0)'); bg.addColorStop(1, 'rgba(8,6,14,0.80)');
     c.fillStyle = bg; c.fillRect(0, H * 0.52, W, H * 0.48);
     drawVisualizer(c, W, H, t, pulse);
     drawWatermark(c, W, H, P);
+    drawSceneTitle(c, W, H, sc, local, item.end - item.start);
     drawCaptions(c, W, H, P, t, sc, item.start, item.end);
     c.restore();
   }
@@ -2468,12 +3062,17 @@ select.text-input{padding:0 8px}
     else { host.innerHTML = musicPanelHTML(P); updateSeqButtons(); }
   }
 
+  function optionsHTML(list, val) {
+    return list.map(function (x) {
+      return '<option value="' + x.id + '"' + (x.id === val ? ' selected' : '') + '>' + x.label + '</option>';
+    }).join('');
+  }
   function musicPanelHTML(P) {
     var mood = MOODS_BY_ID[P.mood] || MOODS[0];
     var view = P.music.type === 'file' ? 'file' : (state.musicView === 'file' ? 'file' : 'beat');
     var steps = P.steps === 8 ? 8 : 16;
     var pat = ensurePattern(P);
-    var pct = Math.round((P.bpm - 70) / 90 * 100);
+    var pct = Math.round((P.bpm - 60) / 100 * 100);
 
     var nums = '<div class="seq-rn" style="visibility:hidden"></div>';
     for (var i = 0; i < steps; i++) nums += '<div class="seq-num">' + (i + 1) + '</div>';
@@ -2484,22 +3083,45 @@ select.text-input{padding:0 8px}
         rowsHtml += '<button class="step' + (pat[r.key][k] ? ' is-on' : '') + '" style="--row:' + r.color + '" data-action="seq-toggle" data-row="' + r.key + '" data-i="' + k + '" aria-label="' + r.label + ' ' + (k + 1) + '스텝" aria-pressed="' + (!!pat[r.key][k]) + '"></button>';
       }
     });
-    var moodChips = MOODS.map(function (m) {
+    var isLegacyMood = false;
+    for (var li = 0; li < LEGACY_MOODS.length; li++) if (LEGACY_MOODS[li].id === P.mood) isLegacyMood = true;
+    var moodChips = '';
+    if (isLegacyMood) {
+      moodChips += '<button class="chip is-on" data-action="mood" data-mood="' + mood.id + '"><span class="dot" style="background:' + mood.color + '"></span>이전 · ' + esc(mood.name) + '</button>';
+    }
+    moodChips += MOODS.map(function (m) {
       return '<button class="chip' + (m.id === P.mood ? ' is-on' : '') + '" data-action="mood" data-mood="' + m.id + '"><span class="dot" style="background:' + m.color + '"></span>' + esc(m.name) + '</button>';
     }).join('');
+    var keyChips = KEYS.map(function (k) {
+      return '<button class="key-chip' + (k.id === P.key ? ' is-on' : '') + '" data-action="key" data-key="' + k.id + '" aria-pressed="' + (k.id === P.key) + '">' + k.label + '</button>';
+    }).join('');
+    var revPct = P.reverb;
+    var balPct = Math.round(P.balance + 50);
 
     var beatHtml =
       '<div id="music-beat"' + (view === 'beat' ? '' : ' hidden') + '>' +
         '<div class="field-row">' +
-          '<span class="field-label">분위기 프리셋</span>' +
+          '<span class="field-label">분위기 프리셋 12종</span>' +
           '<div class="chips" id="mood-chips">' + moodChips + '</div>' +
+          '<div class="mood-note">지금 프리셋 <b>' + esc(mood.name) + '</b> · ' + (isLegacyMood ? '이전 버전 프리셋 그대로 유지' : (chordProgLabel(mood, keySemisOf(P)) + ' 코드 진행')) + '</div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<span class="field-label">키 / 조성</span>' +
+          '<div class="key-row" id="key-chips" role="group" aria-label="키 조성">' + keyChips + '<span class="ls-small">선택한 키로 화음과 멜로디가 옮겨져요</span></div>' +
         '</div>' +
         '<div class="mood-block">' +
           '<div class="bpm-row">' +
             '<label for="bpm-range">BPM</label>' +
-            '<input type="range" class="range" id="bpm-range" min="70" max="160" step="1" value="' + P.bpm + '" style="--pct:' + pct + '%" aria-label="BPM">' +
+            '<input type="range" class="range" id="bpm-range" min="60" max="160" step="1" value="' + P.bpm + '" style="--pct:' + pct + '%" aria-label="BPM">' +
             '<span class="bpm-val" id="bpm-val">' + P.bpm + '</span>' +
           '</div>' +
+          '<div class="mix-row"><label for="reverb-range">리버브</label>' +
+            '<input type="range" class="range" id="reverb-range" min="0" max="100" step="1" value="' + P.reverb + '" style="--pct:' + revPct + '%" aria-label="리버브 양">' +
+            '<span class="mix-val" id="reverb-val">' + P.reverb + '%</span></div>' +
+          '<div class="mix-row"><label for="balance-range">밸런스</label>' +
+            '<span class="ls-small">드럼</span>' +
+            '<input type="range" class="range" id="balance-range" min="-50" max="50" step="1" value="' + P.balance + '" style="--pct:' + balPct + '%" aria-label="드럼과 멜로디 밸런스">' +
+            '<span class="ls-small">멜로디</span><span class="mix-val" id="balance-val">' + (P.balance > 0 ? '+' : '') + P.balance + '</span></div>' +
           '<div class="seq-head">' +
             '<h4>스텝 시퀀서 <span class="sec-count">' + esc(mood.name) + '</span></h4>' +
             '<div class="seg" id="steps-seg">' +
@@ -2513,10 +3135,15 @@ select.text-input{padding:0 8px}
           (steps === 16 ? '<div class="seq-note" style="margin-top:2px">옆으로 밀면 8~16스텝 전체를 볼 수 있어요.</div>' : '') +
           '<div class="seq-actions">' +
             '<button class="btn solid sm" id="seq-play-btn" data-action="seq-preview">▶ 비트 듣기</button>' +
-            '<span class="seq-note" style="margin:0">킥·스네어·하이햇 위에 코드와 멜로디가 얹혀요</span>' +
+            '<span class="seq-note" style="margin:0">킥·스네어·하이햇·베이스 위에 코드와 멜로디가 얹혀요</span>' +
           '</div>' +
           '<div class="seq-note">이 비트가 뮤비 사운드로 바로 재생돼요. 칸을 눌러 나만의 패턴을 만들어 보세요.</div>' +
         '</div>' +
+        '<div class="rand-row">' +
+          '<button class="btn sm dark" id="random-beat-btn" data-action="random-beat">🎲 랜덤 비트/곡 조합</button>' +
+          '<button class="btn sm" id="beat-wav-btn" data-action="beat-wav">' + ICONS.download + ' 비트 WAV 저장</button>' +
+        '</div>' +
+        '<div class="seq-note">[비트 WAV 저장]은 지금 패턴을 OfflineAudioContext로 렌더링해 WAV 파일로 내려받아요(뮤비 길이 ' + fmtDuration(durationOf(P)) + ').</div>' +
       '</div>';
 
     var hasFile = P.music.type === 'file' && P.music.key;
@@ -2525,13 +3152,13 @@ select.text-input{padding:0 8px}
         '<div class="upload-box">' +
           ICONS.music +
           '<div class="file-name">' + (hasFile ? esc(P.music.name || '내 음원') : '아직 올린 음원이 없어요') + '</div>' +
-          '<div class="file-meta">' + (hasFile ? '이 음원이 뮤비 사운드로 재생돼요' : 'MP3 · WAV · M4A · 25MB까지 · 기기 안에만 저장') + '</div>' +
+          '<div class="file-meta">' + (hasFile ? '이 음원이 뮤비 사운드로 재생돼요' : 'MP3 · WAV · M4A · AAC · 25MB까지 · 기기 안에만 저장') + '</div>' +
           '<div class="btn-row" style="justify-content:center">' +
             '<button class="btn solid sm" data-action="pick-audio">' + (hasFile ? '다른 음원 선택' : '음원 파일 선택') + '</button>' +
             (hasFile ? '<button class="btn ghost sm danger" data-action="clear-audio">비트로 되돌리기</button>' : '') +
           '</div>' +
         '</div>' +
-        '<div class="seq-note">올린 음원은 이 기기(IndexedDB)에만 저장되고 밖으로 나가지 않아요. 음원 길이와 상관없이 뮤비는 장면 시간 합계(' + fmtDuration(durationOf(P)) + ') 동안 흘러요.</div>' +
+        '<div class="seq-note">올린 음원은 이 기기(IndexedDB)에만 저장되고 새로고침·앱을 다시 열어도 그대로 남아요. 음원 길이와 상관없이 뮤비는 장면 시간 합계(' + fmtDuration(durationOf(P)) + ') 동안 흘러요.</div>' +
       '</div>';
 
     return '<div class="music-src seg" id="music-src-seg" role="group" aria-label="음악 소스">' +
@@ -2544,9 +3171,19 @@ select.text-input{padding:0 8px}
 
   function scenesPanelHTML(P) {
     var scenes = P.scenes || [];
+    var capChips = CAPTION_PRESETS.map(function (c) {
+      return '<button class="chip' + (P.captionPreset === c.id ? ' is-on' : '') + '" data-action="caption-preset" data-preset="' + c.id + '" aria-pressed="' + (P.captionPreset === c.id) + '">' + c.label + '</button>';
+    }).join('');
+    var topbar = '<div class="scene-topbar"><span class="sec-count">장면 <b id="scene-count">' + scenes.length + '</b> / ' + MAX_SCENES + '</span>' +
+      '<button class="btn sm dark" id="random-mv-btn" data-action="random-mv">🎲 랜덤 뮤비 스타일</button></div>';
+    var capCard = '<div class="cap-card" id="caption-style-card">' +
+        '<div class="ls-head"><h4>자막 스타일 5종</h4><span class="ls-small">영화 · 네온 · 손글씨 · 가라오케 · 심플</span></div>' +
+        '<div class="ls-chips" id="caption-preset-chips">' + capChips + '</div>' +
+      '</div>';
     if (!scenes.length) {
-      return '<div class="empty-note">아직 장면이 없어요.<br>아래 버튼으로 첫 장면을 추가해 보세요.</div>' +
-        '<button class="btn dark block add-scene" data-action="scene-add">' + ICONS.plus + ' 장면 추가</button>';
+      return topbar + capCard +
+        '<div class="empty-note">아직 장면이 없어요.<br>아래 버튼으로 첫 장면을 추가해 보세요.</div>' +
+        '<button class="btn dark block add-scene" data-action="scene-add">' + ICONS.plus + ' 장면 추가 (0/' + MAX_SCENES + ')</button>';
     }
     var cards = scenes.map(function (s, i) {
       var src = sceneSrc(s);
@@ -2567,15 +3204,19 @@ select.text-input{padding:0 8px}
         '<div class="scene-top">' +
           '<div class="scene-thumb"><img src="' + esc(src || PLACEHOLDER) + '" alt="장면 ' + (i + 1) + '"><span class="scene-no">SCENE ' + pad2(i + 1) + '</span></div>' +
           '<div class="scene-fields">' +
-            '<input class="text-input scene-caption" data-sfield="caption" data-i="' + i + '" value="' + esc(s.caption) + '" placeholder="자막 / 한 줄 캡션" aria-label="장면 자막">' +
+            '<input class="text-input scene-caption scene-title-in" data-sfield="title" data-i="' + i + '" value="' + esc(s.title || '') + '" placeholder="장면 제목 (선택 · 화면 위에 표시)" aria-label="장면 제목">' +
+            '<input class="text-input scene-caption" data-sfield="caption" data-i="' + i + '" value="' + esc(s.caption) + '" placeholder="자막 / 가사 한 줄" aria-label="장면 자막">' +
             '<div class="scene-line"><span class="lbl">모션</span>' + motions + '</div>' +
             '<div class="scene-line"><span class="lbl">효과</span>' + effects + '</div>' +
+            '<div class="scene-line"><span class="lbl">전환</span><select class="text-input scene-sel" data-scsel="trans" data-i="' + i + '" aria-label="장면 ' + (i + 1) + ' 전환 효과">' + optionsHTML(TRANSITIONS, s.trans) + '</select></div>' +
+            '<div class="scene-line"><span class="lbl">필터</span><select class="text-input scene-sel" data-scsel="filter" data-i="' + i + '" aria-label="장면 ' + (i + 1) + ' 화면 필터">' + optionsHTML(FILTERS, s.filter) + '</select></div>' +
             '<div class="scene-dur"><span class="lbl" style="width:auto">시간</span><input type="range" class="range" data-srange="duration" data-i="' + i + '" min="2" max="20" step="0.5" value="' + s.duration + '" style="--pct:' + Math.round((s.duration - 2) / 18 * 100) + '%" aria-label="장면 재생 시간"><span class="dur-val" data-durval="' + i + '">' + Number(s.duration).toFixed(1) + '초</span></div>' +
           '</div>' +
         '</div>' +
         '<div class="scene-tools">' +
           '<button class="tool-btn" data-action="scene-photo" data-i="' + i + '">' + ICONS.image + ' 사진 변경</button>' +
           '<button class="tool-btn" data-action="scene-char" data-i="' + i + '">' + ICONS.user + ' 캐릭터</button>' +
+          '<button class="tool-btn" data-action="scene-dup" data-i="' + i + '">' + ICONS.copy + ' 복제</button>' +
           '<span class="sp"></span>' +
           '<button class="tool-btn" data-action="scene-up" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="장면 위로">' + ICONS.up + '</button>' +
           '<button class="tool-btn" data-action="scene-down" data-i="' + i + '"' + (i === scenes.length - 1 ? ' disabled' : '') + ' aria-label="장면 아래로">' + ICONS.down + '</button>' +
@@ -2584,9 +3225,9 @@ select.text-input{padding:0 8px}
         tray +
       '</div>';
     }).join('');
-    return '<div class="scene-list" id="scene-list">' + cards + '</div>' +
-      '<button class="btn dark block add-scene" data-action="scene-add">' + ICONS.plus + ' 장면 추가</button>' +
-      '<div class="lyric-tip">장면 순서대로 이어지며, 재생 시간 합계가 뮤비 길이(' + fmtDuration(durationOf(P)) + ')가 돼요.</div>';
+    return topbar + capCard + '<div class="scene-list" id="scene-list">' + cards + '</div>' +
+      '<button class="btn dark block add-scene" data-action="scene-add"' + (scenes.length >= MAX_SCENES ? ' disabled' : '') + '>' + ICONS.plus + ' 장면 추가 (' + scenes.length + '/' + MAX_SCENES + ')</button>' +
+      '<div class="lyric-tip">장면 최대 ' + MAX_SCENES + '장 · 순서대로 이어지며 재생 시간 합계가 뮤비 길이(' + fmtDuration(durationOf(P)) + ')가 돼요. 전환 8종 · 화면 필터 8종 · 파티클을 장면마다 고르세요.</div>';
   }
 
   function lyricStyleHTML(P) {
@@ -2672,14 +3313,15 @@ select.text-input{padding:0 8px}
   }
   function addScene() {
     var P = cur(); if (!P) return;
+    if (P.scenes.length >= MAX_SCENES) { toast('장면은 최대 ' + MAX_SCENES + '장까지 만들 수 있어요'); return; }
     var last = P.scenes[P.scenes.length - 1];
     P.scenes.push({
       id: uid('s-'), src: last ? (last.key ? '' : last.src) : 'cover.jpg', key: null,
-      motion: 'zoomIn', effect: 'sparkle', duration: 5, caption: ''
+      motion: 'zoomIn', trans: 'fade', filter: 'none', effect: 'sparkle', duration: 5, title: '', caption: ''
     });
     state.openTray = -1;
     afterEdit({ panel: true });
-    toast('장면을 추가했어요');
+    toast('장면을 추가했어요 (' + P.scenes.length + '/' + MAX_SCENES + ')');
   }
   function setSceneField(i, patch) {
     var P = cur(); if (!P || !P.scenes[i]) return;
@@ -2694,11 +3336,21 @@ select.text-input{padding:0 8px}
     state.openTray = -1;
     afterEdit({ panel: true });
   }
+  function duplicateScene(i) {
+    var P = cur(); if (!P || !P.scenes[i]) return;
+    if (P.scenes.length >= MAX_SCENES) { toast('장면은 최대 ' + MAX_SCENES + '장까지 만들 수 있어요'); return; }
+    var cp = copy(P.scenes[i]);
+    cp.id = uid('s-');
+    P.scenes.splice(i + 1, 0, cp);
+    state.openTray = -1;
+    afterEdit({ panel: true });
+    toast('장면을 복제했어요 (' + P.scenes.length + '/' + MAX_SCENES + ')');
+  }
   function removeScene(i) {
     var P = cur(); if (!P || !P.scenes[i]) return;
     var sc = P.scenes[i];
     P.scenes.splice(i, 1);
-    if (sc.key) removeMediaKey(sc.key);
+    if (sc.key && !keyInUse(sc.key)) removeMediaKey(sc.key);
     state.openTray = -1;
     afterEdit({ panel: true });
     toast('장면을 삭제했어요');
@@ -2708,10 +3360,47 @@ select.text-input{padding:0 8px}
     var P = cur(); if (!P || !P.scenes[i] || !c) return;
     var oldKey = P.scenes[i].key;
     P.scenes[i].src = c.src; P.scenes[i].key = null;
-    if (oldKey) removeMediaKey(oldKey);
+    if (oldKey && !keyInUse(oldKey)) removeMediaKey(oldKey);
     state.openTray = -1;
     afterEdit({ panel: true });
     getImg(c.src);
+  }
+  function setCaptionPreset(preset) {
+    var P = cur(); if (!P || !hasId(CAPTION_PRESETS, preset)) return;
+    P.captionPreset = preset;
+    P.updatedAt = new Date().toISOString();
+    saveProjects();
+    if (state.tab === 'scenes') renderPanel();
+    if (!playback.on) drawFrame(playback.t);
+    var lab = '';
+    for (var i = 0; i < CAPTION_PRESETS.length; i++) if (CAPTION_PRESETS[i].id === preset) lab = CAPTION_PRESETS[i].label;
+    toast('자막 스타일: ' + lab);
+  }
+  function randPick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function randomMvStyle() {
+    var P = cur(); if (!P) return null;
+    var usedFilters = {}, usedTrans = {};
+    (P.scenes || []).forEach(function (sc) {
+      sc.motion = randPick(MOTIONS).id;
+      sc.trans = randPick(TRANSITIONS).id;
+      sc.filter = randPick(FILTERS).id;
+      sc.effect = randPick(EFFECTS).id;
+      usedFilters[sc.filter] = true; usedTrans[sc.trans] = true;
+    });
+    P.captionPreset = randPick(CAPTION_PRESETS).id;
+    var ls = normalizeLyricStyle(P.lyricStyle);
+    ls.style = randPick(LYRIC_STYLE_PRESETS).id;
+    ls.color = randPick(LYRIC_COLORS).id;
+    ls.anim = randPick(LYRIC_ANIMS).id;
+    ls.position = randPick(LYRIC_POSITIONS).id;
+    P.lyricStyle = ls;
+    P.updatedAt = new Date().toISOString();
+    saveProjects();
+    if (state.tab === 'scenes' || state.tab === 'lyrics') renderPanel();
+    updateTabs();
+    if (!playback.on) drawFrame(playback.t);
+    toast('🎲 랜덤 뮤비 스타일 적용 · ' + P.captionPreset + ' 자막 · 장면별 전환·필터·파티클');
+    return { captionPreset: P.captionPreset, lyricStyle: copy(ls) };
   }
   async function onScenePhoto(file) {
     var P = cur(); var i = pendingScene; pendingScene = -1;
@@ -2725,7 +3414,7 @@ select.text-input{padding:0 8px}
       var oldKey = P.scenes[i].key;
       P.scenes[i].key = key;
       P.scenes[i].src = '';
-      if (oldKey) removeMediaKey(oldKey);
+      if (oldKey && oldKey !== key && !keyInUse(oldKey)) removeMediaKey(oldKey);
       imgCache[res.dataUrl] = imgCache[res.dataUrl] || null;
       delete imgCache[res.dataUrl];
       if (where !== 'idb') P.scenes[i].src = '';
@@ -3064,9 +3753,11 @@ select.text-input{padding:0 8px}
     if (projects.length <= 1) { closeModal(); toast('마지막 뮤비는 삭제할 수 없어요'); return; }
     var P = projects[idx];
     if (playback.on) pausePlayback();
-    (P.scenes || []).forEach(function (s) { if (s.key) removeMediaKey(s.key); });
-    if (P.music && P.music.key) removeMediaKey(P.music.key);
+    var oldKeys = [];
+    (P.scenes || []).forEach(function (s) { if (s.key) oldKeys.push(s.key); });
+    if (P.music && P.music.key) oldKeys.push(P.music.key);
     projects.splice(idx, 1);
+    oldKeys.forEach(function (k) { if (!keyInUse(k)) removeMediaKey(k); });
     saveProjects();
     closeModal();
     selectProject(projects[Math.min(idx, projects.length - 1)].id);
@@ -3374,6 +4065,193 @@ select.text-input{padding:0 8px}
       toast('영상 저장에 실패했어요 · 포스터 PNG로 저장해 주세요');
       setExportStatus('');
     }
+  }
+
+  /* ── v1.3.0 OfflineAudioContext 비트 WAV 렌더 · 저장 ─────── */
+  function offlineCtor() {
+    try { return window.OfflineAudioContext || window.webkitOfflineAudioContext || null; } catch (e) { return null; }
+  }
+  function beatWavSupported() { return !!offlineCtor(); }
+  function wavStr(dv, off, s) { for (var i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); }
+  function encodeWav(buf) {
+    var numCh = buf.numberOfChannels, sr = buf.sampleRate, len = buf.length;
+    var blockAlign = numCh * 2, dataSize = len * blockAlign;
+    var ab = new ArrayBuffer(44 + dataSize), dv = new DataView(ab);
+    wavStr(dv, 0, 'RIFF'); dv.setUint32(4, 36 + dataSize, true); wavStr(dv, 8, 'WAVE');
+    wavStr(dv, 12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+    dv.setUint16(22, numCh, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * blockAlign, true);
+    dv.setUint16(32, blockAlign, true); dv.setUint16(34, 16, true);
+    wavStr(dv, 36, 'data'); dv.setUint32(40, dataSize, true);
+    var chans = [];
+    for (var c = 0; c < numCh; c++) chans.push(buf.getChannelData(c));
+    var off = 44;
+    for (var i = 0; i < len; i++) {
+      for (var c2 = 0; c2 < numCh; c2++) {
+        var v = chans[c2][i];
+        v = v < -1 ? -1 : (v > 1 ? 1 : v);
+        dv.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7FFF, true);
+        off += 2;
+      }
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+  function offlineKick(c, dest, when, mul) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, when);
+    o.frequency.exponentialRampToValueAtTime(44, when + 0.12);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(0.95 * mul, when + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.3);
+    o.connect(g); g.connect(dest); o.start(when); o.stop(when + 0.34);
+  }
+  function offlineSnare(c, dest, when, mul, noise) {
+    var s = c.createBufferSource(); s.buffer = noise;
+    var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.7;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(0.42 * mul, when + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.18);
+    s.connect(bp); bp.connect(g); g.connect(dest); s.start(when); s.stop(when + 0.22);
+    var o = c.createOscillator(), og = c.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(190, when); o.frequency.exponentialRampToValueAtTime(110, when + 0.08);
+    og.gain.setValueAtTime(0.25 * mul, when); og.gain.exponentialRampToValueAtTime(0.0001, when + 0.1);
+    o.connect(og); og.connect(dest); o.start(when); o.stop(when + 0.12);
+  }
+  function offlineHat(c, dest, when, mul, noise) {
+    var s = c.createBufferSource(); s.buffer = noise;
+    var hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7200;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(0.2 * mul, when + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+    s.connect(hp); hp.connect(g); g.connect(dest); s.start(when); s.stop(when + 0.07);
+  }
+  function offlineChord(c, dest, when, notes, dur, wave, mul) {
+    for (var i = 0; i < notes.length; i++) {
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = wave || 'triangle';
+      o.frequency.value = midiHz(notes[i]);
+      o.detune.value = (i - 1.5) * 4;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(0.075 * mul, when + 0.035);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + Math.max(0.4, dur));
+      o.connect(g); g.connect(dest); o.start(when); o.stop(when + Math.max(0.5, dur) + 0.1);
+    }
+  }
+  function offlineLead(c, dest, when, midi, wave, sd, mul) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = wave || 'sine';
+    o.frequency.setValueAtTime(midiHz(midi), when);
+    var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3200;
+    var len = Math.max(0.14, sd * 1.6);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime((wave === 'sawtooth' ? 0.07 : 0.11) * mul, when + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+    o.connect(f); f.connect(g); g.connect(dest); o.start(when); o.stop(when + len + 0.05);
+  }
+  function offlineBass(c, dest, when, midi, sd, mul) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(midiHz(midi), when);
+    var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; f.Q.value = 0.8;
+    var len = Math.max(0.2, sd * 1.8);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(0.17 * mul, when + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + len);
+    o.connect(f); f.connect(g); g.connect(dest); o.start(when); o.stop(when + len + 0.05);
+  }
+  async function renderBeatBuffer(P) {
+    P = P || cur(); if (!P) return null;
+    var OC = offlineCtor(); if (!OC) return null;
+    var dur = Math.max(2, Math.min(240, durationOf(P) || 16));
+    var sr = 44100;
+    var ctx = new OC(2, Math.ceil(sr * dur), sr);
+    var master = ctx.createGain(); master.gain.value = 0.62;
+    master.connect(ctx.destination);
+    var rev = clamp(Number(P.reverb) || 0, 0, 100);
+    if (rev > 0) {
+      try {
+        var conv = ctx.createConvolver(); conv.buffer = makeImpulseBuffer(ctx, 1.5, 2.6);
+        var wet = ctx.createGain(); wet.gain.value = rev / 100 * 0.9;
+        master.connect(conv); conv.connect(wet); wet.connect(ctx.destination);
+      } catch (e) {}
+    }
+    var noise = ctx.createBuffer(1, Math.floor(sr * 1.2), sr);
+    var nd = noise.getChannelData(0);
+    for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    var mood = MOODS_BY_ID[P.mood] || MOODS[0];
+    var pat = ensurePattern(P);
+    var steps = P.steps === 8 ? 8 : 16;
+    var sd = (60 / clamp(Number(P.bpm) || 100, 60, 160)) / 4;
+    var ks = keySemisOf(P);
+    var bal = clamp(Number(P.balance) || 0, -50, 50) / 50;
+    var drumMul = 1 - bal * 0.5, melMul = 1 + bal * 0.5;
+    var group = Math.max(2, Math.round(steps / 4));
+    var total = Math.ceil((dur - 0.03) / sd);
+    for (var st = 0; st < total; st++) {
+      var s = st % steps;
+      var when = 0.03 + st * sd;
+      var chordIdx = Math.floor(s / group) % mood.chords.length;
+      var chord = mood.chords[chordIdx];
+      if (pat.kick[s]) offlineKick(ctx, master, when, drumMul);
+      if (pat.snare[s]) offlineSnare(ctx, master, when, drumMul, noise);
+      if (pat.hat[s]) offlineHat(ctx, master, when, drumMul, noise);
+      if (pat.bass && pat.bass[s]) offlineBass(ctx, master, when, chord[0] - 12 + ks, sd, melMul);
+      if (pat.chord[s]) {
+        var cn = [];
+        for (var ci = 0; ci < chord.length; ci++) cn.push(chord[ci] + ks);
+        offlineChord(ctx, master, when, cn, Math.max(0.5, sd * group * 1.5), mood.wave, melMul);
+      }
+      if (pat.lead[s]) {
+        var note = mood.melody[s % mood.melody.length];
+        if (!note) { var nz = mood.melody.filter(function (x) { return x; }); note = nz[0] || 72; }
+        offlineLead(ctx, master, when, note + ks, mood.leadWave, sd, melMul);
+      }
+    }
+    return await new Promise(function (resolve, reject) {
+      try {
+        var pr = ctx.startRendering();
+        if (pr && pr.then) pr.then(resolve, reject);
+        else ctx.oncomplete = function (ev) { resolve(ev.renderedBuffer); };
+      } catch (e) { reject(e); }
+    });
+  }
+  async function renderBeatWavDataUrl() {
+    var P = cur(); if (!P) return '';
+    try {
+      var buf = await renderBeatBuffer(P);
+      if (!buf) return '';
+      return await blobToDataUrl(encodeWav(buf));
+    } catch (e) { return ''; }
+  }
+  async function saveBeatWav() {
+    var P = cur(); if (!P) return '';
+    if (!offlineCtor()) { toast('이 기기에서는 WAV 렌더링이 지원되지 않아요 · 비트를 뮤비로 저장해 보세요'); return ''; }
+    var btn = $('#beat-wav-btn'); if (btn) btn.disabled = true;
+    try {
+      toast('비트를 WAV로 렌더링하는 중…');
+      var buf = await renderBeatBuffer(P);
+      if (!buf) { toast('WAV를 만들지 못했어요'); return ''; }
+      var blob = encodeWav(buf);
+      var filename = 'SweetSeonu_MV_beat_' + safeName(P.title) + '.wav';
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
+        var dataUrl = await blobToDataUrl(blob);
+        window.AndroidBridge.saveFile(dataUrl, filename, 'audio/wav', '비트 WAV');
+        toast('비트 WAV를 저장했어요 · Download/스위트서누 (' + fmtBytes(blob.size) + ')');
+        return dataUrl;
+      }
+      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = filename; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 5000);
+      }
+      toast('비트 WAV를 내려받았어요 (' + fmtBytes(blob.size) + ')');
+      return await blobToDataUrl(blob);
+    } catch (e) { toast('WAV를 만들지 못했어요'); return ''; }
+    finally { var b2 = $('#beat-wav-btn'); if (b2) b2.disabled = false; }
   }
 
   /* ── 공유 ───────────────────────────────────────────────── */
@@ -4598,6 +5476,9 @@ select.text-input{padding:0 8px}
         renderPanel(); return;
       }
       if (act === 'mood') { setMood(actEl.getAttribute('data-mood')); return; }
+      if (act === 'key') { setKey(actEl.getAttribute('data-key')); return; }
+      if (act === 'random-beat') { randomBeat(); return; }
+      if (act === 'beat-wav') { saveBeatWav(); return; }
       if (act === 'steps') { setSteps(actEl.getAttribute('data-steps')); return; }
       if (act === 'seq-toggle') { toggleStep(actEl.getAttribute('data-row'), Number(actEl.getAttribute('data-i'))); return; }
       if (act === 'seq-preview') { toggleSeqPreview(); return; }
@@ -4609,6 +5490,9 @@ select.text-input{padding:0 8px}
       if (act === 'scene-char-pick') { pickChar(idx, actEl.getAttribute('data-char')); return; }
       if (act === 'scene-motion') { setSceneField(idx, { motion: actEl.getAttribute('data-motion') }); renderPanel(); return; }
       if (act === 'scene-effect') { setSceneField(idx, { effect: actEl.getAttribute('data-effect') }); renderPanel(); return; }
+      if (act === 'scene-dup') { duplicateScene(idx); return; }
+      if (act === 'caption-preset') { setCaptionPreset(actEl.getAttribute('data-preset')); return; }
+      if (act === 'random-mv') { randomMvStyle(); return; }
       if (act === 'scene-up') { moveScene(idx, -1); return; }
       if (act === 'scene-down') { moveScene(idx, 1); return; }
       if (act === 'scene-del') { removeScene(idx); return; }
@@ -4733,6 +5617,8 @@ select.text-input{padding:0 8px}
       return;
     }
     if (id === 'bpm-range') { setBpm(t.value); return; }
+    if (id === 'reverb-range') { setReverb(t.value); return; }
+    if (id === 'balance-range') { setBalance(t.value); return; }
     if (t.getAttribute && t.getAttribute('data-srange') === 'duration') {
       var i = Number(t.getAttribute('data-i'));
       var v = clamp(Number(t.value) || 6, 2, 20);
@@ -4743,7 +5629,8 @@ select.text-input{padding:0 8px}
     }
     if (t.getAttribute && t.hasAttribute && t.hasAttribute('data-sfield')) {
       var si = Number(t.getAttribute('data-i'));
-      var P = cur(); if (P && P.scenes[si]) { P.scenes[si].caption = t.value; saveSoon(); if (!playback.on) requestDraw(); }
+      var sf = t.getAttribute('data-sfield') === 'title' ? 'title' : 'caption';
+      var P = cur(); if (P && P.scenes[si]) { P.scenes[si][sf] = t.value; saveSoon(); if (!playback.on) requestDraw(); }
       return;
     }
     if (t.hasAttribute && t.hasAttribute('data-lyric-text')) {
@@ -4779,6 +5666,17 @@ select.text-input{padding:0 8px}
   function onChange(ev) {
     var t = ev.target; if (!t) return;
     if (t.id === 'acc-bank') { updateBankNameWrap(); return; }
+    if (t.getAttribute && t.hasAttribute && t.hasAttribute('data-scsel')) {
+      var sci = Number(t.getAttribute('data-i'));
+      var scf = t.getAttribute('data-scsel') === 'filter' ? 'filter' : 'trans';
+      var scP = cur(); if (scP && scP.scenes[sci]) {
+        scP.scenes[sci][scf] = t.value;
+        scP.updatedAt = new Date().toISOString();
+        saveProjects();
+        if (!playback.on) drawFrame(playback.t);
+      }
+      return;
+    }
     if (t.getAttribute && t.getAttribute('data-srange') === 'duration') {
       var i = Number(t.getAttribute('data-i'));
       var v = clamp(Number(t.value) || 6, 2, 20);
@@ -4796,7 +5694,8 @@ select.text-input{padding:0 8px}
     }
     if (t.hasAttribute && t.hasAttribute('data-sfield')) {
       var si = Number(t.getAttribute('data-i'));
-      var P3 = cur(); if (P3 && P3.scenes[si]) { P3.scenes[si].caption = t.value; afterEdit(); }
+      var sf3 = t.getAttribute('data-sfield') === 'title' ? 'title' : 'caption';
+      var P3 = cur(); if (P3 && P3.scenes[si]) { P3.scenes[si][sf3] = t.value; afterEdit(); }
       return;
     }
     if (t.hasAttribute && t.hasAttribute('data-lyric-text')) {
@@ -4908,7 +5807,25 @@ select.text-input{padding:0 8px}
     isPlaying: function () { return playback.on; },
     isRecording: function () { return playback.recording; },
     hasAudioCtx: function () { return !!AC; },
-    moods: function () { return MOODS.map(function (m) { return { id: m.id, name: m.name, bpm: m.bpm }; }); },
+    moods: function () { return MOODS.map(function (m) { return { id: m.id, name: m.name, bpm: m.bpm, color: m.color }; }); },
+    legacyMoods: function () { return LEGACY_MOODS.map(function (m) { return { id: m.id, name: m.name, bpm: m.bpm }; }); },
+    KEYS: KEYS.slice(),
+    TRANSITIONS: TRANSITIONS.slice(),
+    FILTERS: FILTERS.slice(),
+    EFFECTS: EFFECTS.slice(),
+    CAPTION_PRESETS: CAPTION_PRESETS.slice(),
+    MAX_SCENES: MAX_SCENES,
+    setKey: setKey,
+    setReverb: setReverb,
+    setBalance: setBalance,
+    randomBeat: randomBeat,
+    randomMvStyle: randomMvStyle,
+    setCaptionPreset: setCaptionPreset,
+    duplicateScene: duplicateScene,
+    keyInUse: keyInUse,
+    beatWavSupported: beatWavSupported,
+    renderBeatWavDataUrl: renderBeatWavDataUrl,
+    saveBeatWav: saveBeatWav,
     chars: function () { return CHARS.slice(); },
     select: selectProject,
     newProject: newProject,
