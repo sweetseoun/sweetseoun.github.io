@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)">
+<meta name="description" content="스위트서누 뮤직 마켓 — 내 음악을 올리고 판매·후원·수익을 관리하는 인디 뮤직 마켓">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f08a5d'/%3E%3Cpath d='M39 14v28a8 8 0 1 1-5-7.4V19l-13 3v22a8 8 0 1 1-5-7.4V15l23-5z' fill='%23fff'/%3E%3C/svg%3E">
+<title>스위트서누 뮤직 마켓</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   스위트서누 뮤직 마켓 · SWEET SEONU MUSIC MARKET
+   재료: 피치 · 크림 · 스카이블루 · 앰버 · 차콜 (인디 뮤직)
+   ───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --bg:#fff6ee;
+  --bg-2:#ffeede;
+  --bg-3:#ffe1cd;
+  --panel:#ffffff;
+  --panel-2:#fff8f2;
+  --ink:#2a1e1a;
+  --ink-2:#6b554a;
+  --ink-3:#a18b7e;
+  --line:#f3ddce;
+  --line-2:#f8ebe1;
+  --peach:#f08a5d;
+  --peach-2:#d56b3d;
+  --peach-soft:#ffe6d6;
+  --amber:#f0a52e;
+  --amber-2:#c47e10;
+  --amber-soft:#fff0d2;
+  --sky:#3a9fd8;
+  --sky-2:#1f7fb8;
+  --sky-soft:#e0f1fc;
+  --rose:#e8637e;
+  --rose-2:#c93f5c;
+  --rose-soft:#fde4ea;
+  --mint:#2eb89a;
+  --mint-2:#1c9077;
+  --mint-soft:#def5ef;
+  --char:#2a1e1a;
+  --char-2:#3e2e27;
+  --char-ink:#ffffff;
+  --shadow-sm:0 1px 2px rgba(90,45,20,.08);
+  --shadow:0 2px 8px rgba(90,45,20,.07), 0 22px 44px -26px rgba(90,45,20,.36);
+  --shadow-lg:0 8px 20px rgba(90,45,20,.12), 0 36px 80px -34px rgba(90,45,20,.48);
+  --r:24px;
+  --font-display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-num:"Barlow Condensed","JetBrains Mono","Pretendard",monospace;
+  --grain:radial-gradient(rgba(180,90,40,.04) 1px, transparent 1px);
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#1a1310;--bg-2:#231a16;--bg-3:#2e221c;--panel:#241b17;--panel-2:#2d221d;
+    --ink:#fdf3ea;--ink-2:#d0b7a7;--ink-3:#9d8679;--line:#3d2e26;--line-2:#30241e;
+    --peach:#ffab7c;--peach-2:#ffc19b;--peach-soft:#4a2b1d;
+    --amber:#f7c15a;--amber-2:#fcd488;--amber-soft:#40300f;
+    --sky:#6fc4f2;--sky-2:#93d6f7;--sky-soft:#0f3345;
+    --rose:#f58aa0;--rose-2:#f8a6b8;--rose-soft:#41202c;
+    --mint:#4fd6b8;--mint-2:#7fe6cd;--mint-soft:#0f3a31;
+    --char:#120c0a;--char-2:#1d1411;--char-ink:#fdf3ea;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
+    --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
+    --grain:radial-gradient(rgba(255,200,160,.035) 1px, transparent 1px);
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1a1310;--bg-2:#231a16;--bg-3:#2e221c;--panel:#241b17;--panel-2:#2d221d;
+  --ink:#fdf3ea;--ink-2:#d0b7a7;--ink-3:#9d8679;--line:#3d2e26;--line-2:#30241e;
+  --peach:#ffab7c;--peach-2:#ffc19b;--peach-soft:#4a2b1d;
+  --amber:#f7c15a;--amber-2:#fcd488;--amber-soft:#40300f;
+  --sky:#6fc4f2;--sky-2:#93d6f7;--sky-soft:#0f3345;
+  --rose:#f58aa0;--rose-2:#f8a6b8;--rose-soft:#41202c;
+  --mint:#4fd6b8;--mint-2:#7fe6cd;--mint-soft:#0f3a31;
+  --char:#120c0a;--char-2:#1d1411;--char-ink:#fdf3ea;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
+  --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
+  --grain:radial-gradient(rgba(255,200,160,.035) 1px, transparent 1px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--ink);
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--peach);outline-offset:2px}
+[hidden]{display:none !important}
+
+/* ── app frame ───────────────────────────────────────── */
+.app{
+  position:relative;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow:clip;
+}
+@media (min-width:760px){
+  body{padding:24px 0;background:linear-gradient(160deg,#ffe9d8 0%,#fff6ee 45%,#e2f1fb 100%)}
+  html[data-theme="dark"] body{background:linear-gradient(160deg,#2a1b14 0%,#17100d 55%,#121a24 100%)}
+  @media (prefers-color-scheme: dark){html[data-theme="auto"] body{background:linear-gradient(160deg,#2a1b14 0%,#17100d 55%,#121a24 100%)}}
+  .app{min-height:calc(100vh - 48px);border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .tabbar{bottom:24px;border-radius:0 0 36px 36px}
+}
+
+/* ── topbar ──────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(150deg,var(--peach),var(--amber));display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.brand-mark svg{width:22px;height:22px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:var(--font-display);font-size:16.5px;font-weight:400;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.brand-name b{color:var(--peach-2);font-weight:400}
+.brand-sub{font-family:var(--font-num);font-size:7.5px;letter-spacing:.13em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin-top:1px;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .12s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.share-btn{
+  height:38px;padding:0 14px;border-radius:999px;background:var(--char);color:var(--char-ink);font-weight:800;font-size:13px;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);transition:transform .12s;white-space:nowrap;
+}
+.share-btn:active{transform:scale(.95)}
+.share-btn svg{width:15px;height:15px}
+
+/* ── page · views ────────────────────────────────────── */
+.page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px 14px calc(92px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-width:0}
+.view{display:flex;flex-direction:column;gap:12px;min-width:0;animation:viewIn .28s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view-head{padding:6px 4px 0}
+.view-title{font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:-.01em}
+.view-sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
+
+/* ── cover hero ──────────────────────────────────────── */
+.cover-hero{position:relative;height:200px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);flex:none;background:var(--bg-3)}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(40,22,12,.08) 0%, rgba(40,22,12,.10) 40%, rgba(40,22,12,.80) 100%)}
+.hero-copy{position:absolute;left:16px;right:16px;bottom:42px;color:#fff}
+.hero-kicker{font-family:var(--font-num);font-size:9px;letter-spacing:.22em;font-weight:700;opacity:.9}
+.hero-copy h2{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.14;letter-spacing:-.01em;margin-top:3px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.hero-sub{font-size:11.5px;opacity:.94;margin-top:3px}
+
+/* ── my profile card (first screen) ──────────────────── */
+.my-card{
+  position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 11px;margin:-26px 10px 0;
+  border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0;
+}
+.my-ava-wrap{position:relative;flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.my-ava{width:54px;height:54px;border-radius:18px;object-fit:cover;object-position:center 30%;border:2.5px solid var(--peach-soft);background:var(--bg-2)}
+.ava-edit{
+  font-size:10.5px;font-weight:800;color:var(--peach-2);background:var(--peach-soft);
+  border-radius:999px;padding:2px 7px;min-height:19px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+}
+.my-info{flex:1;min-width:0}
+.my-name{font-weight:800;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-handle{font-family:var(--font-num);font-size:11px;color:var(--peach-2);font-weight:700}
+.my-bio{font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── honest notice ───────────────────────────────────── */
+.notice{
+  display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border-radius:16px;font-size:11.5px;line-height:1.55;
+  color:var(--ink-2);background:var(--amber-soft);border:1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+}
+.notice b{color:var(--amber-2);font-weight:800}
+.notice .nt-ico{flex:none;font-size:14px;line-height:1.3}
+
+/* ── buttons ─────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+  font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:transform .1s,opacity .15s;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn.tiny{min-height:34px;padding:6px 11px;font-size:11.5px;border-radius:999px;flex:none}
+.btn.block{width:100%}
+.btn.big{min-height:52px;font-size:15px;border-radius:18px}
+.btn.primary{background:linear-gradient(135deg,var(--peach),var(--amber));color:#fff;border:0;box-shadow:0 10px 22px -12px var(--peach)}
+.btn.amber{background:linear-gradient(135deg,#ffb347,#ff8a3d);color:#fff;border:0;box-shadow:0 10px 22px -12px #f08c2e}
+.btn.blue{background:var(--sky);color:#fff;border:0}
+.btn.danger{background:var(--rose);color:#fff;border:0}
+.btn.ghost{background:transparent;color:var(--ink-2)}
+.btn.is-playing{background:linear-gradient(135deg,var(--char),var(--char-2));color:var(--char-ink);border:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ── panels & titles ─────────────────────────────────── */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:15px 14px;box-shadow:var(--shadow-sm);min-width:0;display:flex;flex-direction:column;gap:10px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel-title{font-family:var(--font-display);font-weight:400;font-size:16px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px;margin:0}
+.panel-title small{font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+.panel-note{font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 4px 0}
+.sec-title{font-family:var(--font-display);font-weight:400;font-size:18px;letter-spacing:-.01em}
+.sec-title small{font-family:var(--font-num);font-size:11.5px;font-weight:700;color:var(--ink-3);margin-left:4px}
+.sec-note{font-size:11px;color:var(--ink-3);font-weight:600}
+.mini-hint{font-size:11px;color:var(--ink-3);line-height:1.55}
+.empty{padding:18px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.err{margin-top:8px;padding:9px 12px;border-radius:13px;background:var(--rose-soft);color:var(--rose-2);font-size:12px;font-weight:700;line-height:1.5}
+
+/* ── market tools ────────────────────────────────────── */
+.mkt-tools{display:flex;flex-direction:column;gap:8px}
+.search{
+  width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:15px;background:var(--panel);
+  padding:0 14px;font-size:13.5px;color:var(--ink);outline:none;box-shadow:var(--shadow-sm);
+}
+.search:focus{border-color:var(--peach)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;box-shadow:var(--shadow-sm);
+}
+.chip:active{transform:scale(.96)}
+.chip.is-on{background:var(--peach);border-color:var(--peach);color:#fff}
+.chip.soft.is-on{background:var(--peach-soft);border-color:var(--peach);color:var(--peach-2)}
+
+/* ── track cards ─────────────────────────────────────── */
+.track-list{display:flex;flex-direction:column;gap:10px}
+.tcard{
+  display:flex;gap:11px;padding:11px;border-radius:20px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);min-width:0;
+}
+.tcard.is-mine{border-color:color-mix(in srgb, var(--peach) 60%, var(--line));background:linear-gradient(180deg, var(--peach-soft), var(--panel) 46%)}
+.tcard.is-playing{box-shadow:0 0 0 2px var(--peach), var(--shadow)}
+.tcover{position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;flex:none;background:var(--bg-3)}
+.tcover img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.tcover-art{width:100%;height:100%;display:grid;place-items:center;font-size:28px;color:#fff}
+.tplay-badge{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:rgba(30,18,12,.72);color:#fff;display:grid;place-items:center;font-size:10px}
+.tmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ttop{display:flex;align-items:center;gap:5px;min-width:0}
+.ttitle{font-weight:800;font-size:14.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.badge{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--sky-soft);color:var(--sky-2);flex:none;white-space:nowrap}
+.badge.peach{background:var(--peach-soft);color:var(--peach-2)}
+.badge.amber{background:var(--amber-soft);color:var(--amber-2)}
+.tartist{font-size:11.5px;color:var(--ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdesc{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeta{font-family:var(--font-num);font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.tacts .btn.tiny{min-height:32px;padding:5px 9px;font-size:11px}
+.tacts .btn.primary{box-shadow:none}
+.tacts .like.is-on{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-2)}
+.tlink{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;font-size:11px;font-weight:800;color:var(--sky-2);background:var(--sky-soft);border-radius:999px;padding:3px 9px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── mini player ─────────────────────────────────────── */
+.player{
+  position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:44;width:100%;max-width:480px;
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:color-mix(in srgb, var(--char) 94%, transparent);color:var(--char-ink);
+  border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -10px 26px -18px rgba(0,0,0,.5);
+}
+@media (min-width:760px){.player{bottom:88px}}
+.pl-cover{width:42px;height:42px;border-radius:12px;object-fit:cover;object-position:center 30%;flex:none;background:#3a2a22}
+.pl-main{flex:1;min-width:0}
+.pl-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-artist{font-size:10.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.pl-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.pl-bar span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--peach),var(--amber))}
+.pl-meta{font-family:var(--font-num);font-size:9.5px;opacity:.72;margin-top:2px;letter-spacing:.03em}
+.pl-btn{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:14px;flex:none}
+.pl-close{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;opacity:.7;flex:none}
+
+/* ── upload form ─────────────────────────────────────── */
+.file-drop{
+  display:flex;align-items:center;gap:11px;padding:13px 12px;border-radius:18px;border:1.5px dashed var(--peach);
+  background:var(--peach-soft);color:var(--ink);cursor:pointer;
+}
+.file-drop:active{transform:scale(.99)}
+.file-drop-ico{width:40px;height:40px;border-radius:13px;background:var(--panel);display:grid;place-items:center;font-size:19px;flex:none}
+.file-drop b{display:block;font-size:13.5px;font-weight:800}
+.file-drop small{display:block;font-size:11px;color:var(--ink-2);margin-top:1px}
+.quick-beats{display:flex;flex-direction:column;gap:8px}
+.cover-row{display:flex;gap:12px;align-items:center}
+.cover-thumb{width:78px;height:78px;border-radius:16px;object-fit:cover;object-position:center 30%;flex:none;border:1px solid var(--line);background:var(--bg-2)}
+.cover-row > div{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.cover-row .mini-hint{flex-basis:100%}
+.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink-2);min-width:0}
+.field input,.field select,.field textarea{
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);
+  padding:10px 12px;font-size:14px;font-weight:500;color:var(--ink);outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--peach)}
+.select{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--ink);outline:none}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);min-height:36px}
+.chk input{width:19px;height:19px;accent-color:var(--peach);flex:none}
+
+/* ── revenue ─────────────────────────────────────────── */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 12px;box-shadow:var(--shadow-sm);min-width:0;display:flex;flex-direction:column;gap:1px}
+.stat span{font-size:10.5px;color:var(--ink-2);font-weight:800;display:block}
+.stat b{font-family:var(--font-num);font-size:23px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat small{font-size:10px;color:var(--ink-3);font-weight:700}
+.stat.total{background:linear-gradient(140deg,var(--peach),var(--amber));border:0;color:#fff;box-shadow:0 14px 28px -18px var(--peach)}
+.stat.total span,.stat.total small{color:rgba(255,255,255,.9)}
+.stat.sky b{color:var(--sky-2)}
+.stat.amber b{color:var(--amber-2)}
+.stat.rose b{color:var(--rose-2)}
+.slider-row{display:flex;flex-direction:column;gap:4px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;color:var(--ink-2)}
+.slider-top b{font-family:var(--font-num);font-size:15px;color:var(--peach-2)}
+.slider-row input[type=range]{width:100%;accent-color:var(--peach);height:30px}
+.calc-result{display:flex;justify-content:space-between;align-items:baseline;padding:11px 13px;border-radius:16px;background:var(--peach-soft);border:1px solid color-mix(in srgb, var(--peach) 35%, transparent)}
+.calc-result span{font-size:12px;font-weight:800;color:var(--ink-2)}
+.calc-result b{font-family:var(--font-num);font-size:26px;color:var(--peach-2);line-height:1.1}
+.calc-break{display:flex;justify-content:space-between;gap:8px;font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-3)}
+#rev-chart{width:100%;height:auto;display:block}
+.ch-bar{fill:var(--sky)}
+.ch-bar.is-today{fill:var(--peach)}
+.ch-bar.zero{fill:var(--line)}
+.ch-label{font-size:10px;fill:var(--ink-2);font-family:var(--font-body);font-weight:700}
+.ch-val{font-size:9.5px;fill:var(--ink-2);font-family:var(--font-num);font-weight:700}
+.ch-base{stroke:var(--line);stroke-width:1.5}
+.ledger{display:flex;flex-direction:column;gap:7px}
+.led-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:15px;background:var(--panel-2);min-width:0}
+.led-ico{width:34px;height:34px;border-radius:12px;background:var(--peach-soft);display:grid;place-items:center;font-size:15px;flex:none}
+.led-item.tip .led-ico{background:var(--rose-soft)}
+.led-main{flex:1;min-width:0}
+.led-title{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led-sub{font-size:10.5px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led-amt{font-family:var(--font-num);font-size:15px;font-weight:700;color:var(--peach-2);flex:none}
+.led-amt.small{font-size:12px;color:var(--ink-2)}
+.led-empty{font-size:12px;color:var(--ink-3);text-align:center;padding:8px 4px;line-height:1.6}
+.guide-list{display:flex;flex-direction:column;gap:8px}
+.guide-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.guide-list b{color:var(--ink);font-weight:800}
+
+/* ── studio ──────────────────────────────────────────── */
+.mine-list,.bought-list{display:flex;flex-direction:column;gap:8px}
+.mine-item{display:flex;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2);min-width:0}
+.mine-main{flex:1;min-width:0}
+.mine-title{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine-meta{font-size:10.5px;color:var(--ink-3);font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.link-btn{font-size:11px;font-weight:800;color:var(--sky-2);min-height:28px;padding:3px 9px;border-radius:999px;background:var(--sky-soft);white-space:nowrap}
+.link-btn.warm{background:var(--amber-soft);color:var(--amber-2)}
+.link-btn.danger{background:var(--rose-soft);color:var(--rose-2)}
+.link-btn.is-armed{background:var(--rose);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:3px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{min-height:38px;border-radius:11px;font-weight:800;font-size:12px;color:var(--ink-2)}
+.seg button.is-on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow-sm)}
+.canvas-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);box-shadow:var(--shadow-sm);display:flex;justify-content:center}
+#card-canvas{width:100%;height:auto;display:block;max-width:100%}
+.about-list{display:flex;flex-direction:column;gap:8px}
+.about-list li{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.about-list li:last-child{border-bottom:0;padding-bottom:0}
+.about-list span{color:var(--ink-2);font-weight:700;flex:none}
+.about-list b{font-weight:700;color:var(--ink);text-align:right}
+
+.company-band{
+  margin-top:2px;padding:14px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);text-align:center;
+  font-size:11.5px;color:var(--ink-2);line-height:1.7;
+}
+.company-band p:last-child{font-family:var(--font-num);font-size:10.5px;color:var(--ink-3)}
+.nowrap{white-space:nowrap}
+
+/* ── tabbar ──────────────────────────────────────────── */
+.tabbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:45;width:100%;max-width:480px;
+  display:flex;align-items:stretch;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--panel) 92%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line-2);
+}
+.tab{
+  position:relative;flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10.5px;font-weight:800;color:var(--ink-3);border-radius:16px;transition:background .15s,color .15s;
+}
+.tab .ic{font-size:19px;line-height:1;filter:grayscale(.55);opacity:.75}
+.tab.is-on{color:var(--peach-2);background:color-mix(in srgb, var(--peach-soft) 70%, transparent)}
+.tab.is-on .ic{filter:none;opacity:1}
+
+/* ── overlays (sheets) ───────────────────────────────── */
+.scrim{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(26,14,8,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.scrim.is-on{opacity:1;pointer-events:auto}
+.sheet{
+  width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:var(--panel);
+  border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);transform:translateY(18px);transition:transform .2s ease;overflow:hidden;
+}
+.scrim.is-on .sheet{transform:none}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;flex:none}
+.sheet-head h2{font-family:var(--font-display);font-weight:400;font-size:21px;letter-spacing:-.01em}
+.sheet-head .sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--ink-2)}
+.sheet-close svg{width:15px;height:15px}
+.sheet-body{padding:0 16px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;min-height:0}
+.sheet-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);flex:none}
+.share-text{
+  width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);padding:11px 12px;
+  font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink);resize:none;
+  -webkit-user-select:text;user-select:text;
+}
+.buy-track{display:flex;gap:11px;align-items:center;padding:10px;border-radius:18px;background:var(--panel-2);border:1px solid var(--line)}
+.buy-track img{width:58px;height:58px;border-radius:14px;object-fit:cover;object-position:center 30%;flex:none}
+.buy-track b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buy-track small{display:block;font-size:11px;color:var(--ink-3);font-weight:700;margin-top:2px}
+.lic-list{display:flex;flex-direction:column;gap:7px}
+.lic-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel-2);cursor:pointer}
+.lic-opt input{width:18px;height:18px;accent-color:var(--peach);flex:none}
+.lic-opt.is-on{border-color:var(--peach);background:var(--peach-soft)}
+.lic-opt.is-off{opacity:.45}
+.lic-main{flex:1;min-width:0}
+.lic-main b{display:block;font-size:13px;font-weight:800}
+.lic-main small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:600}
+.lic-price{font-family:var(--font-num);font-size:15px;font-weight:700;color:var(--peach-2);flex:none}
+.tip-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tip-amt{min-height:50px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel-2);font-family:var(--font-num);font-size:16px;font-weight:700;color:var(--ink)}
+.tip-amt.is-on{border-color:var(--peach);background:var(--peach-soft);color:var(--peach-2)}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;padding:10px 13px;border-radius:15px;background:var(--panel-2);border:1px solid var(--line)}
+.total-line span{font-size:12px;font-weight:800;color:var(--ink-2)}
+.total-line b{font-family:var(--font-num);font-size:22px;color:var(--peach-2)}
+.mode-note{font-size:11px;color:var(--ink-3);line-height:1.55;font-weight:600}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:132px;transform:translate(-50%,14px);z-index:120;max-width:88vw;padding:10px 16px;border-radius:999px;
+  background:rgba(30,18,12,.94);color:#fff;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;
+}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  .view{animation:none}
+  .btn,.chip,.tcard{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M15.5 5v10.2a3.2 3.2 0 1 1-2-3V7.2L8 8.4v8.8a3.2 3.2 0 1 1-2-3V6.4L15.5 5Z" fill="#fff"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1 class="brand-name">스위트서누 <b>뮤직 마켓</b></h1>
+        <span class="brand-sub">SWEET SEONU MUSIC MARKET</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="share-btn" id="share-btn" type="button" aria-label="공유">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
+        공유
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ══ 탭 1 · 마켓 ═══════════════════════════════════ -->
+    <section class="view" id="view-market" data-view="market">
+      <div class="cover-hero">
+        <img src="cover.jpg" id="hero-cover" alt="스위트서누 뮤직 마켓 표지">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">INDIE MUSIC MARKET</p>
+          <h2>올리고, 들려주고,<br>수익까지 한곳에</h2>
+          <p class="hero-sub">내 음악을 올려 판매·후원·수익을 한 번에 관리해요</p>
+        </div>
+      </div>
+
+      <div class="my-card" id="my-card">
+        <div class="my-ava-wrap">
+          <img id="my-ava" class="my-ava" src="chars/me.jpg" alt="내 프로필 사진">
+          <button class="ava-edit" id="ava-change-btn" type="button">프사 변경</button>
+          <input type="file" id="my-ava-file" accept="image/*" hidden>
+        </div>
+        <div class="my-info">
+          <p class="my-name"><span id="my-name">서누</span></p>
+          <p class="my-handle" id="my-handle">@sweetseoun</p>
+          <p class="my-bio" id="my-bio">피치빛 멜로디를 만드는 인디 아티스트</p>
+        </div>
+        <button class="btn tiny" id="my-edit-btn" type="button">편집</button>
+      </div>
+
+      <div class="notice" id="demo-note">
+        <span class="nt-ico" aria-hidden="true">ℹ️</span>
+        <span>현재는 <b>데모 · 정산 시뮬레이션 및 외부 후원 링크 연결 모드</b>예요. 실제 카드 결제·자동 계좌 정산은 서버/PG 연동이 필요해요.</span>
+      </div>
+
+      <div class="mkt-tools">
+        <input class="search" id="mkt-search" type="search" placeholder="곡 · 아티스트 · 분위기 검색" autocomplete="off">
+        <div class="chips" id="genre-chips">
+          <button class="chip is-on" data-genre="전체" type="button">전체</button>
+          <button class="chip" data-genre="팝" type="button">팝</button>
+          <button class="chip" data-genre="발라드" type="button">발라드</button>
+          <button class="chip" data-genre="시티팝" type="button">시티팝</button>
+          <button class="chip" data-genre="로파이" type="button">로파이</button>
+          <button class="chip" data-genre="BGM/비트" type="button">BGM/비트</button>
+        </div>
+      </div>
+
+      <div class="sec-head"><h3 class="sec-title">마켓 트랙 <small id="mkt-count">6곡</small></h3><span class="sec-note">미리 듣기 · 구매 · 후원</span></div>
+      <div class="track-list" id="track-list"></div>
+      <div class="empty" id="track-empty" hidden>조건에 맞는 곡이 없어요. 검색어나 장르를 바꿔 보세요.</div>
+    </section>
+
+    <!-- ══ 탭 2 · 곡 올리기 ══════════════════════════════ -->
+    <section class="view" id="view-upload" data-view="upload" hidden>
+      <div class="view-head">
+        <h2 class="view-title">곡 올리기</h2>
+        <p class="view-sub">내 음원을 올리거나 내장 비트로 바로 만들어 마켓에 게시해요</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">1. 음원</h3>
+          <span class="panel-note" id="up-audio-name">선택 안 됨</span>
+        </div>
+        <label class="file-drop" for="up-audio">
+          <span class="file-drop-ico" aria-hidden="true">🎵</span>
+          <span><b>내 음원 파일 올리기</b><small>MP3 · WAV · M4A · OGG — 이 기기 IndexedDB에만 저장</small></span>
+        </label>
+        <input type="file" id="up-audio" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" hidden>
+        <div class="quick-beats">
+          <p class="mini-hint"><b>또는 내장 비트 빠른 생성</b> — 원탭으로 샘플 곡을 만들어 바로 올려요</p>
+          <div class="chips" id="preset-chips">
+            <button class="chip soft" data-preset="peach" type="button">🍑 몽글 피치 팝</button>
+            <button class="chip soft" data-preset="city" type="button">🌃 네온 시티팝</button>
+            <button class="chip soft" data-preset="lofi" type="button">🌙 밤 산책 로파이</button>
+            <button class="chip soft" data-preset="cafe" type="button">☕ 카페 어쿠스틱</button>
+          </div>
+          <button class="btn primary block" id="sample-btn" type="button">✨ 원탭 샘플 곡 제작</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">2. 앨범 커버</h3>
+          <span class="panel-note" id="up-cover-name">기본 표지</span>
+        </div>
+        <div class="cover-row">
+          <img id="up-cover-preview" class="cover-thumb" src="cover.jpg" alt="커버 미리보기">
+          <div>
+            <label class="btn tiny" for="up-cover">커버 이미지 선택</label>
+            <input type="file" id="up-cover" accept="image/*" hidden>
+            <button class="btn tiny ghost" id="up-cover-reset" type="button">기본 표지로</button>
+            <p class="mini-hint">미첨부 시 기본 표지(아티스트 사진)가 쓰여요</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">3. 곡 정보</h3></div>
+        <label class="field">곡 제목 *<input id="up-title" type="text" maxlength="40" placeholder="예: 여름 당도" autocomplete="off"></label>
+        <div class="row">
+          <label class="field">장르
+            <select id="up-genre">
+              <option value="팝">팝</option>
+              <option value="발라드">발라드</option>
+              <option value="시티팝">시티팝</option>
+              <option value="로파이">로파이</option>
+              <option value="BGM/비트">BGM/비트</option>
+            </select>
+          </label>
+          <label class="field">분위기 태그<input id="up-mood" type="text" maxlength="40" placeholder="여름, 설렘" autocomplete="off"></label>
+        </div>
+        <label class="field">한 줄 소개<input id="up-desc" type="text" maxlength="70" placeholder="어떤 곡인지 한 줄로" autocomplete="off"></label>
+        <div class="row">
+          <label class="field">판매 가격(원) — 0=무료<input id="up-price" type="number" min="0" max="50000" step="100" value="3000" inputmode="numeric"></label>
+          <div class="field">빠른 가격
+            <div class="chips" id="price-chips">
+              <button class="chip soft" data-price="0" type="button">무료</button>
+              <button class="chip soft" data-price="1000" type="button">1천</button>
+              <button class="chip soft" data-price="3000" type="button">3천</button>
+              <button class="chip soft" data-price="5000" type="button">5천</button>
+              <button class="chip soft" data-price="10000" type="button">1만</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">제공 라이선스 3종 (구매 시트에서 선택)
+          <label class="chk"><input type="checkbox" id="up-lic-personal" checked> 개인 소장 (1×)</label>
+          <label class="chk"><input type="checkbox" id="up-lic-commercial" checked> 영상 BGM 상업용 (2×)</label>
+          <label class="chk"><input type="checkbox" id="up-lic-exclusive"> 단독 저작권 (8×)</label>
+          <p class="mini-hint">배수는 기본 가격 기준이고, 구매 시트에서 라이선스별 금액이 자동 계산돼요.</p>
+        </div>
+        <label class="field">외부 후원/결제 링크<input id="up-link" type="text" maxlength="200" placeholder="예: https://youtu.be/... · 포스타입 · 계좌 안내" autocomplete="off"></label>
+      </div>
+
+      <button class="btn primary big block" id="up-publish" type="button">🎧 마켓에 바로 올리기</button>
+      <div class="err" id="up-err" hidden></div>
+    </section>
+
+    <!-- ══ 탭 3 · 수익 & 정산 ════════════════════════════ -->
+    <section class="view" id="view-revenue" data-view="revenue" hidden>
+      <div class="view-head">
+        <h2 class="view-title">수익 &amp; 정산</h2>
+        <p class="view-sub" id="rev-sub">데모 · 정산 시뮬레이션 모드 — 실제 결제·정산은 서버/PG 연동 후 반영돼요</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat total"><span>총 누적 수익</span><b id="rev-total">₩0</b><small id="rev-total-sub">데모 단가 기준</small></div>
+        <div class="stat sky"><span>스트리밍 예상 수익</span><b id="rev-stream">₩0</b><small id="rev-stream-sub">재생 1회 ₩3</small></div>
+        <div class="stat amber"><span>음원 판매 수익</span><b id="rev-sales">₩0</b><small id="rev-sales-sub">0건</small></div>
+        <div class="stat rose"><span>후원(팁) 수익</span><b id="rev-tips">₩0</b><small id="rev-tips-sub">0건</small></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">수익 계산기</h3><span class="panel-note">월 예상</span></div>
+        <div class="slider-row">
+          <div class="slider-top"><span>월 재생 수</span><b id="calc-plays-v">10,000회</b></div>
+          <input type="range" id="calc-plays" min="0" max="100000" step="1000" value="10000">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>월 판매 곡 수</span><b id="calc-sales-v">10곡</b></div>
+          <input type="range" id="calc-sales" min="0" max="300" step="5" value="10">
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>곡 단가</span><b id="calc-price-v">₩3,000</b></div>
+          <input type="range" id="calc-price" min="1000" max="50000" step="500" value="3000">
+        </div>
+        <div class="calc-result"><span>예상 월 수익</span><b id="calc-total">₩60,000</b></div>
+        <div class="calc-break"><span id="calc-stream">스트리밍 ₩30,000</span><span id="calc-sales-amt">판매 ₩30,000</span></div>
+        <p class="mini-hint">데모 단가 기준(재생 1회 ₩3 · 판매 단가 100% 반영)으로 계산한 참고 금액이에요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">최근 7일 수익 추이</h3><span class="panel-note" id="chart-note">합계 ₩0</span></div>
+        <svg id="rev-chart" viewBox="0 0 320 150" role="img" aria-label="최근 7일 수익 막대 그래프"></svg>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">최근 판매 · 후원 내역</h3><span class="panel-note" id="ledger-count">0건</span></div>
+        <ul class="ledger" id="ledger-list"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">정산</h3><span class="panel-note" id="payout-avail">출금 가능 ₩0</span></div>
+        <button class="btn amber block" id="payout-btn" type="button">출금(정산) 요청 모의 체험</button>
+        <p class="mini-hint">버튼을 누르면 출금 가능 금액 전액을 데모 정산 요청으로 기록해요. 실제 입금은 일어나지 않아요.</p>
+        <ul class="ledger" id="payout-list"></ul>
+      </div>
+
+      <div class="panel guide">
+        <div class="panel-head"><h3 class="panel-title">외부 정산 · 유통 안내</h3><span class="panel-note">참고용 요약</span></div>
+        <ul class="guide-list">
+          <li><b>결제(PG)</b><span>토스페이먼츠 · 포트원(아임포트) · 스트라이프 — 사업자등록 후 PG 계약을 맺고 서버에서 결제 승인·정산을 연동해요.</span></li>
+          <li><b>국내 유통</b><span>디스토키드 · 뮤직메이크 · 사운드리퍼블리카 등 음원 유통사에 등록하면 국내 스트리밍·다운로드 수익이 정산돼요.</span></li>
+          <li><b>해외 유통</b><span>DistroKid · TuneCore 등 글로벌 디스트리뷰터로 스포티파이·애플뮤직·유튜브 뮤직에 등록할 수 있어요.</span></li>
+          <li><b>후원 링크</b><span>유튜브 멤버십·슈퍼땡스, 포스타입, 카카오페이/계좌 안내 링크를 곡마다 연결해 외부에서 후원을 받을 수 있어요.</span></li>
+          <li><b>수수료·정산 주기</b><span>플랫폼마다 수수료율과 정산 주기(월/분기)가 달라요. 계약 조건을 꼭 확인해 주세요.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══ 탭 4 · 내 스튜디오 ════════════════════════════ -->
+    <section class="view" id="view-studio" data-view="studio" hidden>
+      <div class="view-head">
+        <h2 class="view-title">내 스튜디오</h2>
+        <p class="view-sub">내 곡 관리 · 구매한 곡 · 1080×1350 앨범/수익 리포트 카드</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">내가 올린 곡 <small id="mine-count">0곡</small></h3></div>
+        <ul class="mine-list" id="my-tracks"></ul>
+        <div class="empty" id="my-tracks-empty">아직 올린 곡이 없어요. [곡 올리기] 탭에서 첫 곡을 올려 보세요.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">구매한 곡 <small id="bought-count">0곡</small></h3></div>
+        <ul class="bought-list" id="bought-list"></ul>
+        <div class="empty" id="bought-empty">아직 구매한 곡이 없어요. 마켓에서 곡을 구매해 보세요.</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">앨범 · 수익 리포트 카드</h3><span class="panel-note">1080×1350 PNG</span></div>
+        <div class="seg two" id="card-kind">
+          <button data-kind="album" type="button" class="is-on">앨범 카드</button>
+          <button data-kind="report" type="button">수익 리포트</button>
+        </div>
+        <select id="card-track" class="select" aria-label="앨범 카드에 담을 곡"></select>
+        <div class="canvas-wrap"><canvas id="card-canvas" width="1080" height="1350" aria-label="카드 미리보기"></canvas></div>
+        <p class="mini-hint" id="card-foot-note">하단에 @sweetseoun · sweetseoun.github.io/music-market/ 가 들어가요</p>
+        <div class="row">
+          <button class="btn amber" id="card-share" type="button">공유</button>
+          <button class="btn primary" id="card-save" type="button">PNG 저장</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">아티스트 프로필</h3></div>
+        <div class="row">
+          <button class="btn tiny" id="pf-ava-btn" type="button">프사 변경</button>
+          <button class="btn tiny" id="pf-cover-btn" type="button">표지 변경</button>
+        </div>
+        <input type="file" id="my-cover-file" accept="image/*" hidden>
+        <p class="mini-hint">프사·표지는 IndexedDB에 저장하고, 저장할 수 없으면 data URL로 폴백해요.</p>
+        <button class="btn block" id="pf-edit-btn" type="button">이름 · 소개 편집</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">화면 테마 &amp; 정보</h3></div>
+        <div class="seg" id="theme-seg">
+          <button data-theme-opt="auto" type="button">자동</button>
+          <button data-theme-opt="light" type="button">라이트</button>
+          <button data-theme-opt="dark" type="button">다크</button>
+        </div>
+        <ul class="about-list">
+          <li><span>버전</span><b id="app-ver">1.0.0</b></li>
+          <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
+          <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
+          <li><span>핸들</span><b>@sweetseoun</b></li>
+          <li><span>웹</span><b>sweetseoun.github.io/music-market/</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="company-band">
+      <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
+      <p id="foot-line">@sweetseoun · sweetseoun.github.io/music-market/</p>
+    </footer>
+  </main>
+
+  <!-- 미니 플레이어 -->
+  <div class="player" id="player" hidden>
+    <img class="pl-cover" id="pl-cover" src="cover.jpg" alt="">
+    <div class="pl-main">
+      <p class="pl-title" id="pl-title">–</p>
+      <p class="pl-artist" id="pl-artist">–</p>
+      <div class="pl-bar"><span id="pl-fill"></span></div>
+      <p class="pl-meta"><span id="pl-time">0:00</span> / <span id="pl-dur">0:00</span></p>
+    </div>
+    <button class="pl-btn" id="pl-toggle" type="button" aria-label="재생/일시정지">⏸</button>
+    <button class="pl-close" id="pl-close" type="button" aria-label="플레이어 닫기">✕</button>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+    <button class="tab is-on" data-tab="market" type="button"><span class="ic">🎧</span><span>마켓</span></button>
+    <button class="tab" data-tab="upload" type="button"><span class="ic">🎙️</span><span>곡 올리기</span></button>
+    <button class="tab" data-tab="revenue" type="button"><span class="ic">💰</span><span>수익</span></button>
+    <button class="tab" data-tab="studio" type="button"><span class="ic">🎛️</span><span>스튜디오</span></button>
+  </nav>
+</div>
+
+<!-- ══ 구매(모의 결제) 시트 ══════════════════════════════ -->
+<div class="scrim" id="sheet-purchase" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="buy-title">구매</h2><p class="sub">라이선스를 고르면 금액이 자동 계산돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="buy-track"><img id="buy-cover" src="cover.jpg" alt=""><div><b id="buy-track-title">–</b><small id="buy-track-meta">–</small></div></div>
+      <div class="lic-list" id="buy-lic-list">
+        <label class="lic-opt" id="buy-opt-personal"><input type="radio" name="buy-lic" id="buy-lic-personal" value="personal" checked><span class="lic-main"><b>개인 소장</b><small>내가 듣고 소장하는 용도</small></span><span class="lic-price" id="buy-price-personal">₩0</span></label>
+        <label class="lic-opt" id="buy-opt-commercial"><input type="radio" name="buy-lic" id="buy-lic-commercial" value="commercial"><span class="lic-main"><b>영상 BGM 상업용</b><small>유튜브·영상 배경음악으로 사용 (2×)</small></span><span class="lic-price" id="buy-price-commercial">₩0</span></label>
+        <label class="lic-opt" id="buy-opt-exclusive"><input type="radio" name="buy-lic" id="buy-lic-exclusive" value="exclusive"><span class="lic-main"><b>단독 저작권</b><small>곡의 저작권을 단독으로 양도 (8×)</small></span><span class="lic-price" id="buy-price-exclusive">₩0</span></label>
+      </div>
+      <div class="total-line"><span>결제 금액 (모의)</span><b id="buy-total">₩0</b></div>
+      <p class="mode-note">데모 모드예요 — 실제 카드 결제는 일어나지 않고, 결제한 금액은 내 수익 대시보드에 판매 수익으로 반영돼요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="buy-confirm" type="button">결제하기 (모의)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 후원(팁) 시트 ═════════════════════════════════── -->
+<div class="scrim" id="sheet-tip" role="dialog" aria-modal="true" aria-labelledby="tip-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="tip-title">후원(팁) 보내기</h2><p class="sub">금액을 고르면 후원 수익에 바로 반영돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="buy-track"><img id="tip-cover" src="cover.jpg" alt=""><div><b id="tip-track-title">–</b><small id="tip-track-meta">–</small></div></div>
+      <div class="tip-amounts">
+        <button class="tip-amt" data-tip="1000" id="tip-1000" type="button">₩1,000</button>
+        <button class="tip-amt" data-tip="3000" id="tip-3000" type="button">₩3,000</button>
+        <button class="tip-amt" data-tip="5000" id="tip-5000" type="button">₩5,000</button>
+      </div>
+      <label class="field">직접 입력(원)<input id="tip-custom" type="number" min="100" max="100000" step="100" placeholder="예: 2000" inputmode="numeric"></label>
+      <div class="total-line"><span>후원 금액 (모의)</span><b id="tip-total">₩3,000</b></div>
+      <p class="mode-note" id="tip-mode-note">데모 모드예요 — 실제 송금은 일어나지 않아요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn amber" id="tip-confirm" type="button">후원 보내기 (모의)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 아티스트 프로필 편집 시트 ════════════════════════ -->
+<div class="scrim" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="pf-title">아티스트 프로필</h2><p class="sub">첫 화면의 내 아티스트 카드에 표시돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">아티스트 이름<input id="pf-name" type="text" maxlength="16" autocomplete="off"></label>
+      <label class="field">한 줄 소개<input id="pf-bio" type="text" maxlength="50" autocomplete="off"></label>
+      <div class="mini-hint">프사·표지 사진은 첫 화면 [프사 변경] 또는 스튜디오에서 바꿀 수 있어요.</div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="pf-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 가격 변경 시트 ══════════════════════════════════ -->
+<div class="scrim" id="sheet-price" role="dialog" aria-modal="true" aria-labelledby="pr-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="pr-title">가격 변경</h2><p class="sub" id="pr-sub">무료(0) 또는 1,000~50,000원</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">판매 가격(원)<input id="pr-input" type="number" min="0" max="50000" step="100" inputmode="numeric"></label>
+      <div class="chips" id="pr-chips">
+        <button class="chip soft" data-pr="0" type="button">무료</button>
+        <button class="chip soft" data-pr="1000" type="button">1,000</button>
+        <button class="chip soft" data-pr="3000" type="button">3,000</button>
+        <button class="chip soft" data-pr="5000" type="button">5,000</button>
+        <button class="chip soft" data-pr="10000" type="button">10,000</button>
+      </div>
+      <div class="err" id="pr-err" hidden></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="pr-apply" type="button">적용</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 내 곡 수정 시트 ═════════════════════════════════ -->
+<div class="scrim" id="sheet-track-edit" role="dialog" aria-modal="true" aria-labelledby="et-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="et-title">곡 수정</h2><p class="sub">제목·장르·소개·가격·라이선스·링크를 고쳐요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">곡 제목 *<input id="et-title" type="text" maxlength="40" autocomplete="off"></label>
+      <div class="row">
+        <label class="field">장르
+          <select id="et-genre">
+            <option value="팝">팝</option>
+            <option value="발라드">발라드</option>
+            <option value="시티팝">시티팝</option>
+            <option value="로파이">로파이</option>
+            <option value="BGM/비트">BGM/비트</option>
+          </select>
+        </label>
+        <label class="field">분위기 태그<input id="et-mood" type="text" maxlength="40" autocomplete="off"></label>
+      </div>
+      <label class="field">한 줄 소개<input id="et-desc" type="text" maxlength="70" autocomplete="off"></label>
+      <label class="field">판매 가격(원) — 0=무료<input id="et-price" type="number" min="0" max="50000" step="100" inputmode="numeric"></label>
+      <div class="field">제공 라이선스
+        <label class="chk"><input type="checkbox" id="et-lic-personal"> 개인 소장 (1×)</label>
+        <label class="chk"><input type="checkbox" id="et-lic-commercial"> 영상 BGM 상업용 (2×)</label>
+        <label class="chk"><input type="checkbox" id="et-lic-exclusive"> 단독 저작권 (8×)</label>
+      </div>
+      <label class="field">외부 후원/결제 링크<input id="et-link" type="text" maxlength="200" autocomplete="off"></label>
+      <div class="err" id="et-err" hidden></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="et-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 공유 폴백 ═══════════════════════════════════════ -->
+<div class="scrim" id="sheet-share" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="share-title">공유</h2><p class="sub">아래 문구를 선택해 길게 눌러 복사해 보내 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <textarea class="share-text" id="share-fallback-text" readonly></textarea>
+      <p class="mini-hint">[복사]를 누르면 문구가 선택돼요. 길게 눌러 복사해 주세요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="share-fallback-copy" type="button">복사</button>
+      <button class="btn primary" id="share-fallback-ok" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═════════════════════════════════════════════════════════════
+   스위트서누 뮤직 마켓 v1.0.0 — app logic
+   인디 뮤직 업로드 · 판매(모의) · 후원(모의) · 수익 대시보드 · 카드 PNG
+   ═════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var APP_NAME = '스위트서누 뮤직 마켓';
+  var VERSION = '1.0.0';
+  var APP_URL = 'https://sweetseoun.github.io/music-market/';
+  var APP_PATH = 'sweetseoun.github.io/music-market/';
+  var HANDLE = '@sweetseoun';
+  var LS = 'musicmarket.data.v1';
+  var DB_NAME = 'musicmarket-media';
+  var STREAM_RATE = 3;      // 데모 단가: 재생 1회 ₩3
+  var SYNTH_DUR = 30;       // 내장 비트 미리 듣기 길이(초)
+  var GENRES = ['팝', '발라드', '시티팝', '로파이', 'BGM/비트'];
+  var LICENSES = [
+    { id: 'personal', name: '개인 소장', mult: 1, desc: '내가 듣고 소장하는 용도' },
+    { id: 'commercial', name: '영상 BGM 상업용', mult: 2, desc: '유튜브·영상 배경음악으로 사용 (2×)' },
+    { id: 'exclusive', name: '단독 저작권', mult: 8, desc: '곡의 저작권을 단독으로 양도 (8×)' }
+  ];
+
+  /* ── 내장 비트 패턴 (Web Audio로 실제 재생) ─────────────── */
+  var DEMO_TRACKS = [
+    {
+      id: 'demo-pop1', title: '여름 당도', artist: '서누', genre: '팝', price: 3200,
+      mood: ['여름', '설렘'], desc: '피치 소다처럼 톡 쏘는 여름 팝', plays: 1284, likes: 86,
+      color: '#f08a5d',
+      pattern: { root: 64, bpm: 112, wave: 'triangle', notes: [0, 4, 7, 9, 12, 9, 7, 4, 0, 4, 7, 9, 14, 12, 9, 7], bass: [0, 0, 7, 7, 5, 5, 7, 7] }
+    },
+    {
+      id: 'demo-ballad1', title: '늦은 고백', artist: '서누', genre: '발라드', price: 2800,
+      mood: ['새벽', '고백'], desc: '조용한 피아노 같은 수줍은 고백', plays: 942, likes: 71,
+      color: '#e8637e',
+      pattern: { root: 62, bpm: 78, wave: 'sine', notes: [0, 3, 5, 7, 10, 7, 5, 3, 0, 3, 7, 10, 12, 10, 7, 5], bass: [0, 0, 5, 5, 3, 3, 7, 7] }
+    },
+    {
+      id: 'demo-city1', title: '네온 한강', artist: '서누', genre: '시티팝', price: 3500,
+      mood: ['야경', '드라이브'], desc: '한강 바람을 타고 달리는 시티팝', plays: 1576, likes: 118,
+      color: '#3a9fd8',
+      pattern: { root: 63, bpm: 106, wave: 'sawtooth', notes: [0, 2, 5, 7, 9, 7, 5, 2, 0, 2, 5, 9, 12, 9, 7, 5], bass: [0, 0, 7, 7, 2, 2, 5, 5] }
+    },
+    {
+      id: 'demo-lofi1', title: '비 오는 스튜디오', artist: '서누', genre: '로파이', price: 2200,
+      mood: ['비', '집중'], desc: '빗소리와 함께 공부·작업에 어울리는 로파이', plays: 2110, likes: 164,
+      color: '#7b8fa8',
+      pattern: { root: 57, bpm: 74, wave: 'triangle', notes: [0, 3, 7, 10, 7, 3, 5, 3, 0, 3, 7, 12, 10, 7, 5, 3], bass: [0, 0, 5, 5, 3, 3, 0, 0] }
+    },
+    {
+      id: 'demo-bgm1', title: '카페 라떼 루프', artist: '서누', genre: 'BGM/비트', price: 1800,
+      mood: ['카페', '여유'], desc: '카페 브이로그에 딱 맞는 산뜻한 루프', plays: 863, likes: 52,
+      color: '#f0a52e',
+      pattern: { root: 65, bpm: 96, wave: 'triangle', notes: [0, 4, 7, 4, 2, 4, 7, 9, 0, 4, 7, 4, 2, 2, 4, 7], bass: [0, 0, 0, 0, 5, 5, 3, 3] }
+    },
+    {
+      id: 'demo-pop2', title: '별빛 산책', artist: '서누', genre: '팝', price: 3000,
+      mood: ['밤', '산책'], desc: '별을 세며 걷는 밤 산책 팝', plays: 1102, likes: 95,
+      color: '#8a7be8',
+      pattern: { root: 66, bpm: 122, wave: 'triangle', notes: [0, 2, 4, 7, 9, 7, 4, 2, 0, 2, 4, 9, 12, 9, 7, 4], bass: [0, 0, 7, 7, 9, 9, 5, 5] }
+    }
+  ];
+
+  var PRESETS = [
+    {
+      id: 'peach', name: '몽글 피치 팝', genre: '팝', mood: '몽글, 피치', desc: '피치빛으로 몽글몽글한 팝 샘플',
+      price: 3000, sampleTitle: '몽글 피치 데모', color: '#f08a5d',
+      pattern: { root: 64, bpm: 110, wave: 'triangle', notes: [0, 4, 7, 9, 7, 4, 2, 4, 0, 4, 7, 12, 9, 7, 4, 2], bass: [0, 0, 5, 5, 7, 7, 5, 5] }
+    },
+    {
+      id: 'city', name: '네온 시티팝', genre: '시티팝', mood: '야경, 드라이브', desc: '네온 불빛처럼 반짝이는 시티팝 샘플',
+      price: 3500, sampleTitle: '네온 한강 데모', color: '#3a9fd8',
+      pattern: { root: 63, bpm: 108, wave: 'sawtooth', notes: [0, 2, 5, 7, 9, 12, 9, 7, 0, 2, 5, 7, 9, 7, 5, 2], bass: [0, 0, 7, 7, 2, 2, 5, 5] }
+    },
+    {
+      id: 'lofi', name: '밤 산책 로파이', genre: '로파이', mood: '밤, 산책', desc: '느긋한 밤 산책 같은 로파이 샘플',
+      price: 2200, sampleTitle: '밤 산책 데모', color: '#7b8fa8',
+      pattern: { root: 57, bpm: 76, wave: 'triangle', notes: [0, 3, 7, 10, 7, 3, 5, 3, 0, 3, 7, 12, 10, 7, 5, 3], bass: [0, 0, 5, 5, 3, 3, 0, 0] }
+    },
+    {
+      id: 'cafe', name: '카페 어쿠스틱', genre: 'BGM/비트', mood: '카페, 여유', desc: '햇살 좋은 카페에 어울리는 어쿠스틱 샘플',
+      price: 1800, sampleTitle: '카페 라떼 데모', color: '#f0a52e',
+      pattern: { root: 65, bpm: 94, wave: 'triangle', notes: [0, 4, 7, 4, 2, 4, 7, 9, 0, 4, 7, 4, 2, 2, 4, 7], bass: [0, 0, 0, 0, 5, 5, 3, 3] }
+    }
+  ];
+
+  /* ── 작은 도우미 ───────────────────────────────────────── */
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function uid(prefix) { return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function trim(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return ymd(new Date()); }
+  function fmtNum(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n) { return '₩' + fmtNum(n); }
+  function mmss(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    return Math.floor(sec / 60) + ':' + pad2(sec % 60);
+  }
+  function compactWon(v) {
+    if (v >= 10000) return (Math.round(v / 1000) / 10) + '만';
+    return fmtNum(v);
+  }
+  function licById(id) {
+    for (var i = 0; i < LICENSES.length; i++) if (LICENSES[i].id === id) return LICENSES[i];
+    return LICENSES[0];
+  }
+  function licPrice(price, licId) {
+    var p = Number(price) || 0;
+    if (p <= 0) return 0;
+    var m = licById(licId).mult;
+    return Math.round(p * m / 100) * 100;
+  }
+  function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+
+  /* ── 상태 ──────────────────────────────────────────────── */
+  var state = null;
+
+  function defaultMe() {
+    return { name: '서누', handle: HANDLE, bio: '피치빛 멜로디를 만드는 인디 아티스트', avatar: null, cover: null };
+  }
+  function freshState() {
+    return {
+      v: 1,
+      me: defaultMe(),
+      settings: { theme: 'auto', cardKind: 'album' },
+      tracks: [],
+      likes: {},
+      purchases: [],
+      tips: [],
+      payouts: [],
+      demoPlays: {},
+      stats: { playsTotal: 0, daily: {} }
+    };
+  }
+  function sanitizeDaily(d) {
+    var out = {};
+    if (!d || typeof d !== 'object') return out;
+    Object.keys(d).forEach(function (k) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var v = d[k] || {};
+      out[k] = {
+        stream: Math.max(0, Number(v.stream) || 0),
+        sales: Math.max(0, Number(v.sales) || 0),
+        tips: Math.max(0, Number(v.tips) || 0)
+      };
+    });
+    return out;
+  }
+  function normalize(p) {
+    var s = freshState();
+    if (!p || typeof p !== 'object') return s;
+    if (p.me && typeof p.me === 'object') {
+      if (typeof p.me.name === 'string' && trim(p.me.name)) s.me.name = trim(p.me.name).slice(0, 16);
+      if (typeof p.me.bio === 'string') s.me.bio = trim(p.me.bio).slice(0, 50);
+      if (p.me.handle) s.me.handle = HANDLE;
+      if (p.me.avatar) s.me.avatar = String(p.me.avatar);
+      if (p.me.cover) s.me.cover = String(p.me.cover);
+    }
+    if (p.settings && typeof p.settings === 'object') {
+      if (['auto', 'light', 'dark'].indexOf(p.settings.theme) >= 0) s.settings.theme = p.settings.theme;
+      if (['album', 'report'].indexOf(p.settings.cardKind) >= 0) s.settings.cardKind = p.settings.cardKind;
+    }
+    if (Array.isArray(p.tracks)) {
+      s.tracks = p.tracks.filter(function (t) { return t && typeof t === 'object'; }).map(function (t) {
+        var lics = Array.isArray(t.licenses) ? t.licenses.filter(function (l) { return ['personal', 'commercial', 'exclusive'].indexOf(l) >= 0; }) : [];
+        if (!lics.length) lics = ['personal'];
+        var price = Number(t.price); price = isFinite(price) ? clamp(Math.round(price), 0, 50000) : 0;
+        return {
+          id: String(t.id || uid('trk')),
+          title: String(t.title || '제목 없음').slice(0, 40),
+          genre: GENRES.indexOf(t.genre) >= 0 ? t.genre : '팝',
+          mood: Array.isArray(t.mood) ? t.mood.slice(0, 4).map(function (m) { return String(m).slice(0, 12); }) : [],
+          desc: String(t.desc || '').slice(0, 70),
+          price: price,
+          licenses: lics,
+          link: String(t.link || '').slice(0, 200),
+          cover: t.cover ? String(t.cover) : null,
+          audioKey: t.audioKey ? String(t.audioKey) : null,
+          preset: t.preset ? String(t.preset) : null,
+          plays: Math.max(0, Number(t.plays) || 0),
+          likes: Math.max(0, Number(t.likes) || 0),
+          ts: Number(t.ts) || Date.now(),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? t.date : todayStr()
+        };
+      });
+    }
+    if (p.likes && typeof p.likes === 'object') {
+      Object.keys(p.likes).forEach(function (k) { if (p.likes[k]) s.likes[k] = true; });
+    }
+    if (Array.isArray(p.purchases)) {
+      s.purchases = p.purchases.filter(function (x) { return x && x.trackId; }).map(function (x) {
+        return {
+          id: String(x.id || uid('pur')), trackId: String(x.trackId), title: String(x.title || '곡').slice(0, 40),
+          artist: String(x.artist || '서누').slice(0, 20), license: licById(x.license).id,
+          price: Math.max(0, Number(x.price) || 0), date: String(x.date || todayStr()), ts: Number(x.ts) || Date.now()
+        };
+      });
+    }
+    if (Array.isArray(p.tips)) {
+      s.tips = p.tips.filter(function (x) { return x && x.trackId; }).map(function (x) {
+        return {
+          id: String(x.id || uid('tip')), trackId: String(x.trackId), title: String(x.title || '곡').slice(0, 40),
+          artist: String(x.artist || '서누').slice(0, 20),
+          amount: clamp(Math.round(Number(x.amount) || 0), 0, 1000000), date: String(x.date || todayStr()), ts: Number(x.ts) || Date.now()
+        };
+      });
+    }
+    if (Array.isArray(p.payouts)) {
+      s.payouts = p.payouts.filter(function (x) { return x; }).map(function (x) {
+        return {
+          id: String(x.id || uid('pay')), amount: Math.max(0, Number(x.amount) || 0),
+          date: String(x.date || todayStr()), ts: Number(x.ts) || Date.now()
+        };
+      });
+    }
+    if (p.demoPlays && typeof p.demoPlays === 'object') {
+      Object.keys(p.demoPlays).forEach(function (k) { s.demoPlays[k] = Math.max(0, Number(p.demoPlays[k]) || 0); });
+    }
+    if (p.stats && typeof p.stats === 'object') {
+      s.stats.playsTotal = Math.max(0, Number(p.stats.playsTotal) || 0);
+      s.stats.daily = sanitizeDaily(p.stats.daily);
+    }
+    return s;
+  }
+  function loadState() {
+    state = freshState();
+    try {
+      var raw = localStorage.getItem(LS);
+      if (raw) state = normalize(JSON.parse(raw));
+    } catch (e) { state = freshState(); }
+  }
+  var persistWarned = false;
+  function persist() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); return true; }
+    catch (e) {
+      if (!persistWarned) { persistWarned = true; toast('저장 공간이 부족해 이번 변경은 임시로만 남아요'); }
+      return false;
+    }
+  }
+
+  /* ── 미디어 저장소: IndexedDB 우선, 안 되면 data URL / 메모리 ── */
+  var mediaCache = {};       // key -> dataUrl (images)
+  var audioUrlCache = {};    // key -> objectURL
+  var memAudio = {};         // key -> objectURL (IDB 없을 때)
+  var mediaDb = null, mediaOpening = false, mediaQueue = [];
+  function mediaFlush(db) {
+    var q = mediaQueue.slice(); mediaQueue = []; mediaOpening = false;
+    q.forEach(function (fn) { try { fn(db); } catch (e) {} });
+  }
+  function withMediaDb(cb) {
+    if (typeof indexedDB === 'undefined' || !indexedDB) return cb(null);
+    if (mediaDb) return cb(mediaDb);
+    mediaQueue.push(cb);
+    if (mediaOpening) return;
+    mediaOpening = true;
+    var req;
+    try { req = indexedDB.open(DB_NAME, 1); } catch (e) { mediaFlush(null); return; }
+    req.onupgradeneeded = function () { try { req.result.createObjectStore('media'); } catch (e) {} };
+    req.onsuccess = function () { mediaDb = req.result; mediaFlush(mediaDb); };
+    req.onerror = function () { mediaFlush(null); };
+    req.onblocked = function () { mediaFlush(null); };
+  }
+  function storeImage(key, dataUrl, done) {
+    mediaCache[key] = dataUrl;
+    withMediaDb(function (db) {
+      if (!db) return done(dataUrl);
+      try {
+        var tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(dataUrl, 'img:' + key);
+        tx.oncomplete = function () { done('idb:' + key); };
+        tx.onerror = function () { done(dataUrl); };
+        tx.onabort = function () { done(dataUrl); };
+      } catch (e) { done(dataUrl); }
+    });
+  }
+  function loadMedia(key, cb) {
+    if (mediaCache[key]) return cb(mediaCache[key]);
+    withMediaDb(function (db) {
+      if (!db) return cb(null);
+      try {
+        var g = db.transaction('media', 'readonly').objectStore('media').get('img:' + key);
+        g.onsuccess = function () { if (g.result) mediaCache[key] = g.result; cb(g.result || null); };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+  function mediaSrc(ref, fallback) {
+    if (!ref) return fallback;
+    if (String(ref).indexOf('idb:') === 0) {
+      var v = mediaCache[ref.slice(4)];
+      return v && String(v).indexOf('data:image/') === 0 ? v : fallback;
+    }
+    return ref;
+  }
+  function resolveMediaRefs() {
+    var keys = [];
+    function push(ref) {
+      if (ref && String(ref).indexOf('idb:') === 0 && keys.indexOf(ref.slice(4)) < 0) keys.push(ref.slice(4));
+    }
+    push(state.me.avatar); push(state.me.cover);
+    (state.tracks || []).forEach(function (t) { push(t.cover); });
+    if (!keys.length) return;
+    var left = keys.length;
+    keys.forEach(function (key) {
+      loadMedia(key, function () { left--; if (left <= 0) renderAll(); });
+    });
+  }
+  function makeObjectUrl(blob) {
+    try { if (window.URL && URL.createObjectURL) return URL.createObjectURL(blob); } catch (e) {}
+    return null;
+  }
+  function storeAudio(key, blob, done) {
+    withMediaDb(function (db) {
+      if (!db) { var u0 = makeObjectUrl(blob); if (u0) memAudio[key] = u0; return done({ store: 'mem', key: key }); }
+      var fail = function () { var u = makeObjectUrl(blob); if (u) memAudio[key] = u; done({ store: 'mem', key: key }); };
+      try {
+        var tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(blob, 'aud:' + key);
+        tx.oncomplete = function () { done({ store: 'idb', key: key }); };
+        tx.onerror = fail;
+        tx.onabort = fail;
+      } catch (e) { fail(); }
+    });
+  }
+  function getAudioUrl(ref, cb) {
+    if (!ref) return cb(null);
+    var i = String(ref).indexOf(':');
+    if (i < 0) return cb(null);
+    var store = ref.slice(0, i), key = ref.slice(i + 1);
+    if (store === 'mem') return cb(memAudio[key] || null);
+    if (audioUrlCache[key]) return cb(audioUrlCache[key]);
+    withMediaDb(function (db) {
+      if (!db) return cb(null);
+      try {
+        var g = db.transaction('media', 'readonly').objectStore('media').get('aud:' + key);
+        g.onsuccess = function () {
+          var blob = g.result; if (!blob) return cb(null);
+          var u = makeObjectUrl(blob); if (u) audioUrlCache[key] = u;
+          cb(u);
+        };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+
+  /* ── 트랙 뷰 ───────────────────────────────────────────── */
+  function viewOf(t) {
+    var liked = !!state.likes[t.id];
+    if (t.demo) {
+      return {
+        id: t.id, title: t.title, artist: t.artist, genre: t.genre, price: t.price,
+        mood: t.mood || [], desc: t.desc || '', color: t.color || '#f08a5d',
+        plays: t.plays + (state.demoPlays[t.id] || 0),
+        likes: t.likes + (liked ? 1 : 0), liked: liked, mine: false, demo: true,
+        cover: null, licenses: ['personal', 'commercial', 'exclusive'], link: null,
+        pattern: t.pattern
+      };
+    }
+    return {
+      id: t.id, title: t.title, artist: state.me.name, genre: t.genre, price: t.price,
+      mood: t.mood || [], desc: t.desc || '', color: '#f08a5d',
+      plays: t.plays || 0, likes: (t.likes || 0) + (liked ? 1 : 0), liked: liked, mine: true, demo: false,
+      cover: t.cover || null, licenses: t.licenses || ['personal'], link: t.link || '',
+      audioKey: t.audioKey || null, preset: t.preset || null, pattern: null, raw: t
+    };
+  }
+  function getTrack(id) {
+    for (var i = 0; i < state.tracks.length; i++) if (state.tracks[i].id === id) return viewOf(state.tracks[i]);
+    for (var j = 0; j < DEMO_TRACKS.length; j++) if (DEMO_TRACKS[j].id === id) { var d = DEMO_TRACKS[j]; d.demo = true; return viewOf(d); }
+    return null;
+  }
+  function marketTracks() {
+    var mine = state.tracks.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (t) { return viewOf(t); });
+    var demos = DEMO_TRACKS.map(function (d) { var x = {}; for (var k in d) x[k] = d[k]; x.demo = true; return viewOf(x); });
+    return mine.concat(demos);
+  }
+  function trackCoverSrc(t) {
+    if (t && t.cover) return mediaSrc(t.cover, coverSrc());
+    return coverSrc();
+  }
+
+  /* ── 프로필 이미지 ─────────────────────────────────────── */
+  function avatarSrc() { return mediaSrc(state.me.avatar, 'chars/me.jpg'); }
+  function coverSrc() { return mediaSrc(state.me.cover, 'cover.jpg'); }
+
+  /* ── 테마 ──────────────────────────────────────────────── */
+  function prefersDark() { try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+  function isDark() { return state.settings.theme === 'dark' || (state.settings.theme === 'auto' && prefersDark()); }
+  function applyTheme() {
+    var t = state.settings.theme || 'auto';
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark() ? '#1a1310' : '#fff6ee');
+    $$('#theme-seg button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-theme-opt') === t); });
+    var b = bridge();
+    if (b && b.setTheme) { try { b.setTheme(isDark()); } catch (e) {} }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     플레이어 — 내장 비트(Web Audio 합성) + 내 음원(<audio>)
+     ══════════════════════════════════════════════════════════ */
+  var audioCtx = null;
+  var player = { trackId: null, playing: false, mode: null, pos: 0, dur: 0, basePos: 0, startedAt: 0, audio: null, synth: null, fake: true };
+  var tickerId = null;
+
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function patternFor(t) {
+    if (t.demo) return t.pattern;
+    if (t.preset) {
+      for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === t.preset) return PRESETS[i].pattern;
+    }
+    return PRESETS[0].pattern;
+  }
+  function scheduleSynth(s) {
+    var ctx = s.ctx, pat = s.pattern;
+    if (!ctx || typeof ctx.currentTime !== 'number') return;
+    var guard = 0, notes = pat.notes;
+    while (s.nextTime < ctx.currentTime + 0.4 && guard < 12) {
+      guard++;
+      var idx = s.step;
+      var when = s.nextTime;
+      var n = notes[idx % notes.length];
+      try {
+        if (n != null) {
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = pat.wave || 'triangle';
+          osc.frequency.setValueAtTime(midiFreq(pat.root + n), when);
+          g.gain.setValueAtTime(0.0001, when);
+          g.gain.linearRampToValueAtTime(0.75, when + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, when + s.stepDur * 0.95);
+          osc.connect(g); g.connect(s.master);
+          osc.start(when); osc.stop(when + s.stepDur);
+        }
+        if (idx % 2 === 0) {
+          var b = pat.bass[(idx >> 1) % pat.bass.length];
+          var o2 = ctx.createOscillator();
+          var g2 = ctx.createGain();
+          o2.type = 'sine';
+          o2.frequency.setValueAtTime(midiFreq(pat.root - 24 + (b || 0)), when);
+          g2.gain.setValueAtTime(0.0001, when);
+          g2.gain.linearRampToValueAtTime(0.5, when + 0.02);
+          g2.gain.exponentialRampToValueAtTime(0.001, when + s.stepDur * 1.8);
+          o2.connect(g2); g2.connect(s.master);
+          o2.start(when); o2.stop(when + s.stepDur * 2);
+        }
+      } catch (e) {}
+      s.step++;
+      s.nextTime += s.stepDur;
+    }
+  }
+  function startSynth(t, fromPos) {
+    player.mode = 'synth'; player.fake = true; player.dur = SYNTH_DUR;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e) {} }
+      var pat = patternFor(t);
+      var master = audioCtx.createGain();
+      master.gain.value = 0.22;
+      master.connect(audioCtx.destination);
+      var stepDur = 60 / pat.bpm / 2;
+      var startAt = (typeof audioCtx.currentTime === 'number' ? audioCtx.currentTime : 0) + 0.06;
+      var base = Math.max(0, Number(fromPos) || 0);
+      player.synth = {
+        ctx: audioCtx, master: master, pattern: pat, stepDur: stepDur, startAt: startAt,
+        basePos: base, nextTime: startAt, step: Math.floor(base / stepDur)
+      };
+      player.fake = false;
+    } catch (e) { player.synth = null; player.fake = true; }
+  }
+  function startAudio(t) {
+    player.mode = 'audio'; player.fake = true; player.dur = 0;
+    getAudioUrl(t.audioKey, function (url) {
+      if (player.trackId !== t.id || !player.playing) return;
+      if (!url) { player.fake = true; player.dur = SYNTH_DUR; return; }
+      try {
+        var a = new Audio(url);
+        a.preload = 'auto';
+        a.onloadedmetadata = function () { try { if (a.duration && isFinite(a.duration)) { player.dur = a.duration; updatePlayerUI(); } } catch (e) {} };
+        a.onended = function () { if (player.trackId === t.id) finishPlayback(); };
+        player.audio = a; player.fake = false;
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () { player.fake = true; if (!player.dur) player.dur = SYNTH_DUR; });
+      } catch (e) { player.fake = true; player.dur = SYNTH_DUR; }
+    });
+  }
+  function stopInternal(resetPos) {
+    if (player.synth) { try { player.synth.master.disconnect(); } catch (e) {} player.synth = null; }
+    if (player.audio) { try { player.audio.pause(); } catch (e) {} player.audio = null; }
+    if (resetPos) { player.pos = 0; player.basePos = 0; }
+  }
+  function startTicker() { if (tickerId) return; tickerId = setInterval(playerTick, 250); }
+  function stopTicker() { if (tickerId) { clearInterval(tickerId); tickerId = null; } }
+
+  function computePos() {
+    if (!player.trackId) return 0;
+    if (player.mode === 'synth' && player.synth && player.synth.ctx && typeof player.synth.ctx.currentTime === 'number') {
+      var s = player.synth;
+      scheduleSynth(s);
+      return (s.basePos + Math.max(0, s.ctx.currentTime - s.startAt)) % SYNTH_DUR;
+    }
+    if (player.mode === 'audio' && player.audio && !player.fake) {
+      try {
+        if (player.audio.duration && isFinite(player.audio.duration)) player.dur = player.audio.duration;
+        return player.audio.currentTime || 0;
+      } catch (e) { return 0; }
+    }
+    var el = player.basePos + (Date.now() - player.startedAt) / 1000;
+    if (player.dur > 0) el = el % player.dur;
+    return el;
+  }
+  function playerTick() {
+    if (!player.trackId || !player.playing) return;
+    player.pos = computePos();
+    if (player.mode === 'audio' && player.audio && !player.fake && player.dur > 0 && player.pos >= player.dur - 0.08) {
+      finishPlayback();
+      return;
+    }
+    updatePlayerUI();
+  }
+  function finishPlayback() {
+    stopInternal(true);
+    player.playing = false;
+    stopTicker();
+    updatePlayerUI();
+    renderMarket();
+  }
+  function recordPlay(t) {
+    if (t.mine) {
+      for (var i = 0; i < state.tracks.length; i++) if (state.tracks[i].id === t.id) state.tracks[i].plays = (state.tracks[i].plays || 0) + 1;
+    } else {
+      state.demoPlays[t.id] = (state.demoPlays[t.id] || 0) + 1;
+    }
+    state.stats.playsTotal = (state.stats.playsTotal || 0) + 1;
+    addRevenue('stream', STREAM_RATE);
+    persist();
+  }
+  function startTrackById(id) {
+    var t = getTrack(id); if (!t) return;
+    stopInternal(true);
+    player.trackId = id; player.playing = true; player.pos = 0; player.basePos = 0;
+    player.startedAt = Date.now(); player.fake = true; player.dur = SYNTH_DUR; player.audio = null; player.synth = null;
+    recordPlay(t);
+    if (t.audioKey) startAudio(t); else startSynth(t, 0);
+    startTicker();
+    updatePlayerUI();
+    renderMarket();
+    renderRevenue();
+  }
+  function pausePlayback() {
+    if (!player.playing) return;
+    player.pos = computePos();
+    player.basePos = player.pos;
+    if (player.mode === 'audio' && player.audio) { try { player.audio.pause(); } catch (e) {} }
+    if (player.synth) { try { player.synth.master.disconnect(); } catch (e) {} player.synth = null; }
+    player.playing = false;
+    stopTicker();
+    updatePlayerUI();
+    renderMarket();
+  }
+  function resumePlayback() {
+    if (!player.trackId || player.playing) return;
+    var t = getTrack(player.trackId); if (!t) return;
+    player.playing = true; player.startedAt = Date.now();
+    if (player.mode === 'audio' && player.audio && !player.fake) {
+      try { var pr = player.audio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    } else if (player.mode === 'synth') {
+      startSynth(t, player.pos);
+    } else {
+      player.basePos = player.pos;
+    }
+    startTicker();
+    updatePlayerUI();
+    renderMarket();
+  }
+  function togglePlay(id) {
+    if (player.trackId === id) {
+      if (player.playing) pausePlayback(); else resumePlayback();
+      return;
+    }
+    startTrackById(id);
+  }
+  function closePlayer() {
+    stopInternal(true);
+    player.trackId = null; player.playing = false; player.audio = null; player.synth = null;
+    stopTicker();
+    updatePlayerUI();
+    renderMarket();
+  }
+  function updatePlayerUI() {
+    var el = $('#player'); if (!el) return;
+    if (!player.trackId) { el.hidden = true; return; }
+    var t = getTrack(player.trackId);
+    if (!t) { el.hidden = true; return; }
+    el.hidden = false;
+    var cov = $('#pl-cover'); if (cov) cov.src = trackCoverSrc(t);
+    var tt = $('#pl-title'); if (tt) tt.textContent = t.title;
+    var ta = $('#pl-artist'); if (ta) ta.textContent = t.artist + ' · ' + t.genre;
+    var dur = player.dur > 0 ? player.dur : SYNTH_DUR;
+    var pct = clamp((player.pos / dur) * 100, 0, 100);
+    var fill = $('#pl-fill'); if (fill) fill.style.width = pct.toFixed(1) + '%';
+    var tm = $('#pl-time'); if (tm) tm.textContent = mmss(player.pos);
+    var du = $('#pl-dur'); if (du) du.textContent = mmss(dur);
+    var tg = $('#pl-toggle'); if (tg) tg.textContent = player.playing ? '⏸' : '▶';
+    $$('#track-list [data-act="play"]').forEach(function (b) {
+      var card = b.closest ? b.closest('.tcard') : null;
+      var id = card ? card.getAttribute('data-id') : '';
+      var on = id === player.trackId && player.playing;
+      b.classList.toggle('is-playing', on);
+      b.textContent = on ? '⏸ 일시정지' : '▶ 미리 듣기';
+    });
+    $$('#track-list .tcard').forEach(function (c) {
+      c.classList.toggle('is-playing', c.getAttribute('data-id') === player.trackId && player.playing);
+    });
+  }
+  function advancePlayer(sec) {
+    sec = Number(sec) || 0;
+    if (player.mode === 'synth' && player.synth && player.synth.ctx) {
+      try { player.synth.basePos = (player.synth.basePos + sec); player.synth.startAt -= sec; } catch (e) {}
+    } else {
+      player.basePos = (player.basePos || 0) + sec;
+      player.startedAt = Date.now();
+    }
+    player.pos = computePos();
+    updatePlayerUI();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     수익 계산
+     ══════════════════════════════════════════════════════════ */
+  function addRevenue(kind, amount) {
+    amount = Number(amount) || 0;
+    if (amount === 0 && kind !== 'stream') return;
+    var d = todayStr();
+    if (!state.stats.daily[d]) state.stats.daily[d] = { stream: 0, sales: 0, tips: 0 };
+    state.stats.daily[d][kind] = (state.stats.daily[d][kind] || 0) + amount;
+  }
+  function sumBy(arr, key) { var n = 0; for (var i = 0; i < arr.length; i++) n += Number(arr[i][key]) || 0; return n; }
+  function streamRevenue() { return (state.stats.playsTotal || 0) * STREAM_RATE; }
+  function salesRevenue() { return sumBy(state.purchases, 'price'); }
+  function tipsRevenue() { return sumBy(state.tips, 'amount'); }
+  function totalRevenue() { return streamRevenue() + salesRevenue() + tipsRevenue(); }
+  function payoutTotal() { return sumBy(state.payouts, 'amount'); }
+  function availableRevenue() { return Math.max(0, totalRevenue() - payoutTotal()); }
+  function dailyTotal(key) {
+    var d = state.stats.daily[key]; if (!d) return 0;
+    return (d.stream || 0) + (d.sales || 0) + (d.tips || 0);
+  }
+  function last7() {
+    var out = [], now = new Date();
+    var dow = ['일', '월', '화', '수', '목', '금', '토'];
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      out.push({ key: ymd(d), label: dow[d.getDay()], today: i === 0 });
+    }
+    return out;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     렌더링
+     ══════════════════════════════════════════════════════════ */
+  var activeTab = 'market';
+  var genreFilter = '전체';
+
+  function renderProfile() {
+    var nm = $('#my-name'); if (nm) nm.textContent = state.me.name;
+    var hd = $('#my-handle'); if (hd) hd.textContent = HANDLE;
+    var bio = $('#my-bio'); if (bio) bio.textContent = state.me.bio || '한 줄 소개를 편집해 보세요';
+    var av = $('#my-ava'); if (av) av.src = avatarSrc();
+    var hc = $('#hero-cover'); if (hc) hc.src = coverSrc();
+  }
+
+  function trackCardHtml(t) {
+    var playing = player.trackId === t.id && player.playing;
+    var cover = trackCoverSrc(t);
+    var badges = '<span class="badge">' + esc(t.genre) + '</span>' + (t.mine ? '<span class="badge peach">내 곡</span>' : '');
+    var mood = (t.mood && t.mood.length) ? ' · ' + t.mood.map(function (m) { return '#' + m; }).join(' ') : '';
+    var priceTxt = t.price > 0 ? won(t.price) : '무료';
+    var linkHtml = '';
+    if (t.link) {
+      if (/^https?:\/\//i.test(t.link)) {
+        linkHtml = '<a class="tlink" href="' + esc(t.link) + '" target="_blank" rel="noopener">외부 후원/결제 링크 ↗</a>';
+      } else {
+        linkHtml = '<span class="tlink">' + esc(t.link) + '</span>';
+      }
+    }
+    return '' +
+      '<article class="tcard' + (t.mine ? ' is-mine' : '') + (playing ? ' is-playing' : '') + '" data-id="' + esc(t.id) + '">' +
+        '<div class="tcover"><img src="' + esc(cover) + '" alt="' + esc(t.title) + ' 커버" loading="lazy"><span class="tplay-badge" aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span></div>' +
+        '<div class="tmain">' +
+          '<div class="ttop"><b class="ttitle">' + esc(t.title) + '</b>' + badges + '</div>' +
+          '<p class="tartist">' + esc(t.artist) + mood + '</p>' +
+          (t.desc ? '<p class="tdesc">' + esc(t.desc) + '</p>' : '') +
+          '<p class="tmeta">▶ ' + fmtNum(t.plays) + ' · ♥ ' + fmtNum(t.likes) + ' · ' + priceTxt + '</p>' +
+          '<div class="tacts">' +
+            '<button class="btn tiny primary" type="button" data-act="play">' + (playing ? '⏸ 일시정지' : '▶ 미리 듣기') + '</button>' +
+            '<button class="btn tiny like' + (t.liked ? ' is-on' : '') + '" type="button" data-act="like">♥ ' + fmtNum(t.likes) + '</button>' +
+            '<button class="btn tiny amber" type="button" data-act="buy">' + (t.price > 0 ? '구매' : '무료 받기') + '</button>' +
+            '<button class="btn tiny" type="button" data-act="tip">후원</button>' +
+          '</div>' + linkHtml +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderMarket() {
+    var q = trim(($('#mkt-search') || {}).value || '').toLowerCase();
+    var all = marketTracks();
+    var list = all.filter(function (t) {
+      if (genreFilter !== '전체' && t.genre !== genreFilter) return false;
+      if (!q) return true;
+      var hay = [t.title, t.artist, t.genre, t.desc, (t.mood || []).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    var host = $('#track-list'); if (!host) return;
+    host.innerHTML = list.map(trackCardHtml).join('');
+    var cnt = $('#mkt-count'); if (cnt) cnt.textContent = list.length + '곡';
+    var emp = $('#track-empty'); if (emp) emp.hidden = list.length > 0;
+    $$('#genre-chips [data-genre]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-genre') === genreFilter);
+    });
+  }
+
+  function renderRevenue() {
+    var st = streamRevenue(), sa = salesRevenue(), ti = tipsRevenue(), tot = totalRevenue(), avail = availableRevenue();
+    function set(id, v) { var el = $(id); if (el) el.textContent = v; }
+    set('#rev-total', won(tot));
+    set('#rev-stream', won(st));
+    set('#rev-sales', won(sa));
+    set('#rev-tips', won(ti));
+    set('#rev-sales-sub', state.purchases.length + '건');
+    set('#rev-tips-sub', state.tips.length + '건');
+    set('#rev-stream-sub', '재생 ' + fmtNum(state.stats.playsTotal) + '회 × ₩' + STREAM_RATE);
+    set('#payout-avail', '출금 가능 ' + won(avail));
+    var sub = $('#rev-sub'); if (sub) sub.textContent = '데모 · 정산 시뮬레이션 모드 — 실제 결제·정산은 서버/PG 연동 후 반영돼요';
+
+    // 차트
+    var days = last7();
+    var vals = days.map(function (d) { return dailyTotal(d.key); });
+    var max = Math.max.apply(null, vals.concat([1]));
+    var baseY = 118, plotH = 84, barW = 24, gap = 18, x0 = 22;
+    var parts = ['<line class="ch-base" x1="12" y1="' + baseY + '" x2="308" y2="' + baseY + '"/>'];
+    days.forEach(function (d, i) {
+      var v = vals[i];
+      var h = v > 0 ? Math.max(4, Math.round(v / max * plotH)) : 3;
+      var x = x0 + i * (barW + gap), y = baseY - h;
+      var cls = 'ch-bar' + (v <= 0 ? ' zero' : '') + (d.today ? ' is-today' : '');
+      parts.push('<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" data-date="' + d.key + '" data-amt="' + v + '"/>');
+      if (v > 0) parts.push('<text class="ch-val" x="' + (x + barW / 2) + '" y="' + (y - 4) + '" text-anchor="middle">' + esc(compactWon(v)) + '</text>');
+      parts.push('<text class="ch-label" x="' + (x + barW / 2) + '" y="137" text-anchor="middle">' + (d.today ? '오늘' : d.label) + '</text>');
+    });
+    var svg = $('#rev-chart'); if (svg) svg.innerHTML = parts.join('');
+    var total7 = vals.reduce(function (a, b) { return a + b; }, 0);
+    set('#chart-note', '7일 합계 ' + won(total7));
+
+    // 최근 내역
+    var ledger = [];
+    state.purchases.forEach(function (p) {
+      ledger.push({ kind: 'sale', ico: '💳', title: p.title, sub: licById(p.license).name + ' · ' + p.date, amt: p.price, ts: p.ts });
+    });
+    state.tips.forEach(function (p) {
+      ledger.push({ kind: 'tip', ico: '💝', title: p.title, sub: '후원(팁) · ' + p.date, amt: p.amount, ts: p.ts });
+    });
+    ledger.sort(function (a, b) { return b.ts - a.ts; });
+    var ll = $('#ledger-list');
+    if (ll) {
+      if (!ledger.length) ll.innerHTML = '<li class="led-empty">아직 판매·후원 내역이 없어요.<br>마켓에서 곡을 구매하거나 후원하면 여기에 쌓여요.</li>';
+      else ll.innerHTML = ledger.map(function (x) {
+        return '<li class="led-item ' + x.kind + '"><span class="led-ico" aria-hidden="true">' + x.ico + '</span>' +
+          '<div class="led-main"><p class="led-title">' + esc(x.title) + '</p><p class="led-sub">' + esc(x.sub) + '</p></div>' +
+          '<b class="led-amt">+' + won(x.amt) + '</b></li>';
+      }).join('');
+    }
+    set('#ledger-count', ledger.length + '건');
+
+    var pl = $('#payout-list');
+    if (pl) {
+      if (!state.payouts.length) pl.innerHTML = '<li class="led-empty">아직 정산 요청이 없어요.</li>';
+      else pl.innerHTML = state.payouts.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (p) {
+        return '<li class="led-item"><span class="led-ico" aria-hidden="true">🏦</span><div class="led-main"><p class="led-title">정산 요청 (데모)</p><p class="led-sub">' + esc(p.date) + ' · 입금 없음</p></div><b class="led-amt small">' + won(p.amount) + '</b></li>';
+      }).join('');
+    }
+    updateCalc();
+  }
+
+  function updateCalc() {
+    var pEl = $('#calc-plays'), sEl = $('#calc-sales'), prEl = $('#calc-price');
+    if (!pEl || !sEl || !prEl) return null;
+    var plays = Number(pEl.value) || 0, sales = Number(sEl.value) || 0, price = Number(prEl.value) || 0;
+    var st = plays * STREAM_RATE, sa = sales * price, total = st + sa;
+    var v1 = $('#calc-plays-v'), v2 = $('#calc-sales-v'), v3 = $('#calc-price-v');
+    if (v1) v1.textContent = fmtNum(plays) + '회';
+    if (v2) v2.textContent = fmtNum(sales) + '곡';
+    if (v3) v3.textContent = won(price);
+    var cs = $('#calc-stream'); if (cs) cs.textContent = '스트리밍 ' + won(st);
+    var csa = $('#calc-sales-amt'); if (csa) csa.textContent = '판매 ' + won(sa);
+    var ct = $('#calc-total'); if (ct) ct.textContent = won(total);
+    return { plays: plays, sales: sales, price: price, stream: st, salesAmt: sa, total: total };
+  }
+
+  function renderStudio() {
+    // 내가 올린 곡
+    var mine = state.tracks.slice().sort(function (a, b) { return b.ts - a.ts; });
+    var ml = $('#my-tracks');
+    if (ml) {
+      ml.innerHTML = mine.map(function (t) {
+        var armed = armedDelId === t.id;
+        return '<li class="mine-item" data-id="' + esc(t.id) + '">' +
+          '<div class="tcover" style="width:52px;height:52px;border-radius:13px"><img src="' + esc(trackCoverSrc(viewOf(t))) + '" alt="" loading="lazy"></div>' +
+          '<div class="mine-main">' +
+            '<p class="mine-title">' + esc(t.title) + '</p>' +
+            '<p class="mine-meta">' + esc(t.genre) + ' · ' + (t.price > 0 ? won(t.price) : '무료') + ' · ▶ ' + fmtNum(t.plays || 0) + ' · ' + esc(t.date) + '</p>' +
+            '<div class="mine-acts">' +
+              '<button class="link-btn" type="button" data-mact="edit">수정</button>' +
+              '<button class="link-btn warm" type="button" data-mact="price">가격 변경</button>' +
+              '<button class="link-btn danger' + (armed ? ' is-armed' : '') + '" type="button" data-mact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+    }
+    var me = $('#mine-count'); if (me) me.textContent = mine.length + '곡';
+    var mte = $('#my-tracks-empty'); if (mte) mte.hidden = mine.length > 0;
+
+    // 구매한 곡
+    var bought = state.purchases.slice().sort(function (a, b) { return b.ts - a.ts; });
+    var bl = $('#bought-list');
+    if (bl) {
+      bl.innerHTML = bought.map(function (p) {
+        return '<li class="led-item" data-bid="' + esc(p.trackId) + '">' +
+          '<span class="led-ico" aria-hidden="true">🎵</span>' +
+          '<div class="led-main"><p class="led-title">' + esc(p.title) + '</p><p class="led-sub">' + esc(licById(p.license).name) + ' · ' + esc(p.date) + '</p></div>' +
+          '<b class="led-amt small">' + won(p.price) + '</b>' +
+          '<button class="link-btn" type="button" data-bact="play" data-id="' + esc(p.trackId) + '">▶</button>' +
+        '</li>';
+      }).join('');
+    }
+    var bc = $('#bought-count'); if (bc) bc.textContent = bought.length + '곡';
+    var be = $('#bought-empty'); if (be) be.hidden = bought.length > 0;
+
+    // 카드 종류 seg
+    var kind = state.settings.cardKind || 'album';
+    $$('#card-kind button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-kind') === kind); });
+
+    // 카드에 담을 곡 select
+    var sel = $('#card-track');
+    if (sel) {
+      var all = marketTracks();
+      var cur = sel.value;
+      sel.innerHTML = all.map(function (t) {
+        return '<option value="' + esc(t.id) + '">' + esc(t.title) + ' — ' + esc(t.artist) + (t.mine ? ' (내 곡)' : '') + '</option>';
+      }).join('');
+      var exists = all.some(function (t) { return t.id === cur; });
+      if (exists) sel.value = cur; else if (all.length) sel.value = all[0].id;
+    }
+    drawCard();
+  }
+
+  function renderAll() {
+    renderProfile();
+    renderMarket();
+    renderRevenue();
+    renderStudio();
+    updatePlayerUI();
+    applyTheme();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     구매 · 후원 (모의)
+     ══════════════════════════════════════════════════════════ */
+  var buyCtx = null, tipCtx = null;
+
+  function openPurchase(id) {
+    var t = getTrack(id); if (!t) return;
+    buyCtx = { id: id, lic: null };
+    var tt = $('#buy-track-title'); if (tt) tt.textContent = t.title;
+    var tm = $('#buy-track-meta'); if (tm) tm.textContent = t.artist + ' · ' + t.genre + (t.price > 0 ? ' · 기본가 ' + won(t.price) : ' · 무료');
+    var cov = $('#buy-cover'); if (cov) cov.src = trackCoverSrc(t);
+    var first = null;
+    $$('#buy-lic-list .lic-opt').forEach(function (opt) {
+      var radio = opt.querySelector('input[type=radio]');
+      var lic = radio.value;
+      var offered = t.licenses.indexOf(lic) >= 0;
+      radio.disabled = !offered;
+      opt.classList.toggle('is-off', !offered);
+      var pel = document.getElementById('buy-price-' + lic);
+      if (pel) pel.textContent = t.price > 0 ? won(licPrice(t.price, lic)) : '무료';
+      if (offered && !first) first = lic;
+      radio.checked = false;
+    });
+    if (first) selectLicense(first);
+    openScrim('sheet-purchase');
+  }
+  function selectLicense(lic) {
+    if (!buyCtx) return;
+    var t = getTrack(buyCtx.id); if (!t) return;
+    if (t.licenses.indexOf(lic) < 0) lic = t.licenses[0];
+    buyCtx.lic = lic;
+    $$('#buy-lic-list .lic-opt').forEach(function (opt) {
+      var radio = opt.querySelector('input[type=radio]');
+      var on = radio.value === lic;
+      radio.checked = on;
+      opt.classList.toggle('is-on', on);
+    });
+    var price = licPrice(t.price, lic);
+    var tot = $('#buy-total'); if (tot) tot.textContent = price > 0 ? won(price) : '무료';
+    var btn = $('#buy-confirm'); if (btn) btn.textContent = price > 0 ? (won(price) + ' 결제하기 (모의)') : '무료로 받기';
+  }
+  function confirmPurchase() {
+    if (!buyCtx) return;
+    var t = getTrack(buyCtx.id); if (!t) return;
+    var lic = buyCtx.lic || t.licenses[0];
+    var price = licPrice(t.price, lic);
+    var rec = {
+      id: uid('pur'), trackId: t.id, title: t.title, artist: t.artist, license: lic,
+      price: price, date: todayStr(), ts: Date.now()
+    };
+    state.purchases.push(rec);
+    if (price > 0) addRevenue('sales', price);
+    persist();
+    closeScrim('sheet-purchase');
+    renderAll();
+    toast(price > 0 ? ('모의 결제 완료 · 수익에 +' + won(price) + ' 반영') : '무료로 받았어요 · 구매한 곡에 담겼어요');
+    buyCtx = null;
+  }
+  function quickBuy(id, lic) {
+    buyCtx = { id: id, lic: null };
+    selectLicense(lic || 'personal');
+    confirmPurchase();
+  }
+
+  function openTip(id) {
+    var t = getTrack(id); if (!t) return;
+    tipCtx = { id: id, amount: 3000 };
+    var tt = $('#tip-track-title'); if (tt) tt.textContent = t.title;
+    var tm = $('#tip-track-meta'); if (tm) tm.textContent = t.artist + ' · ' + t.genre;
+    var cov = $('#tip-cover'); if (cov) cov.src = trackCoverSrc(t);
+    var note = $('#tip-mode-note');
+    if (note) {
+      note.textContent = t.link
+        ? ('외부 후원/결제 링크: ' + t.link + ' — 데모 모드에서는 실제 송금 없이 후원 수익에 기록돼요.')
+        : '데모 모드예요 — 실제 송금은 일어나지 않고, 후원 금액은 수익 대시보드에 반영돼요.';
+    }
+    var cu = $('#tip-custom'); if (cu) cu.value = '';
+    setTipAmount(3000);
+    openScrim('sheet-tip');
+  }
+  function setTipAmount(n) {
+    if (!tipCtx) return;
+    n = Math.round(Number(n) || 0);
+    if (n < 100 || n > 100000) return false;
+    tipCtx.amount = n;
+    $$('#sheet-tip .tip-amt').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-tip')) === n); });
+    var tt = $('#tip-total'); if (tt) tt.textContent = won(n);
+    return true;
+  }
+  function confirmTip() {
+    if (!tipCtx) return;
+    var t = getTrack(tipCtx.id); if (!t) return;
+    var amt = tipCtx.amount;
+    if (!(amt >= 100 && amt <= 100000)) { toast('후원 금액은 100~100,000원 사이로 입력해 주세요'); return; }
+    var rec = { id: uid('tip'), trackId: t.id, title: t.title, artist: t.artist, amount: amt, date: todayStr(), ts: Date.now() };
+    state.tips.push(rec);
+    addRevenue('tips', amt);
+    persist();
+    closeScrim('sheet-tip');
+    renderAll();
+    toast('모의 후원 완료 · 후원 수익에 +' + won(amt) + ' 반영');
+    tipCtx = null;
+  }
+  function quickTip(id, amt) {
+    tipCtx = { id: id, amount: 0 };
+    if (!setTipAmount(amt || 3000)) { tipCtx = null; return; }
+    confirmTip();
+  }
+
+  function toggleLike(id) {
+    var t = getTrack(id); if (!t) return;
+    if (state.likes[id]) delete state.likes[id]; else state.likes[id] = true;
+    persist();
+    renderMarket();
+    updatePlayerUI();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     곡 올리기
+     ══════════════════════════════════════════════════════════ */
+  var pending = { audioKey: null, audioName: '', preset: null, coverRef: null, coverData: null };
+  var sampleIdx = -1;
+
+  function showUpErr(msg) {
+    var el = $('#up-err'); if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = msg;
+  }
+  function readDataUrl(file, cb) {
+    if (!file) return;
+    try {
+      var reader = new FileReader();
+      reader.onload = function () { cb(String(reader.result || '')); };
+      reader.onerror = function () { toast('사진을 읽지 못했어요'); };
+      reader.readAsDataURL(file);
+    } catch (e) { toast('사진을 읽지 못했어요'); }
+  }
+  function onAudioFile(file) {
+    showUpErr('');
+    if (!file) return;
+    if (file.size && file.size > 30 * 1024 * 1024) { showUpErr('음원 파일은 30MB 이하만 올릴 수 있어요.'); return; }
+    var key = 'a' + Date.now();
+    var name = file.name || '내 음원';
+    pending.audioName = name;
+    storeAudio(key, file, function (res) {
+      pending.audioKey = res.store + ':' + key;
+      pending.preset = null;
+      var an = $('#up-audio-name'); if (an) an.textContent = '🎵 ' + name;
+      $$('#preset-chips .chip').forEach(function (c) { c.classList.remove('is-on'); });
+      toast('음원을 불러왔어요 · ' + name);
+    });
+  }
+  function resetCover() {
+    pending.coverRef = null; pending.coverData = null;
+    var pv = $('#up-cover-preview'); if (pv) pv.src = 'cover.jpg';
+    var nm = $('#up-cover-name'); if (nm) nm.textContent = '기본 표지';
+    var inp = $('#up-cover'); if (inp) { try { inp.value = ''; } catch (e) {} }
+  }
+  function onCoverFile(file) {
+    if (!file) return;
+    readDataUrl(file, function (dataUrl) {
+      if (dataUrl.indexOf('data:image/') !== 0) { showUpErr('이미지 파일만 커버로 쓸 수 있어요.'); return; }
+      var key = 'img_' + Date.now();
+      pending.coverRef = dataUrl; pending.coverData = dataUrl;
+      var pv = $('#up-cover-preview'); if (pv) pv.src = dataUrl;
+      var nm = $('#up-cover-name'); if (nm) nm.textContent = '커스텀 커버';
+      storeImage(key, dataUrl, function (ref) {
+        if (pending.coverData === dataUrl) pending.coverRef = ref;
+        toast('앨범 커버를 넣었어요');
+      });
+    });
+  }
+  function fillFromPreset(p, overwrite) {
+    var tEl = $('#up-title'); if (tEl && (overwrite || !trim(tEl.value))) tEl.value = p.sampleTitle;
+    var gEl = $('#up-genre'); if (gEl) gEl.value = p.genre;
+    var mEl = $('#up-mood'); if (mEl && (overwrite || !trim(mEl.value))) mEl.value = p.mood;
+    var dEl = $('#up-desc'); if (dEl && (overwrite || !trim(dEl.value))) dEl.value = p.desc;
+    var pEl = $('#up-price'); if (pEl && (overwrite || !trim(pEl.value))) pEl.value = String(p.price);
+  }
+  function applyPreset(id, fill) {
+    var p = null;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) p = PRESETS[i];
+    if (!p) return null;
+    pending.preset = id; pending.audioKey = null; pending.audioName = '';
+    var an = $('#up-audio-name'); if (an) an.textContent = '내장 비트 · ' + p.name;
+    var ai = $('#up-audio'); if (ai) { try { ai.value = ''; } catch (e) {} }
+    $$('#preset-chips .chip').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-preset') === id); });
+    if (fill !== false) fillFromPreset(p, true);
+    showUpErr('');
+    return p;
+  }
+  function makeSample() {
+    var cur = -1;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === pending.preset) cur = i;
+    sampleIdx = cur >= 0 ? cur : sampleIdx;
+    sampleIdx = (sampleIdx + 1) % PRESETS.length;
+    var p = applyPreset(PRESETS[sampleIdx].id, true);
+    if (p) toast('샘플 곡 "' + p.sampleTitle + '"을 만들었어요 · [마켓에 바로 올리기]를 누르세요');
+    return p;
+  }
+  function resetUploadForm() {
+    pending = { audioKey: null, audioName: '', preset: null, coverRef: null, coverData: null };
+    var ids = ['#up-title', '#up-mood', '#up-desc', '#up-link'];
+    ids.forEach(function (s) { var el = $(s); if (el) el.value = ''; });
+    var g = $('#up-genre'); if (g) g.value = '팝';
+    var pr = $('#up-price'); if (pr) pr.value = '3000';
+    var lp = $('#up-lic-personal'); if (lp) lp.checked = true;
+    var lc = $('#up-lic-commercial'); if (lc) lc.checked = true;
+    var le = $('#up-lic-exclusive'); if (le) le.checked = false;
+    var an = $('#up-audio-name'); if (an) an.textContent = '선택 안 됨';
+    var ai = $('#up-audio'); if (ai) { try { ai.value = ''; } catch (e) {} }
+    $$('#preset-chips .chip').forEach(function (c) { c.classList.remove('is-on'); });
+    resetCover();
+    showUpErr('');
+  }
+  function validatePrice(v) {
+    var s = trim(String(v == null ? '' : v));
+    if (s === '') return { ok: false };
+    var n = Number(s);
+    if (!isFinite(n) || Math.floor(n) !== n) return { ok: false };
+    if (n === 0) return { ok: true, price: 0 };
+    if (n < 1000 || n > 50000) return { ok: false };
+    return { ok: true, price: n };
+  }
+  function publishTrack() {
+    var title = trim(($('#up-title') || {}).value || '');
+    if (!title) { showUpErr('곡 제목을 입력해 주세요.'); return null; }
+    if (!pending.audioKey && !pending.preset) { showUpErr('내 음원 파일을 올리거나, 내장 비트로 샘플 곡을 만든 뒤 올려 주세요.'); return null; }
+    var pv = validatePrice(($('#up-price') || {}).value);
+    if (!pv.ok) { showUpErr('판매 가격은 무료(0) 또는 1,000~50,000원 사이로 입력해 주세요.'); return null; }
+    var lics = [];
+    if (($('#up-lic-personal') || {}).checked) lics.push('personal');
+    if (($('#up-lic-commercial') || {}).checked) lics.push('commercial');
+    if (($('#up-lic-exclusive') || {}).checked) lics.push('exclusive');
+    if (!lics.length) { showUpErr('제공할 라이선스를 1개 이상 선택해 주세요.'); return null; }
+    var genre = ($('#up-genre') || {}).value || '팝';
+    if (GENRES.indexOf(genre) < 0) genre = '팝';
+    var mood = trim(($('#up-mood') || {}).value || '').split(',').map(trim).filter(function (x) { return !!x; }).slice(0, 4);
+    var track = {
+      id: uid('trk'), title: title.slice(0, 40), genre: genre, mood: mood,
+      desc: trim(($('#up-desc') || {}).value || '').slice(0, 70),
+      price: pv.price, licenses: lics,
+      link: trim(($('#up-link') || {}).value || '').slice(0, 200),
+      cover: pending.coverRef || null, audioKey: pending.audioKey || null, preset: pending.preset || null,
+      plays: 0, likes: 0, ts: Date.now(), date: todayStr()
+    };
+    state.tracks.unshift(track);
+    persist();
+    resetUploadForm();
+    renderAll();
+    switchTab('market');
+    toast('마켓에 올렸어요! 맨 위에 표시돼요');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    return track;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     내 스튜디오: 수정 · 가격 변경 · 2단계 삭제 · 구매 목록
+     ══════════════════════════════════════════════════════════ */
+  var editId = null, priceId = null, armedDelId = null, armedTimer = null;
+
+  function findRaw(id) {
+    for (var i = 0; i < state.tracks.length; i++) if (state.tracks[i].id === id) return state.tracks[i];
+    return null;
+  }
+  function openTrackEdit(id) {
+    var t = findRaw(id); if (!t) return;
+    editId = id;
+    var v = function (sel, val) { var el = $(sel); if (el) el.value = val; };
+    v('#et-title', t.title); v('#et-genre', t.genre); v('#et-mood', (t.mood || []).join(', '));
+    v('#et-desc', t.desc || ''); v('#et-price', String(t.price)); v('#et-link', t.link || '');
+    var ck = function (sel, b) { var el = $(sel); if (el) el.checked = !!b; };
+    ck('#et-lic-personal', t.licenses.indexOf('personal') >= 0);
+    ck('#et-lic-commercial', t.licenses.indexOf('commercial') >= 0);
+    ck('#et-lic-exclusive', t.licenses.indexOf('exclusive') >= 0);
+    var err = $('#et-err'); if (err) { err.hidden = true; err.textContent = ''; }
+    openScrim('sheet-track-edit');
+  }
+  function showEtErr(msg) {
+    var el = $('#et-err'); if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = msg;
+  }
+  function saveTrackEdit() {
+    var t = findRaw(editId); if (!t) return false;
+    var title = trim(($('#et-title') || {}).value || '');
+    if (!title) { showEtErr('곡 제목을 입력해 주세요.'); return false; }
+    var pv = validatePrice(($('#et-price') || {}).value);
+    if (!pv.ok) { showEtErr('판매 가격은 무료(0) 또는 1,000~50,000원 사이로 입력해 주세요.'); return false; }
+    var lics = [];
+    if (($('#et-lic-personal') || {}).checked) lics.push('personal');
+    if (($('#et-lic-commercial') || {}).checked) lics.push('commercial');
+    if (($('#et-lic-exclusive') || {}).checked) lics.push('exclusive');
+    if (!lics.length) { showEtErr('제공할 라이선스를 1개 이상 선택해 주세요.'); return false; }
+    var genre = ($('#et-genre') || {}).value || t.genre;
+    if (GENRES.indexOf(genre) < 0) genre = t.genre;
+    t.title = title.slice(0, 40);
+    t.genre = genre;
+    t.mood = trim(($('#et-mood') || {}).value || '').split(',').map(trim).filter(function (x) { return !!x; }).slice(0, 4);
+    t.desc = trim(($('#et-desc') || {}).value || '').slice(0, 70);
+    t.price = pv.price;
+    t.licenses = lics;
+    t.link = trim(($('#et-link') || {}).value || '').slice(0, 200);
+    persist();
+    closeScrim('sheet-track-edit');
+    renderAll();
+    toast('곡 정보를 수정했어요');
+    return true;
+  }
+  function openPrice(id) {
+    var t = findRaw(id); if (!t) return;
+    priceId = id;
+    var inp = $('#pr-input'); if (inp) inp.value = String(t.price);
+    var sub = $('#pr-sub'); if (sub) sub.textContent = t.title + ' · 무료(0) 또는 1,000~50,000원';
+    var err = $('#pr-err'); if (err) { err.hidden = true; err.textContent = ''; }
+    openScrim('sheet-price');
+  }
+  function applyPrice(v) {
+    var t = findRaw(priceId); if (!t) return false;
+    var raw = v != null ? v : (($('#pr-input') || {}).value);
+    var pv = validatePrice(raw);
+    var err = $('#pr-err');
+    if (!pv.ok) { if (err) { err.hidden = false; err.textContent = '판매 가격은 무료(0) 또는 1,000~50,000원 사이로 입력해 주세요.'; } return false; }
+    t.price = pv.price;
+    persist();
+    closeScrim('sheet-price');
+    renderAll();
+    toast('가격을 ' + (pv.price > 0 ? won(pv.price) : '무료') + '로 바꿨어요');
+    return true;
+  }
+  function armOrDelete(id) {
+    if (armedDelId === id) {
+      var t = findRaw(id); if (!t) return false;
+      state.tracks = state.tracks.filter(function (x) { return x.id !== id; });
+      if (player.trackId === id) closePlayer();
+      armedDelId = null;
+      if (armedTimer) { clearTimeout(armedTimer); armedTimer = null; }
+      persist();
+      renderAll();
+      toast('곡을 삭제했어요');
+      return true;
+    }
+    armedDelId = id;
+    if (armedTimer) clearTimeout(armedTimer);
+    armedTimer = setTimeout(function () { armedDelId = null; renderStudio(); }, 3200);
+    renderStudio();
+    toast('한 번 더 누르면 삭제돼요');
+    return false;
+  }
+
+  /* ── 프로필 편집 ───────────────────────────────────────── */
+  function openProfileSheet() {
+    var n = $('#pf-name'); if (n) n.value = state.me.name;
+    var b = $('#pf-bio'); if (b) b.value = state.me.bio || '';
+    openScrim('sheet-profile');
+  }
+  function saveProfile(name, bio) {
+    var n = name != null ? name : (($('#pf-name') || {}).value || '');
+    n = trim(n);
+    if (!n) { toast('아티스트 이름을 입력해 주세요'); return false; }
+    state.me.name = n.slice(0, 16);
+    if (bio != null) state.me.bio = trim(bio).slice(0, 50);
+    else if ($('#pf-bio')) state.me.bio = trim($('#pf-bio').value).slice(0, 50);
+    persist();
+    closeScrim('sheet-profile');
+    renderAll();
+    toast('프로필을 저장했어요');
+    return true;
+  }
+  function applyAvatar(dataUrl) {
+    if (!dataUrl) return;
+    state.me.avatar = dataUrl; persist(); renderAll(); drawCard();
+    var key = 'ava_' + Date.now();
+    storeImage(key, dataUrl, function (ref) {
+      if (state.me.avatar !== dataUrl) return;
+      state.me.avatar = ref; persist(); renderAll(); drawCard();
+      toast('프사가 바뀌었어요');
+    });
+    toast('프사가 바뀌었어요');
+  }
+  function applyCover(dataUrl) {
+    if (!dataUrl) return;
+    state.me.cover = dataUrl; persist(); renderAll(); drawCard();
+    var key = 'cov_' + Date.now();
+    storeImage(key, dataUrl, function (ref) {
+      if (state.me.cover !== dataUrl) return;
+      state.me.cover = ref; persist(); renderAll(); drawCard();
+      toast('표지가 바뀌었어요');
+    });
+    toast('표지가 바뀌었어요');
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     1080×1350 앨범 · 수익 리포트 카드 (Canvas)
+     ══════════════════════════════════════════════════════════ */
+  var CARD_W = 1080, CARD_H = 1350, drawStamp = 0;
+  var imgCache = {};
+  function loadImg(src, cb) {
+    if (!src) return cb(null);
+    var img = new Image();
+    img.onload = function () { cb(img); };
+    img.onerror = function () { cb(null); };
+    img.src = src;
+  }
+  function rrectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawCoverImg(ctx, img, x, y, w, h, fy) {
+    if (!img) return;
+    var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    var s = Math.max(w / iw, h / ih);
+    var sw = w / s, sh = h / s;
+    var sx = (iw - sw) / 2, sy = (ih - sh) * (fy == null ? 0.3 : fy);
+    try { ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h); } catch (e) {}
+  }
+  function fitText(ctx, text, maxW, base, font, weight) {
+    var size = base;
+    for (var i = 0; i < 14; i++) {
+      ctx.font = (weight || 'bold') + ' ' + size + 'px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      var w = 0;
+      try { w = ctx.measureText(text).width; } catch (e) { w = 0; }
+      if (w <= maxW || size <= 30) break;
+      size -= 4;
+    }
+    return size;
+  }
+  function cardSummary() {
+    var kind = state.settings.cardKind || 'album';
+    var sel = $('#card-track');
+    var t = sel && sel.value ? getTrack(sel.value) : null;
+    if (!t) t = marketTracks()[0] || null;
+    return {
+      kind: kind, date: todayStr(), track: t ? { id: t.id, title: t.title, artist: t.artist, genre: t.genre, price: t.price, plays: t.plays, likes: t.likes, mine: t.mine } : null,
+      total: totalRevenue(), stream: streamRevenue(), sales: salesRevenue(), tips: tipsRevenue()
+    };
+  }
+  function paintBackdrop(ctx, bg) {
+    ctx.fillStyle = '#1a1310';
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+    if (bg) drawCoverImg(ctx, bg, 0, 0, CARD_W, CARD_H, 0.3);
+    var g = ctx.createLinearGradient(0, 0, 0, CARD_H);
+    g.addColorStop(0, 'rgba(30,16,10,0.28)');
+    g.addColorStop(0.45, 'rgba(30,16,10,0.62)');
+    g.addColorStop(1, 'rgba(22,12,8,0.94)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+  }
+  function paintTopPill(ctx) {
+    var label = 'SWEET SEONU MUSIC MARKET';
+    ctx.font = 'bold 24px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    var tw = 420;
+    try { tw = ctx.measureText(label).width; } catch (e) {}
+    var pw = Math.max(360, Math.ceil(tw + 56));
+    rrectPath(ctx, 60, 64, pw, 58, 29);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 88, 94);
+  }
+  function paintFooter(ctx, handle) {
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(255,255,255,0.86)';
+    ctx.font = 'bold 32px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(handle || '@sweetseoun', CARD_W / 2, 1262);
+    ctx.fillStyle = 'rgba(255,255,255,0.68)';
+    ctx.font = '600 26px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(HANDLE + ' · ' + APP_PATH, CARD_W / 2, 1308);
+  }
+  function paintAlbumCard(ctx, t, bg, art) {
+    paintBackdrop(ctx, bg);
+    paintTopPill(ctx);
+    // 앨범 아트
+    var ax = 250, ay = 168, as = 580;
+    ctx.save();
+    rrectPath(ctx, ax, ay, as, as, 56);
+    ctx.clip();
+    ctx.fillStyle = '#3a2a22';
+    ctx.fillRect(ax, ay, as, as);
+    drawCoverImg(ctx, art || bg, ax, ay, as, as, 0.26);
+    ctx.restore();
+    rrectPath(ctx, ax, ay, as, as, 56);
+    ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke();
+
+    // 제목
+    var title = t ? t.title : '스위트서누 뮤직 마켓';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    fitText(ctx, title, 960, 82, '', 'bold');
+    ctx.fillText(title, CARD_W / 2, 862);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = '600 38px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    var sub = t ? (t.artist + ' · ' + t.genre + (t.mine ? ' · 내 곡' : '')) : '인디 뮤직 마켓';
+    ctx.fillText(sub, CARD_W / 2, 922);
+
+    // 가격 · 라이선스
+    ctx.fillStyle = '#ffd08a';
+    ctx.font = 'bold 56px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    var priceTxt = t ? (t.price > 0 ? won(t.price) : '무료') : '';
+    ctx.fillText(priceTxt, CARD_W / 2, 1010);
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '600 28px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(t ? '개인 소장 · 영상 BGM 상업용 · 단독 저작권' : '내 음악을 올리고 판매·후원까지', CARD_W / 2, 1058);
+
+    // 재생 · 좋아요
+    ctx.fillStyle = 'rgba(255,255,255,0.86)';
+    ctx.font = 'bold 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText((t ? '▶ ' + fmtNum(t.plays) + '회   ♥ ' + fmtNum(t.likes) : '') + '   ·   ' + todayStr(), CARD_W / 2, 1128);
+
+    // 구분선
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(120, 1170); ctx.lineTo(CARD_W - 120, 1170); ctx.stroke();
+    paintFooter(ctx);
+  }
+  function paintReportCard(ctx, bg) {
+    paintBackdrop(ctx, bg);
+    paintTopPill(ctx);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 74px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('수익 리포트', 64, 236);
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.font = '600 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(todayStr() + ' 기준 · ' + state.me.name, 66, 288);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = 'bold 32px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('총 누적 수익', 66, 386);
+    ctx.fillStyle = '#ffd08a';
+    ctx.font = 'bold 112px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(won(totalRevenue()), 62, 500);
+
+    var boxes = [
+      { label: '스트리밍', val: won(streamRevenue()) },
+      { label: '음원 판매', val: won(salesRevenue()) },
+      { label: '후원(팁)', val: won(tipsRevenue()) }
+    ];
+    boxes.forEach(function (b, i) {
+      var bx = 62 + i * 326, by = 548, bw = 306, bh = 150;
+      rrectPath(ctx, bx, by, bw, bh, 28);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.font = 'bold 26px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(b.label, bx + 24, by + 52);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(b.val, bx + 24, by + 112);
+    });
+
+    // 7일 차트
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = 'bold 30px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('최근 7일 수익 추이', 66, 772);
+    var days = last7(), vals = days.map(function (d) { return dailyTotal(d.key); });
+    var max = Math.max.apply(null, vals.concat([1]));
+    var baseY = 986, plotH = 130, barW = 78, gap = 46, x0 = 82;
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(62, baseY); ctx.lineTo(1018, baseY); ctx.stroke();
+    days.forEach(function (d, i) {
+      var v = vals[i];
+      var h = v > 0 ? Math.max(10, Math.round(v / max * plotH)) : 6;
+      var x = x0 + i * (barW + gap), y = baseY - h;
+      rrectPath(ctx, x, y, barW, h, 14);
+      ctx.fillStyle = v > 0 ? (d.today ? '#ffb067' : '#7cc6ee') : 'rgba(255,255,255,0.2)';
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.font = 'bold 24px Pretendard, "Apple SD Gothic Neo", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.today ? '오늘' : d.label, x + barW / 2, baseY + 38);
+      if (v > 0) { ctx.fillStyle = '#ffe2b8'; ctx.font = 'bold 22px Pretendard, "Apple SD Gothic Neo", sans-serif'; ctx.fillText(compactWon(v), x + barW / 2, y - 12); }
+      ctx.textAlign = 'left';
+    });
+
+    // 최근 내역 한 줄
+    var ledger = [];
+    state.purchases.forEach(function (p) { ledger.push({ ts: p.ts, txt: p.title + ' · ' + licById(p.license).name + ' +' + won(p.price) }); });
+    state.tips.forEach(function (p) { ledger.push({ ts: p.ts, txt: p.title + ' · 후원 +' + won(p.amount) }); });
+    ledger.sort(function (a, b) { return b.ts - a.ts; });
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.font = '600 28px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText(ledger.length ? ('최근 내역 · ' + ledger[0].txt) : '아직 판매·후원 내역이 없어요', 66, 1120);
+    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.fillText('내 곡 ' + state.tracks.length + '곡 · 재생 ' + fmtNum(state.stats.playsTotal) + '회', 66, 1162);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(120, 1190); ctx.lineTo(CARD_W - 120, 1190); ctx.stroke();
+    paintFooter(ctx);
+  }
+  function drawCard() {
+    var canvas = $('#card-canvas'); if (!canvas) return;
+    var ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return;
+    var kind = state.settings.cardKind || 'album';
+    var sel = $('#card-track');
+    var t = sel && sel.value ? getTrack(sel.value) : null;
+    if (!t) t = marketTracks()[0] || null;
+    var bgSrc = coverSrc();
+    var artSrc = t ? trackCoverSrc(t) : avatarSrc();
+    loadImg(bgSrc, function (bg) {
+      loadImg(artSrc, function (art) {
+        try {
+          ctx.clearRect(0, 0, CARD_W, CARD_H);
+          if (kind === 'report') paintReportCard(ctx, bg);
+          else paintAlbumCard(ctx, t, bg, art);
+        } catch (e) {}
+        drawStamp = Date.now();
+      });
+    });
+  }
+  function cardDataUrl() {
+    var canvas = $('#card-canvas');
+    try { return canvas.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  function cardFilename() {
+    var s = cardSummary();
+    return 'SweetSeonu_MusicMarket_' + (s.kind === 'report' ? 'report' : 'card') + '_' + todayStr() + '.png';
+  }
+  function cardShareText() {
+    var s = cardSummary();
+    if (s.kind === 'report') {
+      return APP_NAME + ' 🎧\n수익 리포트 · ' + s.date + '\n총 누적 수익 ' + won(s.total) + ' (스트리밍 ' + won(s.stream) + ' · 판매 ' + won(s.sales) + ' · 후원 ' + won(s.tips) + ')\n' + APP_URL;
+    }
+    var t = s.track;
+    return APP_NAME + ' 🎧\n' + (t ? (t.title + ' — ' + t.artist + ' (' + t.genre + ')\n') : '') + APP_URL;
+  }
+  function downloadDataUrl(dataUrl, filename) {
+    try {
+      var a = document.createElement('a');
+      a.href = dataUrl; a.download = filename || 'download.png';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+    } catch (e) {}
+  }
+  function saveCard() {
+    var dataUrl = cardDataUrl();
+    if (!dataUrl) { toast('카드를 만들지 못했어요'); return; }
+    var filename = cardFilename();
+    var b = bridge();
+    if (b && b.saveFile) {
+      try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요'); return; } catch (e) {}
+    }
+    downloadDataUrl(dataUrl, filename);
+    toast('PNG를 저장했어요');
+  }
+  function shareCard() {
+    var dataUrl = cardDataUrl();
+    if (!dataUrl) { toast('카드를 만들지 못했어요'); return; }
+    var filename = cardFilename();
+    var text = cardShareText();
+    var b = bridge();
+    if (b && b.shareFile) {
+      try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {}
+    }
+    var fallback = function () {
+      downloadDataUrl(dataUrl, filename);
+      openShareFallback(text);
+      toast('PNG를 저장하고 공유 문구를 열었어요');
+    };
+    try {
+      if (navigator.canShare && window.File && $('#card-canvas').toBlob) {
+        $('#card-canvas').toBlob(function (blob) {
+          if (!blob) return fallback();
+          try {
+            var file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: APP_NAME, text: text }).catch(function () {});
+            } else fallback();
+          } catch (e) { fallback(); }
+        }, 'image/png');
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     공유 · 시트 · 토스트 · 탭
+     ══════════════════════════════════════════════════════════ */
+  function shareApp() {
+    var text = APP_NAME + ' 🎧\n내 음악을 올리고 판매·후원·수익까지 한 번에!\n1080×1350 앨범·수익 리포트 카드도 만들어요.\n' + APP_URL;
+    var b = bridge();
+    if (b && b.share) { try { b.share(APP_NAME, text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: APP_NAME, text: text, url: APP_URL });
+        if (p && p.catch) p.catch(function () { openShareFallback(text); });
+        return;
+      } catch (e) {}
+    }
+    openShareFallback(text);
+  }
+  function openShareFallback(text) {
+    var el = $('#share-fallback-text'); if (el) el.value = text;
+    openScrim('sheet-share');
+  }
+  function selectShareText() { try { var el = $('#share-fallback-text'); el.focus(); el.select(); } catch (e) {} }
+  function copyShareText() {
+    var ta = $('#share-fallback-text'); if (!ta) return;
+    var b = bridge();
+    if (b && b.copyText) { try { b.copyText(ta.value); toast('복사했어요'); return; } catch (e) {} }
+    selectShareText();
+    toast('문구를 길게 눌러 복사해 주세요');
+  }
+  function openScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.add('is-on');
+    document.body.classList.add('modal-open');
+  }
+  function closeScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.remove('is-on');
+    if (!document.querySelector('.scrim.is-on')) document.body.classList.remove('modal-open');
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 2000);
+  }
+  function switchTab(name) {
+    if (['market', 'upload', 'revenue', 'studio'].indexOf(name) < 0) name = 'market';
+    activeTab = name;
+    $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+    $$('#tabbar .tab').forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-tab') === name); });
+    if (name === 'market') renderMarket();
+    else if (name === 'revenue') renderRevenue();
+    else if (name === 'studio') renderStudio();
+    else if (name === 'upload') { /* form is live */ }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function handleBack() {
+    var open = $$('.scrim.is-on');
+    if (open.length) { closeScrim(open[open.length - 1].id); return true; }
+    if (activeTab !== 'market') { switchTab('market'); return true; }
+    return false;
+  }
+  function requestPayout() {
+    var avail = availableRevenue();
+    if (avail <= 0) { toast('출금할 수익이 없어요 · 먼저 판매·후원 내역을 만들어 보세요'); return null; }
+    var rec = { id: uid('pay'), amount: avail, date: todayStr(), ts: Date.now() };
+    state.payouts.push(rec);
+    persist();
+    renderRevenue();
+    toast('출금(정산) 요청 모의 체험 완료 · ' + won(avail) + ' (실제 입금 없음)');
+    return rec;
+  }
+  function cycleTheme() {
+    var order = ['auto', 'light', 'dark'];
+    var cur = order.indexOf(state.settings.theme || 'auto');
+    state.settings.theme = order[(cur + 1) % 3];
+    persist();
+    applyTheme();
+    toast('테마: ' + ({ auto: '자동', light: '라이트', dark: '다크' })[state.settings.theme]);
+  }
+
+  /* ── 이벤트 바인딩 ─────────────────────────────────────── */
+  function bind() {
+    // 탭바
+    var tb = $('#tabbar');
+    if (tb) tb.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tab') : null;
+      if (b) switchTab(b.getAttribute('data-tab'));
+    });
+
+    // 헤더
+    var sh = $('#share-btn'); if (sh) sh.addEventListener('click', shareApp);
+    var th = $('#theme-btn'); if (th) th.addEventListener('click', cycleTheme);
+
+    // 마켓: 검색 · 장르 · 카드 버튼
+    var ms = $('#mkt-search'); if (ms) ms.addEventListener('input', renderMarket);
+    var gc = $('#genre-chips');
+    if (gc) gc.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-genre]') : null;
+      if (!b) return;
+      genreFilter = b.getAttribute('data-genre');
+      renderMarket();
+    });
+    var tl = $('#track-list');
+    if (tl) tl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (b) {
+        var card = b.closest('.tcard'); if (!card) return;
+        var id = card.getAttribute('data-id');
+        var act = b.getAttribute('data-act');
+        if (act === 'play') togglePlay(id);
+        else if (act === 'like') toggleLike(id);
+        else if (act === 'buy') openPurchase(id);
+        else if (act === 'tip') openTip(id);
+        return;
+      }
+      var a = e.target.closest ? e.target.closest('a.tlink') : null;
+      if (a && /^https?:/i.test(a.getAttribute('href') || '')) {
+        e.preventDefault();
+        var url = a.getAttribute('href');
+        var br = bridge();
+        if (br && br.openUrl) { try { br.openUrl(url); return; } catch (er) {} }
+        try { window.open(url, '_blank', 'noopener'); } catch (er) {}
+      }
+    });
+
+    // 플레이어
+    var pt = $('#pl-toggle'); if (pt) pt.addEventListener('click', function () {
+      if (!player.trackId) return;
+      if (player.playing) pausePlayback(); else resumePlayback();
+    });
+    var pc = $('#pl-close'); if (pc) pc.addEventListener('click', closePlayer);
+
+    // 프사 변경 (첫 화면)
+    var ab = $('#ava-change-btn'); var af = $('#my-ava-file');
+    if (ab && af) ab.addEventListener('click', function () { try { af.click(); } catch (e) {} });
+    if (af) af.addEventListener('change', function () {
+      var f = af.files && af.files[0]; if (!f) return;
+      readDataUrl(f, function (dataUrl) { applyAvatar(dataUrl); try { af.value = ''; } catch (e) {} });
+    });
+    var meb = $('#my-edit-btn'); if (meb) meb.addEventListener('click', openProfileSheet);
+
+    // 구매 시트
+    var bl = $('#buy-lic-list');
+    if (bl) bl.addEventListener('change', function (e) {
+      var r = e.target;
+      if (r && r.name === 'buy-lic' && r.checked) selectLicense(r.value);
+    });
+    var bc = $('#buy-confirm'); if (bc) bc.addEventListener('click', confirmPurchase);
+
+    // 후원 시트
+    var st = $('#sheet-tip');
+    if (st) st.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.tip-amt') : null;
+      if (b) setTipAmount(Number(b.getAttribute('data-tip')));
+    });
+    var tc = $('#tip-custom'); if (tc) tc.addEventListener('input', function () {
+      var n = Number(tc.value);
+      if (n >= 100 && n <= 100000) setTipAmount(n);
+      else if (tipCtx) { tipCtx.amount = 0; $$('#sheet-tip .tip-amt').forEach(function (b) { b.classList.remove('is-on'); }); var tt = $('#tip-total'); if (tt) tt.textContent = won(0); }
+    });
+    var tcf = $('#tip-confirm'); if (tcf) tcf.addEventListener('click', confirmTip);
+
+    // 업로드
+    var ua = $('#up-audio'); if (ua) ua.addEventListener('change', function () { onAudioFile(ua.files && ua.files[0]); });
+    var uc = $('#up-cover'); if (uc) uc.addEventListener('change', function () { onCoverFile(uc.files && uc.files[0]); });
+    var ucr = $('#up-cover-reset'); if (ucr) ucr.addEventListener('click', resetCover);
+    var pcs = $('#preset-chips');
+    if (pcs) pcs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-preset]') : null;
+      if (b) applyPreset(b.getAttribute('data-preset'), true);
+    });
+    var sb = $('#sample-btn'); if (sb) sb.addEventListener('click', makeSample);
+    var prc = $('#price-chips');
+    if (prc) prc.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-price]') : null;
+      if (b) { var el = $('#up-price'); if (el) el.value = b.getAttribute('data-price'); }
+    });
+    var pub = $('#up-publish'); if (pub) pub.addEventListener('click', publishTrack);
+
+    // 수익 계산기
+    ['#calc-plays', '#calc-sales', '#calc-price'].forEach(function (s) {
+      var el = $(s); if (el) el.addEventListener('input', updateCalc);
+    });
+    var pbtn = $('#payout-btn'); if (pbtn) pbtn.addEventListener('click', requestPayout);
+
+    // 스튜디오: 내 곡 관리
+    var mt = $('#my-tracks');
+    if (mt) mt.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-mact]') : null;
+      if (!b) return;
+      var li = b.closest('.mine-item'); if (!li) return;
+      var id = li.getAttribute('data-id');
+      var act = b.getAttribute('data-mact');
+      if (act === 'edit') openTrackEdit(id);
+      else if (act === 'price') openPrice(id);
+      else if (act === 'del') armOrDelete(id);
+    });
+    var bt = $('#bought-list');
+    if (bt) bt.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-bact="play"]') : null;
+      if (b) togglePlay(b.getAttribute('data-id'));
+    });
+
+    // 카드
+    var ck = $('#card-kind');
+    if (ck) ck.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-kind]') : null;
+      if (!b) return;
+      state.settings.cardKind = b.getAttribute('data-kind');
+      persist();
+      $$('#card-kind button').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-kind') === state.settings.cardKind); });
+      drawCard();
+    });
+    var ct = $('#card-track'); if (ct) ct.addEventListener('change', drawCard);
+    var cs = $('#card-save'); if (cs) cs.addEventListener('click', saveCard);
+    var csh = $('#card-share'); if (csh) csh.addEventListener('click', shareCard);
+
+    // 프로필 편집
+    var pfb = $('#pf-edit-btn'); if (pfb) pfb.addEventListener('click', openProfileSheet);
+    var pfs = $('#pf-save'); if (pfs) pfs.addEventListener('click', function () { saveProfile(); });
+    var pfa = $('#pf-ava-btn'); if (pfa) pfa.addEventListener('click', function () { try { if (af) af.click(); } catch (e) {} });
+    var pfc = $('#pf-cover-btn'); if (pfc) pfc.addEventListener('click', function () { var cf = $('#my-cover-file'); if (cf) { try { cf.click(); } catch (e) {} } });
+    var cf = $('#my-cover-file'); if (cf) cf.addEventListener('change', function () {
+      var f = cf.files && cf.files[0]; if (!f) return;
+      readDataUrl(f, function (dataUrl) { applyCover(dataUrl); try { cf.value = ''; } catch (e) {} });
+    });
+
+    // 가격 변경 시트
+    var prApply = $('#pr-apply'); if (prApply) prApply.addEventListener('click', function () { applyPrice(); });
+    var prChips = $('#pr-chips');
+    if (prChips) prChips.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-pr]') : null;
+      if (b) { var el = $('#pr-input'); if (el) el.value = b.getAttribute('data-pr'); }
+    });
+
+    // 곡 수정 시트
+    var etSave = $('#et-save'); if (etSave) etSave.addEventListener('click', saveTrackEdit);
+
+    // 공유 폴백
+    var sc = $('#share-fallback-copy'); if (sc) sc.addEventListener('click', copyShareText);
+    var so = $('#share-fallback-ok'); if (so) so.addEventListener('click', function () { closeScrim('sheet-share'); });
+
+    // 테마 seg
+    var ts = $('#theme-seg');
+    if (ts) ts.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-theme-opt]') : null;
+      if (!b) return;
+      state.settings.theme = b.getAttribute('data-theme-opt');
+      persist(); applyTheme();
+    });
+
+    // 시트 닫기 (data-close · 바깥 탭)
+    $$('.scrim').forEach(function (scrim) {
+      scrim.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t === scrim) { closeScrim(scrim.id); return; }
+        var c = t.closest ? t.closest('[data-close]') : null;
+        if (c) closeScrim(scrim.id);
+      });
+    });
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+  function boot() {
+    loadState();
+    bind();
+    applyTheme();
+    renderAll();
+    resolveMediaRefs();
+    window.__mini = {
+      version: VERSION,
+      state: function () { return state; },
+      demoTracks: DEMO_TRACKS,
+      presets: PRESETS,
+      tracks: marketTracks,
+      getTrack: getTrack,
+      go: switchTab,
+      activeTab: function () { return activeTab; },
+      setGenre: function (g) { genreFilter = g; renderMarket(); },
+      setSearch: function (q) { var el = $('#mkt-search'); if (el) el.value = q; renderMarket(); },
+      togglePlay: togglePlay,
+      pause: pausePlayback,
+      resume: resumePlayback,
+      closePlayer: closePlayer,
+      playerInfo: function () { return { trackId: player.trackId, playing: player.playing, mode: player.mode, pos: player.pos, dur: player.dur, fake: player.fake }; },
+      advance: advancePlayer,
+      toggleLike: toggleLike,
+      openPurchase: openPurchase,
+      selectLicense: selectLicense,
+      confirmPurchase: confirmPurchase,
+      quickBuy: quickBuy,
+      openTip: openTip,
+      setTipAmount: setTipAmount,
+      confirmTip: confirmTip,
+      quickTip: quickTip,
+      applyPreset: applyPreset,
+      makeSample: makeSample,
+      publishTrack: publishTrack,
+      resetUploadForm: resetUploadForm,
+      updateCalc: updateCalc,
+      calcResult: updateCalc,
+      requestPayout: requestPayout,
+      openTrackEdit: openTrackEdit,
+      saveTrackEdit: saveTrackEdit,
+      openPrice: openPrice,
+      applyPrice: applyPrice,
+      armOrDelete: armOrDelete,
+      openProfileSheet: openProfileSheet,
+      saveProfile: saveProfile,
+      applyAvatar: applyAvatar,
+      applyCover: applyCover,
+      setCardKind: function (k) { state.settings.cardKind = k === 'report' ? 'report' : 'album'; persist(); renderStudio(); },
+      drawCard: drawCard,
+      drawStamp: function () { return drawStamp; },
+      cardSummary: cardSummary,
+      cardDataUrl: cardDataUrl,
+      saveCard: saveCard,
+      shareCard: shareCard,
+      shareApp: shareApp,
+      copyShareText: copyShareText,
+      totals: function () {
+        return {
+          total: totalRevenue(), stream: streamRevenue(), sales: salesRevenue(), tips: tipsRevenue(),
+          plays: state.stats.playsTotal, available: availableRevenue(), payouts: payoutTotal()
+        };
+      },
+      last7: last7,
+      dailyTotal: dailyTotal
+    };
+    window.__handleBack = handleBack;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

@@ -1040,7 +1040,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 41종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 42종 보기</a>
           </div>
         </div>
 
@@ -1252,7 +1252,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 41종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 42종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1262,7 +1262,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">41종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">42종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1391,7 +1391,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 41종 ─────────────────────── */
+  /* ── app showcase data — 42종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1802,6 +1802,18 @@ figcaption.portrait-cap{
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/workout/",
       thumb: "workout/thumb.jpg"
+    },
+    {
+      id: "music-market", no: 42, kind: "App", cat: "studio", emblem: "MM", tone: "rose",
+      name: "스위트서누 뮤직 마켓",
+      tag: "음악을 올리고 판매·후원·수익까지 · Web Audio 미리 듣기 · 1080×1350 앨범/수익 리포트 카드",
+      desc: "스위트서누 뮤직 마켓은 새 일러스트를 표지·런처 아이콘·기본 프사로 삼아 내 음악을 올리고 판매·후원·수익을 관리하는 인디 뮤직 마켓 앱입니다. 첫 화면의 내 아티스트 카드에서 [프사 변경]과 [편집]을 바로 하고, 현재는 데모·정산 시뮬레이션 및 외부 후원 링크 연결 모드임을 상단과 정산 탭에 작고 명확하게 안내합니다. 마켓 탭에서는 장르 필터 6종(전체·팝·발라드·시티팝·로파이·BGM/비트)과 검색으로 곡을 찾고, 데모 트랙 6곡을 Web Audio로 실제 합성한 멜로디로 미리 듣습니다. 하단 미니 플레이어에는 진행 바와 시간이 표시되고, 좋아요·구매(모의 결제)·후원(팁 1,000·3,000·5,000원 및 직접 입력) 버튼이 있습니다. 구매 시트에서는 개인 소장(1×)·영상 BGM 상업용(2×)·단독 저작권(8×) 라이선스 3종을 고르고 금액이 자동 계산되며, 구매·후원 금액은 내 수익 대시보드에 실시간으로 반영됩니다. 곡 올리기 탭에서는 내 음원 파일(MP3·WAV·M4A 등)을 IndexedDB에 저장해 올리거나 내장 비트 4종으로 원탭 샘플 곡을 만들고, 앨범 커버 이미지·곡 제목·장르·분위기 태그·한 줄 소개·판매 가격(무료 또는 1,000~50,000원)·라이선스 3종·외부 후원/결제 링크를 입력해 [마켓에 바로 올리기]로 게시합니다. 게시한 내 곡은 마켓 맨 위에 표시됩니다. 수익 & 정산 탭에는 총 누적 수익·스트리밍 예상 수익·음원 판매 수익·후원(팁) 수익 요약 카드 4종, 재생 수·판매 곡 수·단가 슬라이더로 계산하는 수익 계산기, 최근 7일 수익 추이 SVG 막대 그래프, 최근 판매·후원 내역, 출금(정산) 요청 모의 체험과 국내외 유통·결제 연동 안내가 있습니다. 내 스튜디오 탭에서는 내가 올린 곡을 수정·가격 변경·2단계 삭제하고 구매한 곡을 목록으로 보며, 프사·표지(IndexedDB → data URL 폴백)와 다크·라이트·자동 테마를 바꿉니다. 1080×1350 앨범 카드와 수익 리포트 카드 PNG를 만들어 저장·공유할 수 있고, 모든 기록은 이 기기 안에만 저장됩니다.",
+      features: ["마켓 · 장르 필터 6종 + 검색 · 데모 트랙 6곡 Web Audio 미리 듣기 · 미니 플레이어 · 좋아요", "구매(모의)·후원(팁 1,000/3,000/5,000원) · 라이선스 3종 금액 자동 · 수익 실시간 반영", "곡 올리기(내 음원 IndexedDB · 내장 비트 원탭 샘플 · 커버 · 가격 · 라이선스 · 외부 링크) · 수익 계산기 · 7일 막대 · 1080×1350 앨범/리포트 카드"],
+      apk: "SweetSeonu_MusicMarket.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_MusicMarket.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/music-market/",
+      thumb: "music-market/thumb.jpg"
     }
   ];
 
