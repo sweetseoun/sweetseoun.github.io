@@ -1040,7 +1040,7 @@ figcaption.portrait-cap{
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 39종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 40종 보기</a>
           </div>
         </div>
 
@@ -1252,7 +1252,7 @@ figcaption.portrait-cap{
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 39종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 40종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
@@ -1262,7 +1262,7 @@ figcaption.portrait-cap{
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>3</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">39종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">40종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1391,7 +1391,7 @@ figcaption.portrait-cap{
 (function () {
   "use strict";
 
-  /* ── app showcase data — 39종 ─────────────────────── */
+  /* ── app showcase data — 40종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -1778,6 +1778,18 @@ figcaption.portrait-cap{
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/mini-dating/",
       thumb: "mini-dating/thumb.jpg"
+    },
+    {
+      id: "char-maker", no: 40, kind: "App", cat: "character", emblem: "CM", tone: "plum",
+      name: "스위트서누 캐릭터 메이커",
+      tag: "이상한 나라의 앨리스 티파티 감성 · 아바타 조합기 + 이미지 꾸미기 · 피드에 올리고 구경하기 · 1080×1350 도감 카드",
+      desc: "스위트서누 캐릭터 메이커는 이상한 나라의 앨리스 티파티 일러스트를 표지·런처 아이콘·기본 프사로 삼아 직접 캐릭터를 만들고 피드에 올려 구경하는 캐릭터 스튜디오입니다. 첫 화면 내 프로필 카드에서 [프사 변경]과 [편집]을 바로 하고, [+ 새 캐릭터 올리기]로 만들기 탭에 들어갑니다. 만들기 탭은 두 가지 방식입니다. 아바타 조합기는 배경 그라데이션 8종·피부톤 5종·헤어 스타일 5종·헤어 색 6종·눈 모양 3종·눈 색 6종(왼쪽/오른쪽 눈을 따로 골라 오드아이 지원!)·표정 4종·볼터치 3종·액세서리 6종(리본·왕관·안경·귀걸이·꽃핀·나비넥타이)을 캔버스로 조합해 640×640 PNG를 만들고 [랜덤 조합]으로 한 번에 바꿉니다. 이미지 꾸미기는 내 갤러리 사진을 IndexedDB에 저장해 원형·사각 라운드·티파티 스캘럽·더블라인·아치·스텔라 프레임 6종, 원본·파스텔·로즈·블루·흑백 필터 5종, 리본·하트·별·왕관·꽃·토끼·티컵 스티커 데코 7종으로 꾸미며 캔버스를 눌러 스티커를 옮깁니다. 캐릭터 프로필은 이름·한 줄 소개·성격/MBTI·대표 대사·분위기 태그(최대 4개)·취향 스탯 4종(큐트·카리스마·감성·재치)을 담고, [임시 저장] 또는 [피드에 바로 올리기]로 게시합니다. 피드 탭은 전체·판타지·일상·큐트·시크·다크·커플 필터와 검색, 기본 쇼케이스 캐릭터 10종(앨리스 포함), 내가 올린 캐릭터가 맨 위에 게시되며 좋아요 하트·찜 북마크·한 줄 댓글·상세 보기(설정·대사·스탯·태그)를 제공합니다. 보관함 탭에서 내 캐릭터를 수정·재게시·2단계 삭제하고 찜한 캐릭터를 모으며 JSON 내보내기/불러오기와 1080×1350 캐릭터 도감 카드 PNG 저장·공유를 합니다. 모든 기록은 이 기기 안에만 저장됩니다.",
+      features: ["아바타 조합기 · 배경 8·피부톤 5·헤어 5·눈 3·오드아이·표정 4·액세서리 6 · 랜덤 조합", "이미지 꾸미기 · 프레임 6종·색감 필터 5종·스티커 7종 · IndexedDB 사진 · 640 PNG", "피드 게시·좋아요·찜·한 줄 댓글·검색/필터 7종 · 보관함(임시 저장·재게시·2단계 삭제·JSON) · 1080×1350 도감 카드 PNG"],
+      apk: "SweetSeonu_CharMaker.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_CharMaker.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/char-maker/",
+      thumb: "char-maker/thumb.jpg"
     }
   ];
 
