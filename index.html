@@ -1216,7 +1216,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 47종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 48종 보기</a>
             <a class="btn btn-ghost btn-support" href="#support" id="hero-support-btn">💝 후원·수익</a>
           </div>
         </div>
@@ -1429,17 +1429,17 @@ a[data-sup-link]:not([href]){cursor:pointer}
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 47종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 48종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
-        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>47</b></button>
+        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>48</b></button>
         <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>19</b></button>
-        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>19</b></button>
+        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>20</b></button>
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>4</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">47종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">48종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1820,7 +1820,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
 (function () {
   "use strict";
 
-  /* ── app showcase data — 47종 ─────────────────────── */
+  /* ── app showcase data — 48종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -2342,6 +2342,27 @@ a[data-sup-link]:not([href]){cursor:pointer}
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/live/",
       thumb: "live/thumb.jpg"
+    }    ,
+    {
+      id: "cafe", no: 48, kind: "App", cat: "studio", emblem: "CF", tone: "plum",
+      name: "스위트서누 카페",
+      tag: "카페 감성 커뮤니티 · 게시판 6종(전체·공지·자유·캐릭터·그림·멤버십 전용💎) · 새 글 쓰기·사진(IndexedDB)·좋아요·북마크·댓글 · 유료/멤버십 글 모의 잠금 해제 · 💝 작성자 후원 · 💛 카카오페이·💙 토스 후원 · 수익 대시보드·정산 계좌·모의 정산 · 1080×1350 카페 회원증·정산 명세서 카드",
+      desc: "스위트서누 카페는 보라빛 단발·라벤더 라떼·토끼 Sweet Seonu 일러스트를 표지·런처 아이콘·기본 내 프사·카페 배너·카드 배경으로 삼은 카페 감성 커뮤니티·수익화 체험 앱입니다. 첫 화면 프로필 히어로에서 [📷 프사 변경]·[✏️ 편집]을 하고 헤더 [🔗 공유]로 소식을 전하며, @sweetseoun·푸터 대표 박선우·사업자등록번호가 들어갑니다. 상단에 현재는 기기 안 카페 체험 · 모의 수익 · 외부 송금 링크 모드임을 명확히 안내합니다. ☕ 커뮤니티 게시판은 전체·공지·자유·캐릭터·그림·멤버십 전용💎 6종으로 나뉘고 기본 샘플 글 8개(공지·환영·라벤더 라떼·팬아트·유료 도안·멤버십 전용 비공개 스케치)가 들어 있으며, 검색과 게시판 필터로 찾습니다. [+ 새 글 쓰기]에서는 제목·게시판·본문·사진 첨부(900px로 줄여 이 기기 IndexedDB에 저장)·무료/유료 가격(100~100,000원)을 정해 게시하고, 내 글은 수정과 2단계 삭제가 됩니다. 글을 열면 좋아요(♥)·북마크(🔖)·댓글(localStorage)을 남길 수 있고, 유료 글(2,000원)과 멤버십 전용 글은 [🔓 잠금 해제 (모의)]·[💎 멤버십 가입하고 보기 (모의)](월 4,900원)로 본문과 사진이 열립니다. 글 안의 [💝 작성자 후원]은 1,000/3,000/5,000/10,000원 또는 직접 입력과 한 마디로 모의 후원을 보내 후원 수익에 쌓입니다. 💛 카카오페이 후원은 기본 송금 링크 https://qr.kakaopay.com/Ej7mYPCqg 로 연결되고, 💙 토스 후원은 기본 링크가 비어 있어 설정 시트를 열며, ⚙ 송금 링크 설정에서는 https:// 주소만 이 기기(localStorage)에 저장하고 앱에서는 AndroidBridge.openUrl, 웹에서는 새 창으로 엽니다. 🏦 수익 대시보드는 총 수익·출금 가능액·멤버십·유료글 수익·후원 수익과 최근 7일 SVG 막대 그래프, 최근 수익 내역을 보여 줍니다. 📇 정산 계좌는 은행 14종(토스뱅크·카카오페이증권 맨 위, 직접 입력 포함)에서 골라 예금주·계좌번호(숫자·하이픈 8~20자리)·사업자 구분·메모와 함께 최대 5개까지 등록하며 첫 계좌는 자동으로 기본 계좌가 되고, 번호는 가운데가 가려진 채(110-****-5678) 보이며 [👁 번호 보기]/[🙈 번호 숨기기]·[📋 복사](선택 가능한 계좌 문구 시트 · 클립보드 API 0건)·[⭐ 기본 지정]·[✏️ 수정]·2단계 [🗑 삭제]를 지원합니다 — 실제 계좌번호는 소스·HTML·APK에 하드코딩하지 않고 입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 🧾 수수료·세금·모의 정산에서는 플랫폼 수수료(0~30%, 기본 3.3%)·원천징수(개인 3.3%/사업자·법인 0%)·부가세 10%(수수료의 10%) 토글을 실시간 계산해 실수령 예정액을 보여 주고, [🏦 정산 요청 (모의)] 시 기본 계좌 확인 후 CAF-YYYYMMDD-NNN 번호·예정일 D+7·요청됨→검토중→완료(모의) 상태로 정산을 기록합니다. 🎨 1080×1350 카드 스튜디오에서 카페 회원증 카드와 정산 명세서 카드를 실시간 캔버스로 그려 갤러리 저장·공유(앱 AndroidBridge.saveFile/shareFile, 웹 PNG 다운로드)할 수 있습니다. 다크/라이트/자동 테마를 따르며 헤더 [공유]는 AndroidBridge.share → navigator.share → 문구 선택 시트 폴백입니다(클립보드 API 0건).",
+      features: [
+        "☕ 커뮤니티 게시판 6종(전체·공지·자유·캐릭터·그림·멤버십 전용💎) · 기본 샘플 글 8개 · 검색 · 게시판별 글 수",
+        "✏️ + 새 글 쓰기 — 제목·게시판·본문·사진 첨부(IndexedDB · 900px) · 무료/유료 가격 설정 · 내 글 수정 · 2단계 삭제",
+        "글 상세 — ♥ 좋아요 · 🔖 북마크 · 💬 댓글(localStorage) · 🔒 유료 글 모의 잠금 해제 · 💎 멤버십 가입(월 4,900원 · 모의) → 멤버십 전용 글 열림",
+        "💝 작성자 후원 — 글 안 [💝 작성자 후원] 시트(1,000/3,000/5,000/10,000원·직접 입력·한 마디) · 💛 카카오페이 후원(기본 https://qr.kakaopay.com/Ej7mYPCqg) · 💙 토스 후원(빈 링크 → 설정 시트) · ⚙ 송금 링크 설정(https://만 · localStorage · 앱 openUrl/웹 새 창)",
+        "🏦 수익 대시보드 — 총 수익·출금 가능액·멤버십·유료글 수익·후원 수익 · 최근 7일 SVG 막대 그래프 · 최근 수익 내역",
+        "📇 정산 계좌 — 은행 14종(토스뱅크·카카오페이증권 맨 위·직접 입력) · 최대 5개 · 첫 계좌 기본 · 중복 거부 · 가운데 마스킹(110-****-5678) · [👁 번호 보기]/[🙈 숨기기] · [📋 복사](클립보드 API 0건·문구 시트) · [⭐ 기본 지정]/[✏️ 수정]/2단계 [🗑 삭제] · 실제 계좌번호 하드코딩 없음",
+        "🧾 수수료·세금·모의 정산 — 수수료율 0~30%(기본 3.3%) 슬라이더+칩 · 원천징수 개인 3.3%/사업자·법인 0% · 부가세 10%(수수료의 10%) 토글 · 실수령 예정액 실시간 · [🏦 정산 요청 (모의)] CAF-YYYYMMDD-NNN·D+7·요청됨→검토중→완료(모의)",
+        "🎨 1080×1350 카드 — 카페 회원증 카드(표지·프사·회원번호 CAF-0001·등급·활동) · 정산 명세서 카드 실시간 캔버스 PNG 저장·공유(앱 갤러리 Pictures/스위트서누·공유 시트, 웹 PNG 다운로드) · 첫 화면 [📷 프사 변경]·[✏️ 편집]·헤더 [🔗 공유] · 다크/라이트/자동 · 푸터 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458"
+      ],
+      apk: "SweetSeonu_Cafe.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_Cafe.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/cafe/",
+      thumb: "cafe/thumb.jpg"
     }
   ];
 
