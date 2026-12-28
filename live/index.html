@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f0ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d22" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 체험 앱. 방송 시작·종료 타이머, 실시간 채팅·자동 응원 봇, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
+<meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 앱. 실제 카메라·화면 공유 방송 화면(전/후면 전환·거울 반전·마이크 ON/OFF), 로컬 방송 녹화(.webm/.mp4)·저장, 방송 시작·종료 타이머, 실시간 채팅·자동 응원 봇, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='1' stop-color='%23ff6ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 22c0-8 5-12 8-12s6 4 6 12c2-1 4-1 6 0 0-8 2-12 5-12s8 4 8 12c0 4-2 7-5 9 3 3 4 7 4 11 0 10-8 16-16 16s-16-6-16-16c0-4 1-8 4-11-3-2-4-5-4-9z' fill='%23fff'/%3E%3Ccircle cx='25' cy='40' r='3' fill='%239b6bff'/%3E%3Ccircle cx='39' cy='40' r='3' fill='%239b6bff'/%3E%3C/svg%3E">
 <title>스위트서누 라이브</title>
 <style>
@@ -605,6 +605,38 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ── v1.1.0: 실제 카메라 · 화면 공유 · 로컬 녹화 ──────────── */
+.stage-modes .seg-btn{min-height:42px;padding:0 4px;font-size:12.5px}
+.stage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;background:#140b2a}
+.stage-video.mirror{transform:scaleX(-1)}
+.stage-video[hidden]{display:none!important}
+.badge-rec{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;
+  font-family:var(--font-num);font-size:11px;font-weight:800;letter-spacing:.05em;color:#fff;
+  background:linear-gradient(135deg,#d81b52,#ff3d6e);border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 0 16px rgba(255,61,110,.55);animation:pulseLive 1.8s ease-in-out infinite;
+}
+.badge-rec[hidden]{display:none!important}
+.badge-rec i{width:7px;height:7px;border-radius:50%;background:#fff;display:block;animation:dotPulse 1s ease-in-out infinite}
+.badge-rec b{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.cam-bar{
+  display:flex;flex-direction:column;gap:8px;min-width:0;
+  border-radius:16px;padding:10px 12px;background:var(--glass-2);border:1px solid var(--glass-brd);
+}
+.cam-bar[hidden]{display:none!important}
+.cam-status{font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+.cam-status b{color:var(--accent-ink)}
+.cam-actions{display:flex;flex-wrap:wrap;gap:7px}
+.cam-actions .btn{flex:1 1 auto}
+.cam-note{
+  font-size:12px;font-weight:700;line-height:1.5;color:var(--gold-ink);background:var(--gold-soft);
+  border:1px solid rgba(233,167,13,.35);border-radius:12px;padding:8px 10px;word-break:keep-all;
+}
+.cam-note[hidden]{display:none!important}
+.rec-row .btn{flex:1 1 auto}
+#btnRecStop[hidden],#btnRec[hidden]{display:none!important}
+#recNotice{margin-top:-2px}
+
 /* ── responsive ──────────────────────────────────────────── */
 @media (min-width:720px){
   .scrim{align-items:center;padding:20px}
@@ -626,6 +658,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   .topbar-in{padding:9px 10px;gap:6px}
   .top-actions{gap:5px}
   .icon-btn{width:40px;height:40px}
+  .stage-modes .seg-btn{font-size:11.5px;padding:0 2px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -669,7 +702,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     </div>
     <div class="hero-top">
       <span class="hero-pill">🐰 SWEETSEONU LIVE</span>
-      <span class="hero-pill soft" id="heroVer">v1.0.0</span>
+      <span class="hero-pill soft" id="heroVer">v1.1.0</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -693,7 +726,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <!-- ── 정직 안내 ─────────────────────────────────────── -->
   <div class="notice glass" id="honestNotice" role="note">
     <span class="notice-ico" aria-hidden="true">🎥</span>
-    <p>현재는 기기 안 방송 스튜디오 체험 · 모의 수익 · 외부 송금 링크 모드예요(실제 외부 라이브 송출·자동 결제는 스트리밍/PG 서버 연동 필요)</p>
+    <p>내 기기 카메라·화면을 직접 보며 방송 화면을 꾸미고 녹화할 수 있어요. 다른 사람에게 실시간 송출(시청 링크)하려면 스트리밍 서버(RTMP/WebRTC) 연동이 필요해요.</p>
   </div>
 
   <!-- ── 1. 방송 스튜디오 설정 ─────────────────────────── -->
@@ -743,13 +776,22 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <h2 id="liveTitle2">📺 방송 화면</h2>
       <span class="sec-tag live" id="liveTag" hidden>● LIVE</span>
     </div>
+    <div class="seg stage-modes" id="stageModes" role="group" aria-label="방송 화면 모드">
+      <button class="seg-btn is-on" type="button" data-mode="illust">일러스트</button>
+      <button class="seg-btn" type="button" data-mode="camera">📷 카메라</button>
+      <button class="seg-btn" type="button" data-mode="screen">🖥️ 화면 공유</button>
+    </div>
+    <p class="hint">내 기기 카메라·화면을 방송 화면에 그대로 띄워 보면서 꾸미고, 원하는 순간을 영상으로 녹화해 저장할 수 있어요.</p>
+    <p class="cam-note" id="camNote" role="status" hidden></p>
     <div class="stage" id="stage">
       <img class="stage-img" id="stageImg" src="cover.jpg" alt="방송 일러스트">
+      <video class="stage-video" id="stageVideo" playsinline autoplay muted hidden aria-label="카메라·화면 미리보기"></video>
       <div class="stage-shade" aria-hidden="true"></div>
       <div class="stage-top">
         <div class="stage-top-left">
           <span class="badge-live" id="liveBadge"><i aria-hidden="true"></i><span id="liveBadgeText">OFFLINE</span></span>
           <span class="stage-chip" id="stageTimer">00:00:00</span>
+          <span class="badge-rec" id="recBadge" hidden><i aria-hidden="true"></i>REC <b id="recTime">00:00</b></span>
         </div>
         <div class="stage-top-right">
           <span class="stage-chip">👁 <b id="stageViewers">0</b></span>
@@ -772,6 +814,21 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       </div>
       <button class="stage-img-btn" id="btnStageImg" type="button" title="방송 사진 변경">🖼 사진 변경</button>
     </div>
+    <div class="cam-bar" id="camBar" hidden>
+      <div class="cam-status" id="camStatus">📷 카메라 준비 중…</div>
+      <div class="cam-actions">
+        <button class="btn btn-soft btn-sm" id="btnCamFlip" type="button">🔄 전/후면 전환</button>
+        <button class="btn btn-soft btn-sm toggle" id="btnCamMirror" type="button" aria-pressed="false">🪞 거울 반전 <b>OFF</b></button>
+        <button class="btn btn-soft btn-sm toggle is-on" id="btnCamMic" type="button" aria-pressed="true">🎙️ 마이크 <b>ON</b></button>
+        <button class="btn btn-stop btn-sm" id="btnCamOff" type="button">⏹️ 카메라 끄기</button>
+      </div>
+    </div>
+    <div class="cam-bar" id="screenBar" hidden>
+      <div class="cam-status" id="screenStatus">🖥️ 화면 공유 중 · 공유를 끝내려면 [⏹️ 화면 공유 끄기]를 눌러 주세요</div>
+      <div class="cam-actions">
+        <button class="btn btn-stop btn-sm" id="btnScreenOff" type="button">⏹️ 화면 공유 끄기</button>
+      </div>
+    </div>
     <div class="live-stats" role="group" aria-label="방송 지표">
       <div class="lstat"><span>시청자</span><b id="statViewers">0</b></div>
       <div class="lstat"><span>좋아요</span><b id="statLikes">0</b></div>
@@ -791,6 +848,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <button class="btn btn-soft" id="btnLike" type="button">💜 하트 보내기</button>
       <button class="btn btn-soft" id="btnStageReset" type="button">↩️ 기본 일러스트</button>
     </div>
+    <div class="live-toggles rec-row" id="recRow">
+      <button class="btn btn-soft" id="btnRec" type="button">⏺ 녹화 시작</button>
+      <button class="btn btn-stop" id="btnRecStop" type="button" hidden>⏹ 녹화 종료·저장</button>
+    </div>
+    <p class="privacy" id="recNotice">녹화 영상은 이 기기에만 저장돼요(.webm, 지원 기기는 .mp4) · 최대 5분 · 외부로 전송되지 않아요.</p>
     <div class="chat-card">
       <div class="chat-head"><span>💬 실시간 채팅</span><span class="chat-count" id="chatCount">0</span></div>
       <div class="chat-list" id="chatList" role="log" aria-live="polite"></div>
@@ -926,7 +988,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 라이브 v1.0.0 · 기기 안 방송 스튜디오 체험 · 모의 수익</div>
+    <div class="foot-ver">스위트서누 라이브 v1.1.0 · 내 기기 카메라·화면 방송 화면 · 로컬 녹화 · 모의 수익</div>
   </footer>
 </main>
 
@@ -1045,9 +1107,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라이브 · app.js (v1.0.0 · 47번)
+   스위트서누 라이브 · app.js (v1.1.0 · 47번)
    🔴 LIVE 방송 스튜디오(제목·카테고리·목표·타이머) ·
-   📺 방송 화면(토끼 일러스트/내 사진·효과음/BGM·시청자·좋아요·목표 게이지) ·
+   📺 방송 화면 — 일러스트 / 📷 실제 카메라(전·후면 전환·거울 반전·마이크 ON/OFF·끄기) /
+   🖥️ 화면 공유(getDisplayMedia) · 🎬 로컬 방송 녹화(MediaRecorder → .webm/.mp4 저장) ·
+   토끼 일러스트/내 사진·효과음/BGM·시청자·좋아요·목표 게이지 ·
    💬 실시간 채팅 + 자동 응원 봇 + 선물 팝업/하트·별 이펙트 ·
    🎁 선물 6종 · 💛 카카오페이 · 💙 토스 후원 · ⚙ 송금 링크 설정 ·
    🏦 수익 대시보드(총 수익·출금 가능액·7일 SVG 막대·방송 기록) ·
@@ -1066,7 +1130,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   var APP_NAME = '스위트서누 라이브';
   var APP_URL = 'https://sweetseoun.github.io/live/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
   var LS = 'sweetseonu.live.v1';
   var CARD_W = 1080, CARD_H = 1350;
@@ -1584,6 +1648,541 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       var bb = bgmBtn.querySelector('b'); if (bb) bb.textContent = state.settings.bgm ? 'ON' : 'OFF';
     }
     renderLiveNumbers();
+    applyStageUi();
+  }
+
+  /* ── 실제 카메라 · 화면 공유 · 로컬 녹화 (v1.1.0) ──────────── */
+  var REC_MAX_SEC = 300;
+  var REC_W = 720, REC_H = 900;
+  var stageMode = 'illust';   /* illust | camera | screen */
+  var cam = { stream: null, facing: 'user', mirror: false, micOn: true, busy: false, token: 0 };
+  var screenStream = null;
+  var rec = { active: false, pending: false, stopping: false, recorder: null, stream: null, chunks: [], startedAt: 0, timer: null, mime: '', ownsStream: false, canvas: null, img: null, raf: null };
+
+  function mediaDevices() {
+    try { return (navigator.mediaDevices && typeof navigator.mediaDevices === 'object') ? navigator.mediaDevices : null; }
+    catch (e) { return null; }
+  }
+  function cameraSupported() { var m = mediaDevices(); return !!(m && typeof m.getUserMedia === 'function'); }
+  function screenSupported() { var m = mediaDevices(); return !!(m && typeof m.getDisplayMedia === 'function'); }
+  function audioTracksOf(stream) {
+    try { return stream && stream.getAudioTracks ? stream.getAudioTracks() : []; } catch (e) { return []; }
+  }
+  function stopStream(stream) {
+    if (!stream) return;
+    try {
+      var tracks = stream.getTracks ? stream.getTracks() : [];
+      tracks.forEach(function (t) { try { if (t && t.stop) t.stop(); } catch (e) {} });
+    } catch (e) {}
+  }
+  function stageVideoEl() { return $('#stageVideo'); }
+  function detachVideo() {
+    var v = stageVideoEl();
+    if (!v) return;
+    try { v.pause(); } catch (e) {}
+    try { v.srcObject = null; } catch (e) {}
+  }
+  function stopCameraStream() {
+    var s = cam.stream;
+    cam.stream = null;
+    stopStream(s);
+    if (stageMode !== 'screen') detachVideo();
+  }
+  function stopScreenStream() {
+    var s = screenStream;
+    screenStream = null;
+    stopStream(s);
+    if (stageMode !== 'camera') detachVideo();
+  }
+  function setCamNote(msg) {
+    var n = $('#camNote');
+    if (!n) return;
+    if (msg) { n.textContent = msg; n.hidden = false; } else { n.textContent = ''; n.hidden = true; }
+  }
+  function mediaErrorReason(err, what) {
+    var name = err && err.name ? String(err.name) : '';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+      return what === 'screen' ? '화면 공유 권한이 거부됐어요' : '카메라·마이크 권한이 거부됐어요';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return what === 'screen' ? '공유할 화면을 찾지 못했어요' : '카메라를 찾을 수 없어요';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return what === 'screen' ? '화면을 읽지 못했어요' : '카메라가 다른 앱에서 쓰는 중이에요';
+    }
+    if (name === 'OverconstrainedError') return '요청한 카메라를 사용할 수 없어요';
+    if (name === 'TypeError' && what === 'screen') return '이 기기에서는 화면 공유를 지원하지 않아요';
+    return what === 'screen' ? '화면 공유를 시작하지 못했어요' : '카메라를 열지 못했어요';
+  }
+  function fallbackToIllust(reason) {
+    stageMode = 'illust';
+    cam.busy = false;
+    detachVideo();
+    applyStageUi();
+    if (reason) {
+      setCamNote('📷 ' + reason + ' · 기본 일러스트 화면으로 돌아왔어요');
+      toast(reason + ' · 기본 일러스트 화면으로 돌아왔어요');
+    }
+  }
+  function renderCamUi() {
+    var hasStream = stageMode === 'camera' && !!cam.stream;
+    var aud = audioTracksOf(cam.stream);
+    var micBtn = $('#btnCamMic');
+    if (micBtn) {
+      var on = !!cam.micOn;
+      micBtn.classList.toggle('is-on', on);
+      micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var mb = micBtn.querySelector('b'); if (mb) mb.textContent = on ? 'ON' : 'OFF';
+    }
+    var mirBtn = $('#btnCamMirror');
+    if (mirBtn) {
+      mirBtn.classList.toggle('is-on', !!cam.mirror);
+      mirBtn.setAttribute('aria-pressed', cam.mirror ? 'true' : 'false');
+      var rb = mirBtn.querySelector('b'); if (rb) rb.textContent = cam.mirror ? 'ON' : 'OFF';
+    }
+    var st = $('#camStatus');
+    if (st) {
+      if (stageMode === 'camera' && cam.busy) st.textContent = '📷 카메라 준비 중…';
+      else if (hasStream) st.textContent = '📷 ' + (cam.facing === 'environment' ? '후면 카메라' : '전면 카메라') + ' · ' + (aud.length ? ('마이크 ' + (cam.micOn ? '켜짐' : '꺼짐')) : '마이크 없음(영상만)');
+      else st.textContent = '📷 카메라를 켜는 중이에요…';
+    }
+    var flip = $('#btnCamFlip'); if (flip) flip.disabled = !hasStream || cam.busy;
+    var off = $('#btnCamOff'); if (off) off.disabled = cam.busy && !hasStream;
+  }
+  function applyStageUi() {
+    var img = $('#stageImg'), vid = stageVideoEl();
+    var isIllust = stageMode === 'illust';
+    if (img) img.hidden = !isIllust;
+    if (vid) {
+      vid.hidden = isIllust;
+      if (vid.classList) vid.classList.toggle('mirror', stageMode === 'camera' && !!cam.mirror);
+    }
+    var btnImg = $('#btnStageImg'); if (btnImg) btnImg.hidden = !isIllust;
+    var camBar = $('#camBar'); if (camBar) camBar.hidden = stageMode !== 'camera';
+    var scrBar = $('#screenBar'); if (scrBar) scrBar.hidden = stageMode !== 'screen';
+    /* 카메라·화면 공유 미리보기 중에는 방송 대기 오버레이를 걷어 화면을 가리지 않는다 */
+    var off = $('#stageOff'); if (off) off.classList.toggle('hide', !isIllust || !!(state && state.session));
+    $$('#stageModes .seg-btn').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-mode') === stageMode);
+    });
+    renderCamUi();
+  }
+  function attachVideoStream(stream) {
+    var v = stageVideoEl();
+    if (!v) return;
+    try {
+      v.srcObject = stream;
+      v.muted = true;   /* 미리보기 울림(하울링) 방지 · 오디오 트랙은 살아 있어 녹화에 들어간다 */
+      v.setAttribute('playsinline', '');
+      var p = v.play ? v.play() : null;
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function startCamera(facing) {
+    if (!cameraSupported()) {
+      cam.busy = false;
+      fallbackToIllust('이 기기·브라우저에서는 카메라를 열 수 없어요');
+      return Promise.resolve(false);
+    }
+    var token = ++cam.token;
+    cam.busy = true;
+    cam.facing = facing === 'environment' ? 'environment' : (facing || cam.facing || 'user');
+    stageMode = 'camera';
+    setCamNote('');
+    applyStageUi();
+    var md = mediaDevices();
+    function succeed(stream, videoOnly) {
+      if (token !== cam.token) { stopStream(stream); return false; }
+      stopStream(cam.stream);
+      cam.stream = stream;
+      cam.busy = false;
+      if (videoOnly) cam.micOn = false;
+      audioTracksOf(stream).forEach(function (t) { try { t.enabled = !!cam.micOn; } catch (e) {} });
+      var vt = (stream.getVideoTracks && stream.getVideoTracks()[0]) || null;
+      if (vt && vt.addEventListener) {
+        vt.addEventListener('ended', function () {
+          if (cam.stream === stream) {
+            cam.stream = null;
+            stopStream(stream);
+            fallbackToIllust('카메라가 중지돼서');
+          }
+        });
+      }
+      attachVideoStream(stream);
+      applyStageUi();
+      if (videoOnly) toast('마이크를 열지 못해 카메라 영상만 연결했어요');
+      else toast('📷 ' + (cam.facing === 'environment' ? '후면' : '전면') + ' 카메라를 켰어요');
+      return true;
+    }
+    function fail(err) {
+      if (token !== cam.token) return false;
+      cam.busy = false;
+      fallbackToIllust(mediaErrorReason(err, 'camera'));
+      return false;
+    }
+    var p;
+    try { p = md.getUserMedia({ video: { facingMode: cam.facing }, audio: true }); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).then(function (stream) {
+      return succeed(stream, false);
+    }, function (err) {
+      if (token !== cam.token) return false;
+      /* 카메라·마이크를 함께 못 열면 video 단독으로 폴백 */
+      var p2;
+      try { p2 = md.getUserMedia({ video: { facingMode: cam.facing } }); } catch (e2) { p2 = Promise.reject(e2); }
+      return Promise.resolve(p2).then(function (stream2) {
+        return succeed(stream2, true);
+      }, function (err2) {
+        return fail(err2 || err);
+      });
+    });
+  }
+
+  function startScreen() {
+    if (!screenSupported()) {
+      fallbackToIllust('이 기기·브라우저에서는 화면 공유를 지원하지 않아요');
+      return Promise.resolve(false);
+    }
+    var token = ++cam.token;
+    cam.busy = true;
+    stageMode = 'screen';
+    setCamNote('');
+    applyStageUi();
+    var md = mediaDevices();
+    function succeed(stream) {
+      if (token !== cam.token) { stopStream(stream); return false; }
+      stopCameraStream();
+      stopStream(screenStream);
+      screenStream = stream;
+      cam.busy = false;
+      var vt = (stream.getVideoTracks && stream.getVideoTracks()[0]) || null;
+      if (vt && vt.addEventListener) {
+        vt.addEventListener('ended', function () {
+          if (screenStream === stream) {
+            screenStream = null;
+            stopStream(stream);
+            fallbackToIllust('화면 공유가 끝나서');
+          }
+        });
+      }
+      attachVideoStream(stream);
+      applyStageUi();
+      toast('🖥️ 화면 공유를 시작했어요');
+      return true;
+    }
+    function fail(err) {
+      if (token !== cam.token) return false;
+      cam.busy = false;
+      fallbackToIllust(mediaErrorReason(err, 'screen'));
+      return false;
+    }
+    var p;
+    try { p = md.getDisplayMedia({ video: true, audio: true }); } catch (e) { p = Promise.reject(e); }
+    return Promise.resolve(p).then(function (stream) {
+      return succeed(stream);
+    }, function (err) {
+      if (token !== cam.token) return false;
+      var name = err && err.name ? String(err.name) : '';
+      if (name !== 'NotAllowedError' && name !== 'PermissionDeniedError' && name !== 'SecurityError') {
+        /* 오디오 동반 요청을 못 받는 브라우저는 video 단독으로 한 번 더 시도 */
+        var p2;
+        try { p2 = md.getDisplayMedia({ video: true }); } catch (e2) { p2 = Promise.reject(e2); }
+        return Promise.resolve(p2).then(function (stream2) { return succeed(stream2); }, function (err2) { return fail(err2 || err); });
+      }
+      return fail(err);
+    });
+  }
+
+  function setStageMode(mode) {
+    if (mode !== 'illust' && mode !== 'camera' && mode !== 'screen') mode = 'illust';
+    if (rec.active || rec.pending) {
+      toast('녹화 중에는 화면 모드를 바꿀 수 없어요 · 먼저 [⏹ 녹화 종료·저장]을 눌러 주세요');
+      return;
+    }
+    if (mode === stageMode) {
+      if (mode === 'camera' && !cam.stream && !cam.busy) startCamera(cam.facing);
+      else if (mode === 'screen' && !screenStream && !cam.busy) startScreen();
+      else applyStageUi();
+      return;
+    }
+    if (mode === 'illust') {
+      cam.token++;
+      cam.busy = false;
+      var hadCam = !!cam.stream, hadScreen = !!screenStream;
+      stopCameraStream();
+      stopScreenStream();
+      detachVideo();
+      stageMode = 'illust';
+      setCamNote('');
+      applyStageUi();
+      if (hadCam) toast('카메라를 껐어요 · 기본 일러스트로 돌아왔어요');
+      else if (hadScreen) toast('화면 공유를 끄고 기본 일러스트로 돌아왔어요');
+      return;
+    }
+    if (mode === 'camera') {
+      cam.token++;
+      stopScreenStream();
+      startCamera(cam.facing);
+      return;
+    }
+    /* mode === 'screen' */
+    cam.token++;
+    stopCameraStream();
+    startScreen();
+  }
+
+  function flipCamera() {
+    if (stageMode !== 'camera' || cam.busy) return;
+    if (rec.active) { toast('녹화 중에는 카메라를 바꿀 수 없어요 · 먼저 녹화를 멈춰 주세요'); return; }
+    startCamera(cam.facing === 'user' ? 'environment' : 'user');
+  }
+  function toggleMirror() {
+    cam.mirror = !cam.mirror;
+    var vid = stageVideoEl();
+    if (vid && vid.classList) vid.classList.toggle('mirror', stageMode === 'camera' && !!cam.mirror);
+    renderCamUi();
+    toast('🪞 거울 반전 ' + (cam.mirror ? '켜짐' : '꺼짐'));
+  }
+  function toggleMic() {
+    if (stageMode !== 'camera' || !cam.stream) { toast('카메라를 켠 상태에서 마이크를 조절할 수 있어요'); return; }
+    var tracks = audioTracksOf(cam.stream);
+    if (!tracks.length) { toast('연결된 마이크가 없어 영상만 나가요'); return; }
+    cam.micOn = !cam.micOn;
+    tracks.forEach(function (t) { try { t.enabled = cam.micOn; } catch (e) {} });
+    renderCamUi();
+    toast('🎙️ 마이크 ' + (cam.micOn ? '켜짐' : '꺼짐'));
+  }
+
+  /* ── 로컬 방송 녹화 (MediaRecorder) ───────────────────────── */
+  function recorderMimeCandidates() {
+    return ['video/mp4;codecs=h264,aac', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  }
+  function pickRecorderMime() {
+    if (typeof MediaRecorder === 'undefined') return '';
+    var c = recorderMimeCandidates();
+    for (var i = 0; i < c.length; i++) {
+      try { if (typeof MediaRecorder.isTypeSupported !== 'function' || MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) {}
+    }
+    return '';
+  }
+  function fmtRecStamp(d) {
+    return dateStr(d).replace(/-/g, '') + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+  function fmtRecTime(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  }
+  function stopIllustCapture() {
+    if (rec.raf) { try { cancelAnimationFrame(rec.raf); } catch (e) {} try { clearTimeout(rec.raf); } catch (e) {} rec.raf = null; }
+    if (rec.stream && rec.ownsStream) { stopStream(rec.stream); rec.stream = null; }
+    rec.canvas = null; rec.img = null;
+  }
+  function paintIllust(canvas, img) {
+    if (!canvas || !img) return;
+    var ctx = null;
+    try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e) { ctx = null; }
+    if (!ctx) return;
+    try {
+      ctx.fillStyle = '#2a1b4d';
+      ctx.fillRect(0, 0, REC_W, REC_H);
+      var iw = img.naturalWidth || img.width || REC_W, ih = img.naturalHeight || img.height || REC_H;
+      if (!iw || !ih) return;
+      var s = Math.max(REC_W / iw, REC_H / ih);
+      var sw = REC_W / s, sh = REC_H / s;
+      ctx.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, REC_W, REC_H);
+    } catch (e) {}
+  }
+  function drawIllustLoop() {
+    if (!rec.active || !rec.canvas) return;
+    paintIllust(rec.canvas, rec.img);
+    if (typeof requestAnimationFrame === 'function') {
+      rec.raf = requestAnimationFrame(function () { if (rec.active) drawIllustLoop(); });
+    } else {
+      rec.raf = setTimeout(function () { if (rec.active) drawIllustLoop(); }, 33);
+    }
+  }
+
+  function renderRecUi() {
+    var badge = $('#recBadge'); if (badge) badge.hidden = !rec.active;
+    var btnStart = $('#btnRec'); if (btnStart) { btnStart.hidden = rec.active; btnStart.disabled = false; }
+    var btnStop = $('#btnRecStop'); if (btnStop) { btnStop.hidden = !rec.active; btnStop.disabled = false; }
+    if (rec.active) {
+      var rt = $('#recTime'); if (rt) rt.textContent = fmtRecTime((Date.now() - rec.startedAt) / 1000);
+    }
+  }
+  function recTick() {
+    if (!rec.active) return;
+    var sec = (Date.now() - rec.startedAt) / 1000;
+    var rt = $('#recTime'); if (rt) rt.textContent = fmtRecTime(sec);
+    if (sec >= REC_MAX_SEC) {
+      toast('녹화는 최대 5분까지 자동 저장돼요');
+      stopRecording();
+    }
+  }
+
+  function startRecording() {
+    if (rec.active || rec.pending) return;
+    if (typeof MediaRecorder === 'undefined') { toast('이 기기에서는 영상 녹화를 지원하지 않아요'); return; }
+    if (stageMode === 'camera' && !cam.stream) { toast('카메라를 먼저 켜 주세요'); return; }
+    if (stageMode === 'screen' && !screenStream) { toast('화면 공유를 먼저 켜 주세요'); return; }
+
+    if (stageMode === 'illust') {
+      var canvas = document.createElement('canvas');
+      canvas.width = REC_W; canvas.height = REC_H;
+      if (!canvas.captureStream) { toast('이 기기에서는 일러스트 녹화를 지원하지 않아요 · 카메라 모드에서 녹화해 보세요'); return; }
+      rec.pending = true;
+      var img = new Image();
+      img.onload = function () {
+        rec.pending = false;
+        if (rec.active) return;
+        paintIllust(canvas, img);
+        var stream = null;
+        try { stream = canvas.captureStream(30); } catch (e) { stream = null; }
+        if (!stream) { toast('이 기기에서는 일러스트 녹화를 지원하지 않아요 · 카메라 모드에서 녹화해 보세요'); return; }
+        beginRecorder(stream, true, canvas, img);
+      };
+      img.onerror = function () {
+        rec.pending = false;
+        toast('방송 화면을 불러오지 못해 녹화를 시작할 수 없어요');
+      };
+      img.src = streamImgSrc();
+      toast('⏺ 녹화를 준비하고 있어요…');
+      return;
+    }
+    beginRecorder(stageMode === 'camera' ? cam.stream : screenStream, false, null, null);
+  }
+
+  function beginRecorder(stream, ownsStream, canvas, img) {
+    if (rec.active || !stream) return;
+    var mime = pickRecorderMime();
+    var opts = {};
+    if (mime) opts.mimeType = mime;
+    try { opts.videoBitsPerSecond = 1200000; } catch (e) {}
+    var recorder = null;
+    try { recorder = new MediaRecorder(stream, opts); }
+    catch (e) { try { recorder = new MediaRecorder(stream); } catch (e2) { recorder = null; } }
+    if (!recorder) {
+      if (ownsStream) stopStream(stream);
+      toast('녹화를 시작하지 못했어요');
+      return;
+    }
+    var type = String(recorder.mimeType || mime || 'video/webm').split(';')[0] || 'video/webm';
+    rec.active = true; rec.pending = false; rec.stopping = false;
+    rec.recorder = recorder; rec.stream = stream;
+    rec.chunks = []; rec.startedAt = Date.now(); rec.mime = type; rec.ownsStream = !!ownsStream;
+    rec.canvas = canvas || null; rec.img = img || null;
+    recorder.ondataavailable = function (ev) {
+      if (ev && ev.data && (ev.data.size === undefined || ev.data.size > 0)) rec.chunks.push(ev.data);
+    };
+    recorder.onerror = function () { toast('녹화 중 문제가 생겼어요'); };
+    recorder.onstop = function () { finishRecording(type); };
+    try { recorder.start(1000); }
+    catch (e) {
+      try { recorder.start(); }
+      catch (e2) {
+        rec.active = false; rec.recorder = null;
+        if (ownsStream) stopStream(stream);
+        toast('녹화를 시작하지 못했어요');
+        return;
+      }
+    }
+    if (ownsStream) drawIllustLoop();
+    if (rec.timer) clearInterval(rec.timer);
+    rec.timer = setInterval(recTick, 250);
+    renderRecUi();
+    vibrate(18);
+    var where = stageMode === 'illust' ? '일러스트 화면' : (stageMode === 'camera' ? '카메라 화면' : '화면 공유');
+    toast('⏺ 녹화를 시작했어요 · ' + where + '을 녹화해요');
+  }
+
+  function stopRecording() {
+    if (!rec.active || !rec.recorder || rec.stopping) return;
+    rec.stopping = true;
+    var btn = $('#btnRecStop'); if (btn) btn.disabled = true;
+    try { rec.recorder.stop(); }
+    catch (e) {
+      rec.stopping = false;
+      if (btn) btn.disabled = false;
+      finishRecording(rec.mime || 'video/webm');
+    }
+  }
+
+  function finishRecording(type) {
+    if (rec.timer) { clearInterval(rec.timer); rec.timer = null; }
+    var chunks = rec.chunks || [];
+    var owns = !!rec.ownsStream;
+    var startedAt = rec.startedAt || Date.now();
+    var blobType = type || rec.mime || 'video/webm';
+    rec.active = false; rec.stopping = false; rec.recorder = null; rec.chunks = []; rec.stream = null;
+    if (owns) stopIllustCapture();
+    renderRecUi();
+    var blob = null;
+    try { blob = new Blob(chunks, { type: blobType }); } catch (e) { blob = null; }
+    if (!blob || !blob.size) { toast('녹화된 영상이 비어 있어요'); return; }
+    saveRecording(blob, blobType, startedAt);
+  }
+
+  function recExtension(type) { return String(type).indexOf('mp4') >= 0 ? 'mp4' : 'webm'; }
+  function recFileName(type, startedAt) {
+    return 'SweetSeonu_Live_' + fmtRecStamp(new Date(startedAt || Date.now())) + '.' + recExtension(type);
+  }
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof FileReader === 'undefined') { resolve(''); return; }
+        var r = new FileReader();
+        r.onload = function () { resolve(String(r.result || '')); };
+        r.onerror = function () { resolve(''); };
+        r.readAsDataURL(blob);
+      } catch (e) { resolve(''); }
+    });
+  }
+  function saveRecording(blob, type, startedAt) {
+    var name = recFileName(type, startedAt);
+    var mime = type || 'video/webm';
+    var mb = blob.size / (1024 * 1024);
+    if (mb > 80) { toast('녹화 영상이 너무 커요(' + Math.round(mb) + 'MB) · 조금 더 짧게 녹화해 주세요'); return; }
+    var sizeKb = Math.max(1, Math.round(blob.size / 1024));
+    var b = bridge();
+    if (b && b.saveFile) {
+      blobToDataUrl(blob).then(function (dataUrl) {
+        if (!dataUrl) { toast('녹화 영상을 읽지 못했어요'); return; }
+        try {
+          b.saveFile(dataUrl, name, mime);
+          toast('🎬 녹화 영상을 저장했어요 · Download/스위트서누 (' + name + ')');
+          addChatSys('🎬 녹화 영상을 저장했어요 · ' + name + ' (' + sizeKb + 'KB)');
+        } catch (e) { toast('녹화 영상 저장에 실패했어요'); }
+      });
+      return;
+    }
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () {
+        if (a.parentNode) a.parentNode.removeChild(a);
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }, 4000);
+      toast('🎬 녹화 영상 저장 · ' + name);
+      addChatSys('🎬 녹화 영상을 저장했어요 · ' + name + ' (' + sizeKb + 'KB)');
+    } catch (e) { toast('녹화 영상을 저장하지 못했어요'); }
+  }
+
+  /* 앱이 뒤로 가거나 종료될 때 카메라·화면 공유·녹화를 거두고 기본 일러스트로 돌아간다 */
+  function onAppPause() {
+    var wasRec = rec.active;
+    if (rec.active) stopRecording();
+    rec.pending = false;
+    cam.token++;
+    cam.busy = false;
+    stopCameraStream();
+    stopScreenStream();
+    detachVideo();
+    stageMode = 'illust';
+    setCamNote(wasRec ? '앱이 뒤로 가서 녹화를 마무리하고 카메라·화면 공유를 껐어요' : '');
+    applyStageUi();
+    return true;
   }
 
   /* ── 채팅 ─────────────────────────────────────────────────── */
@@ -1815,17 +2414,29 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
   function stopLive() {
     if (!state.session) return;
+    /* 방송을 마치면 녹화도 마무리·저장하고 카메라·화면 공유를 거둔다 */
+    if (rec.active) stopRecording();
+    if (stageMode !== 'illust') {
+      cam.token++;
+      cam.busy = false;
+      stopCameraStream();
+      stopScreenStream();
+      detachVideo();
+      stageMode = 'illust';
+      setCamNote('');
+      applyStageUi();
+    }
     var s = state.session;
     var now = Date.now();
     var sec = Math.max(1, Math.floor((now - Number(s.startedAt)) / 1000));
-    var rec = {
+    var recItem = {
       id: uid('b'), title: s.title, category: s.category,
       startedAt: s.startedAt, endedAt: now, seconds: sec,
       peak: Math.max(s.peak || 0, s.viewers || 0), likes: s.likes || 0,
       revenue: s.giftTotal || 0, giftCount: s.giftCount || 0,
       items: s.items || {}, goal: s.goal
     };
-    state.broadcasts.unshift(rec);
+    state.broadcasts.unshift(recItem);
     state.session = null;
     stopLiveTimers();
     if (state.settings.bgm) { state.settings.bgm = false; stopBgm(); }
@@ -2929,6 +3540,20 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       try { ev.target.value = ''; } catch (e) {}
     });
     on($('#btnStageReset'), 'click', resetStreamImg);
+
+    /* 방송 화면 모드 · 실제 카메라 · 화면 공유 · 로컬 녹화 (v1.1.0) */
+    on($('#stageModes'), 'click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-mode]') : null;
+      if (!btn) return;
+      setStageMode(btn.getAttribute('data-mode'));
+    });
+    on($('#btnCamFlip'), 'click', flipCamera);
+    on($('#btnCamMirror'), 'click', toggleMirror);
+    on($('#btnCamMic'), 'click', toggleMic);
+    on($('#btnCamOff'), 'click', function () { setStageMode('illust'); });
+    on($('#btnScreenOff'), 'click', function () { setStageMode('illust'); });
+    on($('#btnRec'), 'click', startRecording);
+    on($('#btnRecStop'), 'click', stopRecording);
     on($('#btnSfx'), 'click', function () {
       state.settings.sound = !state.settings.sound;
       saveState();
@@ -3078,6 +3703,9 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     renderAll();
     preloadCardImages();
     drawCard();
+    stageMode = 'illust';
+    applyStageUi();
+    renderRecUi();
     saveState();
 
     if (state.session && state.session.live) {
@@ -3101,7 +3729,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       isHttpsUrl: isHttpsUrl, linkUrlOf: linkUrlOf, drawCard: drawCard, setCardMode: setCardMode,
       drawBroadcastCard: drawBroadcastCard, drawStatementCard: drawStatementCard,
       GIFTS: GIFTS, BANKS: BANKS, CATS: CATS, PAY_STATUS: PAY_STATUS,
-      DEFAULT_TOSS_URL: DEFAULT_TOSS_URL, DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL
+      DEFAULT_TOSS_URL: DEFAULT_TOSS_URL, DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL,
+      setStageMode: setStageMode, startCamera: startCamera, startScreen: startScreen,
+      flipCamera: flipCamera, toggleMirror: toggleMirror, toggleMic: toggleMic,
+      startRecording: startRecording, stopRecording: stopRecording, onAppPause: onAppPause,
+      cameraSupported: cameraSupported, screenSupported: screenSupported,
+      getStageMode: function () { return stageMode; },
+      getRecState: function () { return { active: rec.active, pending: rec.pending, mime: rec.mime, chunks: rec.chunks.length, startedAt: rec.startedAt, ownsStream: rec.ownsStream }; },
+      hasCamera: function () { return !!cam.stream; }, hasScreen: function () { return !!screenStream; }
     };
     window.__handleBack = handleBack;
   }
