@@ -1,0 +1,28 @@
+{
+  "name": "스위트서누 뮤직 마켓",
+  "short_name": "뮤직 마켓",
+  "description": "스위트서누 뮤직 마켓 — 내 음악을 올리고 판매·후원·수익을 관리하는 인디 뮤직 마켓",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/music-market/",
+  "start_url": "/music-market/",
+  "scope": "/music-market/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#f08a5d",
+  "background_color": "#fff6ee",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

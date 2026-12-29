@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)">
 <meta name="description" content="스위트서누 뮤직 마켓 — 내 음악을 올리고 판매·후원·수익을 관리하는 인디 뮤직 마켓">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="뮤직 마켓">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f08a5d'/%3E%3Cpath d='M39 14v28a8 8 0 1 1-5-7.4V19l-13 3v22a8 8 0 1 1-5-7.4V15l23-5z' fill='%23fff'/%3E%3C/svg%3E">
 <title>스위트서누 뮤직 마켓</title>
 <style>
@@ -51,6 +58,8 @@
   --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --font-num:"Barlow Condensed","JetBrains Mono","Pretendard",monospace;
   --grain:radial-gradient(rgba(180,90,40,.04) 1px, transparent 1px);
+  --on-accent:#ffffff;
+  --on-accent-soft:rgba(255,255,255,.92);
 }
 @media (prefers-color-scheme: dark){
   html[data-theme="auto"]{
@@ -67,6 +76,8 @@
     --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
     --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
     --grain:radial-gradient(rgba(255,200,160,.035) 1px, transparent 1px);
+    --on-accent:#2a1408;
+    --on-accent-soft:rgba(42,20,8,.78);
   }
 }
 html[data-theme="dark"]{
@@ -83,6 +94,8 @@ html[data-theme="dark"]{
   --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
   --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
   --grain:radial-gradient(rgba(255,200,160,.035) 1px, transparent 1px);
+  --on-accent:#2a1408;
+  --on-accent-soft:rgba(42,20,8,.78);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -112,13 +125,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   html[data-theme="dark"] body{background:linear-gradient(160deg,#2a1b14 0%,#17100d 55%,#121a24 100%)}
   @media (prefers-color-scheme: dark){html[data-theme="auto"] body{background:linear-gradient(160deg,#2a1b14 0%,#17100d 55%,#121a24 100%)}}
   .app{min-height:calc(100vh - 48px);border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
-  .tabbar{bottom:24px;border-radius:0 0 36px 36px}
 }
 
 /* ── topbar ──────────────────────────────────────────── */
 .topbar{
   position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:calc(9px + env(safe-area-inset-top)) 14px 9px;
+  padding:calc(9px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left));
   background:color-mix(in srgb, var(--bg) 86%, transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line-2);
@@ -142,7 +154,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .share-btn svg{width:15px;height:15px}
 
 /* ── page · views ────────────────────────────────────── */
-.page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px 14px calc(92px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-width:0}
+.page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px max(14px, env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;min-width:0}
+body.has-player .page{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
 .view{display:flex;flex-direction:column;gap:12px;min-width:0;animation:viewIn .28s ease both}
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .view-head{padding:6px 4px 0}
@@ -152,7 +165,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 /* ── cover hero ──────────────────────────────────────── */
 .cover-hero{position:relative;height:200px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);flex:none;background:var(--bg-3)}
 .cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(40,22,12,.08) 0%, rgba(40,22,12,.10) 40%, rgba(40,22,12,.80) 100%)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(40,22,12,.14) 0%, rgba(40,22,12,.34) 42%, rgba(40,22,12,.86) 100%)}
 .hero-copy{position:absolute;left:16px;right:16px;bottom:42px;color:#fff}
 .hero-kicker{font-family:var(--font-num);font-size:9px;letter-spacing:.22em;font-weight:700;opacity:.9}
 .hero-copy h2{font-family:var(--font-display);font-weight:400;font-size:23px;line-height:1.14;letter-spacing:-.01em;margin-top:3px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
@@ -194,19 +207,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .btn.tiny{min-height:34px;padding:6px 11px;font-size:11.5px;border-radius:999px;flex:none}
 .btn.block{width:100%}
 .btn.big{min-height:52px;font-size:15px;border-radius:18px}
-.btn.primary{background:linear-gradient(135deg,var(--peach),var(--amber));color:#fff;border:0;box-shadow:0 10px 22px -12px var(--peach)}
-.btn.amber{background:linear-gradient(135deg,#ffb347,#ff8a3d);color:#fff;border:0;box-shadow:0 10px 22px -12px #f08c2e}
-.btn.blue{background:var(--sky);color:#fff;border:0}
-.btn.danger{background:var(--rose);color:#fff;border:0}
+.btn.primary{background:linear-gradient(135deg,var(--peach),var(--amber));color:var(--on-accent);border:0;box-shadow:0 10px 22px -12px var(--peach)}
+.btn.amber{background:linear-gradient(135deg,#ffb347,#ff8a3d);color:var(--on-accent);border:0;box-shadow:0 10px 22px -12px #f08c2e}
+.btn.blue{background:var(--sky);color:var(--on-accent);border:0}
+.btn.danger{background:var(--rose);color:var(--on-accent);border:0}
 .btn.ghost{background:transparent;color:var(--ink-2)}
 .btn.is-playing{background:linear-gradient(135deg,var(--char),var(--char-2));color:var(--char-ink);border:0}
 .btn.toss{background:#0064ff;color:#fff;border:0}
 .btn.kakaopay{background:#fee500;color:#1a1300;border:0}
 .donate-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .donate-row .btn{min-height:42px;padding:8px 6px;font-size:12.5px;white-space:normal;line-height:1.25;text-align:center}
-.donate-status{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;font-weight:700;color:var(--ink-2);border-bottom:1px dashed var(--line);padding-bottom:6px;min-width:0}
-.donate-status span{flex:none}
-.donate-status b{font-weight:800;color:var(--amber-2);text-align:right;word-break:break-all}
+.donate-status{display:flex;flex-direction:column;align-items:stretch;gap:1px;font-size:11.5px;font-weight:700;color:var(--ink-2);border-bottom:1px dashed var(--line);padding-bottom:7px;min-width:0}
+.donate-status span{flex:none;line-height:1.45}
+.donate-status b{font-weight:800;color:var(--amber-2);text-align:left;font-family:var(--font-num);font-size:12.5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .donate-status.is-on b{color:var(--mint-2)}
 .donate-tip-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .donate-box{border:1px solid var(--line);border-radius:16px;background:var(--panel-2);padding:10px 11px;display:flex;flex-direction:column;gap:7px}
@@ -234,22 +247,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   padding:0 14px;font-size:13.5px;color:var(--ink);outline:none;box-shadow:var(--shadow-sm);
 }
 .search:focus{border-color:var(--peach)}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding-bottom:2px;min-width:0}
 .chips::-webkit-scrollbar{display:none}
 .chip{
-  flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
+  flex:none;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);
   font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;box-shadow:var(--shadow-sm);
 }
 .chip:active{transform:scale(.96)}
-.chip.is-on{background:var(--peach);border-color:var(--peach);color:#fff}
+.chip.is-on{background:var(--peach);border-color:var(--peach);color:var(--on-accent)}
 .chip.soft.is-on{background:var(--peach-soft);border-color:var(--peach);color:var(--peach-2)}
 
 /* ── track cards ─────────────────────────────────────── */
 .track-list{display:flex;flex-direction:column;gap:10px}
 .tcard{
-  display:flex;gap:11px;padding:11px;border-radius:20px;background:var(--panel);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:9px;padding:11px;border-radius:20px;background:var(--panel);border:1px solid var(--line);
   box-shadow:var(--shadow-sm);min-width:0;
 }
+.thead{display:flex;gap:11px;min-width:0}
+.thead .tmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .tcard.is-mine{border-color:color-mix(in srgb, var(--peach) 60%, var(--line));background:linear-gradient(180deg, var(--peach-soft), var(--panel) 46%)}
 .tcard.is-playing{box-shadow:0 0 0 2px var(--peach), var(--shadow)}
 .tcover{position:relative;width:76px;height:76px;border-radius:16px;overflow:hidden;flex:none;background:var(--bg-3)}
@@ -265,15 +280,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .tartist{font-size:11.5px;color:var(--ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tdesc{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tmeta{font-family:var(--font-num);font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
-.tacts .btn.tiny{min-height:32px;padding:5px 9px;font-size:11px}
+.tacts{display:flex;flex-wrap:nowrap;align-items:stretch;gap:5px;min-width:0}
+.tacts .btn.tiny{min-height:34px;padding:5px 9px;font-size:11px}
 .tacts .btn.primary{box-shadow:none}
+.tacts [data-act="play"]{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tacts.tacts-donate,.tacts.tacts-more{display:grid;gap:6px}
+.tacts.tacts-donate{grid-template-columns:1fr 1fr}
+.tacts.tacts-more{grid-template-columns:1fr 1fr}
+.tacts.tacts-more .btn.tiny{background:var(--panel-2);color:var(--ink-2);font-weight:800}
 .tacts .like.is-on{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-2)}
 .tlink{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;font-size:11px;font-weight:800;color:var(--sky-2);background:var(--sky-soft);border-radius:999px;padding:3px 9px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ── mini player ─────────────────────────────────────── */
 .player{
-  position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:44;width:100%;max-width:480px;
+  position:fixed;left:50%;bottom:calc(65px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:44;width:100%;max-width:480px;
   display:flex;align-items:center;gap:10px;padding:8px 12px;
   background:color-mix(in srgb, var(--char) 94%, transparent);color:var(--char-ink);
   border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -10px 26px -18px rgba(0,0,0,.5);
@@ -320,8 +340,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .stat span{font-size:10.5px;color:var(--ink-2);font-weight:800;display:block}
 .stat b{font-family:var(--font-num);font-size:23px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat small{font-size:10px;color:var(--ink-3);font-weight:700}
-.stat.total{background:linear-gradient(140deg,var(--peach),var(--amber));border:0;color:#fff;box-shadow:0 14px 28px -18px var(--peach)}
-.stat.total span,.stat.total small{color:rgba(255,255,255,.9)}
+.stat.total{background:linear-gradient(140deg,var(--peach),var(--amber));border:0;color:var(--on-accent);box-shadow:0 14px 28px -18px var(--peach)}
+.stat.total span,.stat.total small{color:var(--on-accent-soft)}
 .stat.sky b{color:var(--sky-2)}
 .stat.amber b{color:var(--amber-2)}
 .stat.rose b{color:var(--rose-2)}
@@ -351,8 +371,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .led-amt.small{font-size:12px;color:var(--ink-2)}
 .led-empty{font-size:12px;color:var(--ink-3);text-align:center;padding:8px 4px;line-height:1.6}
 .guide-list{display:flex;flex-direction:column;gap:8px}
-.guide-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
-.guide-list b{color:var(--ink);font-weight:800}
+.guide-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.guide-list li > b{flex:none;min-width:64px;white-space:nowrap;color:var(--ink);font-weight:800}
 
 /* ── 정산 계좌 · 수수료/세금 · 정산 명세서 ───────────── */
 .acc-privacy{font-size:11px;line-height:1.55;color:var(--ink-2);background:var(--sky-soft);border:1px solid color-mix(in srgb,var(--sky) 35%, transparent);border-radius:14px;padding:9px 11px;font-weight:600}
@@ -362,7 +382,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .acc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .acc-bank{font-weight:800;font-size:13.5px}
 .acc-num{font-family:var(--font-num);font-size:20px;font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acc-sub{font-size:11px;color:var(--ink-3);font-weight:700;line-height:1.5}
+.acc-sub{font-size:11px;color:var(--ink-3);font-weight:700;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .acc-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .acc-kind-note{font-size:11px;color:var(--ink-3);font-weight:700;line-height:1.5}
 .payout-acct{font-size:11.5px;font-weight:800;color:var(--ink-2);background:var(--panel-2);border:1px dashed var(--line);border-radius:13px;padding:8px 11px;line-height:1.5}
@@ -401,10 +421,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .mine-title{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mine-meta{font-size:10.5px;color:var(--ink-3);font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mine-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.link-btn{font-size:11px;font-weight:800;color:var(--sky-2);min-height:28px;padding:3px 9px;border-radius:999px;background:var(--sky-soft);white-space:nowrap}
+.link-btn{font-size:11px;font-weight:800;color:var(--sky-2);min-height:32px;padding:6px 10px;border-radius:999px;background:var(--sky-soft);white-space:nowrap}
 .link-btn.warm{background:var(--amber-soft);color:var(--amber-2)}
 .link-btn.danger{background:var(--rose-soft);color:var(--rose-2)}
-.link-btn.is-armed{background:var(--rose);color:#fff}
+.link-btn.is-armed{background:var(--rose);color:var(--on-accent)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:3px}
 .seg.two{grid-template-columns:1fr 1fr}
 .seg button{min-height:38px;border-radius:11px;font-weight:800;font-size:12px;color:var(--ink-2)}
@@ -427,7 +447,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 /* ── tabbar ──────────────────────────────────────────── */
 .tabbar{
   position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:45;width:100%;max-width:480px;
-  display:flex;align-items:stretch;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  display:flex;align-items:stretch;gap:2px;padding:6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   background:color-mix(in srgb, var(--panel) 92%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border-top:1px solid var(--line-2);
 }
@@ -457,7 +477,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .sheet-close{width:34px;height:34px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--ink-2)}
 .sheet-close svg{width:15px;height:15px}
 .sheet-body{padding:0 16px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;min-height:0}
-.sheet-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);flex:none}
+.sheet-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));border-top:1px solid var(--line-2);flex:none}
 .share-text{
   width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);padding:11px 12px;
   font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink);resize:none;
@@ -486,13 +506,46 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 /* toast */
 #toast{
-  position:fixed;left:50%;bottom:132px;transform:translate(-50%,14px);z-index:120;max-width:88vw;padding:10px 16px;border-radius:999px;
+  position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:120;max-width:min(88vw, 420px);padding:10px 16px;border-radius:999px;
   background:rgba(30,18,12,.94);color:#fff;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;
 }
 #toast.is-on{opacity:1;transform:translate(-50%,0)}
+body.sheet-open #toast{top:calc(12px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px)}
+body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){
   .view{animation:none}
   .btn,.chip,.tcard{transition:none}
+}
+/* ── 좁은 화면(360px) 상단바 ───────────────────────────── */
+@media (max-width:379px){
+  .topbar{gap:5px;padding-left:max(10px, env(safe-area-inset-left));padding-right:max(10px, env(safe-area-inset-right))}
+  .brand{gap:7px}
+  .brand-mark{width:34px;height:34px;border-radius:12px}
+  .brand-mark svg{width:20px;height:20px}
+  .brand-name{font-size:14px}
+  .brand-sub{font-size:6.8px;letter-spacing:.08em}
+  .top-actions{gap:5px}
+  .icon-btn{width:35px;height:35px}
+  .share-btn{height:35px;padding:0 9px;font-size:12.5px;gap:5px}
+  .chip{padding:0 9px;font-size:11px}
+  .chips{gap:5px}
+}
+/* ── iPad · 데스크톱(≥760px) 고정 바·토스트 정렬 (기본 규칙 뒤에 와야 이김) ── */
+@media (min-width:760px){
+  .tabbar{bottom:24px;border-radius:0 0 36px 36px}
+  .player{bottom:89px}
+  body.has-player .page{padding-bottom:calc(156px + 24px)}
+  #toast{bottom:168px}
+  body.sheet-open #toast{top:calc(12px + env(safe-area-inset-top));bottom:auto}
+  /* 프레임이 화면 안에 고정되고 내용만 안에서 스크롤돼요 */
+  .app{height:calc(100vh - 48px);min-height:0;overflow:hidden}
+  .page{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .page::-webkit-scrollbar{width:8px}
+  .page::-webkit-scrollbar-thumb{background:var(--line);border-radius:999px}
+  .page::-webkit-scrollbar-track{background:transparent}
+  body.modal-open .page{overflow-y:hidden}
+  .scrim{padding:0 0 24px}
+  .sheet{border-radius:26px;max-height:calc(100vh - 48px)}
 }
 </style>
 </head>
@@ -637,16 +690,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           <label class="field">분위기 태그<input id="up-mood" type="text" maxlength="40" placeholder="여름, 설렘" autocomplete="off"></label>
         </div>
         <label class="field">한 줄 소개<input id="up-desc" type="text" maxlength="70" placeholder="어떤 곡인지 한 줄로" autocomplete="off"></label>
-        <div class="row">
-          <label class="field">판매 가격(원) — 0=무료<input id="up-price" type="number" min="0" max="50000" step="100" value="3000" inputmode="numeric"></label>
-          <div class="field">빠른 가격
-            <div class="chips" id="price-chips">
-              <button class="chip soft" data-price="0" type="button">무료</button>
-              <button class="chip soft" data-price="1000" type="button">1천</button>
-              <button class="chip soft" data-price="3000" type="button">3천</button>
-              <button class="chip soft" data-price="5000" type="button">5천</button>
-              <button class="chip soft" data-price="10000" type="button">1만</button>
-            </div>
+        <label class="field">판매 가격(원) — 0=무료<input id="up-price" type="number" min="0" max="50000" step="100" value="3000" inputmode="numeric"></label>
+        <div class="field">빠른 가격
+          <div class="chips" id="price-chips">
+            <button class="chip soft" data-price="0" type="button">무료</button>
+            <button class="chip soft" data-price="1000" type="button">1천</button>
+            <button class="chip soft" data-price="3000" type="button">3천</button>
+            <button class="chip soft" data-price="5000" type="button">5천</button>
+            <button class="chip soft" data-price="10000" type="button">1만</button>
           </div>
         </div>
         <div class="field">제공 라이선스 3종 (구매 시트에서 선택)
@@ -844,7 +895,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.2.1</b></li>
+          <li><span>버전</span><b id="app-ver">1.2.2</b></li>
           <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -1029,7 +1080,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div class="scrim" id="sheet-account" role="dialog" aria-modal="true" aria-labelledby="acc-title">
   <div class="sheet">
     <div class="sheet-head">
-      <div><h2 id="acc-title">정산 계좌 등록</h2><p class="sub" id="acc-sub">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p></div>
+      <div><h2 id="acc-title">정산 계좌 등록</h2><p class="sub" id="acc-sub">이 기기(localStorage)에만 저장 · 외부 서버 전송 없음</p></div>
       <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
@@ -1189,7 +1240,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <script>
 /* ═════════════════════════════════════════════════════════════
-   스위트서누 뮤직 마켓 v1.2.1 — app logic
+   스위트서누 뮤직 마켓 v1.2.2 — app logic
    인디 뮤직 업로드 · 판매(모의) · 후원(모의) · 수익 대시보드 · 카드 PNG
    + 정산 계좌 관리(마스킹) · 수수료/세금 자동 계산 · 정산 명세서 PNG
    + 토스·카카오페이 후원 버튼 · 송금 링크 설정(localStorage)
@@ -1198,7 +1249,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   'use strict';
 
   var APP_NAME = '스위트서누 뮤직 마켓';
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
   var APP_URL = 'https://sweetseoun.github.io/music-market/';
   var APP_PATH = 'sweetseoun.github.io/music-market/';
   var HANDLE = '@sweetseoun';
@@ -1234,6 +1285,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   var VAT_RATE = 10;              // 플랫폼 수수료에 대한 부가세 10% (토글)
   var SETTLE_DAYS = 7;            // 정산 예정일 D+7
   var PRIVACY_TEXT = '입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.';
+  var ACC_SUB_TEXT = '이 기기(localStorage)에만 저장 · 외부 서버 전송 없음';
 
   /* ── 내장 비트 패턴 (Web Audio로 실제 재생) ─────────────── */
   var DEMO_TRACKS = [
@@ -1977,10 +2029,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   }
   function updatePlayerUI() {
     var el = $('#player'); if (!el) return;
-    if (!player.trackId) { el.hidden = true; return; }
+    if (!player.trackId) { el.hidden = true; document.body.classList.remove('has-player'); return; }
     var t = getTrack(player.trackId);
-    if (!t) { el.hidden = true; return; }
+    if (!t) { el.hidden = true; document.body.classList.remove('has-player'); return; }
     el.hidden = false;
+    document.body.classList.add('has-player');
     var cov = $('#pl-cover'); if (cov) cov.src = trackCoverSrc(t);
     var tt = $('#pl-title'); if (tt) tt.textContent = t.title;
     var ta = $('#pl-artist'); if (ta) ta.textContent = t.artist + ' · ' + t.genre;
@@ -2074,23 +2127,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     }
     return '' +
       '<article class="tcard' + (t.mine ? ' is-mine' : '') + (playing ? ' is-playing' : '') + '" data-id="' + esc(t.id) + '">' +
-        '<div class="tcover"><img src="' + esc(cover) + '" alt="' + esc(t.title) + ' 커버" loading="lazy"><span class="tplay-badge" aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span></div>' +
-        '<div class="tmain">' +
-          '<div class="ttop"><b class="ttitle">' + esc(t.title) + '</b>' + badges + '</div>' +
-          '<p class="tartist">' + esc(t.artist) + mood + '</p>' +
-          (t.desc ? '<p class="tdesc">' + esc(t.desc) + '</p>' : '') +
-          '<p class="tmeta">▶ ' + fmtNum(t.plays) + ' · ♥ ' + fmtNum(t.likes) + ' · ' + priceTxt + '</p>' +
-          '<div class="tacts">' +
-            '<button class="btn tiny primary" type="button" data-act="play">' + (playing ? '⏸ 일시정지' : '▶ 미리 듣기') + '</button>' +
-            '<button class="btn tiny like' + (t.liked ? ' is-on' : '') + '" type="button" data-act="like">♥ ' + fmtNum(t.likes) + '</button>' +
-            '<button class="btn tiny amber" type="button" data-act="buy">' + (t.price > 0 ? '구매' : '무료 받기') + '</button>' +
-            '<button class="btn tiny" type="button" data-act="tip">후원</button>' +
-            '<button class="btn tiny toss" type="button" data-act="donate" data-via="toss">💙 토스 후원</button>' +
-            '<button class="btn tiny kakaopay" type="button" data-act="donate" data-via="kakaopay">💛 카카오페이 후원</button>' +
-            '<button class="btn tiny" type="button" data-act="lyrics">가사</button>' +
-            '<button class="btn tiny" type="button" data-act="download">⬇ 다운로드</button>' +
-          '</div>' + linkHtml +
+        '<div class="thead">' +
+          '<div class="tcover"><img src="' + esc(cover) + '" alt="' + esc(t.title) + ' 커버" loading="lazy"><span class="tplay-badge" aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span></div>' +
+          '<div class="tmain">' +
+            '<div class="ttop"><b class="ttitle">' + esc(t.title) + '</b>' + badges + '</div>' +
+            '<p class="tartist">' + esc(t.artist) + mood + '</p>' +
+            (t.desc ? '<p class="tdesc">' + esc(t.desc) + '</p>' : '') +
+            '<p class="tmeta">▶ ' + fmtNum(t.plays) + ' · ♥ ' + fmtNum(t.likes) + ' · ' + priceTxt + '</p>' +
+          '</div>' +
         '</div>' +
+        '<div class="tacts tacts-main">' +
+          '<button class="btn tiny primary" type="button" data-act="play">' + (playing ? '⏸ 일시정지' : '▶ 미리 듣기') + '</button>' +
+          '<button class="btn tiny like' + (t.liked ? ' is-on' : '') + '" type="button" data-act="like">♥ ' + fmtNum(t.likes) + '</button>' +
+          '<button class="btn tiny amber" type="button" data-act="buy">' + (t.price > 0 ? '구매' : '무료 받기') + '</button>' +
+          '<button class="btn tiny" type="button" data-act="tip">후원</button>' +
+        '</div>' +
+        '<div class="tacts tacts-donate">' +
+          '<button class="btn tiny toss" type="button" data-act="donate" data-via="toss">💙 토스 후원</button>' +
+          '<button class="btn tiny kakaopay" type="button" data-act="donate" data-via="kakaopay">💛 카카오페이 후원</button>' +
+        '</div>' +
+        '<div class="tacts tacts-more">' +
+          '<button class="btn tiny" type="button" data-act="lyrics">가사</button>' +
+          '<button class="btn tiny" type="button" data-act="download">⬇ 다운로드</button>' +
+        '</div>' + linkHtml +
       '</article>';
   }
 
@@ -2656,7 +2715,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     renderAll();
     switchTab('market');
     toast('마켓에 올렸어요! 맨 위에 표시돼요');
-    try { window.scrollTo(0, 0); } catch (e) {}
+    scrollToTop();
     return track;
   }
 
@@ -3126,11 +3185,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     var el = document.getElementById(id); if (!el) return;
     el.classList.add('is-on');
     document.body.classList.add('modal-open');
+    document.body.classList.add('sheet-open');
   }
   function closeScrim(id) {
     var el = document.getElementById(id); if (!el) return;
     el.classList.remove('is-on');
-    if (!document.querySelector('.scrim.is-on')) document.body.classList.remove('modal-open');
+    if (!document.querySelector('.scrim.is-on')) { document.body.classList.remove('modal-open'); document.body.classList.remove('sheet-open'); }
   }
   var toastTimer = null;
   function toast(msg) {
@@ -3149,7 +3209,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     else if (name === 'revenue') renderRevenue();
     else if (name === 'studio') renderStudio();
     else if (name === 'upload') { /* form is live */ }
+    scrollToTop();
+  }
+  function scrollToTop() {
     try { window.scrollTo(0, 0); } catch (e) {}
+    try { var pg = document.querySelector('.page'); if (pg) pg.scrollTop = 0; } catch (e) {}
   }
   function handleBack() {
     var open = $$('.scrim.is-on');
@@ -3217,7 +3281,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     var a = id ? findAccount(id) : null;
     accEditId = a ? a.id : null;
     var title = $('#acc-title'); if (title) title.textContent = a ? '정산 계좌 수정' : '정산 계좌 등록';
-    var sub = $('#acc-sub'); if (sub) sub.textContent = PRIVACY_TEXT;
+    var sub = $('#acc-sub'); if (sub) sub.textContent = ACC_SUB_TEXT;
     var v = function (sel, val) { var el = $(sel); if (el) el.value = val; };
     v('#acc-bank', a ? a.bank : '카카오뱅크');
     v('#acc-bank-custom', a ? (a.bankName || '') : '');
