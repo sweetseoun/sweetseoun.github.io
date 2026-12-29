@@ -2906,6 +2906,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         vid.poster = imgSrc(p.imgs[0]);
         vid.muted = !ui.reelSound;
         vid.hidden = false;
+        vid.onerror = function () {
+          /* 영상 파일을 불러오지 못하면(미니앱 등) 표지 이미지 슬라이드로 대체 */
+          if (ui.reelPostId !== p.id) return;
+          vid.hidden = true;
+          if (im) { var psrc = imgSrc(p.imgs[0]); if (im.getAttribute('src') !== psrc) im.setAttribute('src', psrc); im.hidden = false; }
+          setTxt($('#reel-soundline'), '🎬 ' + (p.video.title || '내 영상') + ' · 표지 미리보기');
+          ui.reelPlaying = false;
+          updateReelRail(p);
+        };
         if (autoplay) { try { var pr = vid.play(); if (pr && pr['catch']) pr['catch'](function () {}); } catch (e) {} }
       }
       setTxt($('#reel-kind'), '🎬 영상');
