@@ -358,7 +358,9 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 }
 .stage-bottom{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:4px;pointer-events:none}
 .stage-cat{align-self:flex-start;font-size:11.5px;font-weight:800;color:#fff;background:rgba(155,107,255,.86);padding:3px 9px;border-radius:99px}
-.stage-title{font-family:var(--font-display);font-size:20px;line-height:1.25;color:#fff;text-shadow:0 2px 14px rgba(10,4,30,.7);word-break:keep-all;overflow-wrap:anywhere}
+.stage-title{flex:1 1 auto;min-width:0;font-family:var(--font-display);font-size:20px;line-height:1.25;color:#fff;text-shadow:0 2px 14px rgba(10,4,30,.7);word-break:keep-all;overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.stage-title:active{opacity:.82}
+.stage-title:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .stage-host{font-size:11.5px;color:rgba(255,255,255,.82);font-family:var(--font-num)}
 .stage-off{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(18,8,42,.34);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
 .stage-off-card{
@@ -647,6 +649,45 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #btnRecStop[hidden],#btnRec[hidden]{display:none!important}
 #recNotice{margin-top:-2px}
 
+/* ── v1.1.1: 실시간 방송 제목 변경 ─────────────────────────── */
+.stage-title-row{display:flex;align-items:flex-end;gap:6px;min-width:0;margin-bottom:18px;pointer-events:auto}
+.stage-title-edit{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  min-height:30px;padding:4px 9px;border-radius:99px;
+  font-size:11px;font-weight:800;color:#fff;white-space:nowrap;
+  background:rgba(30,14,62,.62);border:1px solid rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-tap-highlight-color:transparent;
+}
+.stage-title-edit:active{transform:scale(.96)}
+.stage-title-edit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-top:2px}
+.field-head .field-label{margin-top:0}
+.title-inp-wrap{position:relative;display:flex;align-items:center;min-width:0}
+.title-inp-wrap .inp{padding-right:48px}
+.title-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border-radius:11px;border:1px solid var(--glass-brd);
+  background:var(--glass-2);color:var(--ink-2);font-size:14px;font-weight:800;
+  display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent;
+}
+.title-clear:active{transform:translateY(-50%) scale(.94)}
+.title-ideas .chip{
+  min-height:36px;height:auto;padding:6px 11px;border-radius:14px;
+  font-size:12px;line-height:1.3;white-space:normal;text-align:left;word-break:keep-all;
+}
+.title-ideas .chip.is-on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.title-last{font-size:11.5px;font-weight:700;color:var(--ink-3);font-family:var(--font-num);line-height:1.45;word-break:keep-all}
+.hist-title-row{display:flex;align-items:center;gap:4px;min-width:0}
+.hist-title-row .hist-title{flex:1 1 auto;min-width:0}
+.hist-edit{
+  flex:0 0 auto;width:32px;height:32px;border-radius:10px;padding:0;
+  display:grid;place-items:center;font-size:13px;
+  background:var(--glass-3);border:1px solid var(--line);color:var(--ink-2);
+  -webkit-tap-highlight-color:transparent;
+}
+.hist-edit:active{transform:scale(.94)}
+
 /* ── iPad/iPhone Safari: 홈 화면에 추가 안내 ─────────────── */
 .ios-install{
   background:linear-gradient(135deg,rgba(155,107,255,.24),rgba(255,110,168,.22));
@@ -773,7 +814,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     </div>
     <div class="hero-top">
       <span class="hero-pill">🐰 SWEETSEONU LIVE</span>
-      <span class="hero-pill soft" id="heroVer">v1.1.0</span>
+      <span class="hero-pill soft" id="heroVer">v1.1.1</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -807,8 +848,23 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <span class="sec-tag" id="studioTag">대기 중</span>
     </div>
     <p class="hint">방송 제목 · 카테고리 · 후원 목표를 정하고 [🔴 방송 시작]을 눌러 보세요. 기기 안에서 벌어지는 체험용 스튜디오예요.</p>
-    <label class="field-label" for="liveTitle">방송 제목</label>
-    <input class="inp" id="liveTitle" type="text" maxlength="40" placeholder="오늘 방송 제목을 적어 주세요" autocomplete="off">
+    <div class="field-head">
+      <label class="field-label" for="liveTitle">방송 제목</label>
+      <button class="btn btn-soft btn-sm" id="btnStudioTitleEdit" type="button">✏️ 제목 변경</button>
+    </div>
+    <div class="title-inp-wrap">
+      <input class="inp" id="liveTitle" type="text" maxlength="40" placeholder="오늘 방송 제목을 적어 주세요" autocomplete="off">
+      <button class="title-clear" id="btnTitleClear" type="button" aria-label="방송 제목 지우기" title="제목 지우기">✕</button>
+    </div>
+    <div class="chips title-ideas" id="studioTitleIdeas" role="group" aria-label="추천 방송 제목 칩">
+      <button class="chip" type="button" data-title="라벤더 토끼 서누의 첫 라이브 🐰💜">라벤더 토끼 서누의 첫 라이브 🐰💜</button>
+      <button class="chip" type="button" data-title="오늘도 수다 떨러 왔어요 ☕">오늘도 수다 떨러 왔어요 ☕</button>
+      <button class="chip" type="button" data-title="노래 한 곡 불러 줄게요 🎤">노래 한 곡 불러 줄게요 🎤</button>
+      <button class="chip" type="button" data-title="게임 한 판 같이 해요 🎮">게임 한 판 같이 해요 🎮</button>
+      <button class="chip" type="button" data-title="그림 그리는 토끼 🎨">그림 그리는 토끼 🎨</button>
+      <button class="chip" type="button" data-title="별빛 같은 밤 라이브 ✨">별빛 같은 밤 라이브 ✨</button>
+    </div>
+    <p class="hint" id="titleStudioHint">방송 전·방송 중 언제든 제목을 바꿀 수 있어요 · 추천 칩을 누르면 한 번에 바뀌고, 무대 위 제목을 탭해도 편집창이 열려요.</p>
     <div class="field-label">카테고리</div>
     <div class="chips" id="catChips" role="group" aria-label="방송 카테고리">
       <button class="chip is-on" type="button" data-cat="토크">💬 토크</button>
@@ -873,7 +929,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
       <div class="stage-bottom">
         <span class="stage-cat" id="stageCat">💬 토크</span>
-        <div class="stage-title" id="stageTitle">라벤더 토끼 서누의 첫 라이브 🐰💜</div>
+        <div class="stage-title-row">
+          <div class="stage-title" id="stageTitle" role="button" tabindex="0" aria-label="방송 제목 변경 — 탭해서 바꾸기">라벤더 토끼 서누의 첫 라이브 🐰💜</div>
+          <button class="stage-title-edit" id="btnStageTitleEdit" type="button" aria-label="방송 제목 변경">✏️ 제목 변경</button>
+        </div>
         <div class="stage-host">@sweetseoun · 스위트서누</div>
       </div>
       <div class="stage-off" id="stageOff">
@@ -1059,7 +1118,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 라이브 v1.1.0 · 내 기기 카메라·화면 방송 화면 · 로컬 녹화 · 모의 수익</div>
+    <div class="foot-ver">스위트서누 라이브 v1.1.1 · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면 · 로컬 녹화 · 모의 수익</div>
   </footer>
 </main>
 
@@ -1171,6 +1230,34 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   </div>
 </div>
 
+<!-- ── 방송 제목 변경 시트 (v1.1.1) ────────────────────── -->
+<div class="scrim" id="sheetTitle" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitleTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetTitleTitle">✏️ 방송 제목 변경</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint" id="titleSheetHint">방송 전·방송 중 언제든 제목을 바꿀 수 있어요. 저장하면 방송 화면·결산 카드·종료 기록에 바로 반영되고, 채팅에 한 줄 알림이 남아요.</p>
+    <label class="field-label" for="titleEditInput">방송 제목 (최대 40자)</label>
+    <input class="inp" id="titleEditInput" type="text" maxlength="40" placeholder="오늘 방송 제목을 적어 주세요" autocomplete="off">
+    <div class="field-label">추천 제목</div>
+    <div class="chips title-ideas" id="titleIdeas" role="group" aria-label="추천 제목 칩 6종">
+      <button class="chip" type="button" data-title="라벤더 토끼 서누의 첫 라이브 🐰💜">라벤더 토끼 서누의 첫 라이브 🐰💜</button>
+      <button class="chip" type="button" data-title="오늘도 수다 떨러 왔어요 ☕">오늘도 수다 떨러 왔어요 ☕</button>
+      <button class="chip" type="button" data-title="노래 한 곡 불러 줄게요 🎤">노래 한 곡 불러 줄게요 🎤</button>
+      <button class="chip" type="button" data-title="게임 한 판 같이 해요 🎮">게임 한 판 같이 해요 🎮</button>
+      <button class="chip" type="button" data-title="그림 그리는 토끼 🎨">그림 그리는 토끼 🎨</button>
+      <button class="chip" type="button" data-title="별빛 같은 밤 라이브 ✨">별빛 같은 밤 라이브 ✨</button>
+    </div>
+    <p class="title-last" id="titleEditLast" role="status" aria-live="polite"></p>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn btn-primary" id="btnTitleSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <input type="file" id="fileAva" accept="image/*" hidden>
@@ -1178,7 +1265,9 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라이브 · app.js (v1.1.0 · 47번)
+   스위트서누 라이브 · app.js (v1.1.1 · 47번)
+   ✏️ 실시간 방송 제목 변경(방송 전·방송 중 · 무대 제목 탭 · ✏️ 제목 변경 시트 ·
+   추천 제목 칩 6종 · 빠른 지우기 ✕ · 지난 방송 기록 제목 수정) ·
    🔴 LIVE 방송 스튜디오(제목·카테고리·목표·타이머) ·
    📺 방송 화면 — 일러스트 / 📷 실제 카메라(전·후면 전환·거울 반전·마이크 ON/OFF·끄기) /
    🖥️ 화면 공유(getDisplayMedia) · 🎬 로컬 방송 녹화(MediaRecorder → .webm/.mp4 저장) ·
@@ -1201,7 +1290,17 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   var APP_NAME = '스위트서누 라이브';
   var APP_URL = 'https://sweetseoun.github.io/live/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.1.0';
+  var VERSION = '1.1.1';
+  var DEFAULT_TITLE = '라벤더 토끼 서누의 첫 라이브 🐰💜';
+  var TITLE_MAX = 40;
+  var TITLE_IDEAS = [
+    '라벤더 토끼 서누의 첫 라이브 🐰💜',
+    '오늘도 수다 떨러 왔어요 ☕',
+    '노래 한 곡 불러 줄게요 🎤',
+    '게임 한 판 같이 해요 🎮',
+    '그림 그리는 토끼 🎨',
+    '별빛 같은 밤 라이브 ✨'
+  ];
   var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
   var LS = 'sweetseonu.live.v1';
   var LS_IOS_HINT = 'sweetseonu.live.iosInstall.v1';
@@ -1474,6 +1573,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     ['gifts', 'broadcasts', 'accounts', 'payouts'].forEach(function (k) { if (!Array.isArray(s[k])) s[k] = []; });
     if (s.session && (!s.session.live || !s.session.startedAt)) s.session = null;
     if (s.session) {
+      if (typeof s.session.title !== 'string' || !s.session.title) s.session.title = s.studio.title || DEFAULT_TITLE;
       if (typeof s.session.giftTotal !== 'number') s.session.giftTotal = 0;
       if (typeof s.session.giftCount !== 'number') s.session.giftCount = 0;
       if (typeof s.session.likes !== 'number') s.session.likes = 0;
@@ -1504,6 +1604,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   var replyTimer = null;
   var coverImg = null;
   var cardBgImg = null;
+  var titleSheetTarget = null;   /* null = 현재 방송 제목 · 방송 id = 지난 방송 기록 수정 */
+  var lastTitleChange = null;    /* { ts, title } 최근 제목 변경 한 줄 */
   var audio = { ctx: null, bgmTimer: null, bgmStep: 0 };
 
   function saveState() {
@@ -1589,7 +1691,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile'];
+  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
@@ -1677,7 +1779,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
     var li = $('#liveTitle');
     if (li && document.activeElement !== li) li.value = title;
-    if (li) li.disabled = live;
+    if (li) li.disabled = false;   /* v1.1.1: 방송 중에도 제목을 바로 바꿀 수 있어요 */
+    updateTitleIdeasState(title);
 
     $$('#catChips .chip').forEach(function (b) {
       b.classList.toggle('is-on', b.getAttribute('data-cat') === cat);
@@ -2447,6 +2550,126 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     }, 2400);
   }
 
+  /* ── 방송 제목 (v1.1.1 · 방송 전·방송 중 실시간 변경) ─────── */
+  function cleanTitle(v) {
+    var t = trim(v).replace(/\s+/g, ' ');
+    if (t.length > TITLE_MAX) t = t.slice(0, TITLE_MAX);
+    return t;
+  }
+  function currentTitle() {
+    var s = state.session;
+    if (s && s.live && typeof s.title === 'string' && s.title) return s.title;
+    return state.studio.title || DEFAULT_TITLE;
+  }
+  function broadcastById(id) {
+    for (var i = 0; i < state.broadcasts.length; i++) if (state.broadcasts[i].id === id) return state.broadcasts[i];
+    return null;
+  }
+  function updateTitleIdeasState(cur) {
+    $$('.title-ideas .chip').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-title') === cur);
+    });
+  }
+  function applyTitle(raw, opts) {
+    opts = opts || {};
+    var t = cleanTitle(raw) || DEFAULT_TITLE;
+    var live = !!(state.session && state.session.live);
+    var prev = live ? state.session.title : state.studio.title;
+    var changed = prev !== t;
+    /* 방송 중이면 session.title · 항상 studio.title 을 동시에 즉시 갱신
+       → 무대 제목 · 결산 카드 · 저장(localStorage) · 방송 종료 기록(hist-title)에 바로 반영 */
+    state.studio.title = t;
+    if (state.session) state.session.title = t;
+    if (opts.syncInput !== false) {
+      var li = $('#liveTitle');
+      if (li && li.value !== t) li.value = t;
+    }
+    var st = $('#stageTitle'); if (st) st.textContent = t;
+    updateTitleIdeasState(t);
+    saveState();
+    if (changed) {
+      lastTitleChange = { ts: Date.now(), title: t };
+      if (opts.notify) addChatSys('✏️ 방송 제목을 "' + t + '"로 바꿨어요');
+    }
+    if (opts.redraw !== false) drawCard();
+    return changed;
+  }
+  function renderTitleLast() {
+    var el = $('#titleEditLast'); if (!el) return;
+    el.textContent = lastTitleChange
+      ? ('최근 변경 · ' + fmtDateTime(lastTitleChange.ts) + ' · "' + lastTitleChange.title + '"')
+      : '최근 변경 · 아직 없음 — 제목을 바꾸면 채팅에 알림 한 줄이 남아요.';
+  }
+  function openTitleSheet(target) {
+    var b = target ? broadcastById(target) : null;
+    titleSheetTarget = b ? b.id : null;
+    var title, heading, hint;
+    if (b) {
+      title = b.title;
+      heading = '✏️ 지난 방송 제목 수정';
+      hint = '이미 끝난 방송 기록의 제목을 바꿔요. 저장하면 방송 기록과 결산 카드에 바로 반영돼요.';
+    } else {
+      title = currentTitle();
+      heading = '✏️ 방송 제목 변경';
+      hint = '방송 전·방송 중 언제든 제목을 바꿀 수 있어요. 저장하면 방송 화면·결산 카드·종료 기록에 바로 반영되고, 채팅에 한 줄 알림이 남아요.';
+    }
+    var h = $('#sheetTitleTitle'); if (h) h.textContent = heading;
+    var hn = $('#titleSheetHint'); if (hn) hn.textContent = hint;
+    var inp = $('#titleEditInput'); if (inp) inp.value = title;
+    updateTitleIdeasState(title);
+    renderTitleLast();
+    openScrim('sheetTitle');
+    try { if (inp && inp.focus) inp.focus(); } catch (e) {}
+  }
+  function saveTitleSheet() {
+    var raw = $('#titleEditInput') ? $('#titleEditInput').value : '';
+    var t = cleanTitle(raw) || DEFAULT_TITLE;
+    if (titleSheetTarget) {
+      var b = broadcastById(titleSheetTarget);
+      if (!b) { titleSheetTarget = null; closeSheets(); toast('방송 기록을 찾지 못했어요'); return; }
+      if (b.title === t) { closeSheets(); toast('바뀐 제목이 없어요'); return; }
+      b.title = t;
+      lastTitleChange = { ts: Date.now(), title: t };
+      saveState();
+      renderEarn();
+      drawCard();
+      addChatSys('✏️ 지난 방송 제목을 "' + t + '"로 바꿨어요');
+      titleSheetTarget = null;
+      closeSheets();
+      toast('✏️ 방송 기록 제목을 바꿨어요');
+      return;
+    }
+    if (currentTitle() === t) { closeSheets(); toast('바뀐 제목이 없어요'); return; }
+    applyTitle(t, { notify: true, syncInput: true });
+    closeSheets();
+    toast('✏️ 방송 제목을 바꿨어요');
+  }
+  function clearStudioTitle() {
+    var li = $('#liveTitle');
+    if (li) { li.value = ''; try { li.focus(); } catch (e) {} }
+    var changed = applyTitle(DEFAULT_TITLE, { notify: true, syncInput: false });
+    if (changed) toast('제목을 비웠어요 · 새 제목을 적어 주세요');
+  }
+  function onStudioTitleIdea(ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-title]') : null;
+    if (!btn) return;
+    applyTitle(btn.getAttribute('data-title'), { notify: true, syncInput: true });
+    toast('✏️ 방송 제목을 바꿨어요');
+  }
+  function onTitleIdea(ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-title]') : null;
+    if (!btn) return;
+    var t = cleanTitle(btn.getAttribute('data-title')) || DEFAULT_TITLE;
+    var inp = $('#titleEditInput'); if (inp) inp.value = t;
+    updateTitleIdeasState(t);
+    try { if (inp && inp.focus) inp.focus(); } catch (e) {}
+  }
+  function editBroadcastTitle(ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-edit-broadcast]') : null;
+    if (!btn) return;
+    openTitleSheet(btn.getAttribute('data-edit-broadcast'));
+  }
+
   /* ── 선물 도착 ────────────────────────────────────────────── */
   function giftArrived(gift, from) {
     if (!gift) return;
@@ -2676,7 +2899,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       html += '<div class="hist">' +
         '<div class="hist-ico" aria-hidden="true">' + (CAT_ICO[b.category] || '🎬') + '</div>' +
         '<div class="hist-main">' +
-          '<div class="hist-title">' + esc(b.title) + '</div>' +
+          '<div class="hist-title-row">' +
+            '<div class="hist-title">' + esc(b.title) + '</div>' +
+            '<button class="hist-edit" type="button" data-edit-broadcast="' + esc(b.id) + '" aria-label="방송 제목 수정: ' + esc(b.title) + '" title="방송 제목 수정">✏️</button>' +
+          '</div>' +
           '<div class="hist-meta">' + fmtDateTime(b.startedAt) + ' · ' + fmtDur(b.seconds) + ' · 최고 ' + fmt(b.peak) + '명 · ❤️ ' + fmt(b.likes) + '</div>' +
         '</div>' +
         '<div class="hist-rev"><b>' + won(b.revenue) + '</b><small>선물 ' + fmt(b.giftCount) + '개</small></div>' +
@@ -3612,11 +3838,30 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
     /* 스튜디오 */
     on($('#liveTitle'), 'input', function (ev) {
-      if (state.session) return;
-      state.studio.title = trim(ev.target.value) || '라벤더 토끼 서누의 첫 라이브 🐰💜';
-      saveState();
-      var st = $('#stageTitle'); if (st) st.textContent = state.studio.title;
+      /* v1.1.1: 방송 중에도 제목을 실시간으로 바꾼다 (session.title + studio.title 동시 갱신) */
+      applyTitle(ev.target.value, { notify: false, syncInput: false });
     });
+    on($('#btnTitleClear'), 'click', clearStudioTitle);
+    on($('#studioTitleIdeas'), 'click', onStudioTitleIdea);
+    on($('#btnStudioTitleEdit'), 'click', function () { openTitleSheet(null); });
+    /* 무대 위 제목 탭 · ✏️ 제목 변경 버튼 → 간편 제목 변경 시트 */
+    on($('#stageTitle'), 'click', function () { openTitleSheet(null); });
+    on($('#stageTitle'), 'keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        if (ev.preventDefault) ev.preventDefault();
+        openTitleSheet(null);
+      }
+    });
+    on($('#btnStageTitleEdit'), 'click', function () { openTitleSheet(null); });
+    /* 간편 제목 변경 시트 */
+    on($('#titleIdeas'), 'click', onTitleIdea);
+    on($('#btnTitleSave'), 'click', saveTitleSheet);
+    on($('#titleEditInput'), 'input', function (ev) { updateTitleIdeasState(cleanTitle(ev.target.value)); });
+    on($('#titleEditInput'), 'keydown', function (ev) {
+      if (ev.key === 'Enter') { if (ev.preventDefault) ev.preventDefault(); saveTitleSheet(); }
+    });
+    /* 지난 방송 기록 ✏️ → 그 방송의 제목 수정 */
+    on($('#historyList'), 'click', editBroadcastTitle);
     on($('#catChips'), 'click', function (ev) {
       if (state.session) return;
       var btn = ev.target.closest ? ev.target.closest('[data-cat]') : null;
@@ -3843,11 +4088,13 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       getState: function () { return state; },
       createSeed: seedState, normalizeState: normalizeState, saveState: saveState,
       startLive: startLive, stopLive: stopLive, giftArrived: giftArrived,
+      applyTitle: applyTitle, getTitle: currentTitle, openTitleSheet: openTitleSheet, saveTitleSheet: saveTitleSheet,
+      DEFAULT_TITLE: DEFAULT_TITLE, TITLE_MAX: TITLE_MAX, TITLE_IDEAS: TITLE_IDEAS,
       addGift: function (gid) { var g = giftById(gid); if (g) giftArrived(g, randomViewer()); },
       calcSettle: calcSettle, withdrawable: withdrawable, totalRevenue: totalRevenue,
       todayRevenue: todayRevenue, maskAccount: maskAccount, defaultAccount: defaultAccount,
       isHttpsUrl: isHttpsUrl, linkUrlOf: linkUrlOf, drawCard: drawCard, setCardMode: setCardMode,
-      drawBroadcastCard: drawBroadcastCard, drawStatementCard: drawStatementCard,
+      drawBroadcastCard: drawBroadcastCard, drawStatementCard: drawStatementCard, cardBroadcastData: cardBroadcastData,
       GIFTS: GIFTS, BANKS: BANKS, CATS: CATS, PAY_STATUS: PAY_STATUS,
       DEFAULT_TOSS_URL: DEFAULT_TOSS_URL, DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL,
       setStageMode: setStageMode, startCamera: startCamera, startScreen: startScreen,
