@@ -590,6 +590,42 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
 .check-row input{width:18px;height:18px;accent-color:var(--mint);flex:none}
 .cpick small{font-size:8.5px;color:var(--ink-3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pay-status.is-prog{background:var(--sky-soft);border-color:var(--sky);color:var(--sky-2)}
+
+/* ── v1.1.0 커미션 의뢰 참고 그림·사진 ─────────────────── */
+.comm-media{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-width:0}
+.cimg-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.cimg-row:empty{display:none}
+.cimg-th{position:relative;width:62px;height:62px;flex:none;display:block}
+.cimg-open{display:block;width:62px;height:62px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);padding:0;cursor:pointer}
+.cimg-open img{width:100%;height:100%;object-fit:cover;display:block}
+.cimg-open--static{cursor:default}
+.cimg-open:active{transform:scale(.96)}
+.cimg-ph{width:100%;height:100%;display:grid;place-items:center;font-size:18px;color:var(--ink-3);background:var(--bg-2)}
+.cimg-x{position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--char);color:var(--char-ink);font-size:10.5px;font-weight:800;display:grid;place-items:center;border:1.5px solid var(--panel);line-height:1;box-shadow:var(--shadow-sm)}
+.cimg-add{width:62px;height:62px;flex:none;border-radius:12px;border:1.5px dashed var(--mint);background:var(--mint-soft);color:var(--mint-2);font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;padding:2px;text-align:center}
+.cimg-add b{font-size:16px;font-weight:700;line-height:1}
+.cimg-add:active{transform:scale(.96)}
+.cimg-add--wide{width:100%;height:42px;flex-direction:row;gap:5px;font-size:12px;border-radius:13px}
+.cimg-add--wide b{font-size:16px}
+.comm-media-cap{font-size:10px;font-weight:700;color:var(--ink-3);line-height:1.4}
+.comm-attach{display:flex;flex-direction:column;gap:7px;min-width:0}
+.comm-attach-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.comm-attach-label{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.comm-attach-label small{font-size:10.5px;font-weight:700;color:var(--ink-3);margin-left:2px}
+.comm-attach-count{font-family:var(--font-num);font-size:12px;font-weight:700;color:var(--mint-2);white-space:nowrap}
+#cm-img-row{min-height:0}
+#cm-img-row:empty{display:none}
+#sheet-cimg{align-items:center;padding:14px}
+.cimg-box{width:100%;max-width:452px;max-height:92vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;min-width:0}
+.cimg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 12px 8px;flex:none;min-width:0}
+.cimg-head{min-width:0;flex:1}
+.cimg-cap{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cimg-sub{font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cimg-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#100c24;padding:8px;overflow:hidden}
+#cimg-img{max-width:100%;max-height:64vh;width:auto;height:auto;object-fit:contain;display:block;border-radius:8px;margin:0 auto}
+.cimg-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));flex:none}
+.cimg-nav .btn{flex:1;min-height:40px;padding:6px 8px}
+.cimg-count{font-family:var(--font-num);font-size:13px;font-weight:700;color:var(--mint-2);white-space:nowrap;flex:none;min-width:42px;text-align:center}
 </style>
 </head>
 <body>
@@ -879,7 +915,7 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b>1.0.1</b></li>
+          <li><span>버전</span><b>1.1.0</b></li>
           <li><span>저장</span><b>기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>수익·정산</span><b>모의 수익·정산 · 계좌는 localStorage 전용</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -1012,6 +1048,16 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
       <label class="field">연결 캐릭터<select id="cm-work"></select></label>
       <label class="field">의뢰 금액 (원)<input id="cm-price" type="number" min="5000" max="1000000" step="1000" inputmode="numeric" placeholder="예: 30000"></label>
       <label class="field">요청 메모 (선택)<input id="cm-note" type="text" maxlength="80" placeholder="예: 라벤더 배경으로 부탁해요" autocomplete="off"></label>
+      <div class="comm-attach" id="cm-attach">
+        <div class="comm-attach-head">
+          <span class="comm-attach-label">참고 그림·사진 첨부 <small>(최대 4장)</small></span>
+          <span class="comm-attach-count" id="cm-img-count">0/4</span>
+        </div>
+        <input type="file" id="cm-img-input" accept="image/*" multiple hidden>
+        <div class="cimg-row" id="cm-img-row"></div>
+        <button class="cimg-add cimg-add--wide" id="cm-img-add" type="button"><b aria-hidden="true">＋</b><span>그림·사진 고르기</span></button>
+        <p class="mini-hint">고른 사진은 긴 변 640px 이내 JPEG로 줄여 미리보기를 만들고, 의뢰를 등록하면 기기 안 IndexedDB(creatorchar-media)에 저장돼 새로고침·앱 재시작 후에도 유지돼요.</p>
+      </div>
       <p class="err-box" id="cm-err" hidden></p>
       <p class="mini-hint">등록한 의뢰는 접수 → 스케치 → 채색 → 완성(모의) 순서로 진행돼요.</p>
     </div>
@@ -1227,16 +1273,42 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
   </div>
 </div>
 
+<!-- ══ 커미션 참고 그림·사진 크게 보기 (라이트박스) ═══ -->
+<div class="scrim center" id="sheet-cimg" role="dialog" aria-modal="true" aria-labelledby="cimg-cap">
+  <div class="cimg-box">
+    <div class="cimg-top">
+      <div class="cimg-head">
+        <p class="cimg-cap" id="cimg-cap">참고 그림·사진</p>
+        <p class="cimg-sub" id="cimg-sub">크게 보기</p>
+      </div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="cimg-stage" id="cimg-stage">
+      <img id="cimg-img" alt="참고 그림·사진 크게 보기" decoding="async" hidden>
+    </div>
+    <div class="cimg-nav">
+      <button class="btn" id="cimg-prev" type="button">‹ 이전</button>
+      <span class="cimg-count" id="cimg-count">1 / 1</span>
+      <button class="btn" id="cimg-next" type="button">다음 ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 기존 의뢰 카드에 참고 그림·사진 추가 (공용 파일 선택) ══ -->
+<input type="file" id="comm-add-input" accept="image/*" multiple hidden>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 크리에이터 캐릭터 · SWEET SEONU CREATOR CHARACTER v1.0.1
+   스위트서누 크리에이터 캐릭터 · SWEET SEONU CREATOR CHARACTER v1.1.0
    · 🏠 크리에이터 홈 & 포트폴리오: 프로필 카드([프사 변경]·[편집]·[공유]) · 팔로워/작품 수/누적 수익
      · 검색(#태그) · 필터(전체/판매중/커미션/찜) · 격자/카드 전환 · + 새 캐릭터 등록(사진 → IndexedDB)
      · 캐릭터 상세([구매 모의]·[커미션 문의]·[💝 후원하기]·[🎨 명함/작품 카드 PNG])
    · 🎨 커미션 보드: 오픈/마감 토글 · 슬롯 관리(N/총명) · 가격표 템플릿 4종(두상·반신·전신·캐릭터 시트)
      · + 새 의뢰 등록(모의) · 진행 상태 접수 → 스케치 → 채색 → 완성(모의)
+     · v1.1.0 의뢰 참고 그림·사진 첨부(최대 4장 · 640px 이내 JPEG 리사이즈 · IndexedDB creatorchar-media)
+       새 의뢰 시트 첨부 · 카드 썸네일 줄 · [+ 사진 추가] · 썸네일 ✕ 삭제 · 라이트박스(‹ › 넘기기) · 카드별 갱신(HTML 시그니처 캐시)
    · 💬 팬 소통: 캐릭터·팬별 1:1 대화방(성격별 키워드 자동 응답 · localStorage 저장)
      · 방 안 [💝 후원] [🎁 선물 4종] → 모의 후원 시 감사 답장 자동 도착 + 누적 수익 반영
    · 💝 수익·정산: 판매+커미션+후원 누적 수익 · 카카오페이(기본 https://qr.kakaopay.com/Ej7mYPCqg) · 토스 빈 링크→설정 시트
@@ -1256,7 +1328,7 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
   var APP_NAME = '스위트서누 크리에이터 캐릭터';
   var APP_URL = 'https://sweetseoun.github.io/creator-char/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.1';
+  var VERSION = '1.1.0';
   var LS = 'creatorchar.data.v1';
   var DB_NAME = 'creatorchar-media';
   var CARD_W = 1080, CARD_H = 1350;
@@ -1506,6 +1578,8 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
   var COMM_STATUSES = ['접수', '스케치', '채색', '완성(모의)'];
   var COMM_PRICE_MIN = 5000, COMM_PRICE_MAX = 1000000;
   var SLOT_MIN = 1, SLOT_MAX = 10;
+  /* 의뢰 참고 그림·사진: 최대 4장 · 긴 변 640px 이내 JPEG 경량 리사이즈 · IndexedDB(creatorchar-media) media 스토어 'cmimg-…' 키 */
+  var COMM_IMG_MAX = 4, COMM_IMG_SIDE = 640, COMM_IMG_Q = 0.82;
   function findTemplate(id) { for (var i = 0; i < COMM_TEMPLATES.length; i++) if (COMM_TEMPLATES[i].id === id) return COMM_TEMPLATES[i]; return null; }
 
   /* ── 선물 4종 ─────────────────────────────────────────────── */
@@ -1604,6 +1678,14 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     if (!isFinite(price) || price < COMM_PRICE_MIN || price > COMM_PRICE_MAX) return null;
     var ds = /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : todayStr();
     var tpl = findTemplate(r.type);
+    var imgs = [];
+    if (Array.isArray(r.imgs)) {
+      for (var i = 0; i < r.imgs.length && imgs.length < COMM_IMG_MAX; i++) {
+        var ref = r.imgs[i];
+        if (typeof ref !== 'string') continue;
+        if (ref.indexOf('idb:') === 0 || ref.indexOf('data:image/') === 0) imgs.push(ref);
+      }
+    }
     return {
       id: id,
       no: String(r.no || ('REQ-' + ds.replace(/-/g, '') + '-001')).slice(0, 24),
@@ -1615,7 +1697,8 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
       note: trimStr(r.note).slice(0, 80),
       status: COMM_STATUSES.indexOf(r.status) >= 0 ? r.status : '접수',
       date: ds,
-      ts: Number(r.ts) || Date.now()
+      ts: Number(r.ts) || Date.now(),
+      imgs: imgs
     };
   }
   function normalizeChatMsg(m) {
@@ -1793,6 +1876,9 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     }
     push(state.me.avatar); push(state.me.cover);
     state.custom.forEach(function (c) { push(c.img); });
+    state.comm.requests.forEach(function (r) {
+      (r.imgs || []).forEach(function (ref) { push(ref); });
+    });
     if (!keys.length) return;
     var left = keys.length;
     keys.forEach(function (key) {
@@ -1800,6 +1886,62 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
       if (key.indexOf('char-') === 0) loadCharImg(key.slice(5), done);
       else loadMedia(key, done);
     });
+  }
+  function idbAvailable() { return typeof indexedDB !== 'undefined' && !!indexedDB; }
+  function deleteMediaKey(key) {
+    if (!key) return;
+    try { delete mediaCache[key]; } catch (e) {}
+    withMediaDb(function (db) {
+      if (!db) return;
+      try { db.transaction('media', 'readwrite').objectStore('media').delete(key); } catch (e) {}
+    });
+  }
+  /* 의뢰 참고 그림·사진: ref 는 'idb:cmimg-<요청ID>-<이미지ID>' 또는 IndexedDB 미지원 시 data URL */
+  function commImgCount(r) { return r && Array.isArray(r.imgs) ? r.imgs.length : 0; }
+  function commImgSig(r) {
+    var imgs = r && Array.isArray(r.imgs) ? r.imgs : [];
+    var ids = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var ref = String(imgs[i] || '');
+      ids.push(ref.indexOf('idb:') === 0 ? ref.slice(4) : ('d' + ref.length + '.' + i));
+    }
+    return imgs.length + ':' + ids.join(',');
+  }
+  function newCommImgKey(reqId) {
+    return 'cmimg-' + String(reqId || 'cm').replace(/[^a-z0-9_-]/gi, '') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function saveCommImage(key, dataUrl) {
+    if (!idbAvailable()) return dataUrl;
+    storeMedia(key, dataUrl, function (ref) {
+      if (ref !== 'idb:' + key) replaceCommImgRef('idb:' + key, ref);
+    });
+    return 'idb:' + key;
+  }
+  function replaceCommImgRef(oldRef, newRef) {
+    if (!oldRef || !newRef || oldRef === newRef || !state || !state.comm) return false;
+    var changed = [];
+    state.comm.requests.forEach(function (r) {
+      if (!Array.isArray(r.imgs)) return;
+      var hit = false;
+      for (var i = 0; i < r.imgs.length; i++) {
+        if (r.imgs[i] === oldRef) { r.imgs[i] = newRef; hit = true; }
+      }
+      if (hit) changed.push(r.id);
+    });
+    if (!changed.length) return false;
+    persist();
+    changed.forEach(function (id) { patchCommCard(id); });
+    return true;
+  }
+  function buildCommImgRefs(reqId, dataUrls) {
+    var out = [];
+    if (!Array.isArray(dataUrls)) return out;
+    for (var i = 0; i < dataUrls.length && out.length < COMM_IMG_MAX; i++) {
+      var u = dataUrls[i];
+      if (typeof u !== 'string' || u.indexOf('data:image/') !== 0) continue;
+      out.push(saveCommImage(newCommImgKey(reqId), u));
+    }
+    return out;
   }
   function avatarSrc() { return mediaSrc(state.me.avatar, 'chars/me.jpg'); }
   function coverSrc() { return mediaSrc(state.me.cover, 'cardbg.jpg'); }
@@ -2123,6 +2265,70 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     var t = findTemplate(id);
     return t ? t.price : 30000;
   }
+  function findCommReq(id) {
+    if (!state || !state.comm || !Array.isArray(state.comm.requests)) return null;
+    for (var i = 0; i < state.comm.requests.length; i++) if (state.comm.requests[i].id === id) return state.comm.requests[i];
+    return null;
+  }
+  function sortedCommReqs() {
+    return state.comm.requests.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  }
+  function commImgThumbHtml(ref, idx) {
+    var src = mediaSrc(ref, '');
+    var inner = src
+      ? '<img src="' + esc(src) + '" width="280" height="280" loading="lazy" decoding="async" alt="참고 그림·사진 ' + (idx + 1) + '">'
+      : '<span class="cimg-ph" aria-hidden="true">🖼</span>';
+    return '<span class="cimg-th">' +
+      '<button class="cimg-open" type="button" data-cact="viewimg" data-cimg-idx="' + idx + '" aria-label="참고 그림·사진 ' + (idx + 1) + ' 크게 보기">' + inner + '</button>' +
+      '<button class="cimg-x" type="button" data-cact="delimg" data-cimg-idx="' + idx + '" aria-label="참고 그림·사진 ' + (idx + 1) + ' 삭제">✕</button>' +
+    '</span>';
+  }
+  function commItemHtml(r) {
+    var idx = COMM_STATUSES.indexOf(r.status); if (idx < 0) idx = 0;
+    var stCls = idx === 3 ? ' is-done' : (idx === 2 ? ' is-prog' : (idx === 1 ? ' is-review' : ''));
+    var nextLabel = idx < COMM_STATUSES.length - 1 ? COMM_STATUSES[idx + 1] + '로' : '';
+    var tpl = findTemplate(r.type);
+    var imgs = Array.isArray(r.imgs) ? r.imgs : [];
+    var thumbs = '';
+    for (var i = 0; i < imgs.length; i++) thumbs += commImgThumbHtml(imgs[i], i);
+    var addBtn = imgs.length < COMM_IMG_MAX
+      ? '<button class="cimg-add" type="button" data-cact="addimg" aria-label="참고 그림·사진 추가"><b aria-hidden="true">＋</b><span>사진 추가</span></button>'
+      : '';
+    var cap = imgs.length ? '참고 그림·사진 ' + imgs.length + '/' + COMM_IMG_MAX + '장' : '아직 참고 그림·사진이 없어요';
+    return '<li class="led-item comm-item" data-comm-id="' + esc(r.id) + '" data-img-sig="' + esc(commImgSig(r)) + '">' +
+      '<span class="led-ico" aria-hidden="true">🎨</span>' +
+      '<div class="led-main">' +
+        '<p class="led-title">' + esc(r.fan) + ' · ' + esc(tpl ? tpl.name : r.type) + ' <span class="pay-status' + stCls + '">' + esc(r.status) + '</span></p>' +
+        '<p class="led-sub">' + esc(r.no) + ' · ' + esc(r.workName || '캐릭터 미지정') + ' · ' + esc(r.date) + '</p>' +
+        (r.note ? '<p class="led-sub">“' + esc(r.note) + '”</p>' : '') +
+        '<div class="comm-media" data-cmedia="' + esc(r.id) + '">' +
+          '<div class="cimg-row">' + thumbs + addBtn + '</div>' +
+          '<p class="comm-media-cap">' + cap + '</p>' +
+        '</div>' +
+        '<div class="pay-acts">' + (nextLabel ? '<button class="linkbtn mint" type="button" data-cact="next">' + esc(nextLabel) + ' →</button>' : '') + '</div>' +
+      '</div>' +
+      '<b class="led-amt">' + won(r.price) + '</b></li>';
+  }
+  function commListHtml(list) {
+    if (!list.length) return '<li class="led-empty">아직 등록된 의뢰가 없어요.<br>위 가격표 템플릿이나 [＋ 새 의뢰 등록(모의)]로 첫 의뢰를 받아 보세요.</li>';
+    return list.map(commItemHtml).join('');
+  }
+  /* 첨부 수·ID(시그니처)가 바뀔 때만 해당 의뢰 카드 하나를 교체하고, #comm-list 의 setHTML 캐시를 맞춘다 */
+  function patchCommCard(id) {
+    var cl = $('#comm-list'); if (!cl || !state || !state.comm) return false;
+    var html = commListHtml(sortedCommReqs());
+    if (cl.__html === html) return false;
+    var sel = '.comm-item[data-comm-id="' + String(id).replace(/"/g, '') + '"]';
+    var li = cl.querySelector(sel);
+    if (!li || !cl.__html) return setHTML(cl, html);
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    var next = tmp.querySelector(sel);
+    if (!next || !next.parentNode) return setHTML(cl, html);
+    cl.replaceChild(next, li);
+    cl.__html = html;
+    return true;
+  }
   function renderComm() {
     if (!state) return;
     var c = state.comm;
@@ -2154,26 +2360,7 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
 
     var cl = $('#comm-list');
     if (cl) {
-      var list = c.requests.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-      if (!list.length) {
-        setHTML(cl, '<li class="led-empty">아직 등록된 의뢰가 없어요.<br>위 가격표 템플릿이나 [＋ 새 의뢰 등록(모의)]로 첫 의뢰를 받아 보세요.</li>');
-      } else {
-        setHTML(cl, list.map(function (r) {
-          var idx = COMM_STATUSES.indexOf(r.status); if (idx < 0) idx = 0;
-          var stCls = idx === 3 ? ' is-done' : (idx === 2 ? ' is-prog' : (idx === 1 ? ' is-review' : ''));
-          var nextLabel = idx < COMM_STATUSES.length - 1 ? COMM_STATUSES[idx + 1] + '로' : '';
-          var tpl = findTemplate(r.type);
-          return '<li class="led-item comm-item" data-comm-id="' + esc(r.id) + '">' +
-            '<span class="led-ico" aria-hidden="true">🎨</span>' +
-            '<div class="led-main">' +
-              '<p class="led-title">' + esc(r.fan) + ' · ' + esc(tpl ? tpl.name : r.type) + ' <span class="pay-status' + stCls + '">' + esc(r.status) + '</span></p>' +
-              '<p class="led-sub">' + esc(r.no) + ' · ' + esc(r.workName || '캐릭터 미지정') + ' · ' + esc(r.date) + '</p>' +
-              (r.note ? '<p class="led-sub">“' + esc(r.note) + '”</p>' : '') +
-              '<div class="pay-acts">' + (nextLabel ? '<button class="linkbtn mint" type="button" data-cact="next">' + esc(nextLabel) + ' →</button>' : '') + '</div>' +
-            '</div>' +
-            '<b class="led-amt">' + won(r.price) + '</b></li>';
-        }).join(''));
-      }
+      setHTML(cl, commListHtml(sortedCommReqs()));
     }
   }
   function setCommOpen(open) {
@@ -2220,6 +2407,204 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
       if (curW && findWork(curW)) ws.value = curW;
     }
   }
+  /* ── 커미션 의뢰 참고 그림·사진 (v1.1.0) ────────────────── */
+  var cmDraftImgs = [];
+  var commAddReqId = null;
+  var lbReqId = null, lbIdx = 0, lbRefs = [];
+  function resizeCommPhoto(file, cb) {
+    if (!file) return cb(null);
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var iw = img.naturalWidth || img.width || 0;
+        var ih = img.naturalHeight || img.height || 0;
+        if (!iw || !ih) return cb(null);
+        var scale = Math.min(1, COMM_IMG_SIDE / Math.max(iw, ih));
+        var w = Math.max(1, Math.round(iw * scale));
+        var h = Math.max(1, Math.round(ih * scale));
+        try {
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var url = c.toDataURL('image/jpeg', COMM_IMG_Q);
+          cb(typeof url === 'string' && url.indexOf('data:image/') === 0 ? url : null);
+        } catch (e) { cb(null); }
+      };
+      img.onerror = function () { cb(null); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { cb(null); };
+    try { reader.readAsDataURL(file); } catch (e) { cb(null); }
+  }
+  /* 여러 장 선택 → 순서대로 긴 변 640px 이내 JPEG 로 줄여 room 장까지만 */
+  function compressCommFiles(files, room, done) {
+    var list = Array.prototype.slice.call(files || []);
+    room = Math.max(0, Math.min(COMM_IMG_MAX, Math.round(Number(room) || 0)));
+    if (!list.length) return done([]);
+    if (room <= 0) { toast('참고 그림·사진은 최대 ' + COMM_IMG_MAX + '장까지 첨부할 수 있어요'); return done([]); }
+    if (list.length > room) toast('참고 그림·사진은 최대 ' + COMM_IMG_MAX + '장까지예요 · ' + room + '장만 첨부했어요');
+    var out = [], i = 0, failed = 0;
+    (function step() {
+      if (out.length >= room || i >= list.length) {
+        if (!out.length && failed) toast('사진을 읽지 못했어요');
+        return done(out);
+      }
+      var f = list[i++];
+      resizeCommPhoto(f, function (url) {
+        if (url) out.push(url); else failed++;
+        step();
+      });
+    })();
+  }
+  function paintCmImgs() {
+    var row = $('#cm-img-row');
+    var cnt = $('#cm-img-count');
+    if (cnt) cnt.textContent = cmDraftImgs.length + '/' + COMM_IMG_MAX;
+    if (row) {
+      var html = '';
+      for (var i = 0; i < cmDraftImgs.length; i++) {
+        html += '<span class="cimg-th">' +
+          '<span class="cimg-open cimg-open--static"><img src="' + esc(cmDraftImgs[i]) + '" width="280" height="280" loading="lazy" decoding="async" alt="첨부한 참고 그림·사진 ' + (i + 1) + '"></span>' +
+          '<button class="cimg-x" type="button" data-cdraft-del="' + i + '" aria-label="첨부한 참고 그림·사진 ' + (i + 1) + ' 삭제">✕</button>' +
+        '</span>';
+      }
+      setHTML(row, html);
+    }
+    var addBtn = $('#cm-img-add');
+    if (addBtn) addBtn.hidden = cmDraftImgs.length >= COMM_IMG_MAX;
+  }
+  function addCmDraftDataUrls(urls) {
+    if (!Array.isArray(urls)) return 0;
+    var added = 0;
+    for (var i = 0; i < urls.length && cmDraftImgs.length < COMM_IMG_MAX; i++) {
+      var u = urls[i];
+      if (typeof u !== 'string' || u.indexOf('data:image/') !== 0) continue;
+      cmDraftImgs.push(u); added++;
+    }
+    if (added) paintCmImgs();
+    return added;
+  }
+  function removeCmDraftImg(idx) {
+    idx = Math.round(Number(idx));
+    if (!(idx >= 0) || idx >= cmDraftImgs.length) return false;
+    cmDraftImgs.splice(idx, 1);
+    paintCmImgs();
+    return true;
+  }
+  function addCmDraftFiles(files) {
+    var room = COMM_IMG_MAX - cmDraftImgs.length;
+    compressCommFiles(files, room, function (urls) {
+      if (!urls.length) return;
+      addCmDraftDataUrls(urls);
+      toast('참고 그림·사진 ' + urls.length + '장을 첨부했어요');
+    });
+    return true;
+  }
+  function resetCmDraft() {
+    cmDraftImgs = [];
+    var inp = $('#cm-img-input'); if (inp) inp.value = '';
+    paintCmImgs();
+  }
+  function addCommImagesDataUrls(reqId, urls) {
+    var r = findCommReq(reqId); if (!r) return 0;
+    if (!Array.isArray(r.imgs)) r.imgs = [];
+    var take = [];
+    if (Array.isArray(urls)) {
+      for (var i = 0; i < urls.length && r.imgs.length + take.length < COMM_IMG_MAX; i++) {
+        var u = urls[i];
+        if (typeof u === 'string' && u.indexOf('data:image/') === 0) take.push(u);
+      }
+    }
+    if (!take.length) {
+      if (Array.isArray(urls) && urls.length && r.imgs.length >= COMM_IMG_MAX) toast('참고 그림·사진은 최대 ' + COMM_IMG_MAX + '장까지 첨부할 수 있어요');
+      return 0;
+    }
+    var refs = buildCommImgRefs(r.id, take);
+    for (var j = 0; j < refs.length; j++) r.imgs.push(refs[j]);
+    persist();
+    patchCommCard(r.id);
+    return refs.length;
+  }
+  function removeCommImage(reqId, idx) {
+    var r = findCommReq(reqId); if (!r || !Array.isArray(r.imgs)) return false;
+    idx = Math.round(Number(idx));
+    if (!(idx >= 0) || idx >= r.imgs.length) return false;
+    var ref = r.imgs.splice(idx, 1)[0];
+    if (typeof ref === 'string' && ref.indexOf('idb:') === 0) deleteMediaKey(ref.slice(4));
+    persist();
+    patchCommCard(r.id);
+    toast('참고 그림·사진을 삭제했어요');
+    return true;
+  }
+  function openCommAddPicker(reqId) {
+    var r = findCommReq(reqId); if (!r) return false;
+    if (commImgCount(r) >= COMM_IMG_MAX) { toast('참고 그림·사진은 최대 ' + COMM_IMG_MAX + '장까지 첨부할 수 있어요'); return false; }
+    var inp = $('#comm-add-input'); if (!inp) return false;
+    commAddReqId = r.id;
+    inp.value = '';
+    try { inp.click(); } catch (e) {}
+    return true;
+  }
+  function addCommFilesToRequest(reqId, files) {
+    var r = findCommReq(reqId); if (!r) return false;
+    var room = COMM_IMG_MAX - commImgCount(r);
+    compressCommFiles(files, room, function (urls) {
+      if (!urls.length) return;
+      var added = addCommImagesDataUrls(reqId, urls);
+      if (added) toast('참고 그림·사진 ' + added + '장을 추가했어요');
+    });
+    return true;
+  }
+  function openCommLightbox(reqId, idx) {
+    var r = findCommReq(reqId); if (!r) return null;
+    var imgs = Array.isArray(r.imgs) ? r.imgs : [];
+    if (!imgs.length) return null;
+    lbReqId = reqId; lbRefs = imgs.slice();
+    lbIdx = clamp(Math.round(Number(idx) || 0), 0, imgs.length - 1);
+    paintLightbox();
+    openScrim('sheet-cimg');
+    return { id: reqId, index: lbIdx, count: lbRefs.length };
+  }
+  function paintLightbox() {
+    var id = lbReqId, index = lbIdx;
+    var ref = lbRefs.length ? lbRefs[index] : null;
+    var src = ref ? mediaSrc(ref, '') : '';
+    var img = $('#cimg-img');
+    if (img) {
+      if (src) {
+        img.hidden = false;
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      } else {
+        img.hidden = true;
+        img.removeAttribute('src');
+      }
+    }
+    if (ref && !src && ref.indexOf('idb:') === 0) {
+      loadMedia(ref.slice(4), function () { if (lbReqId === id && lbRefs[lbIdx] === ref) paintLightbox(); });
+    }
+    var r = id ? findCommReq(id) : null;
+    var tpl = r ? findTemplate(r.type) : null;
+    setTxt('cimg-cap', '참고 그림·사진 ' + (lbRefs.length ? (index + 1) + ' / ' + lbRefs.length : '0 / 0'));
+    setTxt('cimg-sub', r ? (r.fan + ' · ' + (tpl ? tpl.name : r.type) + ' · ' + r.no) : '크게 보기');
+    setTxt('cimg-count', (lbRefs.length ? (index + 1) : 0) + ' / ' + lbRefs.length);
+    var prev = $('#cimg-prev'), next = $('#cimg-next');
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= lbRefs.length - 1;
+    var nav = $('.cimg-nav');
+    if (nav) nav.hidden = lbRefs.length <= 1;
+  }
+  function lbStep(delta) {
+    if (!lbRefs.length) return null;
+    var n = clamp(lbIdx + (Number(delta) || 0), 0, lbRefs.length - 1);
+    if (n === lbIdx) return lbIdx;
+    lbIdx = n;
+    paintLightbox();
+    return lbIdx;
+  }
   function openCommSheet(opt) {
     opt = opt || {};
     if (!state.comm.open) { toast('커미션 마감 중이에요 · 오픈으로 바꾸면 의뢰를 받을 수 있어요'); return null; }
@@ -2232,6 +2617,7 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     var fan = $('#cm-fan'); if (fan) fan.value = opt.fan || '';
     var price = $('#cm-price'); if (price) price.value = String(opt.price != null ? opt.price : tplPriceOf(typeId));
     var note = $('#cm-note'); if (note) note.value = opt.note || '';
+    resetCmDraft();
     showCmErr('');
     openScrim('sheet-comm');
     return true;
@@ -2258,11 +2644,15 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     var date = todayStr();
     var seq = 1;
     state.comm.requests.forEach(function (r) { if (r.date === date) seq++; });
+    var reqId = uid('cm_');
+    var imgsIn = opt.images != null ? opt.images : cmDraftImgs;
     var rec = {
-      id: uid('cm_'), no: 'REQ-' + date.replace(/-/g, '') + '-' + pad3(seq),
+      id: reqId, no: 'REQ-' + date.replace(/-/g, '') + '-' + pad3(seq),
       fan: fan, workId: w.id, workName: w.name, type: tpl.id, price: price, note: note,
-      status: '접수', date: date, ts: Date.now()
+      status: '접수', date: date, ts: Date.now(), imgs: buildCommImgRefs(reqId, imgsIn)
     };
+    cmDraftImgs = [];
+    paintCmImgs();
     state.comm.requests.push(rec);
     sup.tips.push({
       id: uid('tip'), amount: price, note: '커미션 · ' + tpl.name + ' · ' + fan, date: date, ts: rec.ts,
@@ -2271,7 +2661,7 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     saveSup(); persist();
     closeScrim('sheet-comm');
     renderAll();
-    toast('의뢰를 등록했어요 (모의) · ' + fan + ' · ' + tpl.name + ' ' + won(price));
+    toast('의뢰를 등록했어요 (모의) · ' + fan + ' · ' + tpl.name + ' ' + won(price) + (rec.imgs.length ? ' · 사진 ' + rec.imgs.length + '장' : ''));
     return rec;
   }
   function advanceCommission(id) {
@@ -2756,10 +3146,15 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     if (id === 'sheet-newwork') showNcErr('');
     if (id === 'sheet-donate') showDnErr('');
     if (id === 'sheet-buy') showByErr('');
-    if (id === 'sheet-comm') showCmErr('');
+    if (id === 'sheet-comm') { showCmErr(''); resetCmDraft(); }
     if (id === 'sheet-newfan') showNfErr('');
     if (id === 'sheet-links') showLinkErr('');
     if (id === 'sheet-account') showAccErr('');
+    if (id === 'sheet-cimg') {
+      lbReqId = null; lbRefs = []; lbIdx = 0;
+      var ci = $('#cimg-img');
+      if (ci) { ci.hidden = true; ci.removeAttribute('src'); }
+    }
     if (!document.querySelector('.scrim.is-on')) document.body.classList.remove('modal-open');
   }
 
@@ -4237,15 +4632,62 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     });
     $('#btn-newcomm').addEventListener('click', function () { openCommSheet(); });
     $('#comm-list').addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('button[data-cact="next"]') : null;
+      var b = e.target.closest ? e.target.closest('[data-cact]') : null;
       if (!b) return;
       var li = b.closest('.comm-item');
-      if (li) advanceCommission(li.getAttribute('data-comm-id'));
+      var id = li ? li.getAttribute('data-comm-id') : '';
+      var act = b.getAttribute('data-cact');
+      if (act === 'next') advanceCommission(id);
+      else if (act === 'addimg') openCommAddPicker(id);
+      else if (act === 'delimg') removeCommImage(id, Number(b.getAttribute('data-cimg-idx')) || 0);
+      else if (act === 'viewimg') openCommLightbox(id, Number(b.getAttribute('data-cimg-idx')) || 0);
     });
     $('#cm-type').addEventListener('change', function () {
       var p = $('#cm-price'); if (p) p.value = String(tplPriceOf(this.value));
     });
     $('#cm-save').addEventListener('click', function () { saveCommission(); });
+    $('#cm-img-add').addEventListener('click', function () {
+      if (cmDraftImgs.length >= COMM_IMG_MAX) { toast('참고 그림·사진은 최대 ' + COMM_IMG_MAX + '장까지 첨부할 수 있어요'); return; }
+      var inp = $('#cm-img-input'); if (inp) { inp.value = ''; try { inp.click(); } catch (e) {} }
+    });
+    $('#cm-img-input').addEventListener('change', function () {
+      var files = this.files ? Array.prototype.slice.call(this.files) : [];
+      this.value = '';
+      if (files.length) addCmDraftFiles(files);
+    });
+    $('#cm-img-row').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-cdraft-del]') : null;
+      if (!b) return;
+      removeCmDraftImg(Number(b.getAttribute('data-cdraft-del')));
+    });
+    $('#comm-add-input').addEventListener('change', function () {
+      var files = this.files ? Array.prototype.slice.call(this.files) : [];
+      this.value = '';
+      var id = commAddReqId;
+      commAddReqId = null;
+      if (files.length && id) addCommFilesToRequest(id, files);
+    });
+    $('#cimg-prev').addEventListener('click', function () { lbStep(-1); });
+    $('#cimg-next').addEventListener('click', function () { lbStep(1); });
+    (function () {
+      var stage = $('#cimg-stage'); if (!stage) return;
+      var sx = null;
+      stage.addEventListener('touchstart', function (e) { sx = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (sx == null) return;
+        var ex = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : sx;
+        var dx = ex - sx; sx = null;
+        if (dx <= -40) lbStep(1);
+        else if (dx >= 40) lbStep(-1);
+      }, { passive: true });
+    })();
+    document.addEventListener('keydown', function (e) {
+      var box = $('#sheet-cimg');
+      if (!box || !box.classList.contains('is-on')) return;
+      if (e.key === 'ArrowLeft') lbStep(-1);
+      else if (e.key === 'ArrowRight') lbStep(1);
+      else if (e.key === 'Escape') closeScrim('sheet-cimg');
+    });
 
     // ── 팬 소통 탭
     $('#fan-pick').addEventListener('click', function (e) {
@@ -4318,6 +4760,7 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
     loadSup();
     paintNewWorkTags();
     paintBankOptions();
+    paintCmImgs();
     bind();
     bindSupport();
     renderAll();
@@ -4340,6 +4783,19 @@ html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;borde
       openBuySheet: openBuySheet, recordSale: recordSale, confirmBuy: confirmBuy,
       setCommOpen: setCommOpen, setSlotTotal: setSlotTotal, setTemplatePrice: setTemplatePrice, tplPriceOf: tplPriceOf,
       openCommSheet: openCommSheet, saveCommission: saveCommission, advanceCommission: advanceCommission, activeCommCount: activeCommCount,
+      commImgMax: COMM_IMG_MAX,
+      comm: {
+        max: COMM_IMG_MAX, side: COMM_IMG_SIDE,
+        imgCount: commImgCount, imgSig: commImgSig, find: findCommReq,
+        draft: function () { return cmDraftImgs.slice(); },
+        addDraftDataUrls: addCmDraftDataUrls, addDraftFiles: addCmDraftFiles, removeDraft: removeCmDraftImg,
+        addImages: addCommImagesDataUrls, addFiles: addCommFilesToRequest, removeImage: removeCommImage,
+        openPicker: openCommAddPicker,
+        openLightbox: openCommLightbox, lightbox: function () { return lbReqId ? { id: lbReqId, index: lbIdx, count: lbRefs.length } : null; },
+        step: lbStep,
+        imgSrc: function (reqId, idx) { var r = findCommReq(reqId); var imgs = r && Array.isArray(r.imgs) ? r.imgs : []; return imgs[idx] ? mediaSrc(imgs[idx], '') : ''; },
+        resizeFile: resizeCommPhoto
+      },
       fans: function () { return state.fans; }, findFan: findFan, openFan: openFan, sendFanMsg: sendFanMsg, fanReplyNow: fanReplyNow,
       chatOf: chatOf, replyFor: replyFor, affinityOf: affinityOf, affinityLevel: affinityLevel,
       openNewFanSheet: openNewFanSheet, saveNewFan: saveNewFan,
