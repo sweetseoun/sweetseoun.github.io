@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>스위트서누 뮤직</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#17101A" />
+<meta name="color-scheme" content="dark" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="brand-mark"><img src="hyeri_sm.jpg" alt="" /></span>
+      <div class="brand-txt">
+        <h1>스위트서누 뮤직</h1>
+        <p>스위트서누와 만드는 나만의 노래</p>
+      </div>
+    </div>
+    <button class="album-btn" id="btn-album" aria-label="내 앨범 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M9 4v5"/><path d="M15 4v5"/>
+      </svg>
+      <span>내 앨범</span>
+      <b id="album-count">0</b>
+    </button>
+  </header>
+
+  <nav class="mode-tabs" id="mode-tabs" role="tablist" aria-label="주요 메뉴">
+    <button class="mode-tab is-on" type="button" role="tab" data-tab="studio" aria-selected="true">🎵 스튜디오</button>
+    <button class="mode-tab" type="button" role="tab" data-tab="support" aria-selected="false">💝 후원·정산</button>
+  </nav>
+
+  <main class="scroll" id="scroll">
+    <div class="glow" aria-hidden="true"></div>
+
+    <!-- ===================== 앨범 커버 / 곡 정보 ===================== -->
+    <section class="hero" id="hero">
+      <div class="hero-art">
+        <img id="cover-img" src="hyeri.jpg" alt="스위트서누 앨범 커버" />
+        <div class="hero-art-grain" aria-hidden="true"></div>
+        <span class="hero-sticker">SWEET<br><i>STUDIO</i></span>
+        <button class="cover-btn" id="btn-cover" aria-label="앨범 커버 바꾸기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8h2.5l1.3-2h8.4L17.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/>
+            <circle cx="12" cy="13" r="3.4"/>
+          </svg>
+        </button>
+      </div>
+      <div class="hero-info">
+        <span class="hero-kicker" id="hero-kicker">SINGLE · 2026</span>
+        <input class="title-input" id="song-title" value="저녁의 스위트서누" maxlength="34" aria-label="곡 제목" />
+        <div class="hero-sub">
+          <span class="artist-dot"></span>
+          <input class="artist-input" id="song-artist" value="스위트서누" maxlength="20" aria-label="가수 이름" />
+          <span class="dot-sep">·</span>
+          <span id="hero-mood">감성 발라드</span>
+        </div>
+        <div class="mood-chips" id="mood-chips"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 내 노래 넣기 ===================== -->
+    <section class="import-card" id="import-card">
+      <button class="import-btn" id="btn-import">
+        <span class="import-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.2A1.8 1.8 0 0 0 6.3 20h11.4a1.8 1.8 0 0 0 1.8-1.8V15"/>
+          </svg>
+        </span>
+        <span class="import-txt">
+          <b>+ 내 노래(MP3/WAV) 넣기</b>
+          <i>MP3 · WAV · M4A · OGG · 폰에 있는 노래를 그대로</i>
+        </span>
+      </button>
+      <p class="import-hint" id="import-hint">넣은 노래는 제목·가사·커버를 고쳐서 내 앨범에 담을 수 있어요</p>
+    </section>
+
+    <!-- ===================== 가사 ===================== -->
+    <section class="card" id="lyrics-card">
+      <div class="card-head">
+        <h2><span class="head-ico">✍️</span> 가사</h2>
+        <button class="ghost-btn" id="btn-lyric">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>
+          </svg>
+          가사 도우미
+        </button>
+      </div>
+      <textarea id="lyrics" class="lyrics-input" spellcheck="false"
+        placeholder="여기에 가사를 적어보세요.&#10;‘가사 도우미’를 누르면 스위트서누가 가사를 써줘요."></textarea>
+      <div class="card-foot">
+        <span id="lyric-count">0자</span>
+        <span id="lyric-hint">재생하면 가사가 노래 위로 흘러요</span>
+      </div>
+    </section>
+
+    <!-- ===================== 내가 넣은 오디오 안내 ===================== -->
+    <section class="card local-note hidden" id="local-note">
+      <div class="local-note-top">
+        <span class="local-badge" id="local-badge">🎵 내 노래</span>
+        <span class="local-file" id="local-file">—</span>
+      </div>
+      <p id="local-desc">폰에서 가져온 오디오 파일이에요. 제목·가수·가사·커버는 자유롭게 바꿀 수 있어요.</p>
+      <div class="local-actions">
+        <button class="chip-btn" id="btn-local-export">기기에 저장</button>
+        <button class="chip-btn" id="btn-local-share">공유</button>
+      </div>
+    </section>
+
+    <!-- ===================== 사운드 ===================== -->
+    <section class="card" id="sound-card">
+      <div class="card-head">
+        <h2><span class="head-ico">🎚️</span> 사운드</h2>
+        <button class="ghost-btn" id="btn-reset-sound">기본값</button>
+      </div>
+
+      <div class="bpm-row">
+        <div class="bpm-label">
+          <span>템포</span>
+          <b><span id="bpm-value">76</span><i>BPM</i></b>
+        </div>
+        <input type="range" id="bpm-range" min="60" max="160" step="1" value="76" aria-label="템포" />
+        <div class="bpm-ticks"><span>60</span><span>느리게</span><span>보통</span><span>빠르게</span><span>160</span></div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">키</span>
+        <div class="key-pills" id="key-row"></div>
+      </div>
+
+      <div class="field-row">
+        <span class="field-label">조성</span>
+        <div class="seg" id="scale-toggle">
+          <button data-scale="major" class="on">장조</button>
+          <button data-scale="minor">단조</button>
+        </div>
+      </div>
+
+      <div class="prog-head">
+        <span class="field-label">코드 진행</span>
+        <button class="ghost-btn tiny" id="btn-prog-next">
+          다른 진행
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 20v-5h5"/></svg>
+        </button>
+      </div>
+      <div class="chord-row" id="chord-row"></div>
+      <p class="prog-name" id="prog-name">감성 발라드 · I – V – vi – IV</p>
+    </section>
+
+    <!-- ===================== 시퀀서 ===================== -->
+    <section class="card" id="seq-card">
+      <div class="card-head">
+        <h2><span class="head-ico">🎹</span> 연주</h2>
+        <div class="seg seg--small" id="seq-tabs">
+          <button data-tab="melody" class="on">멜로디</button>
+          <button data-tab="drums">드럼</button>
+        </div>
+      </div>
+
+      <div class="seq-pane" id="pane-melody">
+        <div class="roll-wrap">
+          <div class="roll-labels" id="roll-labels"></div>
+          <div class="roll-scroll">
+            <div class="roll" id="roll"></div>
+          </div>
+        </div>
+        <div class="seq-tools">
+          <button class="chip-btn" id="btn-idea">멜로디 추천</button>
+          <button class="chip-btn" id="btn-clear-melody">지우기</button>
+          <span class="seq-hint">칸을 눌러 멜로디를 그려보세요</span>
+        </div>
+      </div>
+
+      <div class="seq-pane hidden" id="pane-drums">
+        <div class="drum-grid" id="drum-grid"></div>
+        <div class="seq-tools">
+          <button class="chip-btn" id="btn-groove">박자 추천</button>
+          <button class="chip-btn" id="btn-clear-drums">지우기</button>
+          <span class="seq-hint">킥 · 스네어 · 하이햇</span>
+        </div>
+      </div>
+
+      <div class="piano-wrap">
+        <div class="piano-head">
+          <span>건반</span>
+          <span id="piano-note">—</span>
+        </div>
+        <div class="piano" id="piano"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 보컬 녹음 ===================== -->
+    <section class="card rec-card" id="rec-card">
+      <div class="card-head">
+        <h2><span class="head-ico">🎙️</span> 보컬 녹음</h2>
+        <span class="rec-state" id="rec-state">대기</span>
+      </div>
+
+      <p class="rec-hint" id="rec-hint">비트를 틀어 놓고 그 위에 목소리를 녹음할 수 있어요. 이어폰을 끼면 목소리가 더 깔끔해요.</p>
+
+      <div class="rec-meter" aria-hidden="true"><i class="rec-meter-fill" id="rec-level"></i></div>
+      <div class="rec-time"><span id="rec-time">0:00</span><span class="rec-dot" id="rec-dot"></span></div>
+
+      <div class="rec-actions" id="rec-actions">
+        <button class="rec-btn" id="btn-rec">
+          <span class="rec-btn-dot"></span>
+          <b id="btn-rec-label">녹음 시작</b>
+        </button>
+        <label class="rec-toggle">
+          <input type="checkbox" id="rec-beat" checked />
+          <span>비트 함께</span>
+        </label>
+      </div>
+
+      <div class="rec-preview hidden" id="rec-preview">
+        <audio id="rec-audio" controls preload="metadata"></audio>
+        <div class="rec-preview-meta" id="rec-preview-meta">—</div>
+        <div class="rec-preview-actions">
+          <button class="primary-btn" id="btn-rec-save">내 노래로 저장</button>
+          <button class="secondary-btn" id="btn-rec-export">WAV로 내보내기</button>
+          <button class="secondary-btn" id="btn-rec-discard">지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 저장 ===================== -->
+    <section class="save-card">
+      <div class="save-copy">
+        <h2>이제, 노래를 저장해요</h2>
+        <p>스위트서누와 만든 곡을 진짜 오디오 파일(.wav)로<br>내 폰에 담을 수 있어요.</p>
+      </div>
+      <div class="save-actions">
+        <button class="primary-btn" id="btn-wav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v10"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4.5 17.5v1.2A1.3 1.3 0 0 0 5.8 20h12.4a1.3 1.3 0 0 0 1.3-1.3v-1.2"/>
+          </svg>
+          <span id="btn-wav-label">WAV로 저장</span>
+        </button>
+        <button class="secondary-btn" id="btn-share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/>
+            <path d="m8.8 10.8 6.4-3.6M8.8 13.2l6.4 3.6"/>
+          </svg>
+          공유
+        </button>
+        <button class="secondary-btn" id="btn-save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/>
+          </svg>
+          앨범에 저장
+        </button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-line">
+        <span>스위트서누 뮤직</span>
+        <span class="foot-dot"></span>
+        <span id="foot-version">v1.2.0</span>
+        <span class="foot-dot"></span>
+        <span>스위트서누 · 오늘도 네 편</span>
+      </div>
+      <div class="foot-biz" id="foot-biz">
+        <span>주식회사 스위트서누</span>
+        <span class="foot-dot"></span>
+        <span>사업자등록번호 <b>350-34-00458</b></span>
+      </div>
+      <div class="foot-biz">
+        <span>서울특별시 양천구 목동서로 236, 102동 502호</span>
+      </div>
+      <button class="foot-more" id="btn-info">앱 정보 · 사업자 정보</button>
+    </footer>
+  </main>
+
+  <!-- ===================== 💝 후원·정산 화면 (v1.2.0) ===================== -->
+  <section class="scroll sup-scroll hidden" id="view-support" role="tabpanel" aria-label="후원·정산">
+    <div class="sup-wrap">
+      <div class="sup-head">
+        <h2 class="sup-title">💝 후원·정산</h2>
+        <p class="sup-sub">후원 받기 · 응원(팁) 모의 수익 · 정산 계좌 · 수수료/세금 · 모의 정산 · 명세서 카드</p>
+      </div>
+
+      <p class="sup-notice" id="sup-notice">※ 기기 내 모의 체험 · 외부 송금 링크 모드예요(실제 자동 입금·결제는 PG/서버 연동이 필요해요).</p>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">후원 받기 <small>송금 링크</small></h3>
+          <button class="sup-tiny-btn" id="sup-links-btn" type="button">⚙ 송금 링크 설정</button>
+        </div>
+        <div class="sup-donate-row">
+          <button class="sup-donate sup-donate--kakao" id="sup-kakao-btn" type="button">💛 카카오페이 후원</button>
+          <button class="sup-donate sup-donate--toss" id="sup-toss-btn" type="button">💙 토스 후원</button>
+        </div>
+        <p class="sup-hint" id="sup-links-state">💛 카카오페이 연결됨 · 💙 토스 미등록</p>
+      </div>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">💰 수익 대시보드 <small>모의</small></h3>
+          <span class="sup-panel-note" id="sup-tip-count">응원 0건</span>
+        </div>
+        <div class="sup-stats">
+          <div class="sup-stat"><span>총 누적 후원</span><b id="rev-total">₩0</b></div>
+          <div class="sup-stat"><span>정산 가능 금액</span><b id="rev-avail">₩0</b></div>
+          <div class="sup-stat"><span>정산 요청(모의)</span><b id="rev-paid">₩0</b></div>
+        </div>
+        <div class="sup-chart-wrap"><svg class="sup-chart" id="rev-chart" viewBox="0 0 320 150" role="img" aria-label="최근 7일 후원 추이"></svg></div>
+        <p class="sup-hint" id="rev-7sum">최근 7일 합계 ₩0</p>
+      </div>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">💝 응원(팁) 보내기 <small>모의</small></h3>
+          <span class="sup-panel-note">100 ~ 100,000원</span>
+        </div>
+        <div class="sup-tip-amounts" id="tip-chips">
+          <button class="sup-tip-amt" type="button" data-tip="1000">1,000원</button>
+          <button class="sup-tip-amt" type="button" data-tip="3000">3,000원</button>
+          <button class="sup-tip-amt" type="button" data-tip="5000">5,000원</button>
+        </div>
+        <input class="sup-input" id="tip-custom" type="number" min="100" max="100000" step="100" inputmode="numeric" placeholder="직접 입력 (100~100,000원)" aria-label="응원 금액 직접 입력" />
+        <input class="sup-input" id="tip-note" type="text" maxlength="40" placeholder="응원 한 마디 (선택)" autocomplete="off" aria-label="응원 한 마디" />
+        <button class="primary-btn sup-send" id="btn-tip-send" type="button">💝 응원 보내기 (모의)</button>
+        <p class="sup-hint">모의 응원이라 실제 돈이 오가지 않아요. 보낸 응원은 누적 후원·정산 가능 금액에 바로 쌓여요.</p>
+      </div>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">🧾 수수료·세금 계산</h3>
+          <span class="sup-panel-note" id="settle-gross">정산 가능 ₩0</span>
+        </div>
+        <div class="sup-slider-row">
+          <label for="fee-rate"><span>플랫폼/PG 수수료율</span><b id="fee-rate-v">3.3%</b></label>
+          <input type="range" id="fee-rate" min="0" max="30" step="0.1" value="3.3" aria-label="수수료율" />
+        </div>
+        <div class="sup-chip-row" id="fee-chips">
+          <button class="sup-chip" type="button" data-fee="0">0%</button>
+          <button class="sup-chip is-on" type="button" data-fee="3.3">3.3%</button>
+          <button class="sup-chip" type="button" data-fee="5">5%</button>
+          <button class="sup-chip" type="button" data-fee="10">10%</button>
+          <button class="sup-chip" type="button" data-fee="15">15%</button>
+          <button class="sup-chip" type="button" data-fee="30">30%</button>
+        </div>
+        <div class="sup-row"><span>원천징수</span></div>
+        <div class="sup-chip-row" id="wh-seg">
+          <button class="sup-chip is-on" type="button" data-wh="개인">개인 3.3%</button>
+          <button class="sup-chip" type="button" data-wh="사업자·법인">사업자·법인 0%</button>
+        </div>
+        <div class="sup-row">
+          <span>부가세 10% <small>(수수료의 10%)</small></span>
+          <label class="sup-switch"><input type="checkbox" id="vat-chk" aria-label="부가세 10% 적용" /><span></span></label>
+        </div>
+        <ul class="sup-stmt-list" id="st-calc">
+          <li><span>정산 가능 금액</span><b id="st-gross">₩0</b></li>
+          <li><span>수수료 (<i id="st-fee-rate">3.3%</i>)</span><b id="st-fee">-₩0</b></li>
+          <li id="st-vat-row"><span>부가세 (<i id="st-vat-rate">10%</i>)</span><b id="st-vat">미적용</b></li>
+          <li><span>원천징수 (<i id="st-wh-rate">3.3%</i> · <i id="st-wh-kind">개인</i>)</span><b id="st-wh">-₩0</b></li>
+          <li class="is-net"><span>실수령 예정액</span><b id="st-net">₩0</b></li>
+        </ul>
+        <p class="sup-hint">실수령 = 총액 − 수수료(총액×수수료율) − 부가세(수수료의 10%·켜짐 시) − 원천징수(총액×3.3%·개인)</p>
+      </div>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">🏦 모의 정산 요청</h3>
+          <span class="sup-panel-note" id="payout-avail">출금 가능 ₩0</span>
+        </div>
+        <p class="sup-payout-acct is-empty" id="payout-acct">기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요</p>
+        <button class="primary-btn sup-send" id="btn-payout" type="button">🏦 정산 요청 (모의)</button>
+        <button class="secondary-btn sup-send sup-send--ghost" id="btn-statement-last" type="button">🧾 정산 명세서 카드 보기 (1080×1350)</button>
+        <p class="sup-hint">요청하면 출금 가능액 전액을 기본 계좌 앞으로 모의 정산해요. 실제 입금은 없어요. 상태는 요청됨 → 검토중 → 완료(모의) 순서로 바뀌어요.</p>
+        <ul class="sup-ledlist" id="payout-list"></ul>
+      </div>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">🏦 정산 계좌 관리 <small id="acc-count">0/5</small></h3>
+          <button class="sup-tiny-btn sup-tiny-btn--accent" id="btn-acc-add" type="button">＋ 계좌 등록</button>
+        </div>
+        <p class="sup-hint" id="acc-privacy">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p>
+        <ul class="sup-acclist" id="acc-list"></ul>
+        <div class="sup-empty" id="acc-empty">등록된 정산 계좌가 없어요.<br>최대 5개까지 이 기기에만 저장돼요.</div>
+      </div>
+
+      <div class="sup-panel">
+        <div class="sup-panel-head">
+          <h3 class="sup-panel-title">💝 최근 응원 내역</h3>
+          <span class="sup-panel-note" id="tip-total-note"></span>
+        </div>
+        <ul class="sup-ledlist" id="tip-list"></ul>
+      </div>
+
+      <footer class="sup-foot">
+        <p class="sup-foot-brand">@sweetseoun</p>
+        <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
+        <p id="sup-foot-ver">스위트서누 뮤직 v1.2.0</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================== 재생 바 ===================== -->
+  <div class="transport" id="transport">
+    <div class="transport-progress" id="transport-progress"><div class="transport-fill" id="transport-fill"></div></div>
+    <button class="play-btn" id="btn-play" aria-label="재생">
+      <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+      <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4"/></svg>
+    </button>
+    <div class="transport-txt">
+      <div class="transport-title" id="transport-title">저녁의 스위트서누</div>
+      <div class="transport-lyric" id="transport-lyric">재생을 눌러 스위트서누의 노래를 들어보세요</div>
+    </div>
+    <div class="transport-time" id="transport-time">0:00</div>
+    <button class="expand-btn" id="btn-expand" aria-label="플레이어 크게 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5a1 1 0 0 0-1 1v4M15 4h4a1 1 0 0 1 1 1v4M9 20H5a1 1 0 0 1-1-1v-4M15 20h4a1 1 0 0 0 1-1v-4"/></svg>
+    </button>
+  </div>
+
+  <!-- ===================== 가사 도우미 시트 ===================== -->
+  <div class="sheet-backdrop" id="lyric-backdrop"></div>
+  <section class="sheet" id="sheet-lyric" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>가사 도우미</h2>
+        <p>테마를 고르면 스위트서누가 가사를 써줘요</p>
+      </div>
+      <button class="close-btn" data-close="lyric" aria-label="닫기">✕</button>
+    </div>
+    <div class="theme-chips" id="theme-chips"></div>
+    <div class="lyric-preview" id="lyric-preview"></div>
+    <div class="sheet-actions">
+      <button class="secondary-btn" id="btn-lyric-again">다시 쓰기</button>
+      <button class="primary-btn" id="btn-lyric-apply">이 가사로 채우기</button>
+    </div>
+  </section>
+
+  <!-- ===================== 내 앨범 시트 ===================== -->
+  <div class="sheet-backdrop" id="album-backdrop"></div>
+  <section class="sheet sheet--tall" id="sheet-album" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>내 앨범</h2>
+        <p id="album-sub">스위트서누와 만든 노래를 모아봐요</p>
+      </div>
+      <div class="sheet-head-actions">
+        <button class="ghost-btn tiny" id="btn-new-song">+ 새 노래</button>
+        <button class="close-btn" data-close="album" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <button class="import-btn import-btn--mini" id="btn-import-album">
+      <span class="import-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4.5 15v3.2A1.8 1.8 0 0 0 6.3 20h11.4a1.8 1.8 0 0 0 1.8-1.8V15"/>
+        </svg>
+      </span>
+      <span class="import-txt"><b>+ 내 노래(MP3/WAV) 넣기</b></span>
+    </button>
+    <div class="album-list" id="album-list"></div>
+    <div class="album-empty" id="album-empty">
+      <span class="empty-art">💿</span>
+      <b>아직 담긴 노래가 없어요</b>
+      <p>‘앨범에 저장’을 누르면 여기에 모여요</p>
+    </div>
+  </section>
+
+  <!-- ===================== 앱 정보 / 사업자 정보 시트 ===================== -->
+  <div class="sheet-backdrop" id="info-backdrop"></div>
+  <section class="sheet" id="sheet-info" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>앱 정보</h2>
+        <p>만든 곳과 사업자 정보</p>
+      </div>
+      <button class="close-btn" data-close="info" aria-label="닫기">✕</button>
+    </div>
+    <div class="info-body">
+      <div class="info-row">
+        <span class="info-k">앱</span>
+        <span class="info-v" id="info-app">스위트서누 뮤직</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k">버전</span>
+        <span class="info-v" id="info-version">1.2.0</span>
+      </div>
+      <div class="info-row">
+        <span class="info-k">패키지</span>
+        <span class="info-v" id="info-package">com.seuwiteuseonu.hyerimusic</span>
+      </div>
+      <div class="info-divider"></div>
+      <div class="info-row">
+        <span class="info-k">상호</span>
+        <span class="info-v">주식회사 스위트서누</span>
+      </div>
+      <div class="info-row info-row--copy" id="info-bizno-row">
+        <span class="info-k">사업자등록번호</span>
+        <span class="info-v"><b>350-34-00458</b> <i>복사</i></span>
+      </div>
+      <div class="info-row info-row--copy" id="info-addr-row">
+        <span class="info-k">주소</span>
+        <span class="info-v">서울특별시 양천구 목동서로 236, 102동 502호 <i>복사</i></span>
+      </div>
+      <p class="info-foot">저장 위치 · Music/스위트서누<br>음악 파일은 이 기기 안에만 보관됩니다.</p>
+      <button class="secondary-btn info-close" id="btn-info-close">닫기</button>
+    </div>
+  </section>
+
+  <!-- ===================== 플레이어 오버레이 ===================== -->
+  <section class="player" id="player" aria-hidden="true">
+    <div class="player-bg" id="player-bg"></div>
+    <div class="player-top">
+      <button class="close-btn" id="btn-player-close" aria-label="닫기">✕</button>
+      <span class="player-label">NOW PLAYING</span>
+      <button class="close-btn ghost" id="btn-player-cover" aria-label="커버 바꾸기">🖼</button>
+    </div>
+    <div class="player-art"><img id="player-cover" src="hyeri.jpg" alt="" /></div>
+    <div class="player-info">
+      <h2 id="player-title">저녁의 스위트서누</h2>
+      <p id="player-meta">스위트서누 · 감성 발라드</p>
+    </div>
+    <div class="player-lyric" id="player-lyric">가사를 적으면 여기에 흘러요</div>
+    <div class="player-progress">
+      <div class="player-bar" id="player-bar"><div class="player-fill" id="player-fill"></div></div>
+      <div class="player-times"><span id="player-now">0:00</span><span id="player-total">0:25</span></div>
+    </div>
+    <div class="player-controls">
+      <button class="player-wav" id="btn-player-wav">WAV 저장</button>
+      <button class="player-play" id="btn-player-play" aria-label="재생">
+        <svg id="player-play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5Z"/></svg>
+        <svg id="player-pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4"/></svg>
+      </button>
+      <button class="player-wav ghost" id="btn-player-share">공유</button>
+    </div>
+  </section>
+
+  <!-- ===================== 렌더 오버레이 ===================== -->
+  <div class="render" id="render" aria-hidden="true">
+    <div class="render-box">
+      <div class="render-disc"><img src="hyeri_sm.jpg" alt="" /></div>
+      <h2 id="render-title">노래를 담는 중이에요</h2>
+      <p id="render-sub">스위트서누가 마지막 화음을 정리하고 있어요…</p>
+      <div class="render-bar"><div class="render-fill" id="render-fill"></div></div>
+      <span id="render-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- ===================== 💝 후원·정산: 송금 링크 설정 시트 ===================== -->
+  <div class="sheet-backdrop" id="links-backdrop"></div>
+  <section class="sheet" id="sheet-links" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>⚙ 송금 링크 설정</h2>
+        <p>https://로 시작하는 송금 링크만 저장 · 이 기기(localStorage)에만 저장</p>
+      </div>
+      <button class="close-btn" data-close="links" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <label class="sup-field">토스 송금 링크
+        <input id="link-toss" type="url" maxlength="300" placeholder="https://toss.me/..." autocomplete="off" />
+      </label>
+      <label class="sup-field">카카오페이 송금 링크
+        <input id="link-kakao" type="url" maxlength="300" placeholder="https://qr.kakaopay.com/..." autocomplete="off" />
+      </label>
+      <p class="sup-err" id="link-err" hidden></p>
+      <p class="sup-hint">누르면 외부 브라우저·앱으로 열려요. 비워 두면 토스는 “송금 링크를 입력해 주세요” 안내와 함께 이 설정이 열리고, 카카오페이는 기본 링크로 연결돼요.</p>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" data-close="links" type="button">취소</button>
+      <button class="primary-btn" id="link-save" type="button">송금 링크 저장</button>
+    </div>
+  </section>
+
+  <!-- ===================== 💝 후원·정산: 정산 계좌 등록/수정 시트 ===================== -->
+  <div class="sheet-backdrop" id="account-backdrop"></div>
+  <section class="sheet sheet--tall" id="sheet-account" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="acc-title">정산 계좌 등록</h2>
+        <p id="acc-sub">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다.</p>
+      </div>
+      <button class="close-btn" data-close="account" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <label class="sup-field">은행<select id="acc-bank"></select></label>
+      <label class="sup-field" id="acc-bank-custom-field" hidden>기타 은행 이름
+        <input id="acc-bank-custom" type="text" maxlength="20" placeholder="예: 우체국" autocomplete="off" />
+      </label>
+      <label class="sup-field">예금주 (선택)
+        <input id="acc-owner" type="text" maxlength="20" placeholder="예금주를 적어 주세요" autocomplete="off" />
+      </label>
+      <label class="sup-field">계좌번호
+        <input id="acc-number" type="text" maxlength="24" inputmode="numeric" placeholder="숫자와 하이픈 8~20자리" autocomplete="off" />
+      </label>
+      <div class="sup-field">
+        <span>사업자 구분</span>
+        <div class="sup-chip-row" id="acc-kind">
+          <button class="sup-chip is-on" type="button" data-acc-kind="개인">개인</button>
+          <button class="sup-chip" type="button" data-acc-kind="개인사업자">개인사업자</button>
+          <button class="sup-chip" type="button" data-acc-kind="법인">법인</button>
+        </div>
+        <p class="sup-hint" id="acc-kind-note">개인 명의 계좌로 정산받아요</p>
+      </div>
+      <label class="sup-field">메모 (선택)
+        <input id="acc-memo" type="text" maxlength="40" placeholder="예: 뮤직 응원 수익 계좌" autocomplete="off" />
+      </label>
+      <p class="sup-err" id="acc-err" hidden></p>
+      <p class="sup-hint">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" data-close="account" type="button">취소</button>
+      <button class="primary-btn" id="acc-save" type="button">계좌 저장</button>
+    </div>
+  </section>
+
+  <!-- ===================== 💝 후원·정산: 정산 명세서 시트 ===================== -->
+  <div class="sheet-backdrop" id="statement-backdrop"></div>
+  <section class="sheet sheet--tall" id="sheet-statement" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>정산 명세서</h2>
+        <p id="stmt-sub">모의 정산 명세서 · 실제 입금 없음</p>
+      </div>
+      <button class="close-btn" data-close="statement" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <div class="sup-canvas-wrap"><canvas id="stmt-canvas" width="1080" height="1350" aria-label="정산 명세서 카드 미리보기"></canvas></div>
+      <ul class="sup-stmt-list" id="stmt-meta"></ul>
+      <ul class="sup-stmt-list" id="stmt-amt"></ul>
+      <p class="sup-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" id="stmt-share" type="button">공유</button>
+      <button class="primary-btn" id="stmt-save" type="button">명세서 PNG 저장</button>
+    </div>
+  </section>
+
+  <!-- ===================== 💝 후원·정산: 문구 선택(복사 폴백) 시트 ===================== -->
+  <div class="sheet-backdrop" id="share-backdrop"></div>
+  <section class="sheet" id="sheet-share" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>복사할 문구</h2>
+        <p>[선택]을 누르면 문구가 선택돼요. 길게 눌러 복사해 주세요.</p>
+      </div>
+      <button class="close-btn" data-close="share" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <textarea class="sup-share-text" id="share-text" readonly aria-label="복사할 문구"></textarea>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" id="share-select" type="button">선택</button>
+      <button class="primary-btn" data-close="share" type="button">닫기</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <input type="file" id="cover-input" accept="image/*" class="hidden" />
+  <input type="file" id="audio-input" accept="audio/*,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/flac,audio/webm" multiple class="hidden" />
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/audio-store.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
