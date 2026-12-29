@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 릴스 그램",
+  "short_name": "릴스 그램",
+  "description": "노을 오피스 블랙 수트 커플 일러스트의 노을 네이비·차콜·웜 로즈골드 인스타 릴스 감성 SNS — 홈 피드·스토리·세로 릴스 플레이어(영상·사진+음악 슬라이드)·새 게시물(사진·영상·음악+커버·BGM)·탐색·프로필 3열·1:1 DM·후원·정산·1080×1350 카드/명세서 PNG",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/reels-gram/",
+  "start_url": "/reels-gram/",
+  "scope": "/reels-gram/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#282c52",
+  "background_color": "#f6f1ec",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
