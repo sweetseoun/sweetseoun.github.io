@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 AI 스튜디오",
+  "short_name": "AI 스튜디오",
+  "description": "야경 거리 안경 수트 커플 일러스트의 미드나잇 시티 네이비·샴페인 골드·웜 화이트 AI 캐릭터 스튜디오 — AI 라운지·캐릭터 빌더·AI 페르소나 대화방(호감도 Lv.1~6·하트 패스·선물 4종·후원)·크리에이터 수익 대시보드(구독권·하트 패스·선물/후원·랭킹·최근 7일 그래프·1080×1350 수익/명함 카드 PNG)·후원·정산(카카오페이·토스·계좌 14종·AIS-YYYYMMDD-NNN·명세서 PNG)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/ai-studio/",
+  "start_url": "/ai-studio/",
+  "scope": "/ai-studio/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#16233c",
+  "background_color": "#FAF6EE",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
