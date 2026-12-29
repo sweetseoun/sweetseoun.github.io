@@ -1216,7 +1216,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 52종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 53종 보기</a>
             <a class="btn btn-ghost btn-support" href="#support" id="hero-support-btn">💝 후원·수익</a>
           </div>
         </div>
@@ -1236,7 +1236,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
       <dl class="facts">
         <div><dt>2026</dt><dd>설립</dd></div>
         <div><dt>10</dt><dd>캐릭터 IP</dd></div>
-        <div><dt>34</dt><dd>앱 · 테마</dd></div>
+        <div><dt>53</dt><dd>앱 · 테마</dd></div>
         <div><dt>Yangcheon</dt><dd>서울 양천구</dd></div>
       </dl>
     </div>
@@ -1429,17 +1429,17 @@ a[data-sup-link]:not([href]){cursor:pointer}
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 52종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 53종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
-        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>52</b></button>
+        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>53</b></button>
         <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>19</b></button>
-        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>24</b></button>
+        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>25</b></button>
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>4</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">52종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">53종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1820,7 +1820,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
 (function () {
   "use strict";
 
-  /* ── app showcase data — 52종 ─────────────────────── */
+  /* ── app showcase data — 53종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -2469,7 +2469,35 @@ a[data-sup-link]:not([href]){cursor:pointer}
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/creator-char/",
       thumb: "creator-char/thumb.jpg"
+    }    ,
+    {
+      id: "map", no: 54, kind: "App", cat: "studio", emblem: "MP", tone: "plum",
+      name: "스위트서누 지도",
+      tag: "서울·목동 별빛 핫플 지도 — 자체 인터랙티브 지도(드래그·핀치/버튼 줌·내 중심·길게 누르기/핀 찍기) · 대표 장소 12곳 · 내 장소 저장(사진 720px JPEG → IndexedDB) · 1080×1350 핫플 카드 PNG · 길찾기(카카오맵·네이버지도·구글지도) · 후원·정산(카카오페이·토스·계좌 14종·MAP-YYYYMMDD-NNN 명세서 PNG) · iOS/iPadOS PWA",
+      desc: "스위트서누 지도는 워터마크를 제거한 은발 단발·초승달·별자리·보라 장미 일러스트를 표지·런처 아이콘·기본 프사·카드 배경·홈페이지 54번 썸네일·PWA 아이콘(apple-touch-icon 180×180·icon-192·icon-512)으로 삼은 '서울·목동 별빛 핫플 지도'입니다. 🗺️ 지도 홈에서는 표지 헤더와 프로필 카드([프사 변경]·[공유]), 지도 장소·찜·방문 완료 3칸, 카테고리 필터 칩(전체·카페/디저트·맛집·포토스팟·소품/굿즈·야경/산책·내 핀)과 검색, 자체 캔버스로 그린 서울 별빛 지도(별·초승달·한강·안양천·2/5/9호선·동네 라벨·별빛 핀)를 갖췄습니다. 지도는 드래그로 이동하고 핀치·휠·＋/− 버튼으로 확대/축소하며 [◎ 내 중심](기본 목동, 위치 허용 시 현재 위치)으로 중심을 옮기고, 핀을 탭하면 장소 상세 시트가 열립니다. 지도 위를 길게 누르거나 [📍 핀 찍기] 모드를 켜고 위치를 탭하면 그 자리에 좌표가 자동 입력된 새 장소 시트가 열리고, 서울·목동·홍대·성수·한강·여의도·이태원·강남·연남·북촌 대표 장소 12곳이 내장돼 거리 계산·찜·검색이 됩니다. 📍 내 장소 &amp; 저장 목록에서는 ＋ 새 장소 추가(이름·카테고리·별점 1~5·한 줄 메모·주소/구역·사진 첨부 → 긴 변 720px 이내 JPEG로 줄여 IndexedDB seonu-map-media 저장, 새로고침 유지), 수정·2단계 삭제, 찜/방문 완료 토글, 검색·필터(전체·찜·방문 완료·가고 싶은 곳·내 핀), 1080×1350 나만의 핫플 카드 PNG 저장·공유를 지원합니다. 🧭 길찾기에서는 출발/도착을 골라 직선거리(km)와 도보·대중교통·차량 예상 시간(직선거리 기반 예상치 안내)을 보고 카카오맵·네이버지도·구글지도 길찾기를 한 번에 열 수 있으며 최근 길찾기 5건을 기억합니다. 💝 후원·정산 탭은 정직 안내문 '※ 기기 내 모의 체험 · 외부 송금 링크 모드예요 (실제 자동 입금·결제는 PG/서버 연동이 필요해요)' 아래 💛 카카오페이 후원(기본 링크 https://qr.kakaopay.com/Ej7mYPCqg)·💙 토스 후원(빈 링크 → https:// 송금 링크 설정 시트)·응원(팁) 1,000/3,000/5,000원+직접 입력(100~100,000원)·총 누적 응원·출금 가능액·응원 건수·최근 7일 SVG 막대 그래프·최근 내역, 은행 14종(토스뱅크·카카오페이증권 맨 위) 최대 5개 마스킹 계좌(번호 보기/숨기기·복사 선택 문구 시트, 클립보드 API 0건, 실제 계좌번호 하드코딩 없음), 수수료 0~30%(기본 3.3%)·원천징수(개인 3.3%/사업자·법인 0%)·부가세 10%, 모의 정산 MAP-YYYYMMDD-NNN·D+7·요청됨→검토중→완료(모의), 1080×1350 정산 명세서 PNG를 갖췄습니다. 푸터에 @sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458을 담았고, 아이폰·아이패드 홈 화면에 추가(PWA: manifest.webmanifest·apple-touch-icon·standalone·viewport-fit=cover·safe-area-inset)를 지원합니다. 실제 자동 입금·결제는 PG/서버 연동이 필요합니다.",
+      features: [
+        "🗺️ 지도 홈 — 표지 헤더 · 프로필 카드([프사 변경]·[공유]) · 지도 장소/찜/방문 완료 3칸 · 검색 · 필터 칩 7개(전체·카페/디저트·맛집·포토스팟·소품/굿즈·야경/산책·내 핀)",
+        "자체 인터랙티브 서울 별빛 지도(캔버스 · 외부 타일 0) — 별·초승달·한강·안양천·2/5/9호선·동네 라벨·별빛 핀 · 드래그 팬 · 핀치/휠/＋− 버튼 줌 · [전체] · [◎ 내 중심](목동 기본/위치 허용 시 현재 위치) · 핀 탭 → 장소 상세 시트",
+        "📍 핀 찍기 — 지도 길게 누르기 또는 [📍 핀 찍기] 모드 → 원하는 위치 탭 → 좌표 자동 입력된 새 장소 시트",
+        "기본 내장 대표 장소 12곳 — 서울·목동·홍대·성수·한강·여의도·이태원·강남·연남·북촌(카페 3·맛집 2·포토 3·굿즈 2·야경 2) · 거리 계산 · 찜 · 검색",
+        "📍 내 장소 &amp; 저장 목록 — ＋ 새 장소 추가(이름·카테고리·별점 1~5·한 줄 메모·주소/구역·사진) · 사진 긴 변 720px 이내 JPEG 리사이즈 → IndexedDB(seonu-map-media) 저장으로 새로고침 유지 · 수정/2단계 삭제",
+        "찜/방문 완료 토글 · 검색 · 필터(전체·찜·방문 완료·가고 싶은 곳·내 핀) · 1080×1350 나만의 핫플 카드 PNG 저장·공유(사진 프레임 포함)",
+        "🧭 길찾기 — 출발/도착 선택(내 위치 포함) · ⇅ 바꾸기 · 직선거리(km) · 도보/대중교통/차량 예상 시간(직선거리 기반 예상치 안내)",
+        "외부 지도 원탭 열기 — 🗺️ 카카오맵(map.kakao.com/link/from·to) · 🧭 네이버지도(map.naver.com, menu=route) · 🌐 구글지도(google.com/maps/dir) · 최근 길찾기 5건",
+        "💝 후원·정산 — 정직 안내문 · 💛 카카오페이 기본 https://qr.kakaopay.com/Ej7mYPCqg · 💙 토스 빈 링크 → https:// 설정 시트",
+        "응원(팁) 1,000/3,000/5,000원 + 직접 입력(100~100,000원) · 총 누적 응원·출금 가능액·응원 건수 · 최근 7일 SVG 막대 그래프 · 최근 내역",
+        "🏦 정산 계좌 — 은행 14종(토스뱅크·카카오페이증권 맨 위) · 최대 5개 · 가운데 마스킹 · [👁 번호 보기]/[🙈 숨기기] · [📋 복사](선택 문구 시트 · 클립보드 API 0건) · 기본 지정·수정·2단계 삭제 · 실제 계좌번호 하드코딩 없음",
+        "🧾 수수료 0~30%(기본 3.3%) · 원천징수 개인 3.3%/사업자·법인 0% · 부가세 10% 토글 → 실수령 예정액 · 🏦 모의 정산 MAP-YYYYMMDD-NNN·D+7·요청됨→검토중→완료(모의) · 1080×1350 정산 명세서 PNG 저장·공유",
+        "📱 아이폰·아이패드 PWA — manifest.webmanifest · apple-touch-icon 180×180 · icon-192/512 · apple-mobile-web-app-capable · viewport-fit=cover · safe-area-inset 패딩 · 다크/라이트/자동",
+        "⚡ 성능 — backdrop-filter blur 0건 · 표지 800×800 q78·카드 배경 1080×1350 q74·썸네일 640×400 q80·프사 360×360 q84 · img loading=lazy·decoding=async·width/height · 검색 120ms 디바운스 · localStorage 150ms 디바운스 저장 · Android WebView LAYER_TYPE_HARDWARE·정적 자산 7일 캐시"
+      ],
+      apk: "SweetSeonu_Map.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_Map.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/map/",
+      thumb: "map/thumb.jpg"
     }
+
   ];
 
   function appLabel(app) {
