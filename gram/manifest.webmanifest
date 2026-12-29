@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 그램",
+  "short_name": "스위트서누 그램",
+  "description": "오피스 블랙 수트 커플 일러스트의 시크 네이비·차콜·아이보리 인스타그램 감성 SNS — 홈 피드·스토리·탐색·새 게시물(감성 필터 6종)·프로필 3열·1:1 DM·후원·정산·1080×1350 포스트/명세서 PNG",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/gram/",
+  "start_url": "/gram/",
+  "scope": "/gram/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#24324d",
+  "background_color": "#f4f1ea",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
