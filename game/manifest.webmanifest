@@ -1,0 +1,17 @@
+{
+  "name": "스위트서누 게임",
+  "short_name": "스위트서누 게임",
+  "description": "라벤더 토끼와 노는 4-in-1 미니게임 아케이드 — 토끼 캐치 · 캐릭터 짝맞추기 · 스위트 팝 · 리듬 탭",
+  "lang": "ko",
+  "start_url": "/game/",
+  "scope": "/game/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ff",
+  "theme_color": "#8a6cf0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
