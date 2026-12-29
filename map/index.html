@@ -193,6 +193,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .btn.ghost{background:transparent;color:var(--ink-2)}
 .btn.glass{background:rgba(16,10,44,.72);color:#fff;border:1px solid rgba(255,255,255,.36)}
 .btn:disabled{opacity:.5}
+a.btn,a.ext-btn{text-decoration:none}
 .btn.wide{width:100%}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
@@ -633,9 +634,9 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
         <span class="sec-note">새 창 · 외부 앱</span>
       </div>
       <div class="ext-btns">
-        <button class="ext-btn kakao" id="ext-kakao" type="button"><span>🗺️ 카카오맵 길찾기</span><small>map.kakao.com</small></button>
-        <button class="ext-btn naver" id="ext-naver" type="button"><span>🧭 네이버지도 길찾기</span><small>map.naver.com</small></button>
-        <button class="ext-btn google" id="ext-google" type="button"><span>🌐 구글지도 길찾기</span><small>google.com/maps</small></button>
+        <a class="ext-btn kakao" id="ext-kakao" href="#" target="_blank" rel="noopener"><span>🗺️ 카카오맵 길찾기</span><small>map.kakao.com</small></a>
+        <a class="ext-btn naver" id="ext-naver" href="#" target="_blank" rel="noopener"><span>🧭 네이버지도 길찾기</span><small>map.naver.com</small></a>
+        <a class="ext-btn google" id="ext-google" href="#" target="_blank" rel="noopener"><span>🌐 구글지도 길찾기</span><small>google.com/maps</small></a>
       </div>
 
       <div class="sec-head">
@@ -661,8 +662,8 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
           <button class="link-btn" id="btn-links" type="button">⚙ 송금 링크 설정</button>
         </div>
         <div class="row">
-          <button class="btn" id="btn-kakaopay" type="button">💛 카카오페이 후원</button>
-          <button class="btn" id="btn-toss" type="button">💙 토스 후원</button>
+          <a class="btn" id="btn-kakaopay" href="https://qr.kakaopay.com/Ej7mYPCqg" target="_blank" rel="noopener">💛 카카오페이 후원</a>
+          <a class="btn" id="btn-toss" href="#" target="_blank" rel="noopener">💙 토스 후원</a>
         </div>
         <p class="mini-hint" id="toss-status" style="margin-top:8px">💙 토스 링크: 아직 설정되지 않았어요 — [⚙ 송금 링크 설정]에서 https 링크를 넣어 주세요.</p>
       </div>
@@ -2399,6 +2400,8 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
     // 링크 상태
     var ts = $('#toss-status');
     if (ts) ts.textContent = sup.links.toss ? ('💙 토스 링크: ' + sup.links.toss) : '💙 토스 링크: 아직 설정되지 않았어요 — [⚙ 송금 링크 설정]에서 https 링크를 넣어 주세요.';
+    var kaBtn = $('#btn-kakaopay'); if (kaBtn) kaBtn.setAttribute('href', sup.links.kakao || KAKAO_LINK);
+    var toBtn = $('#btn-toss'); if (toBtn) toBtn.setAttribute('href', sup.links.toss || '#');
     // 합계
     var gross = totalTips(), settled = settledGross(), avail = availableTips();
     var st = $('#sup-total'); if (st) st.textContent = won(gross);
@@ -2601,6 +2604,15 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
     if (b && b.value !== state.route.to) b.value = state.route.to;
     var f2 = $('#route-from'), t2 = $('#route-to');
     if (f2 && f2.options && f2.options.length !== 1 + allPlaces().length) refreshRouteSelects();
+    setExtHrefs();
+  }
+  /* 외부 지도 링크를 실제 <a href> 로도 세팅 — 미니앱 화면·일반 브라우저에서 링크로 열 수 있게 */
+  function setExtHrefs() {
+    var f = routePlace(state.route.from), t = routePlace(state.route.to); if (!f || !t) return;
+    var u = extUrls(f, t);
+    var ka = document.getElementById('ext-kakao'); if (ka) ka.setAttribute('href', u.kakao);
+    var nv = document.getElementById('ext-naver'); if (nv) nv.setAttribute('href', u.naver);
+    var gg = document.getElementById('ext-google'); if (gg) gg.setAttribute('href', u.google);
   }
   function extUrls(f, t) {
     var fn = encodeURIComponent(f.name), tn = encodeURIComponent(t.name);
@@ -2630,10 +2642,11 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
     state.routeHistory = h.slice(0, 8);
     persist(); renderRouteHistory();
   }
-  function openRouteExt(via) {
+  function openRouteExt(via, ev) {
     var f = routePlace(state.route.from), t = routePlace(state.route.to); if (!f || !t) return '';
     var urls = extUrls(f, t); var url = urls[via]; if (!url) return '';
-    openExternal(url);
+    var b = bridge();
+    if (b && b.openUrl) { if (ev && ev.preventDefault) ev.preventDefault(); openExternal(url); }
     pushRouteHistory(VIA_LABEL[via] || via);
     toast((VIA_LABEL[via] || via) + ' 길찾기를 열었어요');
     return url;
@@ -2886,10 +2899,20 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
     });
     bindClick('btn-links', openLinksSheet);
     bindClick('link-save', saveLinks);
-    bindClick('btn-kakaopay', function () { openExternal(state.support.links.kakao || KAKAO_LINK); toast('카카오페이 후원 링크를 열었어요'); });
-    bindClick('btn-toss', function () {
-      if (state.support.links.toss) { openExternal(state.support.links.toss); toast('토스 후원 링크를 열었어요'); }
-      else { toast('토스 송금 링크를 먼저 설정해 주세요'); openLinksSheet(); }
+    var kaPay = $('#btn-kakaopay');
+    if (kaPay) kaPay.addEventListener('click', function (e) {
+      var url = state.support.links.kakao || KAKAO_LINK;
+      var b = bridge();
+      if (b && b.openUrl) { e.preventDefault(); openExternal(url); }
+      toast('카카오페이 후원 링크를 열었어요');
+    });
+    var toPay = $('#btn-toss');
+    if (toPay) toPay.addEventListener('click', function (e) {
+      if (state.support.links.toss) {
+        var b = bridge();
+        if (b && b.openUrl) { e.preventDefault(); openExternal(state.support.links.toss); }
+        toast('토스 후원 링크를 열었어요');
+      } else { e.preventDefault(); toast('토스 송금 링크를 먼저 설정해 주세요'); openLinksSheet(); }
     });
     bindClick('btn-add-acc', function () { openAccountSheet(null); });
     bindClick('acc-save', saveAccount);
@@ -2927,9 +2950,10 @@ body.modal-open #toast.is-on{transform:translate(-50%,0)}
       var tmp = state.route.from; state.route.from = state.route.to; state.route.to = tmp;
       persist(); refreshRouteSelects(); updateRouteInfo(); toast('출발·도착을 바꿨어요');
     });
-    bindClick('ext-kakao', function () { openRouteExt('kakao'); });
-    bindClick('ext-naver', function () { openRouteExt('naver'); });
-    bindClick('ext-google', function () { openRouteExt('google'); });
+    var exK = $('#ext-kakao'), exN = $('#ext-naver'), exG = $('#ext-google');
+    if (exK) exK.addEventListener('click', function (e) { openRouteExt('kakao', e); });
+    if (exN) exN.addEventListener('click', function (e) { openRouteExt('naver', e); });
+    if (exG) exG.addEventListener('click', function (e) { openRouteExt('google', e); });
   }
 
   function handleBack() {
