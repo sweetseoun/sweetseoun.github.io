@@ -1,0 +1,28 @@
+{
+  "name": "스위트서누 라이브",
+  "short_name": "스위트서누 라이브",
+  "description": "라벤더 토끼 서누의 라이브 방송 스튜디오 — 카메라·화면 공유·로컬 녹화·선물·후원·정산",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/live/",
+  "start_url": "/live/",
+  "scope": "/live/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#9b6bff",
+  "background_color": "#f6f0ff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

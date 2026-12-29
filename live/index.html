@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="스위트서누 라이브">
+<meta name="application-name" content="스위트서누 라이브">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f0ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d22" media="(prefers-color-scheme: dark)">
 <meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 앱. 실제 카메라·화면 공유 방송 화면(전/후면 전환·거울 반전·마이크 ON/OFF), 로컬 방송 녹화(.webm/.mp4)·저장, 방송 시작·종료 타이머, 실시간 채팅·자동 응원 봇, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
@@ -131,12 +138,14 @@ h1,h2,h3,p{margin:0}
 /* ── top bar ─────────────────────────────────────────────── */
 .topbar{
   position:sticky;top:0;z-index:40;
+  padding-top:env(safe-area-inset-top);
   background:var(--bar);
   -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
   border-bottom:1px solid var(--line-2);
 }
 .topbar-in{
-  max-width:560px;margin:0 auto;padding:9px 14px;
+  max-width:560px;margin:0 auto;
+  padding:9px calc(14px + env(safe-area-inset-right)) 9px calc(14px + env(safe-area-inset-left));
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
@@ -168,13 +177,14 @@ h1,h2,h3,p{margin:0}
 
 /* ── quick nav ───────────────────────────────────────────── */
 .quicknav{
-  position:sticky;top:57px;z-index:35;
+  position:sticky;top:calc(57px + env(safe-area-inset-top));z-index:35;
   background:var(--bar);
   -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
   border-bottom:1px solid var(--line-2);
 }
 .quicknav-in{
-  max-width:560px;margin:0 auto;padding:8px 12px;
+  max-width:560px;margin:0 auto;
+  padding:8px calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));
   display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
   -webkit-overflow-scrolling:touch;
 }
@@ -188,7 +198,7 @@ h1,h2,h3,p{margin:0}
 /* ── shell · glass card ──────────────────────────────────── */
 .shell{
   width:100%;max-width:560px;margin:0 auto;
-  padding:14px 14px calc(34px + env(safe-area-inset-bottom));
+  padding:14px calc(14px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
   display:flex;flex-direction:column;gap:14px;
 }
 .glass{
@@ -577,7 +587,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   width:min(560px,100%);max-height:90vh;overflow-y:auto;
   background:var(--sheet);border:1px solid var(--glass-brd);border-bottom:0;
   border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);
-  padding:10px 16px calc(20px + env(safe-area-inset-bottom));
+  padding:10px calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
   display:flex;flex-direction:column;gap:9px;min-width:0;
   animation:sheetUp .24s cubic-bezier(.2,.9,.3,1);
 }
@@ -637,14 +647,66 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 #btnRecStop[hidden],#btnRec[hidden]{display:none!important}
 #recNotice{margin-top:-2px}
 
-/* ── responsive ──────────────────────────────────────────── */
+/* ── iPad/iPhone Safari: 홈 화면에 추가 안내 ─────────────── */
+.ios-install{
+  background:linear-gradient(135deg,rgba(155,107,255,.24),rgba(255,110,168,.22));
+  border-bottom:1px solid var(--line-2);
+}
+.ios-install[hidden]{display:none!important}
+.ios-install-in{
+  max-width:560px;margin:0 auto;
+  padding:8px calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));
+  display:flex;align-items:center;gap:8px;
+}
+.ios-install-ico{flex:0 0 auto;font-size:17px;line-height:1}
+.ios-install p{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+.ios-install p b{color:var(--accent-ink);font-weight:900}
+.ios-share{
+  display:inline-flex;align-items:center;gap:2px;padding:1px 7px;margin:0 1px;border-radius:7px;
+  background:var(--glass-3);border:1px solid var(--line);color:var(--accent-ink);
+  font-size:11.5px;font-weight:800;white-space:nowrap;
+}
+.ios-install-x{
+  flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:var(--glass-2);border:1px solid var(--glass-brd);color:var(--ink-2);font-size:12px;font-weight:800;
+}
+
+/* ── responsive · iPad 세로(768) / 가로(1024) / 넓은 화면 ── */
 @media (min-width:720px){
   .scrim{align-items:center;padding:20px}
-  .sheet{border-radius:26px;border-bottom:1px solid var(--glass-brd);max-height:86vh}
-  .quicknav{top:57px}
+  .sheet{border-radius:26px;border-bottom:1px solid var(--glass-brd);max-height:86vh;width:min(640px,100%)}
+  .quicknav{top:calc(57px + env(safe-area-inset-top))}
+  .topbar-in,.quicknav-in,.ios-install-in{max-width:720px}
+  .shell{max-width:720px;padding-top:18px;gap:16px;padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+  .card{padding:18px 18px 20px}
+  .hero{min-height:400px}
+  .hero-ava{width:98px;height:98px}
+  .hero-name{font-size:30px}
+  .hero-bio{font-size:14px}
+  .stage{max-height:680px}
+  .chat-list{height:280px}
+  .gift{padding:10px 6px}
+  .ios-install p{font-size:13px}
+}
+@media (min-width:1024px){
+  .topbar-in,.quicknav-in,.ios-install-in{max-width:860px}
+  .shell{max-width:860px;padding-top:22px;gap:18px}
+  .hero{min-height:440px}
+  .stage{max-height:720px}
+  .chat-list{height:300px}
+  .gift-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .gift{min-height:96px}
+  #cardCanvas{max-width:420px}
+  .ios-install p{font-size:13.5px}
+}
+@media (min-width:1200px){
+  .topbar-in,.quicknav-in,.ios-install-in,.shell{max-width:960px}
+  .hero{min-height:460px}
+  .stage{max-height:760px}
+  .chat-list{height:320px}
 }
 @media (max-width:374px){
-  .shell{padding-left:10px;padding-right:10px}
+  .shell{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
   .card{padding:14px 12px 16px}
   .gift-grid{gap:6px}
   .gift{min-height:86px}
@@ -655,7 +717,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   .brand-name{font-size:15.5px}
   .brand-name small{font-size:7.5px;letter-spacing:.08em}
   .btn-share{padding:0 10px;font-size:12.5px}
-  .topbar-in{padding:9px 10px;gap:6px}
+  .topbar-in{padding:9px calc(10px + env(safe-area-inset-right)) 9px calc(10px + env(safe-area-inset-left));gap:6px}
   .top-actions{gap:5px}
   .icon-btn{width:40px;height:40px}
   .stage-modes .seg-btn{font-size:11.5px;padding:0 2px}
@@ -679,6 +741,15 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     </div>
   </div>
 </header>
+
+<!-- ── iPad/iPhone Safari: 홈 화면에 추가 안내 (Android APK WebView에서는 숨김) ── -->
+<div class="ios-install" id="iosInstall" role="note" hidden>
+  <div class="ios-install-in">
+    <span class="ios-install-ico" aria-hidden="true">📲</span>
+    <p><b>아이패드·아이폰 Safari</b>에서 <span class="ios-share">⎋ 공유</span> → <b>홈 화면에 추가</b>를 누르면 앱처럼 전체 화면으로 설치돼요.</p>
+    <button class="ios-install-x" id="btnIosInstallClose" type="button" aria-label="설치 안내 닫기" title="설치 안내 닫기">✕</button>
+  </div>
+</div>
 
 <nav class="quicknav" aria-label="빠른 이동">
   <div class="quicknav-in" id="quicknav">
@@ -1133,6 +1204,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   var VERSION = '1.1.0';
   var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
   var LS = 'sweetseonu.live.v1';
+  var LS_IOS_HINT = 'sweetseonu.live.iosInstall.v1';
   var CARD_W = 1080, CARD_H = 1350;
   var FONT_KO = '"Pretendard","Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
   var FONT_NUM = '"JetBrains Mono","Barlow Condensed","Noto Sans KR",sans-serif';
@@ -1256,6 +1328,52 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     return null;
   }
   function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+
+  /* ── iPad/iPhone Safari '홈 화면에 추가'(PWA) 안내 ────────── */
+  function isIosDevice() {
+    var ua = '';
+    try { ua = navigator.userAgent || ''; } catch (e) {}
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    /* iPadOS 13+ 데스크톱 UA(Macintosh) + 터치 */
+    return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function isIosSafariBrowser() {
+    var ua = '';
+    try { ua = navigator.userAgent || ''; } catch (e) {}
+    if (!isIosDevice()) return false;
+    /* 인앱 브라우저·다른 브라우저(Pickle 앱 포함)는 제외 */
+    if (/CriOS|FxiOS|EdgiOS|GSA\/|OPiOS|DuckDuckGo|KAKAOTALK|NAVER|DaumApps|FBAN|FBAV|Instagram|Line\/|Pickle/i.test(ua)) return false;
+    /* Safari 브라우저만: Version/... + Safari/... (WKWebView는 Version 토큰이 없는 경우가 많음) */
+    return /Safari\//.test(ua) && /Version\//.test(ua);
+  }
+  function isStandaloneMode() {
+    try {
+      if (navigator.standalone === true) return true;
+      if (window.matchMedia) {
+        var mq = window.matchMedia;
+        if (mq('(display-mode: standalone)').matches || mq('(display-mode: fullscreen)').matches || mq('(display-mode: minimal-ui)').matches) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function initIosInstallHint() {
+    var el = $('#iosInstall');
+    if (!el) return false;
+    var show = false;
+    try {
+      var dismissed = false;
+      try { dismissed = window.localStorage.getItem(LS_IOS_HINT) === '1'; } catch (e) {}
+      var ua = navigator.userAgent || '';
+      show = !!(isIosSafariBrowser() && !/Android/i.test(ua) && !bridge() && !isStandaloneMode() && !dismissed);
+    } catch (e) { show = false; }
+    el.hidden = !show;
+    var close = $('#btnIosInstallClose');
+    if (close) close.addEventListener('click', function () {
+      el.hidden = true;
+      try { window.localStorage.setItem(LS_IOS_HINT, '1'); } catch (e) {}
+    });
+    return show;
+  }
   function vibrate(ms) { var b = bridge(); if (b && b.vibrate) { try { b.vibrate(ms || 14); } catch (e) {} } }
   function clampGoal(g) {
     var n = Math.floor(Number(g) || 0);
@@ -3699,6 +3817,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
     fillBankSelect();
     bindEvents();
+    initIosInstallHint();
     renderChatReset();
     renderAll();
     preloadCardImages();
@@ -3719,7 +3838,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     }
 
     window.__live = {
-      APP_VERSION: VERSION, LS_KEY: LS,
+      APP_VERSION: VERSION, LS_KEY: LS, LS_IOS_HINT: LS_IOS_HINT,
+      initIosInstallHint: initIosInstallHint, isIosDevice: isIosDevice, isStandaloneMode: isStandaloneMode,
       getState: function () { return state; },
       createSeed: seedState, normalizeState: normalizeState, saveState: saveState,
       startLive: startLive, stopLive: stopLive, giftArrived: giftArrived,
