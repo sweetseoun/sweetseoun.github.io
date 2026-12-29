@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 포토샵",
+  "short_name": "포토샵",
+  "description": "다크 그래파이트·느와르 블랙·실버·로즈 레드 감성의 사진 편집 스튜디오 — 조정 7종(밝기·대비·채도·온도·비네팅·흐림·페이드) · 필터 10종 · 자르기/90° 회전/반전 · 브러시·모자이크·지우개 · 텍스트·스티커 12종 드래그 · 전/후 비교 · Undo/Redo · PNG/JPG 저장·공유 · IndexedDB 보관함 · 후원·정산(카카오페이·토스·계좌 14종·PST-YYYYMMDD-NNN·명세서 PNG) · iOS/iPadOS PWA",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/photoshop/",
+  "start_url": "/photoshop/",
+  "scope": "/photoshop/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#15151B",
+  "background_color": "#0B0B0F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
