@@ -1216,7 +1216,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#goods">물품 보기 <span class="arw" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#apps">앱 51종 보기</a>
+            <a class="btn btn-ghost" href="#apps">앱 52종 보기</a>
             <a class="btn btn-ghost btn-support" href="#support" id="hero-support-btn">💝 후원·수익</a>
           </div>
         </div>
@@ -1429,17 +1429,17 @@ a[data-sup-link]:not([href]){cursor:pointer}
   <section class="sec" id="apps" aria-labelledby="apps-title">
     <div class="wrap">
       <p class="eyebrow"><span class="num">04</span>Showcase</p>
-      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 51종</h2>
+      <h2 class="sec-title" id="apps-title">스위트서누가 만든 앱 · 테마 52종</h2>
       <p class="lede" style="margin-top:16px;max-width:32em">카드를 누르면 앱 소개와 버전, 다운로드 링크가 열립니다.</p>
 
       <div class="chips" id="app-filters" role="group" aria-label="앱 분류">
-        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>51</b></button>
+        <button class="chip is-on" type="button" data-app-cat="all">전체 <b>52</b></button>
         <button class="chip" type="button" data-app-cat="character">캐릭터/채팅 <b>19</b></button>
-        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>21</b></button>
+        <button class="chip" type="button" data-app-cat="studio">스튜디오/유틸 <b>24</b></button>
         <button class="chip" type="button" data-app-cat="theme">카톡 테마 <b>5</b></button>
         <button class="chip" type="button" data-app-cat="office">오피스/스토어 <b>4</b></button>
       </div>
-      <p class="chips-note" id="app-filter-note">51종 전체를 보여 주고 있습니다.</p>
+      <p class="chips-note" id="app-filter-note">52종 전체를 보여 주고 있습니다.</p>
 
       <div class="apps" id="app-grid"></div>
     </div>
@@ -1820,7 +1820,7 @@ a[data-sup-link]:not([href]){cursor:pointer}
 (function () {
   "use strict";
 
-  /* ── app showcase data — 51종 ─────────────────────── */
+  /* ── app showcase data — 52종 ─────────────────────── */
   var APP_CATS = {
     all: "전체",
     character: "캐릭터/채팅",
@@ -2442,6 +2442,31 @@ a[data-sup-link]:not([href]){cursor:pointer}
       dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
       web: "https://sweetseoun.github.io/char-fund/",
       thumb: "char-fund/thumb.jpg"
+    }
+    ,
+    {
+      id: "creator-char", no: 52, kind: "App", cat: "studio", emblem: "CC", tone: "plum",
+      name: "스위트서누 크리에이터 캐릭터",
+      tag: "포트폴리오 11종(대표 라벤더 토끼 + 스위트서누 10종) 등록·검색·필터·찜 · 커미션 보드(오픈/마감·슬롯·가격표 4종·의뢰 진행) · 팬 소통 1:1 대화(성격 6종 키워드 자동 응답·선물 4종·후원) · 수익·정산(판매+커미션+후원·카카오페이·토스·계좌 14종·CRC-YYYYMMDD-NNN·명함/작품·명세서 카드 PNG) · iOS/iPadOS PWA",
+      desc: "스위트서누 크리에이터 캐릭터는 워터마크 없는 라벤더 토끼 귀 'Sweet Seonu' 일러스트를 표지·런처 아이콘·기본 프사·1번 대표 캐릭터·카드 배경·홈페이지 52번 썸네일·PWA 아이콘(apple-touch-icon 180×180·icon-192·icon-512)으로 삼은 '캐릭터를 등록·판매하고 커미션을 관리하며 팬과 소통하는 크리에이터 스튜디오'입니다. 🏠 크리에이터 홈 &amp; 포트폴리오에서는 프로필 카드([프사 변경]·[편집]·[공유])와 팔로워·작품 수·누적 수익 3칸, 대표 캐릭터 '스위트' + 스위트서누 캐릭터 10종(서누·실버·혜리·지혁·지수·작은 악마·작은 악몽·스노우·강진아·강혁 — 11종 각기 다른 실제 일러스트)을 격자/카드로 전환하며 검색(#태그)·필터(전체/판매중/커미션/찜)로 찾고, [+ 새 캐릭터 등록]으로 사진(IndexedDB creatorchar-media)과 이름·가격·라이선스(개인/상업/독점)·태그 3개·소개·상태(판매중/예약/비공개)·커미션 가능을 정해 맨 앞에 추가하면 새로고침 후에도 유지됩니다. 상세 시트에는 [구매 모의]·[커미션 문의]·[💝 후원하기]·[🎨 명함/작품 카드 PNG]·찜이 있습니다. 🎨 커미션 보드에서는 오픈/마감 토글, 슬롯 관리(0/5명~최대 10명), 가격표 템플릿 4종(두상 30,000·반신 50,000·전신 80,000·캐릭터 시트 120,000 — 가격 수정 가능), [+ 새 의뢰 등록(모의)]과 진행 상태 접수 → 스케치 → 채색 → 완성(모의)을 관리하고 등록 금액은 커미션 수익으로 모의 반영됩니다. 💬 팬 소통에서는 팬 6명(하늘·모카·별이·단비·밤톨·지니)과 새 팬 대화방에서 1:1로 대화하며 성격 프리셋 6종(다정·시크·큐트·판타지·장난·활발)이 키워드에 맞춰 자동 응답하고 대화는 localStorage에 저장되며, 방 안 [💝 후원]과 [🎁 선물 4종](커피 1,000·케이크 3,000·꽃다발 5,000·별빛 왕관 10,000원)을 보내면 감사 답장이 자동 도착하고 누적 수익에 반영됩니다. 💝 수익·정산 탭은 판매+커미션+후원 총 누적 수익·출금 가능액·최근 7일 SVG 막대 그래프·항목별 내역(판매/커미션/후원/선물)을 보여 주며, 정직 안내문 '※ 기기 내 모의 수익·정산 체험 · 외부 송금 링크 모드예요(실제 자동 입금·결제는 PG/서버 연동이 필요해요)' 아래 💛 카카오페이 후원(기본 링크 https://qr.kakaopay.com/Ej7mYPCqg)·💙 토스 후원(빈 링크 → https:// 송금 링크 설정 시트)·응원(팁) 1,000/3,000/5,000원+직접 입력(100~100,000원)·수수료 0~30%(기본 3.3%)·원천징수(개인 3.3%/사업자·법인 0%)·부가세 10%·모의 정산 CRC-YYYYMMDD-NNN·D+7·요청됨→검토중→완료(모의)를 갖췄습니다. 정산 계좌는 은행 14종(토스뱅크·카카오페이증권 맨 위)·최대 5개·가운데 마스킹·번호 보기/숨기기·복사 문구 시트(클립보드 API 0건)이며 실제 계좌번호는 코드에 넣지 않았습니다. 1080×1350 크리에이터 명함/작품 카드 PNG와 정산 명세서 PNG를 저장·공유하고, 푸터에 @sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458을 담았습니다. 아이폰·아이패드 홈 화면에 추가(PWA: manifest.webmanifest·apple-touch-icon·standalone·viewport-fit=cover·safe-area-inset)를 지원하며 실제 자동 입금·결제는 PG/서버 연동이 필요합니다.",
+      features: [
+        "🏠 크리에이터 홈 & 포트폴리오 — 대표 캐릭터 '스위트'(라벤더 토끼 귀) + 스위트서누 캐릭터 10종 = 11종 각기 다른 일러스트 · 프로필 카드([프사 변경]·[편집]·[공유]) · 팔로워/작품 수/누적 수익 3칸 · 검색(#태그) · 필터(전체/판매중/커미션/찜) · 격자/카드 전환 · 찜",
+        "＋ 새 캐릭터 등록 — 사진 크롭 → IndexedDB(creatorchar-media) 새로고침 유지 · 이름(12자)·가격(1,000~1,000,000원)·라이선스(개인/상업/독점)·태그 최대 3개·소개·상태(판매중/예약/비공개)·커미션 가능 · 맨 앞에 추가",
+        "🖼 캐릭터 상세 시트 — 가격·라이선스·판매 수·상태 배지 · [구매 모의] · [커미션 문의] · [💝 후원하기] · [🎨 명함/작품 카드 PNG] · 찜",
+        "🎨 커미션 보드 — 오픈/마감 토글 · 슬롯 관리(N/총명, −/＋, 최대 10명) · 가격표 템플릿 4종(두상 30,000·반신 50,000·전신 80,000·캐릭터 시트 120,000, 가격 수정) · ＋ 새 의뢰 등록(모의) · 접수→스케치→채색→완성(모의)",
+        "💬 팬 소통 — 캐릭터·팬별 1:1 대화방 6명+새 팬 대화방 · 성격 프리셋 6종(다정·시크·큐트·판타지·장난·활발) 키워드 자동 응답 · localStorage 저장 · 호감도 Lv.1~6",
+        "대화방 [💝 후원] & [🎁 선물 4종] — 커피 1,000 / 케이크 3,000 / 꽃다발 5,000 / 별빛 왕관 10,000원 · 모의 후원 시 감사 답장 자동 도착 + 누적 수익 반영",
+        "💝 수익·정산 — 판매+커미션+후원 총 누적 수익·출금 가능액 · 최근 7일 SVG 막대 · 항목별 내역 4행 · 💛 카카오페이 기본 https://qr.kakaopay.com/Ej7mYPCqg · 💙 토스 빈 링크 → https 설정 시트 · 응원(팁) 1,000/3,000/5,000원 + 직접 입력(100~100,000원)",
+        "🏦 정산 계좌 — 은행 14종(토스뱅크·카카오페이증권 맨 위) · 최대 5개 · 가운데 마스킹 · [👁 번호 보기]/[🙈 숨기기] · [📋 복사](복사 선택 문구 시트 · 클립보드 API 0건) · 기본 지정/수정/2단계 삭제 · 실제 계좌번호 하드코딩 없음",
+        "🧾 수수료 0~30%(기본 3.3%) · 원천징수 개인 3.3%/사업자·법인 0% · 부가세 10% 토글 → 실수령 예정액 · 🏦 모의 정산 CRC-YYYYMMDD-NNN·D+7·요청됨→검토중→완료(모의) · 1080×1350 정산 명세서 PNG",
+        "🎨 1080×1350 크리에이터 명함 / 작품 카드 PNG 저장·공유 · @sweetseoun · 푸터 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458",
+        "📱 아이폰·아이패드 PWA — manifest.webmanifest · apple-touch-icon 180×180 · icon-192/512 · apple-mobile-web-app-capable · viewport-fit=cover · safe-area-inset 패딩 · 다크/라이트/자동"
+      ],
+      apk: "SweetSeonu_CreatorChar.apk", ver: "1.0.0",
+      dl: "https://sweetseoun.github.io/apk/SweetSeonu_CreatorChar.apk",
+      dlNote: "APK는 스위트서누 서버에서 바로 내려받습니다.",
+      web: "https://sweetseoun.github.io/creator-char/",
+      thumb: "creator-char/thumb.jpg"
     }
   ];
 
