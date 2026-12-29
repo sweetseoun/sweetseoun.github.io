@@ -1,0 +1,3739 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="카메라">
+<meta name="application-name" content="스위트서누 카메라">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1414" media="(prefers-color-scheme: dark)">
+<meta name="description" content="스위트서누 카메라 — 파스텔 크림·피치 분할 하트 일러스트의 네컷 감성 카메라. 실제 전/후면 카메라(getUserMedia) · 비율 1:1/3:4/9:16 · 타이머 · 격자 · 실시간 필터 10종 · 밝기/대비/따뜻함 · 2컷 커플 분할/4컷 인생네컷(2×2·1×4) · 프레임 8색 · 스티커 12종 · 1080×1350/1080×1920 PNG · IndexedDB 앨범(seonu-camera-media) · 후원·정산(CAM-YYYYMMDD-NNN·명세서 PNG) · iOS/iPadOS PWA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFE9DD'/%3E%3Cstop offset='1' stop-color='%23F08A75'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 50.5C21 42.5 12 35.8 12 27.2 12 21.4 16.4 17 22 17c3.9 0 7.5 2 10 5.5C34.5 19 38.1 17 42 17c5.6 0 10 4.4 10 10.2 0 8.6-9 15.3-20 23.3Z' fill='%23FFFDFA'/%3E%3C/svg%3E">
+<title>스위트서누 카메라</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   스위트서누 카메라 · SWEET SEONU CAMERA (58번)
+   재료: 크림 · 피치 · 코랄 핑크 파스텔 (라이트/다크)
+   성능: 유리 블러 0건 · 외부 자원 0건 · 정적 이미지 lazy/async
+   ───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --bg:#FFF8F3;
+  --bg-2:#FDEFE6;
+  --bg-3:#F8DFD2;
+  --panel:#FFFDFA;
+  --panel-2:#FFF4EC;
+  --ink:#3A2A28;
+  --ink-2:#7A5E58;
+  --ink-3:#B49A93;
+  --line:#F3DDD2;
+  --line-2:#F9EAE1;
+  --mint:#F08A75;
+  --mint-2:#D45F4C;
+  --mint-soft:#FFE9E1;
+  --sky:#7FA7D9;
+  --sky-2:#4F7BB3;
+  --sky-soft:#E8F0FB;
+  --amber:#E8A15C;
+  --amber-2:#B4662A;
+  --amber-soft:#FFF0DC;
+  --rose:#EA6E8E;
+  --rose-2:#C44268;
+  --rose-soft:#FFE4EC;
+  --char:#3A2A28;
+  --char-2:#55393A;
+  --char-ink:#FFF8F3;
+  --shadow-sm:0 1px 2px rgba(122,94,88,.08);
+  --shadow:0 1px 3px rgba(122,94,88,.09), 0 10px 22px -18px rgba(122,94,88,.34);
+  --shadow-lg:0 4px 10px rgba(122,94,88,.1), 0 18px 40px -24px rgba(122,94,88,.38);
+  --r:24px;
+  --font-display:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-num:"Barlow Condensed","JetBrains Mono","Pretendard","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#1B1414;--bg-2:#241A1A;--bg-3:#302221;--panel:#241A1A;--panel-2:#2C2020;
+    --ink:#FBEFE9;--ink-2:#D8BFB8;--ink-3:#9D817B;--line:#3F2D2B;--line-2:#332422;
+    --mint:#FF9C86;--mint-2:#FFB5A2;--mint-soft:#42261F;
+    --sky:#9CC0EA;--sky-2:#B7D2F2;--sky-soft:#1E2B3D;
+    --amber:#F1BC7E;--amber-2:#F4CD9A;--amber-soft:#3E2C17;
+    --rose:#F09AB0;--rose-2:#F6B3C4;--rose-soft:#3E2029;
+    --char:#120C0C;--char-2:#241817;--char-ink:#FBEFE9;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 1px 3px rgba(0,0,0,.4), 0 10px 22px -18px rgba(0,0,0,.7);
+    --shadow-lg:0 4px 10px rgba(0,0,0,.45), 0 18px 40px -24px rgba(0,0,0,.75);
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1B1414;--bg-2:#241A1A;--bg-3:#302221;--panel:#241A1A;--panel-2:#2C2020;
+  --ink:#FBEFE9;--ink-2:#D8BFB8;--ink-3:#9D817B;--line:#3F2D2B;--line-2:#332422;
+  --mint:#FF9C86;--mint-2:#FFB5A2;--mint-soft:#42261F;
+  --sky:#9CC0EA;--sky-2:#B7D2F2;--sky-soft:#1E2B3D;
+  --amber:#F1BC7E;--amber-2:#F4CD9A;--amber-soft:#3E2C17;
+  --rose:#F09AB0;--rose-2:#F6B3C4;--rose-soft:#3E2029;
+  --char:#120C0C;--char-2:#241817;--char-ink:#FBEFE9;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 1px 3px rgba(0,0,0,.4), 0 10px 22px -18px rgba(0,0,0,.7);
+  --shadow-lg:0 4px 10px rgba(0,0,0,.45), 0 18px 40px -24px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--ink);
+  background:var(--bg);overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--mint);outline-offset:2px}
+[hidden]{display:none !important}
+
+/* ── app frame ───────────────────────────────────────── */
+.app{
+  position:relative;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--bg);overflow:clip;
+}
+@media (min-width:760px){
+  body{padding:24px 0;background:linear-gradient(160deg,#FFE9DD 0%,#FFF8F3 45%,#FDEFE6 100%)}
+  html[data-theme="dark"] body{background:linear-gradient(160deg,#302221 0%,#120C0C 55%,#241A1A 100%)}
+  @media (prefers-color-scheme: dark){html[data-theme="auto"] body{background:linear-gradient(160deg,#302221 0%,#120C0C 55%,#241A1A 100%)}}
+  .app{min-height:calc(100vh - 48px);border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .dock{bottom:24px;border-radius:0 0 36px 36px;overflow:hidden;box-shadow:var(--shadow-lg)}
+}
+
+/* ── topbar ──────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(9px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left));
+  background:var(--bg);
+  border-bottom:1px solid var(--line-2);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(150deg,#FFE9DD,#F08A75);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm);border:1px solid var(--mint)}
+.brand-mark svg{width:22px;height:22px}
+.brand-text{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.brand-name b{color:var(--mint-2);font-weight:800}
+.brand-sub{font-family:var(--font-num);font-size:7.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin-top:1px;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.icon-btn{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .12s}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:19px;height:19px}
+.share-btn{
+  height:38px;padding:0 14px;border-radius:999px;background:var(--char);color:var(--char-ink);font-weight:800;font-size:13px;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm);transition:transform .12s;white-space:nowrap;
+  border:1px solid var(--mint);
+}
+.share-btn:active{transform:scale(.95)}
+.share-btn svg{width:15px;height:15px}
+
+/* ── page · views ────────────────────────────────────── */
+.page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px max(14px, env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;min-width:0}
+.view{display:flex;flex-direction:column;gap:12px;min-width:0}
+.view-head{padding:6px 4px 0}
+.view-title{font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.01em}
+.view-sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
+
+/* ── cover hero ──────────────────────────────────────── */
+.cover-hero{position:relative;height:170px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);flex:none;background:var(--bg-3)}
+.cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(58,42,40,.0) 0%, rgba(58,42,40,.14) 40%, rgba(58,42,40,.5) 100%)}
+.hero-copy{position:absolute;left:15px;right:15px;bottom:34px;color:#FFF8F3}
+.hero-kicker{font-family:var(--font-num);font-size:8.5px;letter-spacing:.2em;font-weight:700;opacity:.95;color:#FFE3D3}
+.hero-copy h2{font-family:var(--font-display);font-weight:800;font-size:19px;line-height:1.14;letter-spacing:-.01em;margin-top:2px;text-shadow:0 1px 2px rgba(58,42,40,.45)}
+.hero-sub{font-size:11px;opacity:.95;margin-top:2px;text-shadow:0 1px 2px rgba(58,42,40,.45)}
+
+/* ── my profile card (first screen) ──────────────────── */
+.my-card{
+  position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 11px;margin:-26px 10px 0;
+  border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0;
+}
+.my-ava-wrap{position:relative;flex:none;width:60px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.my-ava{width:54px;height:54px;border-radius:18px;object-fit:cover;object-position:center 35%;border:2.5px solid var(--mint-soft);background:var(--bg-2)}
+.ava-edit{
+  font-size:10.5px;font-weight:800;color:var(--mint-2);background:var(--mint-soft);
+  border-radius:999px;padding:2px 7px;min-height:19px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+}
+.my-info{flex:1;min-width:0}
+.my-name{font-weight:800;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-handle{font-family:var(--font-num);font-size:11px;color:var(--mint-2);font-weight:700}
+.my-goal{font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.my-acts{display:flex;flex-direction:column;gap:5px;flex:none}
+.my-acts .btn.tiny{min-height:30px;padding:4px 10px;font-size:11px}
+
+/* ── buttons ─────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:44px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+  font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;transition:transform .1s,opacity .15s;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn.tiny{min-height:34px;padding:6px 11px;font-size:11.5px;border-radius:999px;flex:none}
+.btn.primary{background:linear-gradient(135deg,#FFA58F,#EE7A64);color:#3A1E18;border:1px solid #E06A55;box-shadow:0 10px 22px -12px rgba(212,95,76,.75)}
+.btn.gold{background:linear-gradient(135deg,#FFD9A8,#F2A65A);color:#4A2A0E;border:0;box-shadow:0 10px 22px -12px #E8A15C}
+.btn.amber{background:var(--mint-soft);color:var(--mint-2);border:1px solid var(--mint)}
+.btn.blue{background:var(--sky);color:#fff;border:0}
+.btn.danger{background:var(--rose);color:#fff;border:0}
+.btn.ghost{background:transparent;color:var(--ink-2)}
+.btn:disabled{opacity:.5}
+.btn.wide{width:100%}
+.btn.is-armed{background:var(--rose);color:#fff;border-color:var(--rose)}
+.link-btn{font-size:11px;font-weight:800;color:var(--sky-2);min-height:26px;padding:2px 0;white-space:nowrap}
+.link-btn.danger{color:var(--rose-2)}
+.link-btn.is-armed{background:var(--rose-soft);color:var(--rose-2);padding:2px 8px;border-radius:999px}
+
+/* ── panels & titles ─────────────────────────────────── */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:15px 14px;box-shadow:var(--shadow-sm);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.panel-title{font-family:var(--font-display);font-weight:800;font-size:15.5px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px;margin:0}
+.panel-title small{font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
+.panel-note{font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.mini-hint{font-size:11px;color:var(--ink-3);line-height:1.5}
+.empty{padding:20px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.revstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.revstrip > div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:9px 4px;text-align:center;box-shadow:var(--shadow-sm);min-width:0}
+.revstrip span{display:block;font-size:10px;color:var(--ink-2);font-weight:700;white-space:nowrap}
+.revstrip b{display:block;font-family:var(--font-num);font-size:18px;line-height:1.3;color:var(--mint-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── chips ───────────────────────────────────────────── */
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.fchip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:11.5px;font-weight:800;color:var(--ink-2);box-shadow:var(--shadow-sm);white-space:nowrap}
+.fchip b{font-family:var(--font-num);font-size:11px;opacity:.7;margin-left:2px}
+.fchip.is-on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-2)}
+
+/* ── 카메라 뷰파인더 ──────────────────────────────────── */
+.vf-shell{padding:11px 11px 13px;display:flex;flex-direction:column;gap:0;background:var(--panel)}
+.vf{
+  position:relative;width:100%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#2A1F1D;
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);isolation:isolate;
+}
+.vf[data-ratio="1:1"]{aspect-ratio:1/1}
+.vf[data-ratio="3:4"]{aspect-ratio:3/4}
+.vf[data-ratio="9:16"]{aspect-ratio:9/16;max-height:64vh}
+.vf video,.vf .vf-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#2A1F1D}
+.vf.is-mirror video,.vf.is-mirror .vf-still{transform:scaleX(-1)}
+.vf-tint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:transparent}
+.vf-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size:33.3333% 33.3333%;background-position:-1px -1px;opacity:.9}
+.vf-count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-num);font-size:104px;font-weight:800;color:#FFF8F3;text-shadow:0 2px 14px rgba(58,42,40,.6);pointer-events:none}
+.vf-flash{position:absolute;inset:0;background:#FFFDF8;opacity:0;pointer-events:none}
+.vf-flash.is-on{animation:vfFlash .38s ease-out}
+@keyframes vfFlash{0%{opacity:.95}100%{opacity:0}}
+.vf-tag{position:absolute;left:9px;top:9px;z-index:3;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(30,20,18,.55);color:#FFF8F3;font-size:10px;font-weight:800;letter-spacing:.01em}
+.vf-badge{position:absolute;right:9px;top:9px;z-index:3;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(255,253,250,.9);color:var(--mint-2);font-size:10px;font-weight:800}
+.vf-msg{position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:rgba(30,20,18,.78);color:#FFF8F3;border-radius:14px;padding:9px 10px;display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;line-height:1.45}
+.vf-msg-btns{display:flex;flex-wrap:wrap;gap:5px}
+.vf-msg-btns .btn{min-height:30px;padding:3px 9px;font-size:10.5px;border-radius:999px;background:rgba(255,253,250,.94);color:var(--ink);border-color:transparent}
+.vf-msg-btns .btn.primary{background:linear-gradient(135deg,#FFA58F,#EE7A64);color:#3A1E18}
+
+.ratio-row{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.ratio-row .fchip{min-height:34px;padding:0 14px}
+.cam-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.tool-btn{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);font-size:10.5px;font-weight:800;color:var(--ink-2);padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool-btn.is-on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-2)}
+.shutter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:0 4px}
+.shutter{width:72px;height:72px;border-radius:50%;background:var(--panel);border:4px solid var(--mint);display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(212,95,76,.6);transition:transform .1s;flex:none}
+.shutter i{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FFB7A2,#F08A75);display:block}
+.shutter:active{transform:scale(.94)}
+.shutter.is-busy{opacity:.6}
+.side-btn{width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:var(--panel-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;line-height:1;font-weight:700;color:var(--ink-2);flex:none}
+.side-btn span{font-size:9.5px;font-weight:800;margin-top:2px;color:var(--ink-2)}
+.side-btn:active{transform:scale(.95)}
+#cam-hint{margin-top:8px;text-align:center}
+
+/* ── 필터 · 조정 ─────────────────────────────────────── */
+.filter-strip{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 2px 6px;scrollbar-width:none;min-width:0}
+.filter-strip::-webkit-scrollbar{display:none}
+.fthumb{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 5px;min-height:auto;border-radius:14px;width:76px}
+.fthumb .fsw{width:56px;height:56px;border-radius:14px;display:block;border:1px solid var(--line)}
+.fthumb span{font-size:10px;font-weight:800;white-space:nowrap;line-height:1.2}
+.fthumb.is-on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-2)}
+.fsw-none{background:linear-gradient(135deg,#FFF0E4,#FFD2BE)}
+.fsw-peach{background:linear-gradient(135deg,#FFE8D2,#FFB594)}
+.fsw-milk{background:linear-gradient(135deg,#FFFDF7,#EFE2D2)}
+.fsw-rose{background:linear-gradient(135deg,#FFD9E0,#EFA2B4)}
+.fsw-aqua{background:linear-gradient(135deg,#DDF0FF,#A6CDEC)}
+.fsw-glow{background:linear-gradient(135deg,#FFF4E3,#FFDFC6)}
+.fsw-vintage{background:linear-gradient(135deg,#EAD6B8,#C9A97E)}
+.fsw-mono{background:linear-gradient(135deg,#F2F2F2,#8C8C8C)}
+.fsw-pastel{background:linear-gradient(135deg,#FFE3F1,#D9E6FF)}
+.fsw-midnight{background:linear-gradient(135deg,#2B3350,#101726)}
+.adj{display:flex;flex-direction:column;gap:8px}
+.slider-row{display:flex;flex-direction:column;gap:3px}
+.slider-row label{font-size:11.5px;font-weight:800;color:var(--ink-2);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.slider-row label b{font-family:var(--font-num);color:var(--mint-2);font-size:14px}
+#adj-bri,#adj-con,#adj-warm,#edit-bri,#edit-con,#edit-warm,#fee-rate{width:100%;accent-color:var(--mint);height:28px;margin:0}
+.adj-foot{display:flex;justify-content:flex-end}
+
+/* ── 네컷 프레임 ─────────────────────────────────────── */
+.canvas-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);box-shadow:var(--shadow-sm);display:flex;justify-content:center;flex:none}
+#frame-canvas,#edit-canvas,#stmt-canvas{width:100%;height:auto;display:block;max-width:100%}
+.slot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.slot-btn{position:relative;min-height:62px;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel-2);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:var(--ink-3);overflow:hidden}
+.slot-btn.is-on{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint-soft)}
+.slot-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot-btn b{position:absolute;left:5px;top:5px;z-index:2;background:rgba(30,20,18,.6);color:#FFF8F3;font-size:9px;border-radius:999px;padding:1px 6px;font-weight:800}
+.frame-actions{display:flex;flex-wrap:wrap;gap:6px}
+.frame-save{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.frame-save .btn{min-height:46px;padding:6px 4px;font-size:11.5px;white-space:nowrap}
+.swatch-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.swatch{aspect-ratio:1/1;border-radius:50%;border:2px solid var(--line);min-height:0;position:relative}
+.swatch.is-on{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint-soft)}
+.swatch-check{background-color:#FFF4E9;background-image:repeating-conic-gradient(#FFC3A8 0% 25%, transparent 0% 50%);background-size:12px 12px}
+.sticker-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stk{min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel-2);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:4px 0}
+.stk i{font-style:normal;font-size:20px;line-height:1.1}
+.stk small{font-size:8.5px;font-weight:800;color:var(--ink-3);margin-top:2px;white-space:nowrap}
+.stk.is-on{border-color:var(--mint);background:var(--mint-soft)}
+.stk.is-on small{color:var(--mint-2)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:3px}
+.seg button{min-height:38px;border-radius:11px;font-weight:800;font-size:12px;color:var(--ink-2);padding:2px 4px;white-space:nowrap}
+.seg button.is-on{background:var(--panel);color:var(--mint-2);box-shadow:var(--shadow-sm)}
+
+/* ── 앨범 ────────────────────────────────────────────── */
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.alb{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);text-align:left;min-width:0;transition:transform .12s;contain:content}
+.alb:active{transform:scale(.985)}
+.alb-media{position:relative;aspect-ratio:1/1;background:var(--bg-2);overflow:hidden;flex:none}
+.alb-media img{width:100%;height:100%;object-fit:cover;display:block}
+.alb-tag{position:absolute;left:7px;top:7px;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,253,250,.94);color:var(--mint-2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.alb-body{padding:8px 9px 9px;min-width:0}
+.alb-title{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-sub{font-size:10px;color:var(--ink-3);font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-hero{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg-2);display:flex;justify-content:center}
+.alb-hero img{width:100%;height:auto;max-height:52vh;object-fit:contain;display:block;background:var(--bg-2)}
+.alb-meta{list-style:none;margin:0;padding:2px 11px;display:flex;flex-direction:column;background:var(--panel-2);border:1px solid var(--line);border-radius:16px}
+.alb-meta li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:11.5px;color:var(--ink-2);font-weight:700}
+.alb-meta li:last-child{border-bottom:0}
+.alb-meta li b{color:var(--ink);text-align:right;font-weight:800;word-break:break-all}
+.alb-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.alb-btns .wide{grid-column:1/-1}
+
+/* ── forms & fields ──────────────────────────────────── */
+.field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink-2);min-width:0}
+.field.full{grid-column:1/-1}
+.field input,.field select,.field textarea{
+  width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);
+  padding:10px 12px;font-size:14px;font-weight:500;color:var(--ink);outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mint)}
+.field textarea{resize:vertical;line-height:1.5}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fgroup{display:flex;flex-direction:column;gap:5px}
+.fg-label{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.err-box{font-size:11.5px;font-weight:700;color:var(--rose-2);background:var(--rose-soft);border:1px solid var(--rose);border-radius:11px;padding:8px 10px}
+
+/* ── card studio & about ─────────────────────────────── */
+.card-popts{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:9px}
+.about-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.about-list li{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.about-list li:last-child{border-bottom:0;padding-bottom:0}
+.about-list span{color:var(--ink-2);font-weight:700;flex:none}
+.about-list b{font-weight:700;color:var(--ink);text-align:right}
+.company-band{
+  margin-top:2px;padding:14px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);text-align:center;
+  font-size:11.5px;color:var(--ink-2);line-height:1.7;
+}
+.company-band p:last-child{font-family:var(--font-num);font-size:10.5px;color:var(--ink-3)}
+.nowrap{white-space:nowrap}
+
+/* ── 후원·정산 ───────────────────────────────────────── */
+.mode-note{font-size:11.5px;line-height:1.55;color:var(--ink-2);background:var(--panel-2);border:1px dashed var(--line);border-radius:14px;padding:9px 11px;font-weight:600}
+.revstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.revstat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:11px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:var(--shadow-sm)}
+.revstat span{font-size:11px;color:var(--ink-2);font-weight:700}
+.revstat b{font-family:var(--font-num);font-size:21px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.revstat small{font-size:10.5px;color:var(--ink-3);font-weight:700}
+.revstat.mint{background:linear-gradient(160deg,var(--mint-soft),var(--panel) 70%);border-color:var(--mint)}
+.revstat.mint b{color:var(--mint-2)}
+.ledlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ledlist li{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:9px 10px;display:flex;gap:8px;align-items:flex-start;min-width:0}
+.ledlist li.led-empty{color:var(--ink-3);font-size:11.5px;line-height:1.5;justify-content:center;text-align:center;background:none;border-style:dashed}
+.led-ico{font-size:15px;line-height:1.2;flex:0 0 auto}
+.led-main{flex:1;min-width:0}
+.led-title{margin:0;font-size:12.5px;color:var(--ink);font-weight:800;word-break:keep-all}
+.led-sub{margin:2px 0 0;font-size:10.5px;color:var(--ink-2);line-height:1.5;word-break:break-word;font-weight:600}
+.led-amt{font-size:12.5px;color:var(--mint-2);white-space:nowrap;font-weight:800;font-family:var(--font-num)}
+.led-amt.small{font-size:12px;color:var(--ink-2)}
+.pay-status{display:inline-block;margin-left:4px;font-size:9.5px;padding:1px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink-2);vertical-align:middle;font-weight:800}
+.pay-status.is-review{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-2)}
+.pay-status.is-done{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-2)}
+.pay-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.linkbtn{font-family:inherit;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);min-height:30px}
+.linkbtn.mint{border-color:var(--mint);color:var(--mint-2)}
+.linkbtn.danger{border-color:var(--rose);color:var(--rose-2)}
+.linkbtn.is-armed{background:var(--rose);border-color:var(--rose);color:#fff}
+.donate-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-donate{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border-radius:14px;font-size:13px;font-weight:800;border:1px solid transparent;transition:transform .12s;white-space:nowrap}
+.btn-donate:active{transform:scale(.97)}
+.btn-donate--kakao{background:#FEE500;color:#3B1E1E;border-color:#F0D800}
+.btn-donate--toss{background:#0064FF;color:#FFFFFF;border-color:#0054D6}
+html[data-theme="dark"] .btn-donate--kakao{background:#3A3112;color:#FFE28A;border-color:#5B4B1C}
+html[data-theme="dark"] .btn-donate--toss{background:#16264A;color:#A9C8FF;border-color:#2A4070}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"] .btn-donate--kakao{background:#3A3112;color:#FFE28A;border-color:#5B4B1C}
+  html[data-theme="auto"] .btn-donate--toss{background:#16264A;color:#A9C8FF;border-color:#2A4070}
+}
+.sup-links-panel .mini-hint{margin-top:8px}
+.tip-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tip-amt{min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel-2);font-family:var(--font-num);font-size:16px;font-weight:700;color:var(--ink)}
+.tip-amt.is-on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-2)}
+.sup-input{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel-2);padding:10px 12px;font-size:14px;font-weight:500;color:var(--ink);outline:none}
+.sup-input:focus{border-color:var(--mint)}
+.tip-extra{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px}
+.tip-send{margin-top:9px;width:100%}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.fitchip{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);font-size:11px;font-weight:800;color:var(--ink-2)}
+.fitchip.is-on{border-color:var(--mint);background:var(--mint-soft);color:var(--mint-2)}
+.settle-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.settle-row .lbl{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+.settle-row .lbl small{font-weight:600;color:var(--ink-3)}
+.switch{position:relative;width:46px;height:26px;flex:none;display:inline-block}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch span{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked + span{background:var(--mint)}
+.switch input:checked + span::after{transform:translateX(20px)}
+.stmt-list{list-style:none;margin:8px 0 0;padding:2px 11px;display:flex;flex-direction:column;background:var(--panel-2);border:1px solid var(--line);border-radius:16px}
+.stmt-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:11.5px;color:var(--ink-2);font-weight:700}
+.stmt-list li:last-child{border-bottom:0}
+.stmt-list li span{flex:none}
+.stmt-list li b{color:var(--ink);text-align:right;word-break:break-all;font-weight:800}
+.stmt-list li.is-off b{color:var(--ink-3);font-weight:600}
+.stmt-list li.is-net{margin:2px -11px;padding:11px 11px;border-radius:0 0 15px 15px;border-bottom:0;background:var(--mint-soft)}
+.stmt-list li.is-net span{color:var(--mint-2);font-weight:800;font-size:12.5px}
+.stmt-list li.is-net b{color:var(--mint-2);font-size:19px;font-family:var(--font-num)}
+.payout-acct{margin:0 0 8px;font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--panel-2);border:1px dashed var(--line);border-radius:13px;padding:9px 11px;line-height:1.5}
+.payout-acct b{color:var(--mint-2)}
+.payout-acct.is-empty{color:var(--rose-2);border-color:var(--rose);background:var(--rose-soft)}
+.sup-payout-btn{width:100%}
+.acclist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.acc-card{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.acc-card.is-default{border-color:var(--mint);background:linear-gradient(180deg,var(--mint-soft),var(--panel) 66%)}
+.acc-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.acc-bank{font-size:13.5px;color:var(--ink);font-weight:800}
+.badge-mint{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--mint);color:#3A1E18;font-size:9.5px;font-weight:800}
+.badge-soft{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink-2);font-size:9.5px;font-weight:800}
+.acc-num{margin:0;font-family:var(--font-num);font-size:18px;font-weight:700;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.acc-sub{margin:0;font-size:10.5px;color:var(--ink-2);line-height:1.5;font-weight:600}
+.acc-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.sheet-btns{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+#btn-statement-last{width:100%;white-space:normal;line-height:1.35;text-align:center;min-height:46px}
+
+/* ── dock · tabbar ───────────────────────────────────── */
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:45;width:100%;max-width:480px;display:flex;flex-direction:column}
+.tabbar{
+  display:flex;align-items:stretch;gap:2px;padding:5px max(8px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background:var(--panel);
+  border-top:1px solid var(--line-2);
+}
+.tab{
+  position:relative;flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10.5px;font-weight:800;color:var(--ink-3);border-radius:14px;transition:background .15s,color .15s;
+}
+.tab .ic{font-size:18px;line-height:1;opacity:.72}
+.tab.is-on{color:var(--mint-2);background:var(--mint-soft)}
+.tab.is-on .ic{opacity:1}
+@media (max-width:370px){
+  .tab{font-size:9.4px}
+  .tab .ic{font-size:17px}
+  .cam-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ── overlays (sheets · modals) ──────────────────────── */
+.scrim{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(40,24,22,.66);
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.scrim.is-on{opacity:1;pointer-events:auto}
+.sheet{
+  width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;background:var(--panel);
+  border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);transform:translateY(18px);transition:transform .2s ease;overflow:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.scrim.is-on .sheet{transform:none}
+.sheet.sheet-tall{max-height:92vh}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px;flex:none}
+.sheet-head h2{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.sheet-head .sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
+.sheet-close{width:34px;height:34px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--ink-2);font-size:15px}
+.sheet-body{padding:0 16px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;contain:layout style;display:flex;flex-direction:column;gap:12px;min-height:0}
+.sheet-foot{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);flex:none}
+.share-text{
+  width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);padding:11px 12px;
+  font-family:inherit;font-size:12.5px;line-height:1.6;color:var(--ink);resize:none;
+  -webkit-user-select:text;user-select:text;
+}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);z-index:120;max-width:88vw;padding:10px 16px;border-radius:999px;
+  background:rgba(40,24,22,.95);color:#FFF8F3;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;
+  border:1px solid rgba(240,138,117,.55);
+}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  .btn,.alb,.stk,.fchip{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 20.6C6.2 16.2 3.2 13 3.2 9.2 3.2 6.4 5.5 4.2 8.3 4.2c1.9 0 3.5 1 4.7 2.8 1.2-1.8 2.8-2.8 4.7-2.8 2.8 0 5.1 2.2 5.1 5 0 3.8-3 7-8.8 11.4Z" fill="#FFFDFA"/></svg>
+      </span>
+      <div class="brand-text">
+        <h1 class="brand-name">스위트서누 <b>카메라</b></h1>
+        <span class="brand-sub">SWEET SEONU · CAMERA</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+      <button class="share-btn" id="share-btn" type="button" aria-label="공유">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/></svg>
+        공유
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ══ 탭 1 · 📸 카메라 ═══════════════════════════════ -->
+    <section class="view" id="view-camera" data-view="camera">
+      <div class="cover-hero">
+        <img src="cover.jpg" id="hero-cover" width="800" height="800" decoding="async" fetchpriority="high" alt="스위트서누 카메라 표지">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">PASTEL FOUR-CUT CAMERA</p>
+          <h2>오늘의 순간을, 네컷처럼 💕</h2>
+          <p class="hero-sub">실시간 필터 10종 · 2컷 커플 분할 · 4컷 인생네컷</p>
+        </div>
+      </div>
+
+      <div class="my-card" id="my-card">
+        <div class="my-ava-wrap">
+          <img id="my-ava" class="my-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="프로필 사진">
+          <button class="ava-edit" id="ava-change-btn" type="button">프사 변경</button>
+          <input type="file" id="ava-input" accept="image/*" hidden>
+        </div>
+        <div class="my-info">
+          <p class="my-name"><span id="my-name">스위트서누</span></p>
+          <p class="my-handle" id="my-handle">@sweetseoun</p>
+          <p class="my-goal" id="my-goal">오늘의 순간을 네컷으로 남겨요</p>
+        </div>
+        <div class="my-acts">
+          <button class="btn tiny" id="my-edit-btn" type="button">편집</button>
+          <button class="btn tiny primary" id="my-share-btn" type="button">공유</button>
+        </div>
+      </div>
+
+      <div class="vf-shell panel">
+        <div class="vf" id="vf" data-ratio="3:4">
+          <video id="cam-video" playsinline autoplay muted hidden></video>
+          <img id="cam-still" class="vf-still" src="sample-left.jpg" width="800" height="800" decoding="async" alt="사진 불러오기 미리보기" hidden>
+          <div class="vf-tint" id="vf-tint"></div>
+          <div class="vf-grid" id="vf-grid" hidden></div>
+          <span class="vf-tag" id="vf-tag">카메라 대기</span>
+          <span class="vf-badge" id="vf-badge">3:4</span>
+          <div class="vf-count" id="vf-count" hidden></div>
+          <div class="vf-flash" id="vf-flash"></div>
+          <div class="vf-msg" id="vf-msg" hidden>
+            <p id="vf-msg-txt">카메라를 켜는 중…</p>
+            <div class="vf-msg-btns">
+              <button class="btn tiny primary" id="vf-retry" type="button">카메라 다시 켜기</button>
+              <button class="btn tiny" id="vf-import-2" type="button">사진 불러오기</button>
+              <button class="btn tiny" id="vf-sample" type="button">샘플로 체험</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ratio-row" id="ratio-row" role="group" aria-label="비율 선택">
+          <button class="fchip" type="button" data-ratio="1:1">1:1</button>
+          <button class="fchip is-on" type="button" data-ratio="3:4">3:4</button>
+          <button class="fchip" type="button" data-ratio="9:16">9:16</button>
+        </div>
+
+        <div class="cam-tools">
+          <button class="tool-btn" id="btn-facing" type="button">🔄 전/후면</button>
+          <button class="tool-btn" id="btn-mirror" type="button">🪞 거울 반전</button>
+          <button class="tool-btn" id="btn-timer" type="button">⏱ 타이머 OFF</button>
+          <button class="tool-btn" id="btn-grid" type="button">▦ 격자 OFF</button>
+        </div>
+
+        <div class="shutter-row">
+          <input type="file" id="cam-file" accept="image/*" hidden>
+          <button class="side-btn" id="btn-import" type="button" aria-label="사진 불러오기">🖼<span>사진</span></button>
+          <button class="shutter" id="btn-shutter" type="button" aria-label="촬영"><i></i></button>
+          <button class="side-btn" id="btn-last-shot" type="button" aria-label="앨범 열기">🖼️<span>앨범</span></button>
+        </div>
+        <p class="mini-hint" id="cam-hint">카메라를 켜는 중이에요…</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🎨 실시간 필터 10종</h3><span class="panel-note" id="filter-name">원본</span></div>
+        <div class="filter-strip" id="filter-strip" role="group" aria-label="필터 선택">
+          <button class="fchip fthumb is-on" type="button" data-filter="none"><i class="fsw fsw-none"></i><span>원본</span></button>
+          <button class="fchip fthumb" type="button" data-filter="peach"><i class="fsw fsw-peach"></i><span>피치 크림</span></button>
+          <button class="fchip fthumb" type="button" data-filter="milk"><i class="fsw fsw-milk"></i><span>밀크 화이트</span></button>
+          <button class="fchip fthumb" type="button" data-filter="rose"><i class="fsw fsw-rose"></i><span>로즈 필름</span></button>
+          <button class="fchip fthumb" type="button" data-filter="aqua"><i class="fsw fsw-aqua"></i><span>청량 블루</span></button>
+          <button class="fchip fthumb" type="button" data-filter="glow"><i class="fsw fsw-glow"></i><span>드림 글로우</span></button>
+          <button class="fchip fthumb" type="button" data-filter="vintage"><i class="fsw fsw-vintage"></i><span>빈티지</span></button>
+          <button class="fchip fthumb" type="button" data-filter="mono"><i class="fsw fsw-mono"></i><span>흑백</span></button>
+          <button class="fchip fthumb" type="button" data-filter="pastel"><i class="fsw fsw-pastel"></i><span>소프트 파스텔</span></button>
+          <button class="fchip fthumb" type="button" data-filter="midnight"><i class="fsw fsw-midnight"></i><span>미드나잇</span></button>
+        </div>
+        <div class="adj">
+          <div class="slider-row">
+            <label for="adj-bri"><span>밝기</span><b id="adj-bri-v">0</b></label>
+            <input type="range" id="adj-bri" min="-50" max="50" step="1" value="0">
+          </div>
+          <div class="slider-row">
+            <label for="adj-con"><span>대비</span><b id="adj-con-v">0</b></label>
+            <input type="range" id="adj-con" min="-50" max="50" step="1" value="0">
+          </div>
+          <div class="slider-row">
+            <label for="adj-warm"><span>따뜻함</span><b id="adj-warm-v">0</b></label>
+            <input type="range" id="adj-warm" min="-50" max="50" step="1" value="0">
+          </div>
+        </div>
+        <div class="adj-foot"><button class="btn tiny" id="btn-adj-reset" type="button">조정 초기화</button></div>
+      </div>
+    </section>
+
+    <!-- ══ 탭 2 · 💕 분할·네컷 프레임 ═══════════════════ -->
+    <section class="view" id="view-frame" data-view="frame" hidden>
+      <div class="view-head">
+        <h2 class="view-title">💕 분할·네컷 프레임</h2>
+        <p class="view-sub">2컷 커플 분할 · 4컷 인생네컷(2×2 / 세로 1×4) · 프레임 8색 · 스티커 12종 · 1080×1350 / 1080×1920 PNG</p>
+      </div>
+
+      <div class="seg seg-3" id="layout-seg" role="group" aria-label="프레임 종류">
+        <button type="button" data-layout="2cut" class="is-on">2컷 커플</button>
+        <button type="button" data-layout="4grid">4컷 2×2</button>
+        <button type="button" data-layout="4strip">4컷 1×4</button>
+      </div>
+
+      <div class="canvas-wrap"><canvas id="frame-canvas" width="1080" height="1350" aria-label="네컷 프레임 미리보기"></canvas></div>
+
+      <div class="slot-row" id="slot-row" role="group" aria-label="사진 칸 선택"></div>
+
+      <div class="frame-actions">
+        <input type="file" id="frame-files" accept="image/*" multiple hidden>
+        <button class="btn tiny primary" id="btn-frame-fill-shot" type="button">📸 방금 찍은 사진 채우기</button>
+        <button class="btn tiny" id="btn-frame-gallery" type="button">🖼 갤러리에서 채우기</button>
+        <button class="btn tiny" id="btn-frame-sample" type="button">✨ 샘플 채우기</button>
+        <button class="btn tiny" id="btn-frame-clear" type="button">비우기</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">프레임 색 8종</h3><span class="panel-note" id="fcolor-name">크림</span></div>
+        <div class="swatch-row" id="fcolor-row" role="group" aria-label="프레임 색"></div>
+        <div class="settle-row"><span class="lbl">날짜 스탬프</span><label class="switch"><input type="checkbox" id="frame-date-chk" checked aria-label="날짜 스탬프"><span></span></label></div>
+        <label class="field" style="margin-top:8px">한 줄 문구<input id="frame-text" type="text" maxlength="30" placeholder="예: 오늘도 우리 💕" autocomplete="off"></label>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">스티커 12종</h3><span class="panel-note" id="fsticker-note">0개 선택</span></div>
+        <div class="sticker-grid" id="sticker-grid" role="group" aria-label="스티커"></div>
+      </div>
+
+      <div class="frame-save">
+        <button class="btn amber" id="btn-frame-album" type="button">💾 앨범에 저장</button>
+        <button class="btn primary" id="btn-frame-save" type="button">⬇ PNG 저장</button>
+        <button class="btn" id="btn-frame-share" type="button">공유</button>
+      </div>
+    </section>
+
+    <!-- ══ 탭 3 · 🖼️ 촬영 앨범 ═══════════════════════════ -->
+    <section class="view" id="view-album" data-view="album" hidden>
+      <div class="view-head">
+        <h2 class="view-title">🖼️ 촬영 앨범</h2>
+        <p class="view-sub">IndexedDB(seonu-camera-media) 영구 보관 · 새로고침·앱 재시작 후에도 유지 · 크게 보기 · 재편집 · PNG 저장/공유</p>
+      </div>
+
+      <div class="revstrip">
+        <div><span>전체</span><b id="alb-total">0</b></div>
+        <div><span>단독샷</span><b id="alb-shots">0</b></div>
+        <div><span>네컷·분할</span><b id="alb-frames">0</b></div>
+      </div>
+
+      <div class="filter-chips" id="album-chips" role="group" aria-label="앨범 필터">
+        <button class="fchip is-on" type="button" data-afilter="all">전체</button>
+        <button class="fchip" type="button" data-afilter="shot">단독샷</button>
+        <button class="fchip" type="button" data-afilter="frame">네컷·분할</button>
+      </div>
+
+      <div class="album-grid" id="album-grid"></div>
+      <div class="empty" id="album-empty">아직 저장한 사진이 없어요.<br>카메라 탭에서 촬영하거나 네컷 탭에서 프레임을 만들어 앨범에 저장해 보세요.</div>
+    </section>
+
+    <!-- ══ 탭 4 · 💝 후원·정산 ════════════════════════════ -->
+    <section class="view" id="view-support" data-view="support" hidden>
+      <div class="view-head">
+        <h2 class="view-title">💝 후원·정산</h2>
+        <p class="view-sub">후원·응원(팁) · 정산 계좌 · 수수료/세금 · 모의 정산(CAM-YYYYMMDD-NNN) · 명세서 카드</p>
+      </div>
+
+      <p class="mode-note" id="sup-notice">※ 기기 내 모의 수익·정산 체험 · 외부 송금 링크 모드예요(실제 자동 입금·결제는 PG/서버 연동이 필요해요)</p>
+
+      <div class="panel sup-links-panel">
+        <div class="panel-head">
+          <h3 class="panel-title">후원 받기 <small>송금 링크</small></h3>
+          <button class="btn tiny" id="sup-links-btn" type="button">⚙ 송금 링크 설정</button>
+        </div>
+        <div class="donate-row">
+          <button class="btn-donate btn-donate--kakao" id="sup-kakao-btn" type="button">💛 카카오페이 후원</button>
+          <button class="btn-donate btn-donate--toss" id="sup-toss-btn" type="button">💙 토스 후원</button>
+        </div>
+        <p class="mini-hint" id="sup-links-state">💛 카카오페이 연결됨 · 💙 토스 미등록</p>
+      </div>
+
+      <div class="revstats">
+        <div class="revstat"><span>누적 응원(팁)</span><b id="sup-total">₩0</b><small id="sup-total-sub">응원 0건</small></div>
+        <div class="revstat mint"><span>정산 후 남은 금액</span><b id="sup-avail">₩0</b><small id="sup-avail-sub">정산 요청 전</small></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">💝 응원(팁) 보내기 <small>모의</small></h3>
+          <span class="panel-note">100 ~ 100,000원</span>
+        </div>
+        <div class="tip-amounts" id="tip-chips">
+          <button class="tip-amt" type="button" data-tip="1000">1,000원</button>
+          <button class="tip-amt" type="button" data-tip="3000">3,000원</button>
+          <button class="tip-amt" type="button" data-tip="5000">5,000원</button>
+        </div>
+        <div class="tip-extra">
+          <input class="sup-input" id="tip-custom" type="number" min="100" max="100000" step="100" inputmode="numeric" placeholder="직접 입력 (100~100,000원)">
+          <input class="sup-input" id="tip-note" type="text" maxlength="40" placeholder="응원 한 마디 (선택)" autocomplete="off">
+        </div>
+        <button class="btn primary tip-send" id="btn-tip-send" type="button">💝 응원 보내기 (모의)</button>
+        <p class="mini-hint" style="margin-top:7px">모의 응원이라 실제 돈이 오가지 않아요. 보낸 응원은 누적 응원·정산 가능 금액에 바로 쌓여요.</p>
+        <ul class="ledlist" id="sup-ledger"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🧾 수수료·세금 계산</h3><span class="panel-note" id="settle-gross">정산 가능 ₩0</span></div>
+        <div class="slider-row">
+          <label for="fee-rate"><span>플랫폼/PG 수수료율</span><b id="fee-rate-v">3.3%</b></label>
+          <input type="range" id="fee-rate" min="0" max="30" step="0.1" value="3.3">
+        </div>
+        <div class="chip-row" id="fee-chips">
+          <button class="fitchip" type="button" data-fee="0">0%</button>
+          <button class="fitchip is-on" type="button" data-fee="3.3">3.3%</button>
+          <button class="fitchip" type="button" data-fee="5">5%</button>
+          <button class="fitchip" type="button" data-fee="10">10%</button>
+          <button class="fitchip" type="button" data-fee="15">15%</button>
+          <button class="fitchip" type="button" data-fee="30">30%</button>
+        </div>
+        <div class="settle-row"><span class="lbl">원천징수</span></div>
+        <div class="chip-row" id="wh-seg">
+          <button class="fitchip is-on" type="button" data-wh="개인">개인 3.3%</button>
+          <button class="fitchip" type="button" data-wh="사업자·법인">사업자·법인 0%</button>
+        </div>
+        <div class="settle-row">
+          <span class="lbl">부가세 10% <small>(수수료의 10%)</small></span>
+          <label class="switch"><input type="checkbox" id="vat-chk" aria-label="부가세 10% 적용"><span></span></label>
+        </div>
+        <ul class="stmt-list" id="st-calc">
+          <li><span>정산 가능 금액</span><b id="st-gross">₩0</b></li>
+          <li><span>수수료 (<i id="st-fee-rate">3.3%</i>)</span><b id="st-fee">-₩0</b></li>
+          <li id="st-vat-row"><span>부가세 (<i id="st-vat-rate">10%</i>)</span><b id="st-vat">미적용</b></li>
+          <li><span>원천징수 (<i id="st-wh-rate">3.3%</i> · <i id="st-wh-kind">개인</i>)</span><b id="st-wh">-₩0</b></li>
+          <li class="is-net"><span>실수령 예정액</span><b id="st-net">₩0</b></li>
+        </ul>
+        <p class="mini-hint" style="margin-top:7px">실수령 = 총액 − 수수료(총액×수수료율) − 부가세(수수료의 10%·켜짐 시) − 원천징수(총액×3.3%·개인)</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🏦 모의 정산 요청</h3><span class="panel-note" id="payout-avail">출금 가능 ₩0</span></div>
+        <p class="payout-acct" id="payout-acct">기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요</p>
+        <button class="btn primary sup-payout-btn" id="btn-payout" type="button">🏦 정산 요청 (모의)</button>
+        <button class="btn" id="btn-statement-last" type="button" style="width:100%;margin-top:8px">🧾 정산 명세서 카드 보기 (1080×1350)</button>
+        <p class="mini-hint" style="margin-top:7px">요청하면 출금 가능액 전액을 기본 계좌 앞으로 모의 정산해요(CAM-YYYYMMDD-NNN·D+7). 실제 입금은 없어요. 상태는 요청됨 → 검토중 → 완료(모의) 순서로 바뀌어요.</p>
+        <ul class="ledlist" id="payout-list"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">🏦 정산 계좌 관리 <small id="acc-count">0/5</small></h3>
+          <button class="btn tiny primary" id="btn-acc-add" type="button">＋ 계좌 등록</button>
+        </div>
+        <p class="mini-hint" id="acc-privacy">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p>
+        <ul class="acclist" id="acc-list"></ul>
+        <div class="empty" id="acc-empty">등록된 정산 계좌가 없어요.<br>최대 5개까지 이 기기에만 저장돼요.</div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">설정</h3>
+        <div class="seg" id="theme-seg">
+          <button data-theme-opt="auto" type="button">자동</button>
+          <button data-theme-opt="light" type="button">라이트</button>
+          <button data-theme-opt="dark" type="button">다크</button>
+        </div>
+        <ul class="about-list">
+          <li><span>버전</span><b>1.0.0</b></li>
+          <li><span>저장</span><b>기기 안에만 · localStorage · IndexedDB(seonu-camera-media)</b></li>
+          <li><span>카메라</span><b>APK·웹(HTTPS) 실제 카메라 · 미니앱은 사진 불러오기/샘플</b></li>
+          <li><span>수익·정산</span><b>모의 응원·정산 · 계좌는 localStorage 전용</b></li>
+          <li><span>핸들</span><b>@sweetseoun</b></li>
+          <li><span>웹</span><b>sweetseoun.github.io/camera/</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="company-band">
+      <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
+      <p id="foot-line">@sweetseoun · sweetseoun.github.io/camera/</p>
+    </footer>
+  </main>
+
+  <div class="dock" id="dock">
+    <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+      <button class="tab is-on" data-tab="camera" type="button"><span class="ic">📸</span><span>카메라</span></button>
+      <button class="tab" data-tab="frame" type="button"><span class="ic">💕</span><span>네컷</span></button>
+      <button class="tab" data-tab="album" type="button"><span class="ic">🖼️</span><span>앨범</span></button>
+      <button class="tab" data-tab="support" type="button"><span class="ic">💝</span><span>후원·정산</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- ══ 촬영 미리보기 ══════════════════════════════════════ -->
+<div class="scrim" id="sheet-shot" role="dialog" aria-modal="true" aria-labelledby="shot-title">
+  <div class="sheet sheet-tall">
+    <div class="sheet-head">
+      <div><h2 id="shot-title">촬영한 사진</h2><p class="sub" id="shot-sub">앨범(IndexedDB)에 저장했어요 · PNG 저장·공유·네컷에 넣기</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="alb-hero"><img id="shot-img" src="sample-left.jpg" width="1080" height="1440" decoding="async" alt="촬영한 사진 미리보기"></div>
+      <ul class="alb-meta" id="shot-meta"></ul>
+      <div class="alb-btns">
+        <button class="btn primary wide" id="shot-download" type="button">⬇ PNG 저장</button>
+        <button class="btn amber" id="shot-toframe" type="button">💕 네컷에 넣기</button>
+        <button class="btn" id="shot-share" type="button">공유</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 앨범 크게 보기 ════════════════════════════════════ -->
+<div class="scrim" id="sheet-album" role="dialog" aria-modal="true" aria-labelledby="alb-title">
+  <div class="sheet sheet-tall">
+    <div class="sheet-head">
+      <div><h2 id="alb-title">앨범 사진</h2><p class="sub" id="alb-sub">크게 보기 · 재편집 · PNG 저장/공유</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="alb-hero"><img id="alb-img" src="sample-left.jpg" width="1080" height="1440" decoding="async" alt="앨범 사진 크게 보기"></div>
+      <ul class="alb-meta" id="alb-meta"></ul>
+      <div class="alb-btns">
+        <button class="btn primary wide" id="alb-edit" type="button">✏️ 재편집</button>
+        <button class="btn" id="alb-download" type="button">⬇ PNG 저장</button>
+        <button class="btn" id="alb-share" type="button">공유</button>
+        <button class="btn" id="alb-avatar" type="button">🙂 프사 변경</button>
+        <button class="btn danger" id="alb-delete" type="button">🗑 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 앨범 단독샷 재편집 ═══════════════════════════════ -->
+<div class="scrim" id="sheet-edit" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+  <div class="sheet sheet-tall">
+    <div class="sheet-head">
+      <div><h2 id="edit-title">✏️ 재편집</h2><p class="sub" id="edit-sub">필터·밝기/대비/따뜻함·스티커를 다시 적용해요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="canvas-wrap"><canvas id="edit-canvas" width="1080" height="1080" aria-label="재편집 미리보기"></canvas></div>
+      <div class="filter-strip" id="edit-filters" role="group" aria-label="재편집 필터"></div>
+      <div class="adj">
+        <div class="slider-row">
+          <label for="edit-bri"><span>밝기</span><b id="edit-bri-v">0</b></label>
+          <input type="range" id="edit-bri" min="-50" max="50" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <label for="edit-con"><span>대비</span><b id="edit-con-v">0</b></label>
+          <input type="range" id="edit-con" min="-50" max="50" step="1" value="0">
+        </div>
+        <div class="slider-row">
+          <label for="edit-warm"><span>따뜻함</span><b id="edit-warm-v">0</b></label>
+          <input type="range" id="edit-warm" min="-50" max="50" step="1" value="0">
+        </div>
+      </div>
+      <div>
+        <div class="panel-head"><h3 class="panel-title">스티커 12종</h3><span class="panel-note" id="edit-sticker-note">0개 선택</span></div>
+        <div class="sticker-grid" id="edit-stickers" role="group" aria-label="재편집 스티커"></div>
+      </div>
+      <div class="alb-btns">
+        <button class="btn primary wide" id="edit-save" type="button">✨ 적용 저장</button>
+        <button class="btn" id="edit-close" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 프로필 편집 ═══════════════════════════════════════ -->
+<div class="scrim" id="sheet-me" role="dialog" aria-modal="true" aria-labelledby="me-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="me-title">✏️ 프로필 편집</h2><p class="sub">첫 화면 프로필 카드와 공유 문구에 바로 반영돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="two-col">
+        <label class="field">닉네임<input id="f-me-name" type="text" maxlength="16" autocomplete="off"></label>
+        <label class="field">공유 핸들<input id="f-me-handle" type="text" maxlength="20" value="@sweetseoun" autocomplete="off"></label>
+      </div>
+      <label class="field">한 줄 소개<input id="f-me-bio" type="text" maxlength="40" placeholder="오늘의 순간을 네컷으로 남겨요" autocomplete="off"></label>
+      <p class="form-live mini-hint" id="me-live">저장하면 첫 화면 프로필 카드에 바로 반영돼요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="me-reset-btn" type="button">기본값</button>
+      <button class="btn primary" id="me-save-btn" type="button">프로필 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 공유 · 복사 폴백 ══════════════════════════════════ -->
+<div class="scrim" id="sheet-share" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="share-title">공유</h2><p class="sub">아래 문구를 선택해 길게 눌러 복사해 보내 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <textarea class="share-text" id="share-fallback-text" readonly></textarea>
+      <p class="mini-hint">[선택]을 누르면 문구가 선택돼요. 길게 눌러 복사해 주세요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="share-fallback-copy" type="button">선택</button>
+      <button class="btn primary" id="share-fallback-ok" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 후원·정산: 송금 링크 설정 ═══════════════════════ -->
+<div class="scrim" id="sheet-links" role="dialog" aria-modal="true" aria-labelledby="lnk-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="lnk-title">⚙ 송금 링크 설정</h2><p class="sub">https://로 시작하는 송금 링크만 저장 · 이 기기(localStorage)에만 저장</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">토스 송금 링크<input id="link-toss" type="url" maxlength="300" placeholder="https://toss.me/..." autocomplete="off"></label>
+      <label class="field">카카오페이 송금 링크<input id="link-kakao" type="url" maxlength="300" placeholder="https://qr.kakaopay.com/..." autocomplete="off"></label>
+      <p class="err-box" id="link-err" hidden></p>
+      <p class="mini-hint">누르면 외부 브라우저·앱으로 열려요. 비워 두면 토스는 “송금 링크를 입력해 주세요” 안내와 함께 이 설정이 열리고, 카카오페이는 기본 링크로 연결돼요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="link-save" type="button">송금 링크 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 후원·정산: 정산 계좌 등록/수정 ═════════════════ -->
+<div class="scrim" id="sheet-account" role="dialog" aria-modal="true" aria-labelledby="acc-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="acc-title">정산 계좌 등록</h2><p class="sub" id="acc-sub">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다.</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">은행<select id="acc-bank"></select></label>
+      <label class="field" id="acc-bank-custom-field" hidden>기타 은행 이름<input id="acc-bank-custom" type="text" maxlength="20" placeholder="예: 우체국" autocomplete="off"></label>
+      <label class="field">예금주 (선택)<input id="acc-owner" type="text" maxlength="20" placeholder="예금주를 적어 주세요" autocomplete="off"></label>
+      <label class="field">계좌번호<input id="acc-number" type="text" maxlength="24" inputmode="numeric" placeholder="숫자와 하이픈 8~20자리" autocomplete="off"></label>
+      <div class="fgroup">
+        <span class="fg-label">사업자 구분</span>
+        <div class="chip-row" id="acc-kind">
+          <button class="fitchip is-on" type="button" data-acc-kind="개인">개인</button>
+          <button class="fitchip" type="button" data-acc-kind="개인사업자">개인사업자</button>
+          <button class="fitchip" type="button" data-acc-kind="법인">법인</button>
+        </div>
+        <p class="mini-hint" id="acc-kind-note">개인 명의 계좌로 정산받아요</p>
+      </div>
+      <label class="field">메모 (선택)<input id="acc-memo" type="text" maxlength="40" placeholder="예: 카메라 응원 수익 계좌" autocomplete="off"></label>
+      <p class="err-box" id="acc-err" hidden></p>
+      <p class="mini-hint">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="acc-save" type="button">계좌 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 후원·정산: 정산 명세서 ══════════════════════════ -->
+<div class="scrim" id="sheet-statement" role="dialog" aria-modal="true" aria-labelledby="stmt-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="stmt-title">정산 명세서</h2><p class="sub" id="stmt-sub">모의 정산 명세서 · 실제 입금 없음</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="canvas-wrap"><canvas id="stmt-canvas" width="1080" height="1350" aria-label="정산 명세서 카드 미리보기"></canvas></div>
+      <ul class="stmt-list" id="stmt-meta"></ul>
+      <ul class="stmt-list" id="stmt-amt"></ul>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
+      <div class="sheet-btns">
+        <button class="btn amber" id="stmt-share" type="button">공유</button>
+        <button class="btn primary" id="stmt-save" type="button">명세서 PNG 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   스위트서누 카메라 · SWEET SEONU CAMERA v1.0.0 (58번)
+   · 📸 카메라: 실제 전/후면 카메라(getUserMedia) + 사진 불러오기/샘플 폴백
+     · 비율 1:1 / 3:4 / 9:16 · 전/후면 전환 · 거울 반전 · 타이머 OFF/3/5초 + 카운트다운 · 격자 3×3
+     · 실시간 필터 10종(원본·피치 크림·밀크 화이트·로즈 필름·청량 블루·드림 글로우·빈티지·흑백·소프트 파스텔·미드나잇)
+     · 밝기/대비/따뜻함 슬라이더 · 셔터 플래시 + 진동 → 즉시 미리보기 · IndexedDB 저장 · PNG 다운로드/공유
+   · 💕 분할·네컷 프레임: 2컷 커플 분할 / 4컷 인생네컷(2×2 · 세로 1×4) · 프레임 색 8종 · 날짜 스탬프 · 스티커 12종 · 한 줄 문구
+     · 1080×1350 / 1080×1920 고화질 PNG 저장·공유
+   · 🖼️ 촬영 앨범: IndexedDB(seonu-camera-media) 영구 보관 · 필터(전체/단독샷/네컷·분할) · 크게 보기
+     · 재편집(필터·스티커 다시 적용) · PNG 저장/공유 · 2단계 삭제 · 프사 변경
+   · 💝 후원·정산: 카카오페이 기본 https://qr.kakaopay.com/Ej7mYPCqg · 토스 https 설정 시트
+     · 응원(팁) 1,000/3,000/5,000 + 직접 · 은행 14종 최대 5개 마스킹 계좌(복사 문구 시트 · 클립보드 API 0건)
+     · 수수료/세금 · 모의 정산 CAM-YYYYMMDD-NNN · 1080×1350 정산 명세서 PNG · @sweetseoun
+   · 📱 iOS/iPadOS PWA (manifest · apple-touch-icon 180 · icon-192/512 · safe-area)
+   실제 계좌번호는 코드에 절대 넣지 않는다 — 계좌는 사용자가 이 기기에만 입력한다.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var APP_NAME = '스위트서누 카메라';
+  var APP_URL = 'https://sweetseoun.github.io/camera/';
+  var HANDLE = '@sweetseoun';
+  var VERSION = '1.0.0';
+  var LS = 'camera.data.v1';
+  var LS_SUPPORT = 'camera.support.v1';
+  var LS_LINKS = 'camera.links.v1';
+  var DB_NAME = 'seonu-camera-media';
+  var CARD_W = 1080, CARD_H = 1350;
+  /* 카드/네컷 캔버스는 Linux 헤드리스 Chrome에서도 깨끗한 고딕 계열만 쓴다 */
+  var FONT_KO = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var FONT_HEAD = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var FONT_NUM = '"Noto Sans CJK KR","Noto Sans",sans-serif';
+  var FONT_EMOJI = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Noto Sans CJK KR",sans-serif';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ── 필터 10종 ─────────────────────────────────────────────── */
+  var FILTERS = [
+    { id: 'none', name: '원본', css: '' },
+    { id: 'peach', name: '피치 크림', css: 'brightness(1.06) contrast(0.98) saturate(1.12) sepia(0.14) hue-rotate(-8deg)' },
+    { id: 'milk', name: '밀크 화이트', css: 'brightness(1.14) contrast(0.92) saturate(0.92)' },
+    { id: 'rose', name: '로즈 필름', css: 'brightness(1.04) contrast(1.04) saturate(1.1) sepia(0.18) hue-rotate(-20deg)' },
+    { id: 'aqua', name: '청량 블루', css: 'brightness(1.05) contrast(1.03) saturate(1.06) hue-rotate(14deg)' },
+    { id: 'glow', name: '드림 글로우', css: 'brightness(1.16) contrast(0.9) saturate(1.08) sepia(0.06)' },
+    { id: 'vintage', name: '빈티지', css: 'sepia(0.42) contrast(0.96) brightness(1.03) saturate(0.9)' },
+    { id: 'mono', name: '흑백', css: 'grayscale(1) contrast(1.1) brightness(1.03)' },
+    { id: 'pastel', name: '소프트 파스텔', css: 'brightness(1.09) contrast(0.86) saturate(1.2)' },
+    { id: 'midnight', name: '미드나잇', css: 'brightness(0.84) contrast(1.14) saturate(0.9) sepia(0.25) hue-rotate(185deg)' }
+  ];
+  function findFilter(id) { for (var i = 0; i < FILTERS.length; i++) if (FILTERS[i].id === id) return FILTERS[i]; return null; }
+  function filterName(id) { var f = findFilter(id); return f ? f.name : '원본'; }
+
+  /* ── 스티커 12종 (캔버스 위 정규화 좌표 · 크기) ─────────────── */
+  var STICKERS = [
+    { id: 'heart', emoji: '💕', name: '하트', x: 0.10, y: 0.085, size: 0.085 },
+    { id: 'pinkheart', emoji: '💗', name: '핑크하트', x: 0.90, y: 0.085, size: 0.075 },
+    { id: 'ribbon', emoji: '🎀', name: '리본', x: 0.50, y: 0.058, size: 0.078 },
+    { id: 'cloud', emoji: '☁️', name: '구름', x: 0.26, y: 0.058, size: 0.070 },
+    { id: 'letter', emoji: '💌', name: '러브레터', x: 0.74, y: 0.058, size: 0.070 },
+    { id: 'star', emoji: '⭐', name: '별', x: 0.075, y: 0.86, size: 0.068 },
+    { id: 'sparkle', emoji: '✨', name: '반짝이', x: 0.925, y: 0.86, size: 0.072 },
+    { id: 'blossom', emoji: '🌸', name: '벚꽃', x: 0.075, y: 0.30, size: 0.072 },
+    { id: 'cherry', emoji: '🍒', name: '체리', x: 0.925, y: 0.30, size: 0.070 },
+    { id: 'butterfly', emoji: '🦋', name: '나비', x: 0.075, y: 0.58, size: 0.072 },
+    { id: 'crown', emoji: '👑', name: '왕관', x: 0.925, y: 0.58, size: 0.070 },
+    { id: 'bunny', emoji: '🐰', name: '토끼', x: 0.50, y: 0.20, size: 0.070 }
+  ];
+  function findSticker(id) { for (var i = 0; i < STICKERS.length; i++) if (STICKERS[i].id === id) return STICKERS[i]; return null; }
+  function isStickerId(id) { return !!findSticker(id); }
+
+  /* ── 프레임 색 8종 ─────────────────────────────────────────── */
+  var FRAME_COLORS = [
+    { id: 'cream', name: '크림', bg: '#FFF3E6', ink: '#7A4B3A', sub: '#B58D7A' },
+    { id: 'peach', name: '피치', bg: '#FFD9C7', ink: '#7C3E2C', sub: '#A9624A' },
+    { id: 'white', name: '화이트', bg: '#FFFDFB', ink: '#5C463F', sub: '#9C877F' },
+    { id: 'black', name: '블랙', bg: '#242021', ink: '#FFF6EF', sub: '#D5C3BA', dark: true },
+    { id: 'babypink', name: '베이비핑크', bg: '#FFE3EC', ink: '#8C3F5B', sub: '#B86E88' },
+    { id: 'lavender', name: '라벤더', bg: '#EBE2FF', ink: '#54418A', sub: '#8A79BC' },
+    { id: 'sky', name: '스카이블루', bg: '#DFF1FF', ink: '#2F5D86', sub: '#6F98BC' },
+    { id: 'check', name: '체크', bg: '#FFF4E9', ink: '#7A4B3A', sub: '#B58D7A', check: '#FFB99C' }
+  ];
+  function findFrameColor(id) { for (var i = 0; i < FRAME_COLORS.length; i++) if (FRAME_COLORS[i].id === id) return FRAME_COLORS[i]; return null; }
+
+  /* ── 네컷 레이아웃 (1080×1350 · 1080×1920) ─────────────────── */
+  var LAYOUTS = {
+    '2cut': {
+      id: '2cut', name: '2컷 커플 분할', w: 1080, h: 1350, count: 2,
+      slots: [{ x: 44, y: 44, w: 489, h: 1000 }, { x: 547, y: 44, w: 489, h: 1000 }],
+      textY: 1132, dateY: 1198, brandY: 1292
+    },
+    '4grid': {
+      id: '4grid', name: '4컷 인생네컷 2×2', w: 1080, h: 1350, count: 4,
+      slots: [{ x: 40, y: 40, w: 494, h: 516 }, { x: 546, y: 40, w: 494, h: 516 }, { x: 40, y: 568, w: 494, h: 516 }, { x: 546, y: 568, w: 494, h: 516 }],
+      textY: 1156, dateY: 1218, brandY: 1304
+    },
+    '4strip': {
+      id: '4strip', name: '4컷 인생네컷 세로 1×4', w: 1080, h: 1920, count: 4,
+      slots: [{ x: 40, y: 44, w: 1000, h: 396 }, { x: 40, y: 452, w: 1000, h: 396 }, { x: 40, y: 860, w: 1000, h: 396 }, { x: 40, y: 1268, w: 1000, h: 396 }],
+      textY: 1742, dateY: 1806, brandY: 1888
+    }
+  };
+
+  /* ── 작은 도구 ─────────────────────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid(prefix) { return (prefix || 'id') + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad3(n) { return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n); }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function parseYMD(str) {
+    var p = String(str || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return null;
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtCardDate(str) {
+    var d = parseYMD(str) || new Date();
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + WD[d.getDay()] + '요일';
+  }
+  function fmtTime(ts) { var d = new Date(ts || Date.now()); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fmtDateTime(ts) { var d = new Date(ts || Date.now()); return dateStr(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function stampForFile(d) {
+    d = d || new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds());
+  }
+  function fmtNum(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '-₩' : '₩') + fmtNum(Math.abs(n)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function trimStr(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+  function vibrate(ms) {
+    try {
+      var b = bridge();
+      if (b && b.vibrate) { b.vibrate(ms); return; }
+      if (navigator.vibrate) navigator.vibrate(ms);
+    } catch (e) {}
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 2300);
+  }
+
+  /* ── 상태 ──────────────────────────────────────────────────── */
+  var state = null;
+  var activeTab = 'camera';
+
+  function defaultMe() { return { name: '스위트서누', handle: '@sweetseoun', bio: '오늘의 순간을 네컷으로 남겨요', avatar: null }; }
+  function defaultAdj() { return { bri: 0, con: 0, warm: 0 }; }
+  function freshState() {
+    return {
+      v: 1,
+      me: defaultMe(),
+      settings: { theme: 'auto' },
+      camera: { ratio: '3:4', facing: 'environment', mirror: false, timer: 0, grid: false, filter: 'none', adj: defaultAdj() },
+      frame: { layout: '2cut', fcolor: 'cream', dateStamp: true, text: '', stickers: [] },
+      albumFilter: 'all'
+    };
+  }
+  function normalizeAdj(a) {
+    a = (a && typeof a === 'object') ? a : {};
+    return {
+      bri: clamp(Math.round(Number(a.bri) || 0), -50, 50),
+      con: clamp(Math.round(Number(a.con) || 0), -50, 50),
+      warm: clamp(Math.round(Number(a.warm) || 0), -50, 50)
+    };
+  }
+  function normalize(p) {
+    var s = freshState();
+    if (!p || typeof p !== 'object') return s;
+    if (p.me && typeof p.me === 'object') {
+      if (typeof p.me.name === 'string' && p.me.name.trim()) s.me.name = p.me.name.trim().slice(0, 16);
+      if (typeof p.me.handle === 'string' && p.me.handle.trim()) s.me.handle = p.me.handle.trim().slice(0, 20);
+      if (typeof p.me.bio === 'string' && p.me.bio.trim()) s.me.bio = p.me.bio.trim().slice(0, 40);
+      if (p.me.avatar) s.me.avatar = String(p.me.avatar);
+    }
+    if (p.settings && ['auto', 'light', 'dark'].indexOf(p.settings.theme) >= 0) s.settings.theme = p.settings.theme;
+    var pc = (p.camera && typeof p.camera === 'object') ? p.camera : {};
+    if (['1:1', '3:4', '9:16'].indexOf(pc.ratio) >= 0) s.camera.ratio = pc.ratio;
+    if (pc.facing === 'user' || pc.facing === 'environment') s.camera.facing = pc.facing;
+    s.camera.mirror = !!pc.mirror;
+    s.camera.timer = (pc.timer === 3 || pc.timer === 5) ? pc.timer : 0;
+    s.camera.grid = !!pc.grid;
+    if (typeof pc.filter === 'string' && findFilter(pc.filter)) s.camera.filter = pc.filter;
+    s.camera.adj = normalizeAdj(pc.adj);
+    var pf = (p.frame && typeof p.frame === 'object') ? p.frame : {};
+    if (LAYOUTS[pf.layout]) s.frame.layout = pf.layout;
+    if (typeof pf.fcolor === 'string' && findFrameColor(pf.fcolor)) s.frame.fcolor = pf.fcolor;
+    s.frame.dateStamp = pf.dateStamp === undefined ? true : !!pf.dateStamp;
+    if (typeof pf.text === 'string') s.frame.text = pf.text.slice(0, 30);
+    if (Array.isArray(pf.stickers)) {
+      s.frame.stickers = [];
+      for (var i = 0; i < pf.stickers.length; i++) {
+        var sid = pf.stickers[i];
+        if (isStickerId(sid) && s.frame.stickers.indexOf(sid) < 0) s.frame.stickers.push(sid);
+      }
+    }
+    if (['all', 'shot', 'frame'].indexOf(p.albumFilter) >= 0) s.albumFilter = p.albumFilter;
+    return s;
+  }
+  function loadState() {
+    state = freshState();
+    try {
+      var raw = localStorage.getItem(LS);
+      if (raw) state = normalize(JSON.parse(raw));
+    } catch (e) { state = freshState(); }
+  }
+  var persistTimer = null, persistDirty = false, persistWarned = false;
+  function persistNow() {
+    if (persistTimer) { clearTimeout(persistTimer); persistTimer = null; }
+    persistDirty = false;
+    try { localStorage.setItem(LS, JSON.stringify(state)); return true; }
+    catch (e) {
+      if (!persistWarned) { persistWarned = true; toast('저장 공간이 부족해 이번 변경은 임시로만 남아요'); }
+      return false;
+    }
+  }
+  /* 연속 입력(필터·슬라이더·문구)은 180ms 디바운스로 묶어 localStorage 쓰기를 줄인다 */
+  function persist() {
+    persistDirty = true;
+    if (persistTimer) clearTimeout(persistTimer);
+    persistTimer = setTimeout(function () { persistTimer = null; if (persistDirty) persistNow(); }, 180);
+    return true;
+  }
+
+  /* ── IndexedDB: seonu-camera-media (photos · media) ─────────── */
+  var idbDb = null, idbOpening = false, idbQueue = [];
+  function idbFlush(db) {
+    var q = idbQueue.slice(); idbQueue = []; idbOpening = false;
+    q.forEach(function (fn) { try { fn(db); } catch (e) {} });
+  }
+  function idbOpen(cb) {
+    if (typeof indexedDB === 'undefined' || !indexedDB) return cb(null);
+    if (idbDb) return cb(idbDb);
+    idbQueue.push(cb);
+    if (idbOpening) return;
+    idbOpening = true;
+    var req;
+    try { req = indexedDB.open(DB_NAME, 1); } catch (e) { idbFlush(null); return; }
+    req.onupgradeneeded = function () {
+      var db = req.result;
+      try { if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' }); } catch (e) {}
+      try { if (!db.objectStoreNames.contains('media')) db.createObjectStore('media'); } catch (e) {}
+    };
+    req.onsuccess = function () { idbDb = req.result; idbFlush(idbDb); };
+    req.onerror = function () { idbFlush(null); };
+    req.onblocked = function () { idbFlush(null); };
+  }
+  function idbPutPhoto(rec, cb) {
+    idbOpen(function (db) {
+      if (!db) return cb('mem');
+      try {
+        var tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put(rec);
+        tx.oncomplete = function () { cb('idb'); };
+        tx.onerror = function () { cb('err'); };
+        tx.onabort = function () { cb('err'); };
+      } catch (e) { cb('err'); }
+    });
+  }
+  function idbDelPhoto(id, cb) {
+    idbOpen(function (db) {
+      if (!db) return cb('mem');
+      try {
+        var tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').delete(id);
+        tx.oncomplete = function () { cb('idb'); };
+        tx.onerror = function () { cb('err'); };
+        tx.onabort = function () { cb('err'); };
+      } catch (e) { cb('err'); }
+    });
+  }
+  function idbAllPhotos(cb) {
+    idbOpen(function (db) {
+      if (!db) return cb(null);
+      try {
+        var out = [];
+        var g = db.transaction('photos', 'readonly').objectStore('photos').openCursor();
+        g.onsuccess = function () {
+          var cur = g.result;
+          if (cur) { out.push(cur.value); cur.continue(); } else cb(out);
+        };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+  var mediaCache = {};
+  function storeMedia(key, dataUrl, done) {
+    mediaCache[key] = dataUrl;
+    idbOpen(function (db) {
+      if (!db) return done(dataUrl);
+      try {
+        var tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(dataUrl, key);
+        tx.oncomplete = function () { done('idb:' + key); };
+        tx.onerror = function () { done(dataUrl); };
+        tx.onabort = function () { done(dataUrl); };
+      } catch (e) { done(dataUrl); }
+    });
+  }
+  function loadMedia(key, cb) {
+    if (mediaCache[key]) return cb(mediaCache[key]);
+    idbOpen(function (db) {
+      if (!db) return cb(null);
+      try {
+        var g = db.transaction('media', 'readonly').objectStore('media').get(key);
+        g.onsuccess = function () { if (g.result) mediaCache[key] = g.result; cb(g.result || null); };
+        g.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+  function avatarSrc() {
+    var ref = state.me.avatar;
+    if (!ref) return 'chars/me.jpg';
+    if (ref.indexOf('idb:') === 0) {
+      var v = mediaCache[ref.slice(4)];
+      return (v && String(v).indexOf('data:image/') === 0) ? v : 'chars/me.jpg';
+    }
+    return String(ref).indexOf('data:image/') === 0 ? ref : 'chars/me.jpg';
+  }
+  function resolveAvatar() {
+    if (state.me.avatar && state.me.avatar.indexOf('idb:') === 0) {
+      loadMedia(state.me.avatar.slice(4), function () { renderMe(); });
+    }
+  }
+
+  /* ── 테마 ──────────────────────────────────────────────────── */
+  function prefersDark() { try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+  function applyTheme() {
+    var t = state.settings.theme || 'auto';
+    document.documentElement.setAttribute('data-theme', t);
+    $$('#theme-seg [data-theme-opt]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-theme-opt') === t); });
+    var b = bridge();
+    if (b && b.setTheme) { try { b.setTheme(t === 'dark' || (t === 'auto' && prefersDark())); } catch (e) {} }
+  }
+
+  /* ── 탭 전환 ──────────────────────────────────────────────── */
+  function switchTab(name) {
+    if (['camera', 'frame', 'album', 'support'].indexOf(name) < 0) name = 'camera';
+    if (name !== 'camera' && name !== activeTab) cancelCountdown();
+    activeTab = name;
+    $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+    $$('#tabbar [data-tab]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-tab') === name); });
+    if (name === 'frame') { renderFrameUI(); drawFrame(); }
+    if (name === 'album') renderAlbum();
+    if (name === 'support') renderSupport();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    return name;
+  }
+  function setTxt(id, v) { var el = document.getElementById(id); if (el) { var t = String(v); if (el.textContent !== t) el.textContent = t; } }
+  /* 같은 HTML 이면 DOM 을 다시 만들지 않는다 — 탭 전환마다 이미지 재생성·재디코딩 방지 */
+  function setHTML(el, html) {
+    if (!el) return false;
+    if (el.__html === html) return false;
+    el.__html = html;
+    el.innerHTML = html;
+    return true;
+  }
+
+  /* ── 이미지 캐시 · 캔버스 도구 ─────────────────────────────── */
+  var imgCache = {}, imgCacheKeys = [];
+  function loadImg(src, cb) {
+    if (!src) return cb(null);
+    var s = String(src);
+    var key = s.length + '|' + s.slice(0, 48) + '|' + s.slice(-24);
+    if (imgCache[key]) return cb(imgCache[key]);
+    var im = new Image();
+    im.onload = function () {
+      imgCache[key] = im; imgCacheKeys.push(key);
+      if (imgCacheKeys.length > 40) { var k = imgCacheKeys.shift(); delete imgCache[k]; }
+      cb(im);
+    };
+    im.onerror = function () { cb(null); };
+    im.src = s;
+  }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawCover(ctx, img, x, y, w, h, fy) {
+    var iw = img.naturalWidth || img.videoWidth || img.width || 1;
+    var ih = img.naturalHeight || img.videoHeight || img.height || 1;
+    var ir = iw / ih, dr = w / h, sw, sh, sx, sy;
+    if (ir > dr) { sh = ih; sw = ih * dr; sx = (iw - sw) / 2; sy = 0; }
+    else { sw = iw; sh = iw / dr; sx = 0; sy = (ih - sh) * (fy == null ? 0.4 : fy); }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+  function filterCss(fid, adj) {
+    var f = findFilter(fid);
+    var parts = [];
+    if (f && f.css) parts.push(f.css);
+    adj = adj || {};
+    var b = clamp(Number(adj.bri) || 0, -50, 50), c = clamp(Number(adj.con) || 0, -50, 50);
+    if (b) parts.push('brightness(' + (1 + b / 100).toFixed(2) + ')');
+    if (c) parts.push('contrast(' + (1 + c / 100).toFixed(2) + ')');
+    return parts.join(' ');
+  }
+  function tintCss(w) {
+    w = clamp(Number(w) || 0, -50, 50);
+    if (!w) return 'transparent';
+    var a = (Math.abs(w) / 50 * 0.5).toFixed(2);
+    return w > 0 ? 'rgba(255,150,90,' + a + ')' : 'rgba(80,150,255,' + a + ')';
+  }
+  function drawStickers(ctx, ids, W, H) {
+    if (!ids || !ids.length) return;
+    var base = Math.min(W, H);
+    for (var i = 0; i < STICKERS.length; i++) {
+      var st = STICKERS[i];
+      if (ids.indexOf(st.id) < 0) continue;
+      var size = Math.round(base * st.size);
+      ctx.save();
+      ctx.font = size + 'px ' + FONT_EMOJI;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(58,42,40,.22)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      ctx.fillText(st.emoji, W * st.x, H * st.y);
+      ctx.restore();
+    }
+  }
+  function makeScaledJpeg(canvas, maxSide, q) {
+    try {
+      var w = canvas.width, h = canvas.height;
+      var f = Math.min(1, maxSide / Math.max(w, h));
+      var tw = Math.max(1, Math.round(w * f)), th = Math.max(1, Math.round(h * f));
+      var c2 = document.createElement('canvas'); c2.width = tw; c2.height = th;
+      var ctx = null; try { ctx = c2.getContext('2d'); } catch (e) { ctx = null; }
+      if (!ctx) return '';
+      ctx.drawImage(canvas, 0, 0, tw, th);
+      return c2.toDataURL('image/jpeg', q || 0.78);
+    } catch (e) { return ''; }
+  }
+  function compressFileToJpeg(file, maxSide, q, cb) {
+    try {
+      var r = new FileReader();
+      r.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var iw = im.naturalWidth || 1, ih = im.naturalHeight || 1;
+          var f = Math.min(1, maxSide / Math.max(iw, ih));
+          var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(iw * f)); c.height = Math.max(1, Math.round(ih * f));
+          var ctx = null; try { ctx = c.getContext('2d'); } catch (e) { ctx = null; }
+          if (!ctx) return cb(null);
+          ctx.drawImage(im, 0, 0, c.width, c.height);
+          try { cb(c.toDataURL('image/jpeg', q || 0.82)); } catch (e) { cb(null); }
+        };
+        im.onerror = function () { cb(null); };
+        im.src = r.result;
+      };
+      r.onerror = function () { cb(null); };
+      r.readAsDataURL(file);
+    } catch (e) { cb(null); }
+  }
+  function handlePhotoFile(file, opt, cb) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var w = opt.w || 480, h = opt.h || 480;
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        var ctx = null; try { ctx = c.getContext('2d'); } catch (e) { ctx = null; }
+        if (!ctx) { toast('사진을 처리하지 못했어요'); return; }
+        drawCover(ctx, img, 0, 0, w, h, opt.fy == null ? 0.3 : opt.fy);
+        try { cb(c.toDataURL('image/jpeg', opt.q || 0.86)); } catch (e) { toast('사진을 처리하지 못했어요'); }
+      };
+      img.onerror = function () { toast('사진을 읽지 못했어요'); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { toast('사진을 읽지 못했어요'); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     📸 카메라 (뷰파인더 · 필터 · 슬라이더 · 촬영)
+     ════════════════════════════════════════════════════════════ */
+  var camStream = null, camMode = 'idle'; // idle | opening | live | still
+  var camBusy = false, countdownId = null;
+  var stillSrc = null, stillImg = null;
+  var lastShot = null, currentShot = null;
+
+  function shotTargetSize(ratio) {
+    if (ratio === '1:1') return { w: 1080, h: 1080 };
+    if (ratio === '9:16') return { w: 1080, h: 1920 };
+    return { w: 1080, h: 1440 };
+  }
+  function setHint(t) { setTxt('cam-hint', t); }
+  function setTag(t) { setTxt('vf-tag', t); }
+
+  function applyCamPreview() {
+    var cam = state.camera;
+    var vf = $('#vf'); if (!vf) return;
+    vf.setAttribute('data-ratio', cam.ratio);
+    vf.classList.toggle('is-mirror', !!cam.mirror);
+    var flt = filterCss(cam.filter, cam.adj);
+    var video = $('#cam-video'), still = $('#cam-still');
+    if (video) { try { video.style.filter = flt || 'none'; } catch (e) {} }
+    if (still) { try { still.style.filter = flt || 'none'; } catch (e) {} }
+    var tint = $('#vf-tint'); if (tint) tint.style.background = tintCss(cam.adj.warm);
+    var grid = $('#vf-grid'); if (grid) grid.hidden = !cam.grid;
+    setTxt('vf-badge', cam.ratio);
+    setTxt('filter-name', filterName(cam.filter));
+    $$('#filter-strip [data-filter]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-filter') === cam.filter); });
+    var bri = $('#adj-bri'), con = $('#adj-con'), warm = $('#adj-warm');
+    if (bri && Number(bri.value) !== cam.adj.bri) bri.value = String(cam.adj.bri);
+    if (con && Number(con.value) !== cam.adj.con) con.value = String(cam.adj.con);
+    if (warm && Number(warm.value) !== cam.adj.warm) warm.value = String(cam.adj.warm);
+    setTxt('adj-bri-v', String(cam.adj.bri));
+    setTxt('adj-con-v', String(cam.adj.con));
+    setTxt('adj-warm-v', String(cam.adj.warm));
+    $$('#ratio-row [data-ratio]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-ratio') === cam.ratio); });
+    var bf = $('#btn-facing'); if (bf) bf.textContent = '🔄 ' + (cam.facing === 'user' ? '전면' : '후면');
+    var bm = $('#btn-mirror'); if (bm) { bm.textContent = '🪞 거울 ' + (cam.mirror ? 'ON' : 'OFF'); bm.classList.toggle('is-on', !!cam.mirror); }
+    var bt = $('#btn-timer'); if (bt) { bt.textContent = '⏱ 타이머 ' + (cam.timer ? cam.timer + '초' : 'OFF'); bt.classList.toggle('is-on', cam.timer > 0); }
+    var bg = $('#btn-grid'); if (bg) { bg.textContent = '▦ 격자 ' + (cam.grid ? 'ON' : 'OFF'); bg.classList.toggle('is-on', !!cam.grid); }
+  }
+  function setFilter(id) {
+    if (!findFilter(id)) return null;
+    state.camera.filter = id; persist(); applyCamPreview();
+    return id;
+  }
+  function setAdj(key, val) {
+    if (['bri', 'con', 'warm'].indexOf(key) < 0) return null;
+    state.camera.adj[key] = clamp(Math.round(Number(val) || 0), -50, 50);
+    persist(); applyCamPreview();
+    return state.camera.adj[key];
+  }
+  function resetAdj() {
+    state.camera.adj = defaultAdj(); persist(); applyCamPreview();
+    return state.camera.adj;
+  }
+  function setRatio(r) {
+    if (['1:1', '3:4', '9:16'].indexOf(r) < 0) r = '3:4';
+    state.camera.ratio = r; persist(); applyCamPreview();
+    return r;
+  }
+  function toggleMirror() { state.camera.mirror = !state.camera.mirror; persist(); applyCamPreview(); return state.camera.mirror; }
+  function setTimer(v) {
+    var n = Number(v);
+    state.camera.timer = (n === 3 || n === 5) ? n : 0;
+    persist(); applyCamPreview();
+    return state.camera.timer;
+  }
+  function cycleTimer() {
+    var order = [0, 3, 5];
+    var i = order.indexOf(state.camera.timer);
+    return setTimer(order[(i + 1) % order.length]);
+  }
+  function setGrid(v) { state.camera.grid = !!v; persist(); applyCamPreview(); return state.camera.grid; }
+  function toggleGrid() { return setGrid(!state.camera.grid); }
+
+  function stopCamera() {
+    if (camStream) {
+      try { camStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+      camStream = null;
+    }
+    var v = $('#cam-video');
+    if (v) {
+      try { v.pause(); } catch (e) {}
+      try { v.srcObject = null; } catch (e) {}
+      v.hidden = true;
+    }
+  }
+  function showStill() {
+    var st = $('#cam-still'), v = $('#cam-video');
+    if (v) v.hidden = true;
+    if (st) {
+      if (stillSrc) { if (st.getAttribute('src') !== stillSrc) st.src = stillSrc; st.hidden = false; }
+      else st.hidden = true;
+    }
+  }
+  function setStill(src) {
+    stillSrc = src;
+    stillImg = null;
+    try {
+      var im = new Image();
+      im.onload = function () { stillImg = im; applyCamPreview(); };
+      im.onerror = function () { stillImg = null; };
+      im.src = src;
+      stillImg = im;
+    } catch (e) { stillImg = null; }
+    showStill();
+  }
+  function hideVfMsg() { var m = $('#vf-msg'); if (m) m.hidden = true; }
+  function showVfMsg(t) { var m = $('#vf-msg'); if (m) { m.hidden = false; setTxt('vf-msg-txt', t); } }
+
+  function cameraFallback(msg) {
+    stopCamera();
+    camMode = 'still';
+    if (!stillSrc) setStill('sample-left.jpg');
+    else showStill();
+    showVfMsg(msg);
+    setTag('사진 · 샘플 모드');
+    setHint('샘플 일러스트로 체험 중 — [🖼 사진]으로 내 사진을 불러오거나 [카메라 다시 켜기]를 눌러 주세요.');
+    applyCamPreview();
+  }
+  function applySample() {
+    stopCamera();
+    hideVfMsg();
+    setStill('sample-left.jpg');
+    camMode = 'still';
+    setTag('샘플 사진');
+    setHint('샘플 일러스트로 체험 중이에요 — [🖼 사진]으로 내 사진을 불러와 보세요.');
+    applyCamPreview();
+    return 'sample-left.jpg';
+  }
+  function importPhotoFile(file) {
+    if (!file) return false;
+    try {
+      if (file.type && String(file.type).indexOf('image/') !== 0) { toast('사진 파일만 불러올 수 있어요'); return false; }
+      var r = new FileReader();
+      r.onload = function () {
+        stopCamera();
+        hideVfMsg();
+        setStill(String(r.result));
+        camMode = 'still';
+        setTag('내 사진');
+        setHint('불러온 사진에 필터를 입혀 셔터를 누르면 앨범(IndexedDB)에 저장돼요.');
+        applyCamPreview();
+        toast('사진을 불러왔어요 — 필터를 골라 셔터를 눌러 보세요');
+      };
+      r.onerror = function () { toast('사진을 읽지 못했어요'); };
+      r.readAsDataURL(file);
+      return true;
+    } catch (e) { toast('사진을 불러오지 못했어요'); return false; }
+  }
+  function startCamera() {
+    stopCamera();
+    var video = $('#cam-video');
+    var md = (typeof navigator !== 'undefined' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? navigator.mediaDevices : null;
+    if (!md) {
+      cameraFallback('카메라를 열 수 없어 사진 불러오기·샘플 체험으로 전환했어요. 실제 카메라는 스위트서누 카메라 APK와 웹(HTTPS)에서 동작해요.');
+      return false;
+    }
+    var facing = state.camera.facing === 'user' ? 'user' : 'environment';
+    camMode = 'opening';
+    setTag('카메라 여는 중…');
+    try {
+      md.getUserMedia({ audio: false, video: { facingMode: facing === 'user' ? 'user' : { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1280 } } })
+        .then(function (stream) {
+          if (activeTab !== 'camera' && activeTab !== undefined) { /* 다른 탭이어도 스트림은 유지 */ }
+          camStream = stream; camMode = 'live';
+          if (video) { video.srcObject = stream; video.hidden = false; try { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+          var st = $('#cam-still'); if (st) st.hidden = true;
+          hideVfMsg();
+          setTag(facing === 'user' ? '전면 카메라' : '후면 카메라');
+          setHint('실제 카메라가 켜졌어요 — 셔터를 누르면 촬영 후 앨범(IndexedDB)에 저장돼요.');
+          applyCamPreview();
+        })
+        .catch(function (err) {
+          var name = (err && err.name) ? String(err.name) : '';
+          var why = name === 'NotAllowedError' ? '카메라 권한이 거부됐어요' : (name === 'NotFoundError' ? '카메라를 찾지 못했어요' : (name === 'SecurityError' ? '보안 정책상 카메라를 열 수 없어요(미니앱·비HTTPS)' : '카메라를 열지 못했어요'));
+          cameraFallback(why + ' — 사진 불러오기·샘플 체험으로 전환했어요. 실제 카메라는 APK와 웹(HTTPS)에서 동작해요.');
+        });
+    } catch (e) {
+      cameraFallback('카메라를 열지 못했어요 — 사진 불러오기·샘플 체험으로 전환했어요.');
+    }
+    return true;
+  }
+  function setFacing(f) {
+    if (f !== 'user' && f !== 'environment') return null;
+    state.camera.facing = f;
+    state.camera.mirror = (f === 'user');
+    persist(); applyCamPreview();
+    startCamera();
+    return f;
+  }
+  function toggleFacing() { return setFacing(state.camera.facing === 'user' ? 'environment' : 'user'); }
+
+  function cancelCountdown() {
+    if (countdownId) { clearInterval(countdownId); countdownId = null; }
+    var el = $('#vf-count'); if (el) { el.hidden = true; el.textContent = ''; }
+    camBusy = false;
+  }
+  function startCountdown(sec) {
+    cancelCountdown();
+    camBusy = true;
+    var el = $('#vf-count'); var n = sec;
+    if (el) { el.hidden = false; el.textContent = String(n); }
+    vibrate(8);
+    countdownId = setInterval(function () {
+      n--;
+      if (n <= 0) {
+        clearInterval(countdownId); countdownId = null;
+        if (el) { el.hidden = true; el.textContent = ''; }
+        camBusy = false;
+        doShoot();
+        return;
+      }
+      if (el) el.textContent = String(n);
+      vibrate(8);
+    }, 1000);
+  }
+  function flashNow() {
+    var fl = $('#vf-flash');
+    if (!fl) return;
+    try { fl.classList.remove('is-on'); void fl.offsetWidth; fl.classList.add('is-on'); } catch (e) {}
+  }
+  function captureNow() {
+    var video = $('#cam-video');
+    var srcEl = null, isVideo = false;
+    if (camMode === 'live' && video && video.videoWidth && video.videoHeight && !video.hidden) {
+      srcEl = video; isVideo = true;
+    } else if (stillImg && stillImg.naturalWidth) {
+      srcEl = stillImg;
+    }
+    if (!srcEl) { toast('카메라나 사진이 없어요 — [사진 불러오기]를 눌러 주세요'); return null; }
+    var size = shotTargetSize(state.camera.ratio);
+    var w = size.w, h = size.h;
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var ctx = null; try { ctx = c.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return null;
+    var mirror = !!state.camera.mirror;
+    var flt = filterCss(state.camera.filter, state.camera.adj);
+    var tint = tintCss(state.camera.adj.warm);
+    try {
+      ctx.save();
+      if (mirror) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+      try { ctx.filter = flt || 'none'; } catch (e) {}
+      drawCover(ctx, srcEl, 0, 0, w, h, 0.42);
+      ctx.restore();
+      ctx.filter = 'none';
+    } catch (e) { return null; }
+    if (tint !== 'transparent') {
+      ctx.save();
+      try { ctx.globalCompositeOperation = 'soft-light'; } catch (e) {}
+      ctx.fillStyle = tint; ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+    var data = ''; try { data = c.toDataURL('image/jpeg', 0.9); } catch (e) { data = ''; }
+    if (!data) return null;
+    /* 재편집용 원본(필터 없는 상태 · 최대 900px) */
+    var orig = data;
+    try {
+      var f = Math.min(1, 900 / Math.max(w, h));
+      var ow = Math.max(1, Math.round(w * f)), oh = Math.max(1, Math.round(h * f));
+      var oc = document.createElement('canvas'); oc.width = ow; oc.height = oh;
+      var octx = null; try { octx = oc.getContext('2d'); } catch (e) { octx = null; }
+      if (octx) {
+        octx.save();
+        if (mirror) { octx.translate(ow, 0); octx.scale(-1, 1); }
+        drawCover(octx, srcEl, 0, 0, ow, oh, 0.42);
+        octx.restore();
+        orig = oc.toDataURL('image/jpeg', 0.84);
+      }
+    } catch (e) {}
+    var rec = {
+      id: uid('ph'), type: 'shot', ts: Date.now(), date: todayStr(),
+      data: data, thumb: makeScaledJpeg(c, 320, 0.78), orig: orig, w: w, h: h,
+      filter: state.camera.filter, adj: normalizeAdj(state.camera.adj),
+      stickers: []
+    };
+    lastShot = rec;
+    saveAlbumRecord(rec, function () { lastShot = rec; });
+    return rec;
+  }
+  function doShoot() {
+    if (camBusy) return false;
+    camBusy = true;
+    var rec = null;
+    try { rec = captureNow(); } catch (e) { rec = null; }
+    camBusy = false;
+    if (!rec) return false;
+    flashNow();
+    vibrate(28);
+    openShotSheet(rec);
+    return true;
+  }
+  function shutter() {
+    if (camBusy) return false;
+    if (state.camera.timer > 0) { startCountdown(state.camera.timer); return true; }
+    return doShoot();
+  }
+
+  /* ── 촬영 미리보기 시트 ───────────────────────────────────── */
+  function openShotSheet(rec) {
+    currentShot = rec;
+    var img = $('#shot-img'); if (img) { img.src = rec.data; if (rec.w) img.width = rec.w; if (rec.h) img.height = rec.h; }
+    var meta = $('#shot-meta');
+    if (meta) setHTML(meta, [
+      ['종류', '단독샷 · ' + rec.w + '×' + rec.h],
+      ['필터', filterName(rec.filter) + (rec.adj && (rec.adj.bri || rec.adj.con || rec.adj.warm) ? ' · 밝기 ' + rec.adj.bri + ' / 대비 ' + rec.adj.con + ' / 따뜻함 ' + rec.adj.warm : '')],
+      ['비율', state.camera.ratio],
+      ['저장', 'IndexedDB seonu-camera-media · 앨범에 저장됨'],
+      ['시각', fmtDateTime(rec.ts)]
+    ].map(function (r) { return '<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>'; }).join(''));
+    setTxt('shot-sub', '앨범(IndexedDB)에 저장했어요 · PNG 저장·공유·네컷에 넣기');
+    openScrim('sheet-shot');
+  }
+
+  /* ── 촬영본 캔버스 렌더 (재편집 · PNG 저장 공용) ─────────── */
+  function renderShotToCanvas(canvas, rec, cb) {
+    var ctx = null; try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) { if (cb) cb(false); return false; }
+    var w = rec.w || 1080, h = rec.h || 1080;
+    canvas.width = w; canvas.height = h;
+    loadImg(rec.orig || rec.data, function (img) {
+      if (!img) { if (cb) cb(false); return; }
+      try {
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        try { ctx.filter = filterCss(rec.filter, rec.adj) || 'none'; } catch (e) {}
+        drawCover(ctx, img, 0, 0, w, h, 0.42);
+        ctx.restore();
+        ctx.filter = 'none';
+        var tint = tintCss(rec.adj && rec.adj.warm);
+        if (tint !== 'transparent') {
+          ctx.save();
+          try { ctx.globalCompositeOperation = 'soft-light'; } catch (e) {}
+          ctx.fillStyle = tint; ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+        drawStickers(ctx, rec.stickers || [], w, h);
+      } catch (e) {}
+      if (cb) cb(true);
+    });
+    return true;
+  }
+  function recordPng(rec, cb) {
+    var c = document.createElement('canvas');
+    if (!rec) return cb('', 0, 0);
+    if (rec.type === 'frame') {
+      if (rec.slots && rec.slots.length) {
+        renderFrameTo(c, rec, rec.slots, function (ok) {
+          var d = '';
+          try { d = c.toDataURL('image/png'); } catch (e) { d = ''; }
+          if (d) return cb(d, c.width, c.height);
+          cb('', 0, 0);
+        });
+      } else {
+        loadImg(rec.data, function (im) {
+          if (!im) return cb('', 0, 0);
+          c.width = rec.w || 1080; c.height = rec.h || 1350;
+          var cx = null; try { cx = c.getContext('2d'); } catch (e) { cx = null; }
+          if (!cx) return cb('', 0, 0);
+          cx.drawImage(im, 0, 0, c.width, c.height);
+          var d = ''; try { d = c.toDataURL('image/png'); } catch (e) {}
+          cb(d, c.width, c.height);
+        });
+      }
+    } else {
+      renderShotToCanvas(c, rec, function (ok) {
+        var d = '';
+        if (ok) { try { d = c.toDataURL('image/png'); } catch (e) { d = ''; } }
+        cb(d, c.width, c.height);
+      });
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     💕 분할·네컷 프레임 (인생네컷 스튜디오)
+     ════════════════════════════════════════════════════════════ */
+  var frameSlots = [null, null, null, null];
+  var frameSel = 0;
+
+  function frameLayout() { return LAYOUTS[state.frame.layout] || LAYOUTS['2cut']; }
+  function setLayout(l) {
+    if (!LAYOUTS[l]) return null;
+    state.frame.layout = l; frameSel = 0;
+    persist();
+    renderFrameUI(); drawFrame();
+    return l;
+  }
+  function setFrameColor(id) {
+    if (!findFrameColor(id)) return null;
+    state.frame.fcolor = id; persist();
+    paintFcolorRow(); drawFrame();
+    return id;
+  }
+  function setFrameDate(v) {
+    state.frame.dateStamp = !!v; persist(); drawFrame();
+    var chk = $('#frame-date-chk'); if (chk) chk.checked = !!state.frame.dateStamp;
+    return state.frame.dateStamp;
+  }
+  function setFrameText(t) {
+    state.frame.text = String(t == null ? '' : t).slice(0, 30); persist(); drawFrame();
+    var ti = $('#frame-text'); if (ti && ti.value !== state.frame.text) ti.value = state.frame.text;
+    return state.frame.text;
+  }
+  function toggleSticker(id) {
+    if (!isStickerId(id)) return null;
+    var arr = state.frame.stickers;
+    var i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else { if (arr.length >= 12) { toast('스티커는 최대 12종까지 붙일 수 있어요'); return null; } arr.push(id); }
+    persist(); paintStickerGrid(); drawFrame();
+    return arr.slice();
+  }
+  function selectSlot(i) {
+    var lay = frameLayout();
+    if (i < 0 || i >= lay.count) return null;
+    frameSel = i; paintSlots();
+    return i;
+  }
+  function fillSlot(i, dataUrl) {
+    var lay = frameLayout();
+    if (i < 0 || i >= lay.count) return null;
+    frameSlots[i] = dataUrl || null;
+    drawFrame(); paintSlots();
+    return frameSlots.slice(0, lay.count);
+  }
+  function nextEmptySlot(from) {
+    var lay = frameLayout();
+    for (var k = 0; k < lay.count; k++) {
+      var i = (from + k) % lay.count;
+      if (!frameSlots[i]) return i;
+    }
+    return (from + 1) % lay.count;
+  }
+  function fillFrameWithShot(rec) {
+    var shot = rec || lastShot;
+    if (!shot || !shot.data) { toast('방금 찍은 사진이 없어요 — 카메라 탭에서 먼저 촬영해 주세요'); return null; }
+    var lay = frameLayout();
+    var idx = frameSel;
+    if (idx < 0 || idx >= lay.count) idx = 0;
+    if (frameSlots[idx]) idx = nextEmptySlot(idx);
+    frameSlots[idx] = shot.data;
+    frameSel = nextEmptySlot((idx + 1) % lay.count);
+    drawFrame(); paintSlots();
+    toast((idx + 1) + '번 칸에 방금 찍은 사진을 넣었어요');
+    return idx;
+  }
+  function handleFrameFiles(files) {
+    files = Array.prototype.slice.call(files || []);
+    if (!files.length) return 0;
+    var lay = frameLayout();
+    var idx = frameSel;
+    var used = 0;
+    files.forEach(function (f) {
+      if (!f || (f.type && String(f.type).indexOf('image/') !== 0)) return;
+      compressFileToJpeg(f, 900, 0.82, function (dataUrl) {
+        if (!dataUrl) { toast('사진을 읽지 못했어요'); return; }
+        var slot = (idx < 0 || idx >= lay.count) ? 0 : idx;
+        if (frameSlots[slot]) slot = nextEmptySlot(slot);
+        frameSlots[slot] = dataUrl;
+        frameSel = nextEmptySlot((slot + 1) % lay.count);
+        drawFrame(); paintSlots();
+        used++;
+      });
+      idx++;
+    });
+    toast('갤러리 사진을 칸에 채우는 중이에요');
+    return files.length;
+  }
+  function fillFrameSample() {
+    var lay = frameLayout();
+    var srcs = ['sample-left.jpg', 'sample-right.jpg'];
+    for (var i = 0; i < lay.count; i++) frameSlots[i] = srcs[i % 2];
+    frameSel = 0;
+    drawFrame(); paintSlots();
+    toast('샘플 일러스트로 ' + lay.count + '칸을 채웠어요');
+    return frameSlots.slice(0, lay.count);
+  }
+  function clearFrameSlots() {
+    frameSlots = [null, null, null, null]; frameSel = 0;
+    drawFrame(); paintSlots();
+    return frameSlots.slice();
+  }
+
+  function paintFrame(ctx, lay, col, cfg, slots, imgs) {
+    var W = lay.w, H = lay.h;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = col.bg; ctx.fillRect(0, 0, W, H);
+    if (col.check) {
+      ctx.save();
+      ctx.fillStyle = col.check;
+      ctx.globalAlpha = 0.34;
+      for (var x = 0; x < W; x += 84) ctx.fillRect(x, 0, 42, H);
+      for (var y = 0; y < H; y += 84) ctx.fillRect(0, y, W, 42);
+      ctx.restore();
+    }
+    for (var i = 0; i < lay.count; i++) {
+      var s = lay.slots[i];
+      ctx.save();
+      rr(ctx, s.x, s.y, s.w, s.h, 30); ctx.clip();
+      if (imgs[i]) {
+        ctx.fillStyle = col.dark ? '#3A3335' : '#F3DDD2'; ctx.fillRect(s.x, s.y, s.w, s.h);
+        drawCover(ctx, imgs[i], s.x, s.y, s.w, s.h, 0.4);
+      } else {
+        ctx.fillStyle = col.dark ? '#3A3335' : '#F7E4DA'; ctx.fillRect(s.x, s.y, s.w, s.h);
+        ctx.fillStyle = col.sub;
+        ctx.font = '800 ' + Math.round(Math.min(s.w, s.h) * 0.15) + 'px ' + FONT_KO;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('PHOTO ' + (i + 1), s.x + s.w / 2, s.y + s.h / 2);
+      }
+      ctx.restore();
+      ctx.save();
+      rr(ctx, s.x + 2, s.y + 2, s.w - 4, s.h - 4, 28);
+      ctx.strokeStyle = col.dark ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.9)';
+      ctx.lineWidth = 5; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    var txt = trimStr(cfg.text);
+    if (txt) {
+      var size = 58;
+      ctx.font = '800 ' + size + 'px ' + FONT_KO;
+      var tw = 0; try { tw = ctx.measureText(txt).width; } catch (e) { tw = 0; }
+      if (tw > W - 120) { size = Math.max(30, Math.floor(size * (W - 120) / tw)); ctx.font = '800 ' + size + 'px ' + FONT_KO; }
+      ctx.fillStyle = col.ink;
+      ctx.fillText(txt, W / 2, lay.textY);
+    }
+    if (cfg.dateStamp !== false) {
+      ctx.font = '700 34px ' + FONT_KO;
+      ctx.fillStyle = col.sub;
+      ctx.fillText(fmtCardDate(todayStr()), W / 2, lay.dateY);
+    }
+    ctx.font = '800 28px ' + FONT_KO;
+    ctx.fillStyle = col.ink;
+    ctx.fillText(HANDLE + ' · 스위트서누 카메라', W / 2, lay.brandY);
+    drawStickers(ctx, cfg.stickers || [], W, H);
+  }
+  function renderFrameTo(canvas, cfg, slots, cb) {
+    var lay = LAYOUTS[cfg.layout] || LAYOUTS['2cut'];
+    var col = findFrameColor(cfg.fcolor) || FRAME_COLORS[0];
+    canvas.width = lay.w; canvas.height = lay.h;
+    var ctx = null; try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) { if (cb) cb(false); return false; }
+    var imgs = new Array(lay.count);
+    var pending = 0, done = false;
+    var finish = function () {
+      if (done) return; done = true;
+      try { paintFrame(ctx, lay, col, cfg, slots, imgs); } catch (e) {}
+      if (cb) cb(true);
+    };
+    /* 캐시된 이미지는 loadImg 가 동기로 콜백하므로, 먼저 전체 pending 을 센 뒤에 불러온다 */
+    for (var i = 0; i < lay.count; i++) if (slots && slots[i]) pending++;
+    if (pending === 0) { finish(); return true; }
+    for (var j = 0; j < lay.count; j++) {
+      if (slots && slots[j]) {
+        (function (idx) { loadImg(slots[idx], function (im) { imgs[idx] = im; pending--; if (pending === 0) finish(); }); })(j);
+      }
+    }
+    return true;
+  }
+  function drawFrame() {
+    var c = $('#frame-canvas'); if (!c || !state) return false;
+    return renderFrameTo(c, state.frame, frameSlots.slice(0, frameLayout().count), null);
+  }
+  function framePngDataUrl() {
+    var c = $('#frame-canvas');
+    if (!c) return '';
+    try { var d = c.toDataURL('image/png'); return d ? d : ''; } catch (e) { return ''; }
+  }
+  function buildFrameRecord() {
+    var c = $('#frame-canvas');
+    var lay = frameLayout();
+    var data = '';
+    try { data = c ? c.toDataURL('image/jpeg', 0.92) : ''; } catch (e) { data = ''; }
+    var thumb = c ? makeScaledJpeg(c, 320, 0.78) : '';
+    return {
+      id: uid('fr'), type: 'frame', ts: Date.now(), date: todayStr(),
+      data: data, thumb: thumb, w: lay.w, h: lay.h,
+      layout: state.frame.layout, fcolor: state.frame.fcolor, dateStamp: !!state.frame.dateStamp,
+      text: state.frame.text, stickers: state.frame.stickers.slice(),
+      slots: frameSlots.slice(0, lay.count), slotCount: lay.count
+    };
+  }
+  function frameFilename() { return 'SweetSeonu_Camera_frame_' + stampForFile(new Date()) + '.png'; }
+  function frameShareText() {
+    var lay = frameLayout();
+    return APP_NAME + ' 💕\n' + lay.name + ' · ' + lay.w + '×' + lay.h + (state.frame.text ? ' · "' + state.frame.text + '"' : '') + '\n' + APP_URL;
+  }
+  function saveFramePng() {
+    var dataUrl = framePngDataUrl();
+    if (!dataUrl) { toast('프레임을 저장하지 못했어요'); return false; }
+    var lay = frameLayout();
+    var filename = frameFilename();
+    var b = bridge();
+    if (b && b.saveFile) { try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요 · ' + lay.w + '×' + lay.h); return true; } catch (e) {} }
+    downloadDataUrl(dataUrl, filename);
+    toast('네컷 PNG(' + lay.w + '×' + lay.h + ')를 저장했어요');
+    return true;
+  }
+  function shareFramePng() {
+    var dataUrl = framePngDataUrl();
+    if (!dataUrl) { toast('프레임을 만들지 못했어요'); return false; }
+    var filename = frameFilename(), text = frameShareText();
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return true; } catch (e) {} }
+    downloadDataUrl(dataUrl, filename);
+    openShareFallback(text);
+    toast('네컷 PNG를 저장하고 공유 문구를 열었어요');
+    return true;
+  }
+  function saveFrameToAlbum() {
+    var rec = buildFrameRecord();
+    if (!rec.data) { toast('프레임을 만들지 못했어요'); return null; }
+    saveAlbumRecord(rec, function () { toast('네컷을 앨범(IndexedDB)에 저장했어요'); });
+    return rec;
+  }
+  function loadFrameIntoEditor(rec) {
+    if (!rec || rec.type !== 'frame') return false;
+    state.frame.layout = LAYOUTS[rec.layout] ? rec.layout : '2cut';
+    state.frame.fcolor = findFrameColor(rec.fcolor) ? rec.fcolor : 'cream';
+    state.frame.dateStamp = rec.dateStamp !== false;
+    state.frame.text = String(rec.text || '').slice(0, 30);
+    state.frame.stickers = (Array.isArray(rec.stickers) ? rec.stickers : []).filter(isStickerId);
+    frameSlots = [null, null, null, null];
+    var cnt = frameLayout().count;
+    for (var i = 0; i < cnt; i++) frameSlots[i] = (rec.slots && rec.slots[i]) ? rec.slots[i] : null;
+    frameSel = 0;
+    persist();
+    switchTab('frame');
+    renderFrameUI(); drawFrame();
+    return true;
+  }
+
+  /* ── 네컷 UI 페인트 ──────────────────────────────────────── */
+  function paintFcolorRow() {
+    var row = $('#fcolor-row'); if (!row) return;
+    setHTML(row, FRAME_COLORS.map(function (c) {
+      var on = state.frame.fcolor === c.id;
+      var style = 'background-color:' + c.bg;
+      if (c.check) return '<button class="swatch swatch-check' + (on ? ' is-on' : '') + '" type="button" data-fcolor="' + c.id + '" aria-label="' + esc(c.name) + '" title="' + esc(c.name) + '"></button>';
+      return '<button class="swatch' + (on ? ' is-on' : '') + '" type="button" data-fcolor="' + c.id + '" style="' + style + '" aria-label="' + esc(c.name) + '" title="' + esc(c.name) + '"></button>';
+    }).join(''));
+    setTxt('fcolor-name', (findFrameColor(state.frame.fcolor) || FRAME_COLORS[0]).name);
+  }
+  function stickerGridHtml(selected, attr) {
+    return STICKERS.map(function (s) {
+      var on = selected.indexOf(s.id) >= 0;
+      return '<button class="stk' + (on ? ' is-on' : '') + '" type="button" ' + attr + '="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(s.name) + '"><i>' + s.emoji + '</i><small>' + esc(s.name) + '</small></button>';
+    }).join('');
+  }
+  function paintStickerGrid() {
+    var g = $('#sticker-grid'); if (g) setHTML(g, stickerGridHtml(state.frame.stickers, 'data-sticker'));
+    setTxt('fsticker-note', state.frame.stickers.length + '개 선택');
+  }
+  function paintSlots() {
+    var row = $('#slot-row'); if (!row) return;
+    var lay = frameLayout();
+    var html = '';
+    for (var i = 0; i < lay.count; i++) {
+      var d = frameSlots[i];
+      html += '<button class="slot-btn' + (frameSel === i ? ' is-on' : '') + '" type="button" data-slot="' + i + '" aria-label="' + (i + 1) + '번 칸">' +
+        '<b>' + (i + 1) + '</b>' +
+        (d ? '<img src="' + esc(d) + '" width="120" height="120" loading="lazy" decoding="async" alt="' + (i + 1) + '번 칸 사진">' : '<span>＋ 사진</span>') +
+      '</button>';
+    }
+    setHTML(row, html);
+  }
+  function renderFrameUI() {
+    if (!state) return;
+    $$('#layout-seg [data-layout]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-layout') === state.frame.layout); });
+    paintFcolorRow();
+    paintStickerGrid();
+    paintSlots();
+    var chk = $('#frame-date-chk'); if (chk) chk.checked = !!state.frame.dateStamp;
+    var ti = $('#frame-text'); if (ti && document.activeElement !== ti && ti.value !== state.frame.text) ti.value = state.frame.text;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     🖼️ 촬영 앨범 (IndexedDB seonu-camera-media · photos 스토어)
+     ════════════════════════════════════════════════════════════ */
+  var album = [];
+  var memPhotos = [];
+  var albumLoaded = false;
+  var currentAlbumId = null;
+  var armedDeleteId = null, armedDeleteTimer = null;
+
+  function normalizeAlbumRec(r) {
+    if (!r || typeof r !== 'object' || !r.id) return null;
+    var type = r.type === 'frame' ? 'frame' : 'shot';
+    var rec = {
+      id: String(r.id), type: type, ts: Number(r.ts) || Date.now(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : todayStr(),
+      data: String(r.data || ''), thumb: String(r.thumb || r.data || ''),
+      w: Math.max(0, Math.round(Number(r.w) || 0)), h: Math.max(0, Math.round(Number(r.h) || 0)),
+      filter: (typeof r.filter === 'string' && findFilter(r.filter)) ? r.filter : 'none',
+      adj: normalizeAdj(r.adj), stickers: Array.isArray(r.stickers) ? r.stickers.filter(isStickerId) : []
+    };
+    if (type === 'shot') {
+      rec.orig = String(r.orig || r.data || '');
+    } else {
+      rec.layout = LAYOUTS[r.layout] ? r.layout : '2cut';
+      rec.fcolor = findFrameColor(r.fcolor) ? r.fcolor : 'cream';
+      rec.dateStamp = r.dateStamp !== false;
+      rec.text = String(r.text || '').slice(0, 30);
+      rec.slots = Array.isArray(r.slots) ? r.slots.map(function (s) { return s ? String(s) : null; }) : [];
+      rec.slotCount = Math.round(Number(r.slotCount) || (LAYOUTS[rec.layout].count));
+    }
+    return rec;
+  }
+  function sortAlbum() { album.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }); }
+  function mergeMem(rec) {
+    for (var i = 0; i < memPhotos.length; i++) if (memPhotos[i].id === rec.id) { memPhotos[i] = rec; return; }
+    memPhotos.push(rec);
+    if (memPhotos.length > 200) memPhotos.shift();
+  }
+  function loadAlbum(cb) {
+    idbAllPhotos(function (list) {
+      if (list && list.length) {
+        var out = [];
+        for (var i = 0; i < list.length; i++) { var n = normalizeAlbumRec(list[i]); if (n) out.push(n); }
+        album = out;
+        album.forEach(mergeMem);
+      } else if (list) {
+        /* IndexedDB 는 열렸지만 비어 있음 — 메모리 폴백(있으면)을 살린다 */
+        album = memPhotos.slice();
+      } else {
+        album = memPhotos.slice();
+      }
+      sortAlbum();
+      albumLoaded = true;
+      if (cb) cb(album);
+      renderAlbum(); updateAlbumStrip();
+    });
+    return true;
+  }
+  function saveAlbumRecord(rec, cb) {
+    rec = normalizeAlbumRec(rec);
+    if (!rec) return null;
+    var idx = -1;
+    for (var i = 0; i < album.length; i++) if (album[i].id === rec.id) { idx = i; break; }
+    if (idx >= 0) album[idx] = rec; else album.unshift(rec);
+    sortAlbum();
+    mergeMem(rec);
+    renderAlbum(); updateAlbumStrip();
+    idbPutPhoto(rec, function (where) {
+      if (where === 'err') { /* 메모리 폴백 유지 */ }
+      if (cb) cb(rec, where);
+    });
+    return rec;
+  }
+  function deleteAlbumRecord(id) {
+    var found = null;
+    album = album.filter(function (r) { if (r.id === id) { found = r; return false; } return true; });
+    memPhotos = memPhotos.filter(function (r) { return r.id !== id; });
+    idbDelPhoto(id, function () {});
+    if (currentAlbumId === id) currentAlbumId = null;
+    renderAlbum(); updateAlbumStrip();
+    return found;
+  }
+  function findAlbumRec(id) { for (var i = 0; i < album.length; i++) if (album[i].id === id) return album[i]; return null; }
+  function setAlbumFilter(f) {
+    if (['all', 'shot', 'frame'].indexOf(f) < 0) f = 'all';
+    state.albumFilter = f; persist(); renderAlbum();
+    return f;
+  }
+  function albumKindLabel(rec) {
+    if (rec.type === 'frame') return (LAYOUTS[rec.layout] || LAYOUTS['2cut']).name;
+    return '단독샷';
+  }
+  function albumSubLabel(rec) {
+    if (rec.type === 'frame') return (findFrameColor(rec.fcolor) || FRAME_COLORS[0]).name + ' · ' + rec.w + '×' + rec.h;
+    return filterName(rec.filter) + ' · ' + rec.w + '×' + rec.h;
+  }
+  function updateAlbumStrip() {
+    var shots = 0, frames = 0;
+    album.forEach(function (r) { if (r.type === 'frame') frames++; else shots++; });
+    setTxt('alb-total', String(album.length));
+    setTxt('alb-shots', String(shots));
+    setTxt('alb-frames', String(frames));
+    var a = album.filter(function (r) { return state && state.albumFilter === 'shot' ? r.type === 'shot' : (state.albumFilter === 'frame' ? r.type === 'frame' : true); });
+    var emp = $('#album-empty');
+    if (emp) {
+      emp.hidden = a.length > 0;
+      var txt = album.length ? '이 필터에 맞는 사진이 없어요.<br>다른 필터를 골라 보세요.' : '아직 저장한 사진이 없어요.<br>카메라 탭에서 촬영하거나 네컷 탭에서 프레임을 만들어 앨범에 저장해 보세요.';
+      if (emp.__txt !== txt) { emp.__txt = txt; emp.innerHTML = txt; }
+    }
+  }
+  function renderAlbum() {
+    if (!state) return;
+    $$('#album-chips [data-afilter]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-afilter') === state.albumFilter); });
+    var list = album.filter(function (r) {
+      if (state.albumFilter === 'shot') return r.type === 'shot';
+      if (state.albumFilter === 'frame') return r.type === 'frame';
+      return true;
+    });
+    var grid = $('#album-grid');
+    if (grid) setHTML(grid, list.map(function (r) {
+      return '<button class="alb" type="button" data-ph-id="' + esc(r.id) + '" aria-label="' + esc(albumKindLabel(r)) + ' 사진 보기">' +
+        '<div class="alb-media"><img src="' + esc(r.thumb || r.data) + '" width="320" height="320" loading="lazy" decoding="async" alt="' + esc(albumKindLabel(r)) + ' 사진">' +
+          '<span class="alb-tag">' + (r.type === 'frame' ? '💕 네컷' : '📸 단독샷') + '</span></div>' +
+        '<div class="alb-body"><p class="alb-title">' + esc(albumKindLabel(r)) + ' · ' + esc(albumSubLabel(r)) + '</p>' +
+          '<p class="alb-sub">' + esc(fmtDateTime(r.ts)) + '</p></div>' +
+      '</button>';
+    }).join(''));
+    updateAlbumStrip();
+  }
+  function resetAlbumDeleteBtn() {
+    armedDeleteId = null;
+    if (armedDeleteTimer) { clearTimeout(armedDeleteTimer); armedDeleteTimer = null; }
+    var b = $('#alb-delete');
+    if (b) { b.textContent = '🗑 삭제'; b.classList.remove('is-armed'); }
+  }
+  function openAlbumItem(id) {
+    var rec = findAlbumRec(id); if (!rec) return null;
+    currentAlbumId = id;
+    resetAlbumDeleteBtn();
+    setTxt('alb-title', rec.type === 'frame' ? '💕 네컷 프레임' : '📸 단독샷');
+    setTxt('alb-sub', albumKindLabel(rec) + ' · ' + fmtDateTime(rec.ts) + ' · 크게 보기 · 재편집');
+    var img = $('#alb-img');
+    if (img) { if (img.getAttribute('src') !== rec.data) img.src = rec.data; img.width = rec.w || 1080; img.height = rec.h || 1080; }
+    var meta = $('#alb-meta');
+    if (meta) {
+      var rows = [
+        ['종류', rec.type === 'frame' ? ('네컷·분할 · ' + albumKindLabel(rec)) : '단독샷'],
+        ['크기', rec.w + '×' + rec.h],
+        ['시각', fmtDateTime(rec.ts)]
+      ];
+      if (rec.type === 'frame') {
+        rows.push(['프레임 색', (findFrameColor(rec.fcolor) || FRAME_COLORS[0]).name]);
+        rows.push(['날짜 스탬프', rec.dateStamp ? 'ON' : 'OFF']);
+        rows.push(['스티커', (rec.stickers || []).length + '종' + (rec.text ? ' · "' + rec.text + '"' : '')]);
+      } else {
+        rows.push(['필터', filterName(rec.filter) + ' · 밝기 ' + rec.adj.bri + ' / 대비 ' + rec.adj.con + ' / 따뜻함 ' + rec.adj.warm]);
+        rows.push(['스티커', (rec.stickers || []).length + '종']);
+      }
+      rows.push(['보관', 'IndexedDB seonu-camera-media']);
+      setHTML(meta, rows.map(function (r) { return '<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>'; }).join(''));
+    }
+    var eb = $('#alb-edit'); if (eb) eb.textContent = '✏️ 재편집';
+    openScrim('sheet-album');
+    return rec;
+  }
+  function albumDeleteArm() {
+    if (!currentAlbumId) return false;
+    var b = $('#alb-delete');
+    if (armedDeleteId !== currentAlbumId) {
+      armedDeleteId = currentAlbumId;
+      if (b) { b.textContent = '정말 삭제할까요? 한 번 더 누르세요'; b.classList.add('is-armed'); }
+      if (armedDeleteTimer) clearTimeout(armedDeleteTimer);
+      armedDeleteTimer = setTimeout(function () { resetAlbumDeleteBtn(); }, 3200);
+      toast('한 번 더 누르면 앨범에서 삭제돼요');
+      return false;
+    }
+    var id = currentAlbumId;
+    resetAlbumDeleteBtn();
+    deleteAlbumRecord(id);
+    closeScrim('sheet-album');
+    toast('앨범에서 삭제했어요');
+    return true;
+  }
+  function albumSetAvatar() {
+    var rec = findAlbumRec(currentAlbumId); if (!rec) return false;
+    var c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    var ctx = null; try { ctx = c.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) { toast('프사를 바꾸지 못했어요'); return false; }
+    loadImg(rec.data, function (im) {
+      if (!im) { toast('사진을 읽지 못했어요'); return; }
+      drawCover(ctx, im, 0, 0, 512, 512, 0.25);
+      var dataUrl = ''; try { dataUrl = c.toDataURL('image/jpeg', 0.88); } catch (e) { dataUrl = ''; }
+      if (!dataUrl) { toast('프사를 바꾸지 못했어요'); return; }
+      storeMedia('avatar', dataUrl, function (ref) {
+        state.me.avatar = ref; persistNow(); renderMe(); closeScrim('sheet-album');
+        toast('프사로 설정했어요');
+      });
+    });
+    return true;
+  }
+  function recordFilename(rec) {
+    return 'SweetSeonu_Camera_' + (rec.type === 'frame' ? 'frame' : 'shot') + '_' + stampForFile(new Date(rec.ts || Date.now())) + '.png';
+  }
+  function recordShareText(rec) {
+    var head = rec.type === 'frame' ? ('💕 인생네컷 · ' + albumKindLabel(rec)) : ('📸 스위트서누 카메라 단독샷 · ' + filterName(rec.filter));
+    return APP_NAME + '\n' + head + '\n' + APP_URL;
+  }
+  function albumDownloadPng() {
+    var rec = findAlbumRec(currentAlbumId); if (!rec) { toast('사진을 찾을 수 없어요'); return false; }
+    recordPng(rec, function (dataUrl, w, h) {
+      if (!dataUrl) { toast('PNG를 만들지 못했어요'); return; }
+      var filename = recordFilename(rec), b = bridge();
+      if (b && b.saveFile) { try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요 · ' + w + '×' + h); return; } catch (e) {} }
+      downloadDataUrl(dataUrl, filename);
+      toast('PNG(' + w + '×' + h + ')를 저장했어요');
+    });
+    return true;
+  }
+  function albumShare() {
+    var rec = findAlbumRec(currentAlbumId); if (!rec) { toast('사진을 찾을 수 없어요'); return false; }
+    recordPng(rec, function (dataUrl) {
+      if (!dataUrl) { toast('PNG를 만들지 못했어요'); return; }
+      var filename = recordFilename(rec), text = recordShareText(rec), b = bridge();
+      if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+      downloadDataUrl(dataUrl, filename);
+      openShareFallback(text);
+      toast('PNG를 저장하고 공유 문구를 열었어요');
+    });
+    return true;
+  }
+  function albumEdit() {
+    var rec = findAlbumRec(currentAlbumId); if (!rec) return false;
+    if (rec.type === 'frame') {
+      closeScrim('sheet-album');
+      loadFrameIntoEditor(rec);
+      toast('앨범에서 불러왔어요 — 프레임 색·스티커·문구를 다시 편집할 수 있어요');
+      return true;
+    }
+    closeScrim('sheet-album');
+    openEditSheet(rec);
+    return true;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     ✏️ 단독샷 재편집 (필터 · 슬라이더 · 스티커 다시 적용)
+     ════════════════════════════════════════════════════════════ */
+  var editRec = null;
+  function findEditSticker(id) { return isStickerId(id); }
+  function paintEditFilters() {
+    var strip = $('#edit-filters'); if (!strip || !editRec) return;
+    setHTML(strip, FILTERS.map(function (f) {
+      var on = editRec.filter === f.id;
+      return '<button class="fchip fthumb' + (on ? ' is-on' : '') + '" type="button" data-efilter="' + f.id + '"><i class="fsw fsw-' + f.id + '"></i><span>' + esc(f.name) + '</span></button>';
+    }).join(''));
+  }
+  function paintEditStickers() {
+    var g = $('#edit-stickers'); if (!g || !editRec) return;
+    setHTML(g, stickerGridHtml(editRec.stickers || [], 'data-esticker'));
+    setTxt('edit-sticker-note', (editRec.stickers || []).length + '개 선택');
+  }
+  function paintEditSliders() {
+    var a = editRec.adj || defaultAdj();
+    var b = $('#edit-bri'), c = $('#edit-con'), w = $('#edit-warm');
+    if (b && Number(b.value) !== a.bri) b.value = String(a.bri);
+    if (c && Number(c.value) !== a.con) c.value = String(a.con);
+    if (w && Number(w.value) !== a.warm) w.value = String(a.warm);
+    setTxt('edit-bri-v', String(a.bri));
+    setTxt('edit-con-v', String(a.con));
+    setTxt('edit-warm-v', String(a.warm));
+  }
+  function drawEditCanvas() {
+    var c = $('#edit-canvas'); if (!c || !editRec) return false;
+    return renderShotToCanvas(c, editRec, null);
+  }
+  function openEditSheet(rec) {
+    if (!rec) return null;
+    editRec = {
+      id: rec.id, type: 'shot', ts: rec.ts, date: rec.date, data: rec.data, orig: rec.orig || rec.data,
+      w: rec.w, h: rec.h, filter: rec.filter || 'none', adj: normalizeAdj(rec.adj), stickers: (rec.stickers || []).slice()
+    };
+    setTxt('edit-sub', '필터·밝기/대비/따뜻함·스티커를 다시 적용해요 · ' + editRec.w + '×' + editRec.h);
+    paintEditFilters(); paintEditStickers(); paintEditSliders(); drawEditCanvas();
+    openScrim('sheet-edit');
+    return editRec;
+  }
+  function setEditFilter(id) {
+    if (!editRec || !findFilter(id)) return null;
+    editRec.filter = id; paintEditFilters(); drawEditCanvas();
+    return id;
+  }
+  function setEditAdj(key, val) {
+    if (!editRec || ['bri', 'con', 'warm'].indexOf(key) < 0) return null;
+    editRec.adj[key] = clamp(Math.round(Number(val) || 0), -50, 50);
+    paintEditSliders(); drawEditCanvas();
+    return editRec.adj[key];
+  }
+  function toggleEditSticker(id) {
+    if (!editRec || !findEditSticker(id)) return null;
+    var arr = editRec.stickers || (editRec.stickers = []);
+    var i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else arr.push(id);
+    paintEditStickers(); drawEditCanvas();
+    return arr.slice();
+  }
+  function saveEditSheet() {
+    if (!editRec) return null;
+    var c = $('#edit-canvas');
+    var data = '';
+    try { data = c ? c.toDataURL('image/jpeg', 0.9) : ''; } catch (e) { data = ''; }
+    if (!data) data = editRec.data;
+    var thumb = c ? makeScaledJpeg(c, 320, 0.78) : '';
+    var rec = {
+      id: editRec.id, type: 'shot', ts: editRec.ts, date: editRec.date,
+      data: data, thumb: thumb || data, orig: editRec.orig, w: editRec.w, h: editRec.h,
+      filter: editRec.filter, adj: normalizeAdj(editRec.adj), stickers: (editRec.stickers || []).slice()
+    };
+    var openedId = editRec.id;
+    saveAlbumRecord(rec, function () {});
+    closeScrim('sheet-edit');
+    editRec = null;
+    toast('재편집한 사진을 저장했어요');
+    if (findAlbumRec(openedId)) openAlbumItem(openedId);
+    return rec;
+  }
+
+  /* ── 프로필 ───────────────────────────────────────────────── */
+  function renderMe() {
+    var av = avatarSrc();
+    var a1 = $('#my-ava'); if (a1 && a1.getAttribute('src') !== av) a1.src = av;
+    setTxt('my-name', state.me.name);
+    setTxt('my-handle', state.me.handle || HANDLE);
+    setTxt('my-goal', state.me.bio);
+    var n = $('#f-me-name'); if (n && document.activeElement !== n) n.value = state.me.name;
+    var fh = $('#f-me-handle'); if (fh && document.activeElement !== fh) fh.value = state.me.handle || HANDLE;
+    var fb = $('#f-me-bio'); if (fb && document.activeElement !== fb) fb.value = state.me.bio;
+  }
+  function applyAvatar(dataUrl) {
+    storeMedia('avatar', dataUrl, function (ref) {
+      state.me.avatar = ref; persistNow(); renderMe();
+      toast('프사가 바뀌었어요');
+    });
+  }
+  function openMeSheet() { renderMe(); openScrim('sheet-me'); return true; }
+  function saveMe() {
+    var n = trimStr(($('#f-me-name') || {}).value || '');
+    if (!n) { toast('닉네임을 입력해 주세요'); return false; }
+    var h = trimStr(($('#f-me-handle') || {}).value || '');
+    if (h && h.charAt(0) !== '@') h = '@' + h;
+    var bio = trimStr(($('#f-me-bio') || {}).value || '');
+    state.me.name = n.slice(0, 16);
+    state.me.handle = (h || HANDLE).slice(0, 20);
+    state.me.bio = (bio || '오늘의 순간을 네컷으로 남겨요').slice(0, 40);
+    persistNow(); renderMe();
+    closeScrim('sheet-me');
+    toast('프로필을 저장했어요');
+    return true;
+  }
+  function resetMe() {
+    var av = state.me.avatar;
+    state.me = defaultMe();
+    state.me.avatar = av;
+    persistNow(); renderMe();
+    toast('프로필을 기본값으로 되돌렸어요');
+    return true;
+  }
+
+  /* ── 공유 · 폴백 ──────────────────────────────────────────── */
+  function shareApp() {
+    var text = APP_NAME + ' 📸\n오늘의 순간을 네컷처럼 남기는 파스텔 카메라! 실시간 필터 10종 · 2컷 커플 분할 · 4컷 인생네컷 · IndexedDB 앨범 · 후원·정산.\n' + APP_URL;
+    var b = bridge();
+    if (b && b.share) { try { b.share(APP_NAME, text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: APP_NAME, text: text, url: APP_URL });
+        if (p && p.catch) p.catch(function () { openShareFallback(text); });
+        return;
+      } catch (e) {}
+    }
+    openShareFallback(text);
+  }
+  function openShareFallback(text) {
+    var ta = $('#share-fallback-text'); if (ta) ta.value = text;
+    openScrim('sheet-share');
+  }
+  function selectShareText() { try { var el = $('#share-fallback-text'); el.focus(); el.select(); } catch (e) {} }
+  function copyShareText() { selectShareText(); toast('문구를 길게 눌러 복사해 주세요'); }
+  function downloadDataUrl(dataUrl, filename) {
+    try {
+      var a = document.createElement('a');
+      a.href = dataUrl; a.download = filename || 'download.png';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+    } catch (e) {}
+  }
+  function shotDownloadPng() {
+    var rec = currentShot; if (!rec) { toast('촬영한 사진이 없어요'); return false; }
+    recordPng(rec, function (dataUrl, w, h) {
+      if (!dataUrl) { toast('PNG를 만들지 못했어요'); return; }
+      var filename = recordFilename(rec), b = bridge();
+      if (b && b.saveFile) { try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요 · ' + w + '×' + h); return; } catch (e) {} }
+      downloadDataUrl(dataUrl, filename);
+      toast('PNG(' + w + '×' + h + ')를 저장했어요');
+    });
+    return true;
+  }
+  function shotShare() {
+    var rec = currentShot; if (!rec) { toast('촬영한 사진이 없어요'); return false; }
+    recordPng(rec, function (dataUrl) {
+      if (!dataUrl) { toast('PNG를 만들지 못했어요'); return; }
+      var filename = recordFilename(rec), text = recordShareText(rec), b = bridge();
+      if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return; } catch (e) {} }
+      downloadDataUrl(dataUrl, filename);
+      openShareFallback(text);
+      toast('PNG를 저장하고 공유 문구를 열었어요');
+    });
+    return true;
+  }
+  function shotToFrame() {
+    var rec = currentShot || lastShot;
+    if (!rec) { toast('촬영한 사진이 없어요'); return false; }
+    closeScrim('sheet-shot');
+    switchTab('frame');
+    var idx = fillFrameWithShot(rec);
+    return idx;
+  }
+
+  /* ── 스크림(시트·모달) ────────────────────────────────────── */
+  function openScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.add('is-on');
+    document.body.classList.add('modal-open');
+  }
+  function closeScrim(id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.classList.remove('is-on');
+    if (id === 'sheet-account') {
+      var n = $('#acc-number'); if (n) n.value = '';
+      var b = $('#acc-bank-custom'); if (b) b.value = '';
+      var o = $('#acc-owner'); if (o) o.value = '';
+      var m = $('#acc-memo'); if (m) m.value = '';
+      showAccErr('');
+    }
+    if (id === 'sheet-links') showLinkErr('');
+    if (id === 'sheet-album') resetAlbumDeleteBtn();
+    if (id === 'sheet-edit') { editRec = null; }
+    if (!document.querySelector('.scrim.is-on')) document.body.classList.remove('modal-open');
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     💝 후원 · 정산 (모의 수익 · 정산 계좌 · 송금 링크)
+     ════════════════════════════════════════════════════════════ */
+  var DEFAULT_TOSS_URL = '';
+  var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
+  var LINK_MAX = 300;
+  var BANKS = ['토스뱅크', '카카오페이증권', '카카오뱅크', '케이뱅크', '국민', '신한', '우리', '하나', '농협', '기업', 'SC제일', '부산', '대구', '기타'];
+  var ACCOUNT_KINDS = ['개인', '개인사업자', '법인'];
+  var MAX_ACCOUNTS = 5;
+  var PAY_STATUSES = ['요청됨', '검토중', '완료(모의)'];
+  var DEFAULT_FEE_RATE = 3.3;
+  var WH_RATE_INDIVIDUAL = 3.3;
+  var VAT_RATE = 10;
+  var SETTLE_DAYS = 7;
+  var TIP_MIN = 100, TIP_MAX = 100000;
+  var PRIVACY_TEXT = '입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.';
+  var MOCK_NOTICE = '※ 기기 내 모의 수익·정산 체험 · 외부 송금 링크 모드예요(실제 자동 입금·결제는 PG/서버 연동이 필요해요)';
+
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+  function addDaysStr(dateStrIn, days) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStrIn || ''));
+    var d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date();
+    d.setDate(d.getDate() + (Number(days) || 0));
+    return dateStr(d);
+  }
+  function isHttpsUrl(u) {
+    var s = trimStr(u);
+    if (!/^https:\/\/[^\s]+$/i.test(s)) return false;
+    try {
+      var p = new URL(s);
+      return p.protocol === 'https:' && !!p.hostname && p.hostname.indexOf('.') > 0;
+    } catch (e) { return false; }
+  }
+  function fmtRate(n) { return String(Math.round((Number(n) || 0) * 10) / 10); }
+  function maskAccount(num) {
+    var d = digitsOf(num);
+    if (d.length <= 4) return '****';
+    return d.slice(0, 3) + '-****-' + d.slice(-4);
+  }
+  function bankLabel(a) { if (!a) return ''; return a.bank === '기타' ? (a.bankName || '기타 은행') : a.bank; }
+  function storageGet(key) { try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+  function storageSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+
+  /* ── 후원 송금 링크 (토스 · 카카오페이) ─────────────────── */
+  var links = { toss: DEFAULT_TOSS_URL, kakao: DEFAULT_KAKAOPAY_URL };
+  function normalizeLinks(o) {
+    var t = trimStr(o && o.toss), k = trimStr(o && o.kakao);
+    return {
+      toss: isHttpsUrl(t) ? t.slice(0, LINK_MAX) : DEFAULT_TOSS_URL,
+      kakao: isHttpsUrl(k) ? k.slice(0, LINK_MAX) : DEFAULT_KAKAOPAY_URL
+    };
+  }
+  function loadLinks() {
+    links = normalizeLinks(storageGet(LS_LINKS));
+    if (!isHttpsUrl(links.kakao)) links.kakao = DEFAULT_KAKAOPAY_URL;
+  }
+  function donateUrlOf(kind) {
+    var v = trimStr(kind === 'toss' ? links.toss : links.kakao);
+    if (isHttpsUrl(v)) return v;
+    var d = trimStr(kind === 'toss' ? DEFAULT_TOSS_URL : DEFAULT_KAKAOPAY_URL);
+    return isHttpsUrl(d) ? d : '';
+  }
+  var lastExternal = null;
+  function openExternalUrl(url) {
+    url = String(url || '');
+    if (!/^https:\/\//i.test(url)) return '';
+    var b = bridge();
+    if (b && b.openUrl) { try { b.openUrl(url); lastExternal = { url: url, via: 'bridge' }; return 'app'; } catch (e) {} }
+    try {
+      var a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      lastExternal = { url: url, via: 'anchor' };
+      setTimeout(function () { try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {} }, 400);
+      return 'web';
+    } catch (e) { return ''; }
+  }
+  function showLinkErr(msg) {
+    var el = $('#link-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg; return false;
+  }
+  function openLinksSheet(focus) {
+    var t = $('#link-toss'), k = $('#link-kakao');
+    if (t) t.value = links.toss || '';
+    if (k) k.value = links.kakao || '';
+    showLinkErr('');
+    openScrim('sheet-links');
+    try {
+      var el = focus === 'kakao' ? k : (focus === 'toss' ? t : null);
+      if (el && el.focus) el.focus();
+    } catch (e) {}
+    return focus || null;
+  }
+  function openDonateLink(kind) {
+    kind = kind === 'kakao' ? 'kakao' : 'toss';
+    var label = kind === 'toss' ? '토스' : '카카오페이';
+    var url = donateUrlOf(kind);
+    if (!url) { toast('송금 링크를 입력해 주세요'); openLinksSheet(kind); return false; }
+    var how = openExternalUrl(url);
+    if (!how) { toast('링크를 열지 못했어요'); return false; }
+    toast(label + ' 후원 링크를 열었어요');
+    return true;
+  }
+  function validateLinks(tossRaw, kpRaw) {
+    var t = trimStr(tossRaw), k = trimStr(kpRaw);
+    if (t && !isHttpsUrl(t)) return { ok: false, err: '토스 송금 링크는 https://로 시작하는 주소만 입력할 수 있어요. (예: https://toss.me/...)' };
+    if (k && !isHttpsUrl(k)) return { ok: false, err: '카카오페이 송금 링크는 https://로 시작하는 주소만 입력할 수 있어요. (예: https://qr.kakaopay.com/...)' };
+    if (t.length > LINK_MAX || k.length > LINK_MAX) return { ok: false, err: '송금 링크는 300자 이하로 입력해 주세요.' };
+    return { ok: true, toss: t, kakao: k };
+  }
+  function saveLinksFromSheet(vToss, vKakao) {
+    var t = vToss != null ? vToss : (($('#link-toss') || {}).value || '');
+    var k = vKakao != null ? vKakao : (($('#link-kakao') || {}).value || '');
+    var v = validateLinks(t, k);
+    if (!v.ok) return showLinkErr(v.err);
+    links = { toss: v.toss || DEFAULT_TOSS_URL, kakao: v.kakao || DEFAULT_KAKAOPAY_URL };
+    storageSet(LS_LINKS, links);
+    renderLinksUI();
+    closeScrim('sheet-links');
+    toast('송금 링크를 저장했어요');
+    return true;
+  }
+  function renderLinksUI() {
+    var t = donateUrlOf('toss'), k = donateUrlOf('kakao');
+    var el = $('#sup-links-state');
+    var msg = '💛 카카오페이 ' + (k ? '연결됨' : '미등록') + ' · 💙 토스 ' + (t ? '연결됨' : '미등록');
+    if (el && el.textContent !== msg) el.textContent = msg;
+  }
+
+  /* ── 상태 (기기 localStorage 전용) ──────────────────────── */
+  var sup = null;
+  var revealedAccounts = {};
+  var armedAccId = null, armedAccTimer = null;
+  var accEditId = null, accKind = '개인';
+  var stmtId = null;
+
+  function defaultSup() {
+    return {
+      accounts: [], defaultAccountId: null, tips: [], payouts: [],
+      settle: { feeRate: DEFAULT_FEE_RATE, whKind: '개인', vat: false }
+    };
+  }
+  function normalizeAccount(a) {
+    if (!a || typeof a !== 'object') return null;
+    var number = trimStr(a.number).slice(0, 24);
+    if (/[^0-9\-]/.test(number)) return null;
+    var d = digitsOf(number);
+    if (d.length < 8 || d.length > 20) return null;
+    var bank = BANKS.indexOf(a.bank) >= 0 ? a.bank : '토스뱅크';
+    return {
+      id: String(a.id || uid('acc')),
+      bank: bank,
+      bankName: bank === '기타' ? trimStr(a.bankName).slice(0, 20) : '',
+      owner: trimStr(a.owner).slice(0, 20),
+      number: number,
+      kind: ACCOUNT_KINDS.indexOf(a.kind) >= 0 ? a.kind : '개인',
+      memo: trimStr(a.memo).slice(0, 40),
+      ts: Number(a.ts) || Date.now()
+    };
+  }
+  function normalizeTip(t) {
+    if (!t || typeof t !== 'object') return null;
+    var amt = Math.round(Number(t.amount));
+    if (!isFinite(amt)) return null;
+    if (amt < TIP_MIN || amt > TIP_MAX) return null;
+    var ds = /^\d{4}-\d{2}-\d{2}$/.test(String(t.date)) ? String(t.date) : todayStr();
+    return {
+      id: String(t.id || uid('tip')), amount: amt, note: trimStr(t.note).slice(0, 40), date: ds, ts: Number(t.ts) || Date.now(),
+      kind: 'tip'
+    };
+  }
+  function normalizePayout(p) {
+    if (!p || typeof p !== 'object') return null;
+    var amt = Math.round(Number(p.amount));
+    if (!isFinite(amt) || amt <= 0) return null;
+    var ds = /^\d{4}-\d{2}-\d{2}$/.test(String(p.date)) ? String(p.date) : todayStr();
+    return {
+      id: String(p.id || uid('pay')),
+      no: String(p.no || ('CAM-' + ds.replace(/-/g, '') + '-001')).slice(0, 32),
+      amount: amt,
+      feeRate: clamp(Number(p.feeRate) || 0, 0, 30), fee: Math.max(0, Math.round(Number(p.fee) || 0)),
+      vatOn: !!p.vatOn, vat: Math.max(0, Math.round(Number(p.vat) || 0)),
+      whKind: p.whKind === '사업자·법인' ? '사업자·법인' : '개인',
+      whRate: clamp(Number(p.whRate) || 0, 0, 30), wh: Math.max(0, Math.round(Number(p.wh) || 0)),
+      net: Math.max(0, Math.round(Number(p.net) || 0)),
+      status: PAY_STATUSES.indexOf(p.status) >= 0 ? p.status : '요청됨',
+      date: ds,
+      dueDate: /^\d{4}-\d{2}-\d{2}$/.test(String(p.dueDate)) ? String(p.dueDate) : addDaysStr(ds, SETTLE_DAYS),
+      ts: Number(p.ts) || Date.now(),
+      accountId: String(p.accountId || ''), bank: trimStr(p.bank).slice(0, 24),
+      numberMasked: trimStr(p.numberMasked).slice(0, 24), owner: trimStr(p.owner).slice(0, 20),
+      accountKind: ACCOUNT_KINDS.indexOf(p.accountKind) >= 0 ? p.accountKind : '개인'
+    };
+  }
+  function findAccount(id) { for (var i = 0; i < sup.accounts.length; i++) if (sup.accounts[i].id === id) return sup.accounts[i]; return null; }
+  function defaultAccount() {
+    if (!sup.accounts.length) return null;
+    var a = sup.defaultAccountId ? findAccount(sup.defaultAccountId) : null;
+    if (a) return a;
+    sup.defaultAccountId = sup.accounts[0].id;
+    return sup.accounts[0];
+  }
+  function loadSup() {
+    var raw = storageGet(LS_SUPPORT);
+    var s = defaultSup();
+    sup = s;
+    if (raw && typeof raw === 'object') {
+      var accs = Array.isArray(raw.accounts) ? raw.accounts : [];
+      for (var i = 0; i < accs.length && s.accounts.length < MAX_ACCOUNTS; i++) { var a = normalizeAccount(accs[i]); if (a) s.accounts.push(a); }
+      s.defaultAccountId = raw.defaultAccountId || null;
+      if (s.defaultAccountId && !findAccount(s.defaultAccountId)) s.defaultAccountId = s.accounts.length ? s.accounts[0].id : null;
+      if (!s.defaultAccountId && s.accounts.length) s.defaultAccountId = s.accounts[0].id;
+      var tips = Array.isArray(raw.tips) ? raw.tips : [];
+      for (var j = 0; j < tips.length; j++) { var tp = normalizeTip(tips[j]); if (tp) s.tips.push(tp); }
+      var pays = Array.isArray(raw.payouts) ? raw.payouts : [];
+      for (var k = 0; k < pays.length; k++) { var po = normalizePayout(pays[k]); if (po) s.payouts.push(po); }
+      var cfg = raw.settle || {};
+      var fr = Number(cfg.feeRate);
+      s.settle.feeRate = isFinite(fr) ? clamp(fr, 0, 30) : DEFAULT_FEE_RATE;
+      s.settle.whKind = cfg.whKind === '사업자·법인' ? '사업자·법인' : '개인';
+      s.settle.vat = !!cfg.vat;
+    }
+    sup = s;
+  }
+  var supSaveTimer = null;
+  function saveSup() { if (supSaveTimer) { clearTimeout(supSaveTimer); supSaveTimer = null; } storageSet(LS_SUPPORT, sup); }
+  /* 슬라이더 드래그처럼 연속 input 이벤트가 오면 localStorage 쓰기를 200ms 로 묶는다 */
+  function saveSupSoon() {
+    if (supSaveTimer) clearTimeout(supSaveTimer);
+    supSaveTimer = setTimeout(function () { supSaveTimer = null; storageSet(LS_SUPPORT, sup); }, 200);
+  }
+  function settleConfig() {
+    if (!sup.settle) sup.settle = { feeRate: DEFAULT_FEE_RATE, whKind: '개인', vat: false };
+    return sup.settle;
+  }
+  function settleCalc(gross, cfg) {
+    gross = Math.max(0, Math.round(Number(gross) || 0));
+    cfg = cfg || settleConfig();
+    var feeRate = clamp(Number(cfg.feeRate) || 0, 0, 30);
+    var fee = Math.round(gross * feeRate / 100);
+    var vatOn = !!cfg.vat;
+    var vat = vatOn ? Math.round(fee * VAT_RATE / 100) : 0;
+    var whKind = cfg.whKind === '사업자·법인' ? '사업자·법인' : '개인';
+    var whRate = whKind === '개인' ? WH_RATE_INDIVIDUAL : 0;
+    var wh = Math.round(gross * whRate / 100);
+    var net = Math.max(0, gross - fee - vat - wh);
+    return { gross: gross, feeRate: feeRate, fee: fee, vatOn: vatOn, vat: vat, whKind: whKind, whRate: whRate, wh: wh, net: net };
+  }
+  function syncSettleWithAccount(a) {
+    if (!a) return;
+    var s = settleConfig();
+    if (a.kind === '개인') { s.whKind = '개인'; s.vat = false; }
+    else { s.whKind = '사업자·법인'; s.vat = true; }
+  }
+
+  /* ── 응원(팁) 집계 ─────────────────────────────────────── */
+  function countKind(k) { var n = 0; for (var i = 0; i < sup.tips.length; i++) if ((sup.tips[i].kind || 'tip') === k) n++; return n; }
+  function tipsTotal() { var s = 0; for (var i = 0; i < sup.tips.length; i++) s += Number(sup.tips[i].amount) || 0; return s; }
+  function payoutTotal() { var s = 0; for (var i = 0; i < sup.payouts.length; i++) s += Number(sup.payouts[i].amount) || 0; return s; }
+  function totalRevenue() { return tipsTotal(); }
+  function availableRevenue() { return Math.max(0, totalRevenue() - payoutTotal()); }
+
+  function paintTipChips(amount) {
+    $$('#tip-chips .tip-amt').forEach(function (c) { c.classList.toggle('is-on', Number(c.getAttribute('data-tip')) === Number(amount)); });
+  }
+  function pickTip(amount) {
+    amount = Math.round(Number(amount) || 0);
+    var inp = $('#tip-custom'); if (inp) inp.value = String(amount);
+    paintTipChips(amount);
+    return amount;
+  }
+  function sendTip() {
+    var inp = $('#tip-custom');
+    var raw = trimStr(inp ? inp.value : '');
+    if (!/^\d+$/.test(raw)) { toast('응원 금액은 100원~100,000원까지 숫자로 입력해 주세요'); return null; }
+    var amt = Number(raw);
+    if (amt < TIP_MIN || amt > TIP_MAX) { toast('응원 금액은 100원~100,000원까지 보낼 수 있어요'); return null; }
+    var note = trimStr(($('#tip-note') || {}).value || '').slice(0, 40);
+    var rec = { id: uid('tip'), amount: amt, note: note, date: todayStr(), ts: Date.now(), kind: 'tip' };
+    sup.tips.push(rec);
+    saveSup();
+    var ni = $('#tip-note'); if (ni) ni.value = '';
+    var ci = $('#tip-custom'); if (ci) ci.value = '';
+    paintTipChips(0);
+    renderSupport();
+    toast(won(amt) + ' 응원을 보냈어요 (모의)');
+    return rec;
+  }
+
+  /* ── 후원·정산 렌더 ────────────────────────────────────── */
+  function renderSupport() {
+    if (!sup) return;
+    renderLinksUI();
+    var tot = totalRevenue(), avail = availableRevenue();
+    setTxt('sup-total', won(tot));
+    setTxt('sup-total-sub', '응원 ' + countKind('tip') + '건');
+    setTxt('sup-avail', won(avail));
+    setTxt('sup-avail-sub', sup.payouts.length ? ('정산 요청 ' + sup.payouts.length + '건') : '정산 요청 전');
+    setTxt('payout-avail', '출금 가능 ' + won(avail));
+
+    var ll = $('#sup-ledger');
+    if (ll) {
+      var items = sup.tips.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      if (!items.length) setHTML(ll, '<li class="led-empty">아직 응원 내역이 없어요.<br>위에서 응원(팁)을 보내면 모의 수익과 최근 내역에 바로 쌓여요.</li>');
+      else setHTML(ll, items.slice(0, 30).map(function (x) {
+        return '<li class="led-item">' +
+          '<span class="led-ico" aria-hidden="true">💝</span>' +
+          '<div class="led-main"><p class="led-title">' + esc(x.note || '응원(팁)') + '</p>' +
+          '<p class="led-sub">후원·응원(팁) (모의) · ' + esc(x.date) + ' ' + esc(fmtTime(x.ts)) + '</p></div>' +
+          '<b class="led-amt">+' + won(x.amount) + '</b></li>';
+      }).join(''));
+    }
+
+    var pl = $('#payout-list');
+    if (pl) {
+      if (!sup.payouts.length) setHTML(pl, '<li class="led-empty">아직 정산 요청이 없어요.</li>');
+      else setHTML(pl, sup.payouts.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (p) {
+        var stIdx = PAY_STATUSES.indexOf(p.status); if (stIdx < 0) stIdx = 0;
+        var stCls = stIdx === 2 ? ' is-done' : (stIdx === 1 ? ' is-review' : '');
+        var nextLabel = stIdx === 0 ? '검토중으로' : (stIdx === 1 ? '완료(모의)로' : '');
+        return '<li class="led-item pay-item" data-pay-id="' + esc(p.id) + '">' +
+          '<span class="led-ico" aria-hidden="true">🏦</span>' +
+          '<div class="led-main">' +
+            '<p class="led-title">정산 요청 (모의) <span class="pay-status' + stCls + '">' + esc(p.status) + '</span></p>' +
+            '<p class="led-sub">' + esc(p.no) + ' · ' + esc(p.date) + ' · ' + esc(payoutWhere(p)) + ' · 입금 없음</p>' +
+            '<p class="led-sub">총 ' + won(p.amount) + ' → 실수령 ' + won(p.net) + ' · 예정일 ' + esc(p.dueDate) + '</p>' +
+            '<div class="pay-acts">' +
+              (nextLabel ? '<button class="linkbtn" type="button" data-pact="status">' + nextLabel + '</button>' : '') +
+              '<button class="linkbtn mint" type="button" data-pact="statement">정산 명세서</button>' +
+            '</div>' +
+          '</div>' +
+          '<b class="led-amt small">' + won(p.amount) + '</b></li>';
+      }).join(''));
+    }
+    renderSettleUI();
+    renderAccounts();
+  }
+
+  function renderSettleUI() {
+    var cfg = settleConfig();
+    var rEl = $('#fee-rate');
+    if (rEl && Number(rEl.value) !== Number(cfg.feeRate)) rEl.value = String(cfg.feeRate);
+    var rv = $('#fee-rate-v'); if (rv) { var rvt = fmtRate(cfg.feeRate) + '%'; if (rv.textContent !== rvt) rv.textContent = rvt; }
+    $$('#fee-chips [data-fee]').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-fee')) === Number(cfg.feeRate)); });
+    $$('#wh-seg [data-wh]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-wh') === cfg.whKind); });
+    var vc = $('#vat-chk'); if (vc) vc.checked = !!cfg.vat;
+    var c = settleCalc(availableRevenue(), cfg);
+    setTxt('settle-gross', '정산 가능 ' + won(c.gross));
+    setTxt('st-gross', won(c.gross));
+    setTxt('st-fee-rate', fmtRate(c.feeRate) + '%');
+    setTxt('st-fee', '-' + won(c.fee));
+    setTxt('st-vat', c.vatOn ? ('-' + won(c.vat)) : '미적용');
+    var vr = $('#st-vat-row'); if (vr) vr.classList.toggle('is-off', !c.vatOn);
+    setTxt('st-vat-rate', VAT_RATE + '%');
+    setTxt('st-wh-rate', fmtRate(c.whRate) + '%');
+    setTxt('st-wh-kind', c.whKind);
+    setTxt('st-wh', '-' + won(c.wh));
+    setTxt('st-net', won(c.net));
+  }
+
+  /* ── 정산 계좌 관리 (최대 5개 · 가운데 마스킹) ──────────── */
+  function renderAccounts() {
+    var list = sup.accounts || [];
+    var def = defaultAccount();
+    var host = $('#acc-list');
+    if (host) {
+      setHTML(host, list.map(function (a) {
+        var isDef = !!def && def.id === a.id;
+        var show = !!revealedAccounts[a.id];
+        var armed = armedAccId === a.id;
+        var bits = [a.owner ? ('예금주 ' + a.owner) : '예금주 미입력'];
+        if (a.kind === '법인') bits.push('법인(주식회사 스위트서누)');
+        else if (a.kind) bits.push(a.kind);
+        if (a.memo) bits.push(a.memo);
+        bits.push('기기에만 저장');
+        return '<li class="acc-card' + (isDef ? ' is-default' : '') + '" data-acc-id="' + esc(a.id) + '">' +
+          '<div class="acc-top"><b class="acc-bank">' + esc(bankLabel(a)) + '</b>' +
+            (isDef ? '<span class="badge-mint">기본 정산 계좌</span>' : '') +
+            '<span class="badge-soft">' + esc(a.kind || '개인') + '</span></div>' +
+          '<p class="acc-num" data-acc-num>' + esc(show ? a.number : maskAccount(a.number)) + '</p>' +
+          '<p class="acc-sub">' + esc(bits.join(' · ')) + '</p>' +
+          '<div class="acc-acts">' +
+            '<button class="linkbtn" type="button" data-aact="reveal">' + (show ? '🙈 번호 숨기기' : '👁 번호 보기') + '</button>' +
+            '<button class="linkbtn" type="button" data-aact="copy">📋 복사</button>' +
+            (isDef ? '' : '<button class="linkbtn mint" type="button" data-aact="default">기본 지정</button>') +
+            '<button class="linkbtn" type="button" data-aact="edit">수정</button>' +
+            '<button class="linkbtn ' + (armed ? 'is-armed' : 'danger') + '" type="button" data-aact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
+          '</div>' +
+        '</li>';
+      }).join(''));
+    }
+    setTxt('acc-count', list.length + '/' + MAX_ACCOUNTS);
+    var emp = $('#acc-empty'); if (emp) emp.hidden = list.length > 0;
+    var pa = $('#payout-acct');
+    if (pa) {
+      if (def) {
+        pa.classList.remove('is-empty');
+        var html = '기본 정산 계좌 · <b>' + esc(bankLabel(def)) + ' ' + esc(maskAccount(def.number)) + '</b>' + (def.owner ? ' (' + esc(def.owner) + ')' : '');
+        if (pa.__html !== html) { pa.__html = html; pa.innerHTML = html; }
+      } else {
+        pa.classList.add('is-empty');
+        if (pa.__html !== '') { pa.__html = ''; pa.textContent = '기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요'; }
+      }
+    }
+  }
+  function showAccErr(msg) {
+    var el = $('#acc-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg; return false;
+  }
+  function accKindNote(kind) {
+    if (kind === '법인') return '법인(주식회사 스위트서누 · 사업자등록번호 350-34-00458) 명의 계좌로 정산받아요';
+    if (kind === '개인사업자') return '개인사업자 명의 계좌로 정산받아요';
+    return '개인 명의 계좌로 정산받아요';
+  }
+  function selectAccKind(kind) {
+    if (ACCOUNT_KINDS.indexOf(kind) < 0) kind = '개인';
+    accKind = kind;
+    $$('#acc-kind [data-acc-kind]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-acc-kind') === kind); });
+    var nt = $('#acc-kind-note'); if (nt) nt.textContent = accKindNote(kind);
+    return kind;
+  }
+  function syncBankCustom() {
+    var sel = $('#acc-bank');
+    var show = !!sel && sel.value === '기타';
+    var f = $('#acc-bank-custom-field'); if (f) f.hidden = !show;
+    return show;
+  }
+  function paintBankOptions() {
+    var sel = $('#acc-bank'); if (!sel) return;
+    sel.innerHTML = BANKS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
+  }
+  function openAccountSheet(id) {
+    var a = id ? findAccount(id) : null;
+    accEditId = a ? a.id : null;
+    var title = $('#acc-title'); if (title) title.textContent = a ? '정산 계좌 수정' : '정산 계좌 등록';
+    var sub = $('#acc-sub'); if (sub) sub.textContent = PRIVACY_TEXT;
+    var v = function (sel, val) { var el = $(sel); if (el) el.value = val; };
+    v('#acc-bank', a ? a.bank : '토스뱅크');
+    v('#acc-bank-custom', a ? (a.bankName || '') : '');
+    v('#acc-owner', a ? (a.owner || '') : '');
+    v('#acc-number', a ? a.number : '');
+    v('#acc-memo', a ? (a.memo || '') : '');
+    selectAccKind(a ? a.kind : '개인');
+    syncBankCustom();
+    showAccErr('');
+    openScrim('sheet-account');
+    return a;
+  }
+  function saveAccount() {
+    var bank = ($('#acc-bank') || {}).value || '토스뱅크';
+    if (BANKS.indexOf(bank) < 0) bank = '토스뱅크';
+    var bankName = trimStr(($('#acc-bank-custom') || {}).value || '').slice(0, 20);
+    if (bank === '기타' && !bankName) return showAccErr('기타 은행은 은행 이름을 직접 입력해 주세요.');
+    var owner = trimStr(($('#acc-owner') || {}).value || '').slice(0, 20);
+    var numberRaw = trimStr(($('#acc-number') || {}).value || '');
+    if (!numberRaw) return showAccErr('계좌번호를 입력해 주세요.');
+    if (/[^0-9\-]/.test(numberRaw)) return showAccErr('계좌번호는 숫자와 하이픈(-)만 입력할 수 있어요.');
+    var digits = digitsOf(numberRaw);
+    if (digits.length < 8 || digits.length > 20) return showAccErr('계좌번호는 숫자 8~20자리로 입력해 주세요. (현재 ' + digits.length + '자리)');
+    var kind = ACCOUNT_KINDS.indexOf(accKind) >= 0 ? accKind : '개인';
+    var memo = trimStr(($('#acc-memo') || {}).value || '').slice(0, 40);
+    for (var i = 0; i < sup.accounts.length; i++) {
+      var x = sup.accounts[i];
+      if (x.id !== accEditId && digitsOf(x.number) === digits) return showAccErr('이미 등록된 계좌번호예요.');
+    }
+    if (accEditId) {
+      var target = findAccount(accEditId);
+      if (!target) return showAccErr('계좌를 찾을 수 없어요.');
+      target.bank = bank; target.bankName = bank === '기타' ? bankName : '';
+      target.owner = owner; target.number = numberRaw; target.kind = kind; target.memo = memo;
+      delete revealedAccounts[target.id];
+      if (sup.defaultAccountId === target.id) syncSettleWithAccount(target);
+      saveSup();
+      closeScrim('sheet-account');
+      renderSupport();
+      toast('정산 계좌를 수정했어요');
+      accEditId = null;
+      return true;
+    }
+    if (sup.accounts.length >= MAX_ACCOUNTS) return showAccErr('정산 계좌는 최대 ' + MAX_ACCOUNTS + '개까지 등록할 수 있어요.');
+    var acc = {
+      id: uid('acc'), bank: bank, bankName: bank === '기타' ? bankName : '',
+      owner: owner, number: numberRaw, kind: kind, memo: memo, ts: Date.now()
+    };
+    sup.accounts.push(acc);
+    var becameDefault = false;
+    if (!sup.defaultAccountId || !findAccount(sup.defaultAccountId)) { sup.defaultAccountId = acc.id; becameDefault = true; }
+    if (becameDefault) syncSettleWithAccount(acc);
+    saveSup();
+    closeScrim('sheet-account');
+    renderSupport();
+    toast('정산 계좌를 등록했어요 · ' + bankLabel(acc) + ' ' + maskAccount(acc.number));
+    accEditId = null;
+    return true;
+  }
+  function setDefaultAccount(id) {
+    var a = findAccount(id); if (!a) return false;
+    if (sup.defaultAccountId === id) return true;
+    sup.defaultAccountId = id;
+    syncSettleWithAccount(a);
+    saveSup();
+    renderSupport();
+    toast('기본 정산 계좌로 지정했어요 · ' + bankLabel(a) + ' ' + maskAccount(a.number));
+    return true;
+  }
+  function deleteAccount(id) {
+    var a = findAccount(id); if (!a) return false;
+    sup.accounts = sup.accounts.filter(function (x) { return x.id !== id; });
+    delete revealedAccounts[id];
+    var changedTo = null;
+    if (sup.defaultAccountId === id || !findAccount(sup.defaultAccountId)) {
+      sup.defaultAccountId = sup.accounts.length ? sup.accounts[0].id : null;
+      if (sup.defaultAccountId) { changedTo = findAccount(sup.defaultAccountId); syncSettleWithAccount(changedTo); }
+    }
+    saveSup();
+    renderSupport();
+    return { ok: true, changedTo: changedTo };
+  }
+  function toggleAccReveal(id) {
+    var a = findAccount(id); if (!a) return false;
+    if (revealedAccounts[id]) delete revealedAccounts[id]; else revealedAccounts[id] = true;
+    renderAccounts();
+    return !!revealedAccounts[id];
+  }
+  function armOrDeleteAccount(id) {
+    if (armedAccId === id) {
+      if (!findAccount(id)) return false;
+      armedAccId = null;
+      if (armedAccTimer) { clearTimeout(armedAccTimer); armedAccTimer = null; }
+      var res = deleteAccount(id);
+      toast('정산 계좌를 삭제했어요' + (res.changedTo ? ' · 기본 계좌를 ' + bankLabel(res.changedTo) + ' ' + maskAccount(res.changedTo.number) + '로 바꿨어요' : ''));
+      return true;
+    }
+    armedAccId = id;
+    if (armedAccTimer) clearTimeout(armedAccTimer);
+    armedAccTimer = setTimeout(function () { armedAccId = null; try { renderAccounts(); } catch (e) {} }, 3200);
+    renderAccounts();
+    toast('한 번 더 누르면 삭제돼요');
+    return false;
+  }
+  function copyAccount(id) {
+    var a = findAccount(id); if (!a) return false;
+    var text = bankLabel(a) + ' ' + a.number + '\n예금주: ' + (a.owner || '—');
+    openShareFallback(text);
+    toast('아래 문구를 길게 눌러 복사해 주세요');
+    return true;
+  }
+
+  /* ── 모의 정산 요청 · 정산 명세서 (CAM-YYYYMMDD-NNN · D+7) ── */
+  function findPayout(id) {
+    for (var i = 0; i < sup.payouts.length; i++) if (sup.payouts[i].id === id) return sup.payouts[i];
+    return null;
+  }
+  function payoutWhere(p) {
+    return (p.bank || p.numberMasked) ? ((p.bank || '계좌') + ' ' + (p.numberMasked || '')) : '계좌 미지정';
+  }
+  function requestPayout() {
+    var acc = defaultAccount();
+    if (!acc) { toast('정산 계좌를 먼저 등록해 주세요'); openAccountSheet(); return null; }
+    var avail = availableRevenue();
+    if (avail <= 0) { toast('정산할 수 있는 수익이 없어요 · 먼저 응원(팁)을 보내 모의 수익을 만들어 보세요'); return null; }
+    var calc = settleCalc(avail, settleConfig());
+    var date = todayStr();
+    var seq = 1;
+    sup.payouts.forEach(function (p) { if (p.date === date) seq++; });
+    var rec = {
+      id: uid('pay'), no: 'CAM-' + date.replace(/-/g, '') + '-' + pad3(seq),
+      amount: avail, feeRate: calc.feeRate, fee: calc.fee, vatOn: calc.vatOn, vat: calc.vat,
+      whKind: calc.whKind, whRate: calc.whRate, wh: calc.wh, net: calc.net,
+      status: '요청됨', date: date, dueDate: addDaysStr(date, SETTLE_DAYS), ts: Date.now(),
+      accountId: acc.id, bank: bankLabel(acc), numberMasked: maskAccount(acc.number),
+      owner: acc.owner || '', accountKind: acc.kind || '개인'
+    };
+    sup.payouts.push(rec);
+    saveSup();
+    renderSupport();
+    toast('정산 요청(모의) 완료 · 총 ' + won(avail) + ' → 실수령 예정 ' + won(calc.net) + ' (실제 입금 없음)');
+    return rec;
+  }
+  function advancePayoutStatus(id) {
+    var p = findPayout(id); if (!p) return null;
+    var i = PAY_STATUSES.indexOf(p.status); if (i < 0) i = 0;
+    if (i >= PAY_STATUSES.length - 1) { toast('이미 완료(모의) 상태예요'); return p.status; }
+    p.status = PAY_STATUSES[i + 1];
+    saveSup();
+    renderSupport();
+    toast('정산 상태를 "' + p.status + '"(으)로 바꿨어요');
+    return p.status;
+  }
+  function statementRows(p) {
+    return {
+      meta: [
+        ['정산 번호', p.no || '—'],
+        ['일자', p.date],
+        ['정산 예정일', p.dueDate],
+        ['상태', p.status],
+        ['은행', p.bank || '—'],
+        ['예금주', p.owner || '미입력'],
+        ['계좌', p.numberMasked || '—'],
+        ['사업자 구분', p.accountKind || '—']
+      ],
+      amt: [
+        ['총 정산 금액', won(p.amount)],
+        ['플랫폼/PG 수수료 (' + fmtRate(p.feeRate) + '%)', '-' + won(p.fee)],
+        ['부가세 (' + VAT_RATE + '%' + (p.vatOn ? '' : ' · 미적용') + ')', p.vatOn ? '-' + won(p.vat) : '미적용'],
+        ['원천징수 (' + fmtRate(p.whRate) + '% · ' + p.whKind + ')', '-' + won(p.wh)],
+        ['실수령 예정액', won(p.net)]
+      ]
+    };
+  }
+  function renderStatement(p) {
+    var rows = statementRows(p);
+    var m = $('#stmt-meta');
+    if (m) setHTML(m, rows.meta.map(function (r) {
+      return '<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>';
+    }).join(''));
+    var a = $('#stmt-amt');
+    if (a) setHTML(a, rows.amt.map(function (r, i) {
+      return '<li' + (i === rows.amt.length - 1 ? ' class="is-net"' : '') + '><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>';
+    }).join(''));
+    var sub = $('#stmt-sub'); if (sub) sub.textContent = '모의 정산 명세서 · ' + (p.no || p.date) + ' · 실제 입금 없음';
+  }
+  function openStatement(id) {
+    var p = findPayout(id); if (!p) return null;
+    stmtId = id;
+    renderStatement(p);
+    drawStatement(p);
+    openScrim('sheet-statement');
+    return p;
+  }
+  function rrectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawFitText(ctx, text, x, y, maxW, base, weight, color, align) {
+    var size = base, w = 0;
+    for (var i = 0; i < 18; i++) {
+      ctx.font = (weight || '700') + ' ' + size + 'px ' + FONT_KO;
+      try { w = ctx.measureText(String(text)).width; } catch (e) { w = 0; }
+      if (w <= maxW || size <= 18) break;
+      size -= 2;
+    }
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(String(text), x, y);
+  }
+  function paintStatementBackdrop(ctx) {
+    var g = ctx.createLinearGradient(0, 0, 0, CARD_H);
+    g.addColorStop(0, '#FFF8F1');
+    g.addColorStop(0.55, '#FFEEE3');
+    g.addColorStop(1, '#FFE2D5');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    try {
+      var rg = ctx.createRadialGradient(900, 70, 10, 900, 70, 560);
+      rg.addColorStop(0, 'rgba(240,138,117,0.26)'); rg.addColorStop(1, 'rgba(240,138,117,0)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, CARD_W, CARD_H);
+      var sg = ctx.createRadialGradient(120, 1300, 10, 120, 1300, 520);
+      sg.addColorStop(0, 'rgba(255,196,170,0.42)'); sg.addColorStop(1, 'rgba(255,196,170,0)');
+      ctx.fillStyle = sg; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    } catch (e) {}
+    ctx.strokeStyle = 'rgba(212,95,76,0.35)'; ctx.lineWidth = 3;
+    rrectPath(ctx, 40, 40, CARD_W - 80, CARD_H - 80, 44); ctx.stroke();
+    /* 분할 하트 일러스트의 감성 — 가운데 세로 구분선 장식 */
+    ctx.beginPath(); ctx.moveTo(CARD_W / 2, 96); ctx.lineTo(CARD_W / 2, 150); ctx.stroke();
+  }
+  function paintStatementCard(ctx, p) {
+    paintStatementBackdrop(ctx);
+    var brand = 'SWEET SEONU · CAMERA';
+    ctx.font = '700 24px ' + FONT_KO;
+    var bw = 400;
+    try { bw = Math.max(340, Math.round(ctx.measureText(brand).width) + 64); } catch (e) {}
+    rrectPath(ctx, 64, 66, bw, 58, 29);
+    ctx.fillStyle = '#FFD9CC'; ctx.fill();
+    ctx.strokeStyle = '#F08A75'; ctx.lineWidth = 2;
+    rrectPath(ctx, 64, 66, bw, 58, 29); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#B4503F';
+    ctx.fillText(brand, 96, 103);
+
+    ctx.fillStyle = '#3A2A28';
+    ctx.font = '800 74px ' + FONT_HEAD;
+    ctx.fillText('정산 명세서', 64, 236);
+    ctx.fillStyle = '#C44268';
+    ctx.font = '700 30px ' + FONT_KO;
+    ctx.textAlign = 'right';
+    ctx.fillText('모의 · 실제 입금 없음', 1016, 232);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(58,42,40,0.82)';
+    ctx.font = '600 28px ' + FONT_KO;
+    ctx.fillText((p.no || '—') + ' · ' + p.date, 66, 288);
+
+    var meta = [
+      ['정산번호', p.no || '—'],
+      ['일자 / 예정일', p.date + ' / ' + p.dueDate],
+      ['상태', p.status],
+      ['은행 · 예금주', (p.bank || '—') + ' · ' + (p.owner || '미입력')],
+      ['계좌 (마스킹)', p.numberMasked || '—'],
+      ['사업자 구분', p.accountKind || '—']
+    ];
+    for (var i = 0; i < meta.length; i++) {
+      var yy = 356 + i * 46;
+      ctx.fillStyle = 'rgba(122,94,88,0.95)';
+      ctx.font = '600 28px ' + FONT_KO;
+      ctx.fillText(meta[i][0], 66, yy);
+      drawFitText(ctx, meta[i][1], 350, yy, 668, 30, '700', '#3A2A28', 'left');
+    }
+
+    rrectPath(ctx, 62, 648, 956, 372, 30);
+    ctx.fillStyle = 'rgba(255,253,250,0.86)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(240,138,117,0.55)'; ctx.lineWidth = 2;
+    rrectPath(ctx, 62, 648, 956, 372, 30); ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7A5E58';
+    ctx.font = '600 30px ' + FONT_KO;
+    ctx.fillText('총 정산 금액', 92, 712);
+    drawFitText(ctx, won(p.amount), 988, 714, 420, 46, '800', '#3A2A28', 'right');
+    ctx.strokeStyle = 'rgba(122,94,88,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(92, 744); ctx.lineTo(988, 744); ctx.stroke();
+
+    var rows = [
+      ['플랫폼/PG 수수료 (' + fmtRate(p.feeRate) + '%)', '-' + won(p.fee)],
+      ['부가세 (' + VAT_RATE + '%' + (p.vatOn ? '' : ' · 미적용') + ')', p.vatOn ? '-' + won(p.vat) : '미적용'],
+      ['원천징수 (' + fmtRate(p.whRate) + '% · ' + p.whKind + ')', '-' + won(p.wh)]
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      var ry = 796 + r * 46;
+      drawFitText(ctx, rows[r][0], 92, ry, 560, 28, '600', '#7A5E58', 'left');
+      drawFitText(ctx, rows[r][1], 988, ry, 280, 30, '700', '#3A2A28', 'right');
+    }
+    ctx.strokeStyle = 'rgba(122,94,88,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(92, 922); ctx.lineTo(988, 922); ctx.stroke();
+    drawFitText(ctx, '실수령 예정액', 92, 982, 420, 38, '700', '#C44268', 'left');
+    drawFitText(ctx, won(p.net), 988, 986, 440, 66, '800', '#C44268', 'right');
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7A5E58';
+    ctx.font = '600 26px ' + FONT_KO;
+    ctx.fillText('모의 정산 명세서예요. 실제 은행 이체·입금은 없어요.', 66, 1066);
+    ctx.fillStyle = 'rgba(122,94,88,0.85)';
+    ctx.font = '600 24px ' + FONT_KO;
+    ctx.fillText('자동 정산·입금은 서버/PG 연동 후 가능해요.', 66, 1104);
+
+    ctx.strokeStyle = 'rgba(122,94,88,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(120, 1148); ctx.lineTo(CARD_W - 120, 1148); ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#3A2A28';
+    ctx.font = '800 34px ' + FONT_KO;
+    ctx.fillText(HANDLE, CARD_W / 2, 1208);
+    ctx.fillStyle = '#7A5E58';
+    ctx.font = '600 25px ' + FONT_KO;
+    ctx.fillText('주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458', CARD_W / 2, 1254);
+    ctx.fillStyle = 'rgba(122,94,88,0.85)';
+    ctx.font = '600 22px ' + FONT_KO;
+    ctx.fillText(APP_NAME + ' v' + VERSION, CARD_W / 2, 1290);
+  }
+  function drawStatement(p) {
+    var canvas = $('#stmt-canvas'); if (!canvas || !p) return;
+    var ctx = null; try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return;
+    var skey = [p.id, p.no, p.date, p.dueDate, p.status, p.amount, p.feeRate, p.fee, p.vatOn, p.vat, p.whKind, p.whRate, p.wh, p.net, p.bank, p.numberMasked, p.owner, p.accountKind].join('|');
+    if (canvas.__key === skey) return;
+    try {
+      ctx.clearRect(0, 0, CARD_W, CARD_H);
+      paintStatementCard(ctx, p);
+      canvas.__key = skey;
+    } catch (e) {}
+  }
+  function statementDataUrl() {
+    var c = $('#stmt-canvas');
+    try { return c ? c.toDataURL('image/png') : ''; } catch (e) { return ''; }
+  }
+  function statementFilename(p) {
+    return 'SweetSeonu_Camera_statement_' + (p && p.no ? p.no : todayStr()) + '.png';
+  }
+  function statementShareText(p) {
+    return APP_NAME + ' 📸\n정산 명세서 (모의) · ' + (p.no || p.date) + '\n총 ' + won(p.amount) + ' → 실수령 예정 ' + won(p.net) + ' · ' + payoutWhere(p) + '\n' + APP_URL;
+  }
+  function saveStatementPng() {
+    var p = findPayout(stmtId); if (!p) { toast('정산 내역을 찾을 수 없어요'); return false; }
+    var dataUrl = statementDataUrl(); if (!dataUrl) { toast('명세서를 만들지 못했어요'); return false; }
+    var filename = statementFilename(p);
+    var b = bridge();
+    if (b && b.saveFile) { try { b.saveFile(dataUrl, filename, 'image/png'); toast('갤러리 Pictures/스위트서누에 저장했어요'); return true; } catch (e) {} }
+    downloadDataUrl(dataUrl, filename);
+    toast('명세서 PNG를 저장했어요');
+    return true;
+  }
+  function shareStatementPng() {
+    var p = findPayout(stmtId); if (!p) { toast('정산 내역을 찾을 수 없어요'); return false; }
+    var dataUrl = statementDataUrl(); if (!dataUrl) { toast('명세서를 만들지 못했어요'); return false; }
+    var filename = statementFilename(p), text = statementShareText(p);
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(dataUrl, filename, 'image/png', text); toast('공유 창을 열었어요'); return true; } catch (e) {} }
+    downloadDataUrl(dataUrl, filename);
+    openShareFallback(text);
+    toast('명세서 PNG를 저장하고 공유 문구를 열었어요');
+    return true;
+  }
+
+  /* ── 후원·정산 이벤트 ─────────────────────────────────────── */
+  function bindSupport() {
+    paintBankOptions();
+    var on = function (id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on('sup-kakao-btn', 'click', function () { openDonateLink('kakao'); });
+    on('sup-toss-btn', 'click', function () { openDonateLink('toss'); });
+    on('sup-links-btn', 'click', function () { openLinksSheet(); });
+    on('link-save', 'click', function () { saveLinksFromSheet(); });
+    $$('#tip-chips .tip-amt').forEach(function (b) { b.addEventListener('click', function () { pickTip(b.getAttribute('data-tip')); }); });
+    on('tip-custom', 'input', function () { paintTipChips(Number(this.value)); });
+    on('btn-tip-send', 'click', function () { sendTip(); });
+    on('btn-payout', 'click', function () { requestPayout(); });
+    on('btn-statement-last', 'click', function () {
+      if (!sup.payouts.length) { toast('정산 명세서가 없어요 · 먼저 모의 정산을 요청해 주세요'); return; }
+      var last = sup.payouts.slice().sort(function (a, b) { return b.ts - a.ts; })[0];
+      openStatement(last.id);
+    });
+
+    on('fee-rate', 'input', function () {
+      settleConfig().feeRate = clamp(Number(this.value) || 0, 0, 30);
+      renderSettleUI(); saveSupSoon();
+    });
+    on('fee-rate', 'change', function () { saveSup(); });
+    $$('#fee-chips [data-fee]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        settleConfig().feeRate = clamp(Number(b.getAttribute('data-fee')) || 0, 0, 30);
+        saveSup(); renderSettleUI();
+      });
+    });
+    $$('#wh-seg [data-wh]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        settleConfig().whKind = b.getAttribute('data-wh') === '사업자·법인' ? '사업자·법인' : '개인';
+        saveSup(); renderSettleUI();
+      });
+    });
+    on('vat-chk', 'change', function () { settleConfig().vat = !!this.checked; saveSup(); renderSettleUI(); });
+
+    var pl = $('#payout-list');
+    if (pl) pl.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('button[data-pact]') : null;
+      if (!t) return;
+      var li = t.closest('.pay-item');
+      var id = li ? li.getAttribute('data-pay-id') : '';
+      var act = t.getAttribute('data-pact');
+      if (act === 'status') advancePayoutStatus(id);
+      else if (act === 'statement') openStatement(id);
+    });
+
+    var al = $('#acc-list');
+    if (al) al.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('button[data-aact]') : null;
+      if (!t) return;
+      var card = t.closest('.acc-card');
+      var id = card ? card.getAttribute('data-acc-id') : '';
+      var act = t.getAttribute('data-aact');
+      if (act === 'reveal') toggleAccReveal(id);
+      else if (act === 'copy') copyAccount(id);
+      else if (act === 'default') setDefaultAccount(id);
+      else if (act === 'edit') openAccountSheet(id);
+      else if (act === 'del') armOrDeleteAccount(id);
+    });
+    on('btn-acc-add', 'click', function () {
+      if (sup.accounts.length >= MAX_ACCOUNTS) { toast('정산 계좌는 최대 ' + MAX_ACCOUNTS + '개까지 등록할 수 있어요'); return; }
+      openAccountSheet();
+    });
+    on('acc-bank', 'change', syncBankCustom);
+    $$('#acc-kind [data-acc-kind]').forEach(function (b) { b.addEventListener('click', function () { selectAccKind(b.getAttribute('data-acc-kind')); }); });
+    on('acc-save', 'click', function () { saveAccount(); });
+    on('stmt-save', 'click', function () { saveStatementPng(); });
+    on('stmt-share', 'click', function () { shareStatementPng(); });
+  }
+
+  /* ── 카메라 · 네컷 · 앨범 이벤트 ─────────────────────────── */
+  function bindCamera() {
+    var on = function (id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on('btn-shutter', 'click', function () { shutter(); });
+    on('vf-retry', 'click', function () { hideVfMsg(); startCamera(); });
+    on('vf-import-2', 'click', function () { var f = $('#cam-file'); if (f) f.click(); });
+    on('vf-sample', 'click', function () { applySample(); });
+    on('btn-import', 'click', function () { var f = $('#cam-file'); if (f) f.click(); });
+    on('btn-last-shot', 'click', function () { switchTab('album'); });
+    var cf = $('#cam-file');
+    if (cf) cf.addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; if (f) importPhotoFile(f); });
+    var rr0 = $('#ratio-row');
+    if (rr0) rr0.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-ratio]') : null; if (b) setRatio(b.getAttribute('data-ratio')); });
+    on('btn-facing', 'click', function () { toggleFacing(); });
+    on('btn-mirror', 'click', function () { toggleMirror(); });
+    on('btn-timer', 'click', function () { cycleTimer(); });
+    on('btn-grid', 'click', function () { toggleGrid(); });
+    var fs = $('#filter-strip');
+    if (fs) fs.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-filter]') : null; if (b) setFilter(b.getAttribute('data-filter')); });
+    ['bri', 'con', 'warm'].forEach(function (k) {
+      var el = document.getElementById('adj-' + k);
+      if (el) el.addEventListener('input', function () { setAdj(k, this.value); });
+    });
+    on('btn-adj-reset', 'click', function () { resetAdj(); toast('밝기·대비·따뜻함을 초기화했어요'); });
+    on('shot-download', 'click', function () { shotDownloadPng(); });
+    on('shot-share', 'click', function () { shotShare(); });
+    on('shot-toframe', 'click', function () { shotToFrame(); });
+  }
+  function bindFrame() {
+    var on = function (id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var ls = $('#layout-seg');
+    if (ls) ls.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-layout]') : null; if (b) setLayout(b.getAttribute('data-layout')); });
+    var cr = $('#fcolor-row');
+    if (cr) cr.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-fcolor]') : null; if (b) setFrameColor(b.getAttribute('data-fcolor')); });
+    var sg = $('#sticker-grid');
+    if (sg) sg.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-sticker]') : null; if (b) toggleSticker(b.getAttribute('data-sticker')); });
+    var sr = $('#slot-row');
+    if (sr) sr.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-slot]') : null;
+      if (b) { selectSlot(Number(b.getAttribute('data-slot'))); var f = $('#frame-files'); if (f && frameSlots[Number(b.getAttribute('data-slot'))] === null) f.click(); }
+    });
+    on('frame-date-chk', 'change', function () { setFrameDate(this.checked); });
+    on('frame-text', 'input', function () { setFrameText(this.value); });
+    on('btn-frame-fill-shot', 'click', function () { fillFrameWithShot(null); });
+    on('btn-frame-gallery', 'click', function () { var f = $('#frame-files'); if (f) f.click(); });
+    on('btn-frame-sample', 'click', function () { fillFrameSample(); });
+    on('btn-frame-clear', 'click', function () { clearFrameSlots(); toast('칸을 비웠어요'); });
+    on('frame-files', 'change', function () { handleFrameFiles(this.files); this.value = ''; });
+    on('btn-frame-album', 'click', function () { saveFrameToAlbum(); });
+    on('btn-frame-save', 'click', function () { saveFramePng(); });
+    on('btn-frame-share', 'click', function () { shareFramePng(); });
+  }
+  function bindAlbum() {
+    var on = function (id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    var chips = $('#album-chips');
+    if (chips) chips.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-afilter]') : null; if (b) setAlbumFilter(b.getAttribute('data-afilter')); });
+    var grid = $('#album-grid');
+    if (grid) grid.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.alb') : null;
+      if (b) openAlbumItem(b.getAttribute('data-ph-id'));
+    });
+    on('alb-edit', 'click', function () { albumEdit(); });
+    on('alb-download', 'click', function () { albumDownloadPng(); });
+    on('alb-share', 'click', function () { albumShare(); });
+    on('alb-avatar', 'click', function () { albumSetAvatar(); });
+    on('alb-delete', 'click', function () { albumDeleteArm(); });
+
+    on('edit-save', 'click', function () { saveEditSheet(); });
+    on('edit-close', 'click', function () { closeScrim('sheet-edit'); });
+    var ef = $('#edit-filters');
+    if (ef) ef.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-efilter]') : null; if (b) setEditFilter(b.getAttribute('data-efilter')); });
+    var es = $('#edit-stickers');
+    if (es) es.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-esticker]') : null; if (b) toggleEditSticker(b.getAttribute('data-esticker')); });
+    ['bri', 'con', 'warm'].forEach(function (k) {
+      var el = document.getElementById('edit-' + k);
+      if (el) el.addEventListener('input', function () { setEditAdj(k, this.value); });
+    });
+  }
+
+  function handleBack() {
+    var open = document.querySelector('.scrim.is-on');
+    if (open) { closeScrim(open.id); return true; }
+    if (activeTab !== 'camera') { switchTab('camera'); return true; }
+    return false;
+  }
+
+  /* ── 공통 이벤트 ──────────────────────────────────────────── */
+  function bind() {
+    $('#tabbar').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (b) switchTab(b.getAttribute('data-tab'));
+    });
+    $('#theme-btn').addEventListener('click', function () {
+      var order = ['auto', 'light', 'dark'];
+      var i = order.indexOf(state.settings.theme || 'auto');
+      state.settings.theme = order[(i + 1) % order.length];
+      persist(); applyTheme();
+      toast(state.settings.theme === 'auto' ? '테마: 기기 설정' : (state.settings.theme === 'light' ? '테마: 라이트' : '테마: 다크'));
+    });
+    $('#theme-seg').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-theme-opt]') : null;
+      if (!b) return;
+      state.settings.theme = b.getAttribute('data-theme-opt');
+      persist(); applyTheme();
+    });
+    $('#share-btn').addEventListener('click', shareApp);
+    $('#my-share-btn').addEventListener('click', shareApp);
+    $('#share-fallback-copy').addEventListener('click', copyShareText);
+    $('#share-fallback-ok').addEventListener('click', function () { closeScrim('sheet-share'); });
+
+    $$('.scrim').forEach(function (sc) {
+      sc.addEventListener('click', function (e) {
+        var closer = (e.target === sc) || (e.target.hasAttribute && e.target.hasAttribute('data-close')) || (e.target.closest && e.target.closest('[data-close]'));
+        if (!closer) return;
+        closeScrim(sc.id);
+      });
+    });
+
+    $('#ava-change-btn').addEventListener('click', function () { $('#ava-input').click(); });
+    $('#my-edit-btn').addEventListener('click', openMeSheet);
+    $('#me-save-btn').addEventListener('click', saveMe);
+    $('#me-reset-btn').addEventListener('click', resetMe);
+    $('#ava-input').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      this.value = '';
+      if (f) handlePhotoFile(f, { w: 512, h: 512, fy: 0.3, q: 0.88 }, applyAvatar);
+    });
+  }
+
+  /* ── 전체 렌더 ─────────────────────────────────────────────── */
+  function renderAll() {
+    if (!state) return;
+    applyTheme();
+    renderMe();
+    applyCamPreview();
+    renderFrameUI();
+    drawFrame();
+    renderAlbum();
+    renderSupport();
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────────── */
+  function boot() {
+    loadState();
+    loadLinks();
+    loadSup();
+    paintBankOptions();
+    bind();
+    bindSupport();
+    bindCamera();
+    bindFrame();
+    bindAlbum();
+    renderAll();
+    resolveAvatar();
+    loadAlbum();
+    if (activeTab !== 'camera') switchTab(activeTab);
+    startCamera();
+
+    window.__cameraPause = function () { cancelCountdown(); stopCamera(); try { return true; } catch (e) { return false; } };
+    window.__cameraResume = function () { if (activeTab === 'camera' && camMode !== 'live') startCamera(); return true; };
+
+    window.__mini = {
+      version: VERSION, APP_NAME: APP_NAME, APP_URL: APP_URL,
+      state: function () { return state; },
+      go: switchTab, renderAll: renderAll, renderAlbum: renderAlbum, renderFrameUI: renderFrameUI,
+      filters: function () { return FILTERS.slice(); }, filterName: filterName, filterCss: filterCss, tintCss: tintCss,
+      stickers: function () { return STICKERS.slice(); }, frameColors: function () { return FRAME_COLORS.slice(); }, layouts: LAYOUTS,
+      camera: {
+        setFilter: setFilter, setAdj: setAdj, resetAdj: resetAdj, setRatio: setRatio, toggleFacing: toggleFacing, setFacing: setFacing,
+        toggleMirror: toggleMirror, cycleTimer: cycleTimer, setTimer: setTimer, toggleGrid: toggleGrid, setGrid: setGrid,
+        start: startCamera, stop: stopCamera, applySample: applySample, importPhotoFile: importPhotoFile,
+        shutter: shutter, captureNow: captureNow, cancelCountdown: cancelCountdown,
+        mode: function () { return camMode; }, lastShot: function () { return lastShot; },
+        shotSize: shotTargetSize
+      },
+      frame: {
+        layouts: LAYOUTS, colors: FRAME_COLORS, stickers: STICKERS,
+        setLayout: setLayout, setColor: setFrameColor, setDate: setFrameDate, setText: setFrameText,
+        toggleSticker: toggleSticker, selectSlot: selectSlot, fillSlot: fillSlot, fillSample: fillFrameSample,
+        clear: clearFrameSlots, fillWithShot: fillFrameWithShot, savePng: saveFramePng, saveToAlbum: saveFrameToAlbum,
+        share: shareFramePng, draw: drawFrame, pngDataUrl: framePngDataUrl, record: buildFrameRecord,
+        slots: function () { return frameSlots.slice(); }, loadIntoEditor: loadFrameIntoEditor,
+        layout: frameLayout
+      },
+      album: {
+        all: function () { return album.slice(); }, filter: setAlbumFilter, open: openAlbumItem,
+        edit: albumEdit, download: albumDownloadPng, share: albumShare, avatar: albumSetAvatar,
+        del: albumDeleteArm, delNow: deleteAlbumRecord, saveRecord: saveAlbumRecord, find: findAlbumRec,
+        png: recordPng, reload: loadAlbum, currentId: function () { return currentAlbumId; }
+      },
+      edit: {
+        open: openEditSheet, setFilter: setEditFilter, setAdj: setEditAdj, toggleSticker: toggleEditSticker,
+        save: saveEditSheet, draw: drawEditCanvas, rec: function () { return editRec; }
+      },
+      me: { open: openMeSheet, save: saveMe, reset: resetMe },
+      share: { app: shareApp, openShareFallback: openShareFallback }, openScrim: openScrim, closeScrim: closeScrim, toast: toast
+    };
+    window.__mini.support = {
+      DEFAULT_TOSS_URL: DEFAULT_TOSS_URL, DEFAULT_KAKAOPAY_URL: DEFAULT_KAKAOPAY_URL,
+      BANKS: BANKS, ACCOUNT_KINDS: ACCOUNT_KINDS, MAX_ACCOUNTS: MAX_ACCOUNTS, PAY_STATUSES: PAY_STATUSES,
+      DEFAULT_FEE_RATE: DEFAULT_FEE_RATE, VAT_RATE: VAT_RATE, SETTLE_DAYS: SETTLE_DAYS,
+      PRIVACY_TEXT: PRIVACY_TEXT, MOCK_NOTICE: MOCK_NOTICE,
+      state: function () { return sup; },
+      links: function () { return links; },
+      lastExternal: function () { return lastExternal; },
+      won: won, maskAccount: maskAccount, settleCalc: settleCalc, donateUrlOf: donateUrlOf,
+      validateLinks: validateLinks, openDonateLink: openDonateLink, openLinksSheet: openLinksSheet,
+      saveLinksFromSheet: saveLinksFromSheet, openExternalUrl: openExternalUrl,
+      pickTip: pickTip, sendTip: sendTip, renderSupport: renderSupport,
+      totalRevenue: totalRevenue, availableRevenue: availableRevenue, tipsTotal: tipsTotal, payoutTotal: payoutTotal,
+      countKind: countKind,
+      openAccountSheet: openAccountSheet, saveAccount: saveAccount, selectAccKind: selectAccKind,
+      setDefaultAccount: setDefaultAccount, deleteAccount: deleteAccount, toggleAccReveal: toggleAccReveal,
+      armOrDeleteAccount: armOrDeleteAccount, copyAccount: copyAccount,
+      requestPayout: requestPayout, advancePayoutStatus: advancePayoutStatus,
+      openStatement: openStatement, statementDataUrl: statementDataUrl, statementFilename: statementFilename,
+      saveStatementPng: saveStatementPng, shareStatementPng: shareStatementPng,
+      setFeeRate: function (v) { settleConfig().feeRate = clamp(Number(v) || 0, 0, 30); saveSup(); renderSettleUI(); return settleConfig().feeRate; },
+      setWhKind: function (k) { settleConfig().whKind = k === '사업자·법인' ? '사업자·법인' : '개인'; saveSup(); renderSettleUI(); return settleConfig().whKind; },
+      clearAll: function () { try { localStorage.removeItem(LS_SUPPORT); localStorage.removeItem(LS_LINKS); } catch (e) {} loadLinks(); loadSup(); renderSupport(); }
+    };
+    window.__handleBack = handleBack;
+    try { window.addEventListener('pagehide', stopCamera); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

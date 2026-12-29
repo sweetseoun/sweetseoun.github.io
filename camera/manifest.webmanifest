@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 카메라",
+  "short_name": "카메라",
+  "description": "파스텔 크림·피치 분할 하트 일러스트의 네컷 감성 카메라 — 실제 전/후면 카메라(getUserMedia)·비율 1:1/3:4/9:16·타이머·격자·실시간 필터 10종·밝기/대비/따뜻함·2컷 커플 분할/4컷 인생네컷(2×2·세로 1×4)·프레임 8색·스티커 12종·1080×1350/1080×1920 PNG·IndexedDB 앨범(seonu-camera-media)·후원·정산(CAM-YYYYMMDD-NNN·명세서 PNG)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/camera/",
+  "start_url": "/camera/",
+  "scope": "/camera/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#FFF8F3",
+  "background_color": "#FFF8F3",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
