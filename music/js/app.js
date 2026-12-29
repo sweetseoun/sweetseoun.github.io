@@ -126,12 +126,13 @@
     if (b && typeof b.copy === 'function') {
       try { b.copy(text); return; } catch (e) { }
     }
-    try {
-      if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
-        root.navigator.clipboard.writeText(text);
-      }
-    } catch (e) { }
-    toast('복사했어요');
+    /* 웹·미니앱: 클립보드 API 대신 선택 가능한 문구 시트로 보여 준다 (클립보드 API 0건) */
+    if (typeof supOpenShareSheet === 'function') {
+      supOpenShareSheet(text);
+      toast('아래 문구를 길게 눌러 복사해 주세요');
+      return;
+    }
+    toast(text);
   }
 
   function base64ToBlob(b64, mime) {
