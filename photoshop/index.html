@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F3F3F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0B0F" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 포토샵 — 다크 그래파이트·느와르 블랙·실버·로즈 레드 감성의 모바일 사진 편집 스튜디오. 조정 7종(밝기·대비·채도·온도·비네팅·흐림·페이드) · 필터 10종 · 자르기/회전/반전 · 브러시·모자이크·지우개 · 텍스트·스티커 12종 · 전/후 비교 · Undo/Redo · PNG/JPG 저장·공유 · IndexedDB 보관함 · 후원·정산(카카오페이·토스·계좌 14종·PST-YYYYMMDD-NNN·명세서 PNG) · iOS/iPadOS PWA">
+<meta name="description" content="스위트서누 포토샵 v1.1.0 — 다크 그래파이트·느와르 블랙·실버·로즈 레드 감성의 모바일 사진 편집 스튜디오. 편집(조정 7종·필터 10종·자르기/회전/반전·브러시·모자이크·지우개·텍스트·스티커 12종·전/후 비교·Undo/Redo) + 콜라주(레이아웃 8종·프레임 10종·날짜 스탬프·문구·스티커 12종·비율 4:5/1:1/9:16) + 믹스·이중노출(레이어 2장·블렌드 8종·마스크 5종·빛·질감 5종·프리셋 6종) + 편집으로 보내기 · PNG/JPG 저장·공유 · IndexedDB 보관함 · 후원·정산 · iOS/iPadOS PWA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2323232C'/%3E%3Cstop offset='1' stop-color='%230B0B0F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M20 44l4-14 14-14 10 10-14 14z' fill='%23C6CAD8'/%3E%3Ccircle cx='44' cy='20' r='4' fill='%23FF6B85'/%3E%3C/svg%3E">
 <title>스위트서누 포토샵</title>
 <style>
@@ -451,7 +451,8 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
   background:var(--bg);border-top:1px solid var(--line);
   padding:5px 8px calc(5px + env(safe-area-inset-bottom));
 }
-.tabbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.icon-btn.is-on{background:var(--rose-soft);border-color:var(--rose)}
 .tab{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border-radius:14px;
   font-size:10.5px;font-weight:800;color:var(--ink-3);
@@ -509,6 +510,56 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
 .exp-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .exp-info .vstat b{font-size:12.5px;font-family:var(--font-body)}
 
+/* ── 콜라주 · 믹스 스튜디오 ─────────────────────────── */
+#cl-canvas,#mx-canvas{
+  display:block;max-width:100%;max-height:54vh;width:auto;height:auto;border-radius:10px;
+  background:#0D0D12;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.seg-3 button{font-size:11.5px;padding:0 2px}
+.stage-badge.tr{left:auto;right:12px;top:12px;bottom:auto}
+.act .act-t{display:block;max-width:100%;font-size:11px;font-weight:700;line-height:1.15;text-align:center;word-break:keep-all}
+.act.act-main{background:var(--char);border-color:var(--char);color:var(--char-ink)}
+.act.is-on{background:var(--rose-soft);border-color:var(--rose);color:var(--ink)}
+.lyt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lyt{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px 6px;border-radius:12px;
+  background:var(--panel-2);border:1.5px solid var(--line);font-size:10px;font-weight:700;color:var(--ink-2);
+  line-height:1.2;text-align:center;min-width:0;
+}
+.lyt.is-on{border-color:var(--rose);background:var(--rose-soft);color:var(--ink)}
+.lyt-ico{display:grid;gap:2px;width:100%;height:32px;padding:2px;border-radius:7px;background:#0E0E13;border:1px solid #2B2B37;min-width:0}
+.lyt-ico i{display:block;border-radius:2px;background:linear-gradient(135deg,#7F8498,#D6D9E6);min-width:0;min-height:0}
+.lyt-ico.pol{position:relative;display:block}
+.lyt-ico.pol i{position:absolute;width:40%;height:52%;background:#F1F1F5;border-radius:2px}
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.preset{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:5px 2px;
+  border-radius:12px;background:var(--panel-2);border:1.5px solid var(--line);font-size:11.5px;font-weight:800;
+  color:var(--ink-2);line-height:1.2;min-width:0;text-align:center;
+}
+.preset span{font-size:17px;line-height:1.1}
+.preset.is-on{border-color:var(--rose);background:var(--rose-soft);color:var(--ink)}
+.layer-card{
+  display:flex;flex-direction:column;gap:6px;padding:8px 9px;border-radius:13px;background:var(--panel-2);
+  border:1px solid var(--line);min-width:0;
+}
+.layer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.layer-head b{font-size:12px;font-weight:800;white-space:nowrap}
+.layer-head span{font-size:10.5px;color:var(--ink-3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
+.work-kind{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;color:#FFF;background:var(--rose);padding:2px 7px;border-radius:7px;letter-spacing:.02em}
+.work-kind.kind-edit{background:rgba(10,10,16,.72);color:#E8E9F2}
+.work-kind.kind-mix{background:#5C4B9E}
+.pick-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pick-item{min-width:0}
+.pick-btn{
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;padding:6px;border-radius:13px;
+  background:var(--panel-2);border:1.5px solid var(--line);text-align:left;min-width:0;
+}
+.pick-btn img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:9px;background:#0D0D12;display:block}
+.pick-meta{display:flex;flex-direction:column;min-width:0}
+.pick-meta b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-meta small{font-size:10px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* toast */
 #toast{
   position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);
@@ -530,6 +581,7 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
       </div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="btn-support" type="button" aria-label="후원·정산" title="후원·정산">💝</button>
       <button class="icon-btn share-btn" id="btn-share" type="button" aria-label="공유">📤</button>
       <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기">🌙</button>
     </div>
@@ -695,11 +747,163 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
       <button class="btn primary export-main" id="btn-export" type="button">💾 저장 · 내보내기</button>
     </section>
 
-    <!-- ══ 탭 2 · 🗂 내 작업 보관함 ═══════════════════════ -->
+    <!-- ══ 탭 2 · 🧩 콜라주 스튜디오 ═══════════════════════ -->
+    <section class="view" id="view-collage" data-view="collage" hidden>
+      <div class="view-head">
+        <h2 class="view-title">🧩 콜라주 스튜디오</h2>
+        <p class="view-sub">레이아웃 8종 · 여러 장을 한 장으로 · [🎨 편집으로 보내기]로 이어서 보정</p>
+      </div>
+
+      <div class="stage" id="cl-stage">
+        <canvas id="cl-canvas" width="576" height="720" aria-label="콜라주 캔버스"></canvas>
+        <span class="stage-badge tr" id="cl-res">1080×1350</span>
+        <span class="stage-before" id="cl-sel-tag">칸 1</span>
+      </div>
+      <p class="mini-hint" id="cl-hint">칸을 탭해 선택 · 스티커는 캔버스에서 끌어 옮겨요 · 점선 테두리가 지금 고른 칸이에요</p>
+
+      <div class="seg seg-3" id="cl-ratio" role="group" aria-label="콜라주 비율">
+        <button type="button" data-ratio="4:5" class="is-on">4:5</button>
+        <button type="button" data-ratio="1:1">1:1</button>
+        <button type="button" data-ratio="9:16">9:16</button>
+      </div>
+
+      <div class="action-row" id="cl-actions1">
+        <button class="act" id="cl-fill-btn" type="button" aria-label="갤러리/다중 사진 채우기"><span>🖼</span><b class="act-t">갤러리 사진</b></button>
+        <input type="file" id="cl-file" accept="image/*" multiple hidden>
+        <button class="act" id="cl-sample-btn" type="button"><span>🎲</span><b class="act-t">샘플 채우기</b></button>
+        <button class="act" id="cl-vaultpick-btn" type="button"><span>🗂</span><b class="act-t">보관함에서 넣기</b></button>
+        <button class="act" id="cl-swap-btn" type="button"><span>⇄</span><b class="act-t">칸 맞바꾸기</b></button>
+      </div>
+      <div class="action-row" id="cl-actions2">
+        <button class="act act-main" id="cl-save-btn" type="button"><span>💾</span><b class="act-t">PNG/JPG 저장</b></button>
+        <button class="act" id="cl-vault-btn" type="button"><span>🗂</span><b class="act-t">보관함 저장</b></button>
+        <button class="act" id="cl-share-btn" type="button"><span>📤</span><b class="act-t">공유</b></button>
+        <button class="act" id="cl-to-edit" type="button"><span>🎨</span><b class="act-t">편집으로 보내기</b></button>
+      </div>
+      <div class="seg seg-2" id="cl-fmt" role="group" aria-label="콜라주 저장 형식">
+        <button type="button" data-fmt="png" class="is-on">🖼 PNG (고화질)</button>
+        <button type="button" data-fmt="jpg">📷 JPG (가벼움)</button>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>🧩 레이아웃 8종</span><small id="cl-layout-now">4컷 2×2</small></div>
+        <div class="lyt-grid" id="cl-layouts"></div>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>🔲 칸 편집</span><small id="cl-cell-info">칸 1 · 샘플</small></div>
+        <div class="chip-row" id="cl-cells"></div>
+        <div class="srow"><label for="cl-zoom">칸 안 확대<b id="cl-zoom-v">100%</b></label><input type="range" id="cl-zoom" min="100" max="250" step="5" value="100"></div>
+        <div class="two-col">
+          <div class="srow"><label for="cl-ox">좌우 이동<b id="cl-ox-v">0</b></label><input type="range" id="cl-ox" min="-100" max="100" step="2" value="0"></div>
+          <div class="srow"><label for="cl-oy">상하 이동<b id="cl-oy-v">0</b></label><input type="range" id="cl-oy" min="-100" max="100" step="2" value="0"></div>
+        </div>
+        <div class="chip-row" id="cl-fit">
+          <button class="fitchip is-on" data-fit="cover" type="button">채움 (cover)</button>
+          <button class="fitchip" data-fit="contain" type="button">맞춤 (contain)</button>
+        </div>
+        <p class="mini-hint">칸을 탭하거나 [칸 1~6]으로 고른 뒤 사진을 채워요. [칸 맞바꾸기]를 누른 뒤 다른 칸을 탭하면 두 칸이 서로 바뀌어요.</p>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>🎨 스타일</span><small id="cl-style-now">느와르 · 원본</small></div>
+        <div class="srow"><label for="cl-gap">여백<b id="cl-gap-v">8px</b></label><input type="range" id="cl-gap" min="0" max="28" step="1" value="8"></div>
+        <div class="srow"><label for="cl-radius">모서리 둥글기<b id="cl-radius-v">14px</b></label><input type="range" id="cl-radius" min="0" max="32" step="1" value="14"></div>
+        <div class="tp-title" style="margin-top:2px"><span>프레임 배경 10종</span></div>
+        <div class="filter-grid" id="cl-frames"></div>
+        <div class="tp-title" style="margin-top:2px"><span>전체 필터 10종</span><small id="cl-filter-now">원본</small></div>
+        <div class="chip-row" id="cl-filters"></div>
+        <div class="chk-row">
+          <label class="chk"><input type="checkbox" id="cl-date" checked><span>날짜 스탬프</span></label>
+        </div>
+        <input class="sup-input" id="cl-caption" type="text" maxlength="30" placeholder="한 줄 문구 (30자)" autocomplete="off">
+        <div class="tp-title" style="margin-top:2px"><span>스티커 12종</span><small>탭해서 추가 · 캔버스에서 드래그</small></div>
+        <div class="stk-grid" id="cl-stickers"></div>
+        <div class="tp-tools">
+          <button class="btn tiny" id="cl-stk-undo" type="button">↩ 마지막 스티커 지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 탭 3 · 🧪 믹스 · 이중노출 ═══════════════════════ -->
+    <section class="view" id="view-mix" data-view="mix" hidden>
+      <div class="view-head">
+        <h2 class="view-title">🧪 믹스 · 이중노출</h2>
+        <p class="view-sub">Layer 1 + Layer 2 · 블렌드 8종 · 마스크 5종 · 빛·질감 5종 · 프리셋 6종</p>
+      </div>
+
+      <div class="stage" id="mx-stage">
+        <canvas id="mx-canvas" width="576" height="720" aria-label="믹스 캔버스"></canvas>
+        <span class="stage-badge tr" id="mx-res">1080×1350</span>
+      </div>
+      <p class="mini-hint" id="mx-hint">캔버스를 드래그해 Layer 2(오버레이)를 옮겨요 · 블렌드 모드와 투명도로 Layer 1에 합성돼요</p>
+
+      <div class="seg seg-2" id="mx-ratio" role="group" aria-label="믹스 비율">
+        <button type="button" data-ratio="4:5" class="is-on">4:5 · 1080×1350</button>
+        <button type="button" data-ratio="1:1">1:1 · 1080×1080</button>
+      </div>
+
+      <div class="action-row">
+        <button class="act act-main" id="mx-save-btn" type="button"><span>💾</span><b class="act-t">PNG/JPG 저장</b></button>
+        <button class="act" id="mx-vault-btn" type="button"><span>🗂</span><b class="act-t">보관함 저장</b></button>
+        <button class="act" id="mx-share-btn" type="button"><span>📤</span><b class="act-t">공유</b></button>
+        <button class="act" id="mx-to-edit" type="button"><span>🎨</span><b class="act-t">편집으로 보내기</b></button>
+      </div>
+      <div class="seg seg-2" id="mx-fmt" role="group" aria-label="믹스 저장 형식">
+        <button type="button" data-fmt="png" class="is-on">🖼 PNG (고화질)</button>
+        <button type="button" data-fmt="jpg">📷 JPG (가벼움)</button>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>⚡ 원탭 믹스 프리셋 6종</span><small id="mx-preset-now">직접 설정</small></div>
+        <div class="preset-grid" id="mx-presets"></div>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>🧱 레이어</span><small>Layer 1 배경 + Layer 2 오버레이</small></div>
+        <div class="layer-card">
+          <div class="layer-head"><b>Layer 1 · 배경</b><span id="mx-l1-name">샘플 (표지)</span></div>
+          <div class="tp-tools">
+            <button class="btn tiny" id="mx-l1-pick" type="button">🖼 사진 선택</button>
+            <button class="btn tiny" id="mx-l1-vault" type="button">🗂 보관함</button>
+            <button class="btn tiny" id="mx-l1-sample" type="button">🎲 샘플</button>
+          </div>
+        </div>
+        <div class="layer-card">
+          <div class="layer-head"><b>Layer 2 · 오버레이</b><span id="mx-l2-name">샘플 (리드)</span></div>
+          <div class="tp-tools">
+            <button class="btn tiny" id="mx-l2-pick" type="button">🖼 사진 선택</button>
+            <button class="btn tiny" id="mx-l2-vault" type="button">🗂 보관함</button>
+            <button class="btn tiny" id="mx-l2-sample" type="button">🎲 샘플</button>
+          </div>
+        </div>
+        <input type="file" id="mx-file1" accept="image/*" hidden>
+        <input type="file" id="mx-file2" accept="image/*" hidden>
+        <button class="btn tiny" id="mx-swap" type="button">↕ 레이어 바꾸기</button>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>🧪 블렌드 모드 8종</span><small id="mx-blend-now">스크린 (screen)</small></div>
+        <div class="chip-row" id="mx-blends"></div>
+        <div class="srow"><label for="mx-opacity">오버레이 투명도<b id="mx-opacity-v">65%</b></label><input type="range" id="mx-opacity" min="0" max="100" step="1" value="65"></div>
+        <div class="srow"><label for="mx-size">오버레이 크기<b id="mx-size-v">100%</b></label><input type="range" id="mx-size" min="40" max="180" step="1" value="100"></div>
+        <div class="srow"><label for="mx-rot">오버레이 회전<b id="mx-rot-v">0°</b></label><input type="range" id="mx-rot" min="-180" max="180" step="1" value="0"></div>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tp-title"><span>🎭 마스크 모양 5종</span><small id="mx-mask-now">전체</small></div>
+        <div class="chip-row" id="mx-masks"></div>
+        <div class="tp-title" style="margin-top:2px"><span>✨ 빛 · 질감 오버레이 5종</span><small id="mx-light-now">없음</small></div>
+        <div class="chip-row" id="mx-lights"></div>
+        <p class="mini-hint">Layer 2는 블렌드 모드·투명도로 Layer 1에 합성돼요. 캔버스를 드래그하면 오버레이가 움직이고, 마스크가 모양을 오려 냅니다.</p>
+      </div>
+    </section>
+
+    <!-- ══ 탭 4 · 🗂 내 작업 보관함 ═══════════════════════ -->
     <section class="view" id="view-vault" data-view="vault" hidden>
       <div class="view-head">
         <h2 class="view-title">🗂 내 작업 보관함</h2>
-        <p class="view-sub">IndexedDB(seonu-photoshop-media)에 저장 — 새로고침·앱 재시작 후에도 그대로 남아요</p>
+        <p class="view-sub">IndexedDB(seonu-photoshop-media)에 저장 — 편집·콜라주·믹스 모두 유형 뱃지와 함께 영구 보관돼요</p>
       </div>
 
       <div class="panel">
@@ -733,12 +937,12 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
           <button class="btn tiny primary" id="btn-vault-save" type="button">＋ 현재 편집본 저장</button>
         </div>
         <ul class="work-grid" id="work-list"></ul>
-        <div class="empty" id="vault-empty">아직 저장된 편집본이 없어요.<br>편집 스튜디오에서 [💾 저장 · 내보내기] → [보관함에 저장]을 눌러 보세요.</div>
-        <p class="mini-hint">보관함은 이 기기 안 IndexedDB에만 저장돼요. [열기]를 누르면 사진과 편집 설정이 그대로 편집 스튜디오로 돌아와요.</p>
+        <div class="empty" id="vault-empty">아직 저장된 편집본이 없어요.<br>편집 스튜디오의 [💾 저장 · 내보내기] → [🗂 보관함 저장], 또는 콜라주·믹스의 [🗂 보관함 저장]을 눌러 보세요.</div>
+        <p class="mini-hint">보관함은 이 기기 안 IndexedDB에만 저장돼요. [열기]를 누르면 편집은 편집 스튜디오로, 콜라주·믹스는 해당 스튜디오로 그대로 돌아와 이어서 다듬을 수 있어요.</p>
       </div>
     </section>
 
-    <!-- ══ 탭 3 · 💝 후원·정산 ════════════════════════════ -->
+    <!-- ══ 탭 5 · 💝 후원·정산 ════════════════════════════ -->
     <section class="view" id="view-support" data-view="support" hidden>
       <div class="view-head">
         <h2 class="view-title">💝 후원·정산</h2>
@@ -837,7 +1041,8 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b>1.0.0</b></li>
+          <li><span>버전</span><b>1.1.0</b></li>
+          <li><span>콜라주·믹스</span><b>레이아웃 8종 · 블렌드 8종 · 마스크 5종 · 프리셋 6종</b></li>
           <li><span>저장</span><b>기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>편집 엔진</span><b>기기 안 캔버스 온디바이스 처리(서버 전송 없음)</b></li>
           <li><span>수익·정산</span><b>모의 응원·정산 · 계좌는 localStorage 전용</b></li>
@@ -856,8 +1061,9 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
   <div class="dock" id="dock">
     <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
       <button class="tab is-on" data-tab="edit" type="button"><span class="ic">🎨</span><span>편집</span></button>
+      <button class="tab" data-tab="collage" type="button"><span class="ic">🧩</span><span>콜라주</span></button>
+      <button class="tab" data-tab="mix" type="button"><span class="ic">🧪</span><span>믹스</span></button>
       <button class="tab" data-tab="vault" type="button"><span class="ic">🗂️</span><span>보관함</span></button>
-      <button class="tab" data-tab="support" type="button"><span class="ic">💝</span><span>후원·정산</span></button>
     </nav>
   </div>
 </div>
@@ -1003,16 +1209,34 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
   </div>
 </div>
 
+<!-- ══ 🗂 보관함에서 고르기 (콜라주 칸 · 믹스 레이어) ══════ -->
+<div class="scrim" id="sheet-pickwork" role="dialog" aria-modal="true" aria-labelledby="pick-title">
+  <div class="sheet sheet-tall">
+    <div class="sheet-head">
+      <div><h2 id="pick-title">🗂 보관함에서 고르기</h2><p class="sub">저장된 편집본·콜라주·믹스를 고른 칸/레이어에 넣어요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <ul class="pick-list" id="pickwork-list"></ul>
+      <div class="empty" id="pickwork-empty" hidden>보관함이 비어 있어요.<br>먼저 편집·콜라주·믹스를 보관함에 저장해 주세요.</div>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 포토샵 · SWEET SEONU PHOTOSHOP v1.0.0 (59번)
+   스위트서누 포토샵 · SWEET SEONU PHOTOSHOP v1.1.0 (59번)
    · 🎨 편집 스튜디오: 표지 일러스트 샘플(다크 시크 블랙 헤어·십자가 귀걸이) 로드 · [사진 열기](image/*)
      · 조정 7종(밝기·대비·채도·온도·비네팅·흐림·페이드) · 필터 10종 · 자르기(원본/1:1/4:5/16:9/9:16)·90° 회전·좌우/상하 반전
      · 브러시(8색·굵기)·모자이크·지우개·마지막 획 취소 · 텍스트(8색·크기·테두리·배경 판)·스티커 12종 드래그
      · 전/후 비교 · 실행 취소/다시 실행 · 초기화 · [저장·내보내기] PNG/JPG 다운로드·보관함·공유
-   · 🗂 내 작업 보관함: IndexedDB(seonu-photoshop-media) works 스토어 영구 보관 · 다시 열기(편집) · PNG 저장/공유 · 2단계 삭제
+   · 🧩 콜라주 스튜디오(v1.1.0): 레이아웃 8종 · 칸 선택·사진 채우기(다중)·샘플·보관함·칸 맞바꾸기·확대/위치·cover/contain
+     · 여백·모서리·프레임 10종·전체 필터 10종·날짜 스탬프·한 줄 문구·스티커 12종 · 비율 4:5/1:1/9:16 · 저장·보관함·공유·편집으로 보내기
+   · 🧪 믹스·합성(v1.1.0): Layer 1 + Layer 2 · 블렌드 8종(globalCompositeOperation) · 투명도·크기·회전·캔버스 드래그
+     · 마스크 5종(전체·원형·하트·대각선 페이드·하단 그라데이션 페이드) · 빛·질감 5종 · 프리셋 6종 · 저장·보관함·공유·편집으로 보내기
+   · 🗂 내 작업 보관함: IndexedDB(seonu-photoshop-media) works 스토어 영구 보관 · 유형 뱃지(편집/콜라주/믹스) · 다시 열기 · PNG/JPG 저장·공유 · 2단계 삭제
      · 프로필 카드([프사 변경]·[편집]·[공유])
    · 💝 후원·정산: 카카오페이 기본 https://qr.kakaopay.com/Ej7mYPCqg · 토스 https 설정 시트
      · 응원(팁) 1,000/3,000/5,000 + 직접 · 은행 14종 최대 5개 마스킹 계좌(복사 문구 시트 · 클립보드 API 0건)
@@ -1030,7 +1254,7 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
   var APP_NAME = '스위트서누 포토샵';
   var APP_URL = 'https://sweetseoun.github.io/photoshop/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var LS = 'photoshop.data.v1';
   var LS_WORKS = 'photoshop.works.v1';
   var LS_MEDIA = 'photoshop.media.v1';
@@ -1107,12 +1331,88 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
   var STICKERS = ['✝️', '⭐', '❤️', '🌙', '👑', '✨', '🥀', '🖤', '🕯️', '⚔️', '🔥', '💎'];
   var MAX_STROKES = 60, MAX_TEXT = 30, MAX_STICKER = 30, MAX_WORKS = 20, MAX_WORKS_FALLBACK = 3;
 
+  /* ── v1.1.0 콜라주 · 믹스 설정 ───────────────────────────── */
+  var COLLAGE_LAYOUTS = {
+    '2h': { name: '2컷 가로', n: 2 },
+    '2v': { name: '2컷 세로', n: 2 },
+    '3l': { name: '3컷 좌대우2', n: 3 },
+    '3t': { name: '3컷 상1하2', n: 3 },
+    '4grid': { name: '4컷 2×2', n: 4 },
+    '4row': { name: '4컷 1×4', n: 4 },
+    '6grid': { name: '6컷 2×3', n: 6 },
+    'polaroid': { name: '자유 폴라로이드 보드', n: 5 }
+  };
+  var COLLAGE_LAYOUT_IDS = ['2h', '2v', '3l', '3t', '4grid', '4row', '6grid', 'polaroid'];
+  var COLLAGE_FRAMES = [
+    { id: 'noir', name: '느와르', css: '#0B0B0F' },
+    { id: 'graphite', name: '그래파이트', css: '#23232C' },
+    { id: 'rose', name: '로즈 레드', css: '#7D1F37' },
+    { id: 'white', name: '화이트', css: '#FFFFFF' },
+    { id: 'cream', name: '크림', css: '#F1E8D6' },
+    { id: 'silver', name: '실버', css: '#C6CAD8' },
+    { id: 'gradient', name: '그라데이션', css: 'linear-gradient(135deg,#23232C 0%,#7D1F37 100%)' },
+    { id: 'midnight', name: '미드나잇', css: '#101A33' },
+    { id: 'gold', name: '샴페인', css: '#C9A45C' },
+    { id: 'blush', name: '블러시', css: '#D9A7B0' }
+  ];
+  var COLLAGE_FRAME_IDS = COLLAGE_FRAMES.map(function (f) { return f.id; });
+  var COLLAGE_RATIOS = { '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920] };
+  var COLLAGE_RATIO_IDS = ['4:5', '1:1', '9:16'];
+  var COLLAGE_MAX_CELLS = 6, MAX_COL_STICKER = 30;
+  var POLAROID_RECTS = [
+    { x: 0.02, y: 0.02, w: 0.45, h: 0.40, rot: -5 },
+    { x: 0.53, y: 0.04, w: 0.45, h: 0.40, rot: 5 },
+    { x: 0.02, y: 0.33, w: 0.45, h: 0.40, rot: 4 },
+    { x: 0.53, y: 0.35, w: 0.45, h: 0.40, rot: -4 },
+    { x: 0.275, y: 0.58, w: 0.45, h: 0.40, rot: 1 }
+  ];
+  /* 샘플 일러스트 한 장을 칸마다 다르게 잘라 보여 주는 구도(뒤집기·확대·초점) */
+  var SAMPLE_VARIANTS = [
+    { flipH: false, zoom: 1.00, fx: 0.50, fy: 0.50 },
+    { flipH: true, zoom: 1.32, fx: 0.44, fy: 0.40 },
+    { flipH: false, zoom: 1.55, fx: 0.50, fy: 0.42 },
+    { flipH: true, zoom: 1.75, fx: 0.50, fy: 0.44 },
+    { flipH: false, zoom: 1.22, fx: 0.48, fy: 0.58 },
+    { flipH: true, zoom: 1.50, fx: 0.42, fy: 0.50 }
+  ];
+  var MIX_RATIOS = { '4:5': [1080, 1350], '1:1': [1080, 1080] };
+  var MIX_RATIO_IDS = ['4:5', '1:1'];
+  var BLEND_MODES = [
+    { id: 'normal', name: '일반' }, { id: 'multiply', name: '곱하기' }, { id: 'screen', name: '스크린' },
+    { id: 'overlay', name: '오버레이' }, { id: 'soft-light', name: '소프트 라이트' }, { id: 'lighten', name: '밝게' },
+    { id: 'darken', name: '어둡게' }, { id: 'difference', name: '차이' }
+  ];
+  var BLEND_IDS = BLEND_MODES.map(function (b) { return b.id; });
+  var MIX_MASKS = [
+    { id: 'full', name: '전체' }, { id: 'circle', name: '원형' }, { id: 'heart', name: '하트' },
+    { id: 'diag', name: '대각선 페이드' }, { id: 'bottom', name: '하단 그라데이션 페이드' }
+  ];
+  var MIX_MASK_IDS = MIX_MASKS.map(function (m) { return m.id; });
+  var MIX_LIGHTS = [
+    { id: 'none', name: '없음' }, { id: 'rose', name: '로즈 네온 글로우' }, { id: 'bokeh', name: '보케' },
+    { id: 'grain', name: '필름 그레인' }, { id: 'leak', name: '빛 번짐' }
+  ];
+  var MIX_LIGHT_IDS = MIX_LIGHTS.map(function (l) { return l.id; });
+  var MIX_PRESETS = [
+    { id: 'double', name: '이중 노출', emoji: '✨', blend: 'screen', opacity: 68, size: 104, rot: 0, mask: 'full', light: 'none' },
+    { id: 'neon', name: '네온 느와르', emoji: '🌆', blend: 'difference', opacity: 84, size: 112, rot: 6, mask: 'full', light: 'rose' },
+    { id: 'rosefilm', name: '로즈 필름', emoji: '🌹', blend: 'soft-light', opacity: 78, size: 100, rot: -4, mask: 'diag', light: 'grain' },
+    { id: 'dreamglow', name: '드림 글로우', emoji: '💫', blend: 'lighten', opacity: 76, size: 118, rot: 0, mask: 'circle', light: 'bokeh' },
+    { id: 'heartcut', name: '하트 컷아웃', emoji: '❤️', blend: 'normal', opacity: 100, size: 118, rot: 0, mask: 'heart', light: 'none' },
+    { id: 'vintagedouble', name: '빈티지 더블', emoji: '📼', blend: 'multiply', opacity: 62, size: 100, rot: 2, mask: 'bottom', light: 'leak' }
+  ];
+  var MIX_PRESET_IDS = MIX_PRESETS.map(function (p) { return p.id; });
+  var WORK_KINDS = ['edit', 'collage', 'mix'];
+  var WORK_KIND_LABEL = { edit: '편집', collage: '콜라주', mix: '믹스' };
+  var SAMPLE_URLS = { 'sample': 'cover.jpg', 'sample:cover': 'cover.jpg', 'sample:lead': 'chars/lead.jpg', 'sample:me': 'chars/me.jpg' };
+  var SAMPLE_LABEL = { 'sample': '샘플', 'sample:cover': '샘플 (표지)', 'sample:lead': '샘플 (리드)', 'sample:me': '샘플 (프사)' };
+
   /* ── 상태 ──────────────────────────────────────────────────── */
   function defaultMe() { return { name: '스위트서누', handle: '@sweetseoun', bio: '노와르 블랙·실버·로즈 레드로 사진을 다듬는 스튜디오', avatar: null }; }
   function freshAdj() { return { brightness: 0, contrast: 0, saturation: 0, temp: 0, vignette: 0, blur: 0, fade: 0 }; }
   function freshEdit() { return { adj: freshAdj(), filter: 'none', crop: 'orig', rot: 0, flipH: false, flipV: false, strokes: [], texts: [], stickers: [] }; }
   function freshState() {
-    return { theme: 'auto', me: defaultMe(), edit: freshEdit(), srcRef: 'sample', savedAt: 0 };
+    return { theme: 'auto', me: defaultMe(), edit: freshEdit(), srcRef: 'sample', savedAt: 0, col: defaultCollage(), mix: defaultMix() };
   }
   function ORIG_EDIT() { return { adj: freshAdj(), filter: 'none', crop: 'orig', rot: 0, flipH: false, flipV: false, strokes: [], texts: [], stickers: [] }; }
 
@@ -1189,15 +1489,86 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
     s.edit = normalizeEdit(p.edit);
     if (typeof p.srcRef === 'string' && (p.srcRef === 'sample' || p.srcRef === 'idb:cur-src' || p.srcRef.indexOf('data:image/') === 0)) s.srcRef = p.srcRef;
     s.savedAt = Number(p.savedAt) || 0;
+    s.col = normalizeCollage(p.col);
+    s.mix = normalizeMix(p.mix);
     return s;
   }
 
-  var state = null, edit = null;
+  /* ── v1.1.0 콜라주 · 믹스 상태 ────────────────────────────── */
+  function normSrc(s) {
+    s = String(s == null ? '' : s);
+    if (!s) return '';
+    if (SAMPLE_URLS[s]) return s;
+    if (/^idb:[A-Za-z0-9_-]{1,48}$/.test(s)) return s;
+    if (s.indexOf('data:image/') === 0 && s.length < 4000000) return s;
+    return '';
+  }
+  function freshColCell() { return { src: 'sample', zoom: 100, ox: 0, oy: 0, fit: 'cover' }; }
+  function defaultCollage() {
+    var cells = [];
+    for (var i = 0; i < COLLAGE_MAX_CELLS; i++) cells.push(freshColCell());
+    return { layout: '4grid', cells: cells, sel: 0, gap: 8, radius: 14, frame: 'noir', filter: 'none', date: true, caption: '', stickers: [], ratio: '4:5' };
+  }
+  function defaultMix() {
+    return { l1: { src: 'sample:cover' }, l2: { src: 'sample:lead', ox: 0, oy: 0 }, blend: 'screen', opacity: 65, size: 100, rot: 0, mask: 'full', light: 'none', ratio: '4:5' };
+  }
+  function collageCellCount(c) { c = c || col; return (COLLAGE_LAYOUTS[c && c.layout] || COLLAGE_LAYOUTS['4grid']).n; }
+  function normalizeColCell(x) {
+    var c = freshColCell();
+    if (!x || typeof x !== 'object') return c;
+    c.src = normSrc(x.src) || 'sample';
+    var z = Number(x.zoom); if (isFinite(z)) c.zoom = clamp(Math.round(z), 100, 250);
+    var ox = Number(x.ox), oy = Number(x.oy);
+    if (isFinite(ox)) c.ox = clamp(Math.round(ox), -100, 100);
+    if (isFinite(oy)) c.oy = clamp(Math.round(oy), -100, 100);
+    c.fit = x.fit === 'contain' ? 'contain' : 'cover';
+    return c;
+  }
+  function normalizeCollage(p) {
+    var c = defaultCollage();
+    if (!p || typeof p !== 'object') return c;
+    if (COLLAGE_LAYOUTS[p.layout]) c.layout = p.layout;
+    if (Array.isArray(p.cells)) {
+      for (var i = 0; i < COLLAGE_MAX_CELLS; i++) c.cells[i] = normalizeColCell(p.cells[i]);
+    }
+    var n = collageCellCount(c);
+    var sel = Number(p.sel); c.sel = isFinite(sel) ? clamp(Math.round(sel), 0, n - 1) : 0;
+    var g = Number(p.gap); if (isFinite(g)) c.gap = clamp(Math.round(g), 0, 28);
+    var r = Number(p.radius); if (isFinite(r)) c.radius = clamp(Math.round(r), 0, 32);
+    if (COLLAGE_FRAME_IDS.indexOf(p.frame) >= 0) c.frame = p.frame;
+    c.filter = FILTERS[p.filter] ? p.filter : 'none';
+    c.date = p.date !== false;
+    c.caption = trimStr(p.caption).slice(0, 30);
+    if (Array.isArray(p.stickers)) for (var j = 0; j < p.stickers.length && c.stickers.length < MAX_COL_STICKER; j++) { var st = normalizeSticker(p.stickers[j]); if (st) c.stickers.push(st); }
+    if (COLLAGE_RATIOS[p.ratio]) c.ratio = p.ratio;
+    return c;
+  }
+  function normalizeMix(p) {
+    var m = defaultMix();
+    if (!p || typeof p !== 'object') return m;
+    if (p.l1 && typeof p.l1 === 'object') { var s1 = normSrc(p.l1.src); if (s1) m.l1.src = s1; }
+    if (p.l2 && typeof p.l2 === 'object') {
+      var s2 = normSrc(p.l2.src); if (s2) m.l2.src = s2;
+      var ox = Number(p.l2.ox), oy = Number(p.l2.oy);
+      if (isFinite(ox)) m.l2.ox = round4(clamp(ox, -0.6, 0.6));
+      if (isFinite(oy)) m.l2.oy = round4(clamp(oy, -0.6, 0.6));
+    }
+    if (BLEND_IDS.indexOf(p.blend) >= 0) m.blend = p.blend;
+    var op = Number(p.opacity); if (isFinite(op)) m.opacity = clamp(Math.round(op), 0, 100);
+    var sz = Number(p.size); if (isFinite(sz)) m.size = clamp(Math.round(sz), 40, 180);
+    var rt = Number(p.rot); if (isFinite(rt)) m.rot = clamp(Math.round(rt), -180, 180);
+    if (MIX_MASK_IDS.indexOf(p.mask) >= 0) m.mask = p.mask;
+    if (MIX_LIGHT_IDS.indexOf(p.light) >= 0) m.light = p.light;
+    if (MIX_RATIOS[p.ratio]) m.ratio = p.ratio;
+    return m;
+  }
+
+  var state = null, edit = null, col = null, mix = null;
   function loadState() {
     var raw = null;
     try { var t = localStorage.getItem(LS); raw = t ? JSON.parse(t) : null; } catch (e) { raw = null; }
     state = normalizeState(raw);
-    edit = state.edit;
+    edit = state.edit; col = state.col; mix = state.mix;
   }
   var persistTimer = null;
   function persistNow() {
@@ -2173,14 +2544,18 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
   function normalizeWork(w) {
     if (!w || typeof w !== 'object') return null;
     if (!w.id || typeof w.dataUrl !== 'string' || !w.dataUrl) return null;
-    return {
+    var kind = WORK_KINDS.indexOf(w.kind) >= 0 ? w.kind : 'edit';
+    var rec = {
       id: String(w.id), ts: Number(w.ts) || Date.now(), date: /^\d{4}-\d{2}-\d{2}$/.test(String(w.date)) ? w.date : todayStr(),
-      title: trimStr(w.title).slice(0, 30) || '편집본', fmt: w.fmt === 'jpg' ? 'jpg' : 'png',
+      kind: kind, title: trimStr(w.title).slice(0, 30) || (kind === 'collage' ? '콜라주' : (kind === 'mix' ? '믹스' : '편집본')), fmt: w.fmt === 'jpg' ? 'jpg' : 'png',
       w: Number(w.w) || 0, h: Number(w.h) || 0, filter: FILTERS[w.filter] ? w.filter : 'none',
       crop: CROPS.hasOwnProperty(w.crop) ? w.crop : 'orig',
       edit: normalizeEdit(w.edit), srcRef: typeof w.srcRef === 'string' ? w.srcRef : 'sample',
       thumb: typeof w.thumb === 'string' ? w.thumb : w.dataUrl, dataUrl: w.dataUrl
     };
+    if (kind === 'collage') rec.collage = normalizeCollage(w.collage);
+    if (kind === 'mix') rec.mix = normalizeMix(w.mix);
+    return rec;
   }
   function loadWorks() {
     worksAll(function (list) {
@@ -2192,19 +2567,32 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
       renderWorks();
     });
   }
+  function layoutName(id) { return (COLLAGE_LAYOUTS[id] || COLLAGE_LAYOUTS['4grid']).name; }
+  function blendName(id) { for (var i = 0; i < BLEND_MODES.length; i++) if (BLEND_MODES[i].id === id) return BLEND_MODES[i].name; return '일반'; }
+  function blendLabel(id) { for (var i = 0; i < BLEND_MODES.length; i++) if (BLEND_MODES[i].id === id) return BLEND_MODES[i].name + ' (' + id + ')'; return '일반 (normal)'; }
+  function frameDef(id) { for (var i = 0; i < COLLAGE_FRAMES.length; i++) if (COLLAGE_FRAMES[i].id === id) return COLLAGE_FRAMES[i]; return COLLAGE_FRAMES[0]; }
+  function maskName(id) { for (var i = 0; i < MIX_MASKS.length; i++) if (MIX_MASKS[i].id === id) return MIX_MASKS[i].name; return '전체'; }
+  function lightName(id) { for (var i = 0; i < MIX_LIGHTS.length; i++) if (MIX_LIGHTS[i].id === id) return MIX_LIGHTS[i].name; return '없음'; }
+  function workSub(w) {
+    if (w.kind === 'collage') { var c = w.collage || {}; return w.date + ' · 콜라주 · ' + layoutName(c.layout) + ' · ' + (w.w || 0) + '×' + (w.h || 0); }
+    if (w.kind === 'mix') { var m = w.mix || {}; return w.date + ' · 믹스 · ' + blendName(m.blend) + ' · ' + (w.w || 0) + '×' + (w.h || 0); }
+    var f = FILTERS[w.filter] || FILTERS.none;
+    return w.date + ' · ' + (CROP_NAMES[w.crop] || w.crop) + ' · ' + f.name + ' · ' + (w.w || 0) + '×' + (w.h || 0);
+  }
   function renderWorks() {
     var host = $('#work-list');
     if (host) {
       setHTML(host, works.map(function (w) {
         var armed = armedWorkId === w.id;
-        var f = FILTERS[w.filter] || FILTERS.none;
-        return '<li class="work-card" data-work-id="' + esc(w.id) + '">' +
+        var kind = WORK_KINDS.indexOf(w.kind) >= 0 ? w.kind : 'edit';
+        return '<li class="work-card" data-work-id="' + esc(w.id) + '" data-work-kind="' + esc(kind) + '">' +
           '<button class="work-thumb-btn" type="button" data-wact="open" aria-label="다시 열어 편집하기">' +
-            '<img class="work-thumb" src="' + esc(w.thumb) + '" width="300" height="300" loading="lazy" decoding="async" alt="저장된 편집본">' +
+            '<img class="work-thumb" src="' + esc(w.thumb) + '" width="300" height="300" loading="lazy" decoding="async" alt="저장된 작업">' +
+            '<span class="work-kind kind-' + esc(kind) + '">' + esc(WORK_KIND_LABEL[kind]) + '</span>' +
             '<span class="work-fmt">' + (w.fmt === 'jpg' ? 'JPG' : 'PNG') + '</span>' +
           '</button>' +
           '<div class="work-meta"><p class="work-title">' + esc(w.title) + '</p>' +
-            '<p class="work-sub">' + esc(w.date) + ' · ' + esc(CROP_NAMES[w.crop] || w.crop) + ' · ' + esc(f.name) + ' · ' + (w.w || 0) + '×' + (w.h || 0) + '</p></div>' +
+            '<p class="work-sub">' + esc(workSub(w)) + '</p></div>' +
           '<div class="work-acts">' +
             '<button class="linkbtn mint" type="button" data-wact="open">열기</button>' +
             '<button class="linkbtn" type="button" data-wact="download">저장</button>' +
@@ -2236,7 +2624,7 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
     if (!thumb) thumb = url;
     var id = uid('work');
     var rec = {
-      id: id, ts: Date.now(), date: todayStr(),
+      id: id, ts: Date.now(), date: todayStr(), kind: 'edit',
       title: (FILTERS[edit.filter] || FILTERS.none).name + ' 편집본',
       fmt: fmt, w: info.w, h: info.h, filter: edit.filter, crop: edit.crop,
       edit: clone(edit), srcRef: 'sample', thumb: thumb, dataUrl: url
@@ -2272,6 +2660,21 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
 
   function openWork(id) {
     var w = findWork(id); if (!w) { toast('편집본을 찾을 수 없어요'); return false; }
+    if (w.kind === 'collage') {
+      col = state.col = normalizeCollage(clone(w.collage));
+      colSwapArm = null;
+      for (var ci = 0; ci < col.cells.length; ci++) loadRefImage(col.cells[ci].src);
+      syncCollageUI(); persistNow(); switchTab('collage'); requestCollageRender();
+      toast('보관함에서 콜라주를 열었어요 — 이어서 편집해 보세요');
+      return true;
+    }
+    if (w.kind === 'mix') {
+      mix = state.mix = normalizeMix(clone(w.mix));
+      loadRefImage(mix.l1.src); loadRefImage(mix.l2.src);
+      syncMixUI(); persistNow(); switchTab('mix'); requestMixRender();
+      toast('보관함에서 믹스를 열었어요 — 이어서 편집해 보세요');
+      return true;
+    }
     var apply = function (im, srcRef, srcData) {
       if (!im) { toast('원본 사진을 불러오지 못했어요'); return; }
       srcImg = im; srcReady = true;
@@ -2378,7 +2781,7 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
 
   /* ── 공유 · 폴백 · 스크림 ─────────────────────────────────── */
   function shareApp() {
-    var text = APP_NAME + ' 🎨\n다크 그래파이트·느와르 블랙·실버·로즈 레드 사진 편집 스튜디오 — 조정 7종 · 필터 10종 · 자르기/회전 · 브러시·모자이크 · 텍스트·스티커 · 보관함 · 후원·정산.\n' + APP_URL;
+    var text = APP_NAME + ' 🎨\n다크 그래파이트·느와르 블랙·실버·로즈 레드 사진 편집 스튜디오 — 조정 7종 · 필터 10종 · 자르기/회전 · 브러시·모자이크 · 텍스트·스티커 · 🧩 콜라주(레이아웃 8종) · 🧪 믹스·이중노출(블렌드 8종·마스크 5종·프리셋 6종) · 보관함 · 후원·정산.\n' + APP_URL;
     var b = bridge();
     if (b && b.share) { try { b.share(APP_NAME, text); toast('공유 창을 열었어요'); return true; } catch (e) {} }
     if (navigator.share) {
@@ -3198,15 +3601,929 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
     if (state) setTxt('vault-tips', won(tipsTotal()));
   }
 
+  /* ════════════════════════════════════════════════════════════
+     v1.1.0 🧩 콜라주 스튜디오 · 🧪 믹스(이중노출 합성)
+     ════════════════════════════════════════════════════════════ */
+  var refImg = {};
+  function loadRefImage(ref, cb) {
+    ref = String(ref || '');
+    if (!ref) { if (cb) cb(null); return null; }
+    var e = refImg[ref];
+    if (e && e.im) { if (cb) cb(e.im); return e.im; }
+    if (e) { if (cb) e.wait.push(cb); return null; }
+    e = refImg[ref] = { im: null, wait: cb ? [cb] : [] };
+    var onOk = function (im) {
+      e.im = im; var ws = e.wait; e.wait = [];
+      for (var i = 0; i < ws.length; i++) { try { ws[i](im); } catch (x) {} }
+      requestCollageRender(); requestMixRender();
+    };
+    var onFail = function () { e.im = null; e.err = true; e.wait = []; };
+    var start = function (url) {
+      var im = new Image();
+      im.onload = function () { onOk(im); };
+      im.onerror = onFail;
+      try { im.src = url; } catch (x) { onFail(); }
+    };
+    var su = SAMPLE_URLS[ref];
+    if (su) {
+      if (su === SAMPLE_SRC && sampleImg) { e.im = sampleImg; var w0 = e.wait; e.wait = []; for (var j = 0; j < w0.length; j++) { try { w0[j](sampleImg); } catch (x2) {} } return sampleImg; }
+      start(su); return null;
+    }
+    if (ref.indexOf('data:image/') === 0) { start(ref); return null; }
+    if (ref.indexOf('idb:') === 0) { mediaGet(ref.slice(4), function (v) { if (v) start(v); else onFail(); }); return null; }
+    onFail(); return null;
+  }
+  function refLabel(src) {
+    src = String(src || '');
+    if (SAMPLE_LABEL[src]) return SAMPLE_LABEL[src];
+    if (!src) return '사진 없음';
+    return '내 사진';
+  }
+  function filterTransformOf(fid) {
+    var f = FILTERS[fid] || FILTERS.none;
+    return { ba: 0, ct: f.contrast, sat: f.sat * (1 - f.gray), temp: 0, rAdd: f.rAdd, gAdd: f.gAdd, bAdd: f.bAdd, lift: f.lift, crush: f.crush, st: f.st, hr: f.hr, fade: 0 };
+  }
+  function readImageFile(file, maxSide, q, cb) {
+    if (!file) { cb(''); return; }
+    if (file.type && String(file.type).indexOf('image/') !== 0) { cb(''); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var d = String(fr.result || '');
+      if (!d) { cb(''); return; }
+      downscaleDataUrl(d, maxSide, q, function (out) { cb(out); });
+    };
+    fr.onerror = function () { cb(''); };
+    try { fr.readAsDataURL(file); } catch (e) { cb(''); }
+  }
+  function storeImportedRef(prefix, dataUrl, cb) {
+    var key = prefix + uid('');
+    mediaPut(key, dataUrl, function (ok) {
+      if (!ok) { cb(''); return; }
+      loadRefImage('idb:' + key);
+      cb('idb:' + key);
+    });
+  }
+
+  /* ── 콜라주: 레이아웃 기하 · 렌더 ───────────────────────── */
+  var colFmt = 'png', mxFmt = 'png';
+  var colSwapArm = null, colStkRendered = false, pickTarget = null;
+  var clPreview = { w: 1, h: 1, rects: [] };
+  var clRaf = 0, mxRaf = 0;
+
+  function colDims(ratio) { var d = COLLAGE_RATIOS[ratio] || COLLAGE_RATIOS['4:5']; return { w: d[0], h: d[1] }; }
+  function mxDims(ratio) { var d = MIX_RATIOS[ratio] || MIX_RATIOS['4:5']; return { w: d[0], h: d[1] }; }
+
+  function colRects(W, H, layoutId, gap) {
+    var g = Math.max(0, Math.min(28, Number(gap) || 0));
+    var iw = W - g * 2, ih = H - g * 2;
+    var r = [], i, c, rw, rh;
+    if (layoutId === '2h') { rw = (iw - g) / 2; r = [{ x: g, y: g, w: rw, h: ih }, { x: g * 2 + rw, y: g, w: rw, h: ih }]; }
+    else if (layoutId === '2v') { rh = (ih - g) / 2; r = [{ x: g, y: g, w: iw, h: rh }, { x: g, y: g * 2 + rh, w: iw, h: rh }]; }
+    else if (layoutId === '3l') { var lw = Math.round((iw - g) * 0.58), rr = iw - g - lw, h3 = (ih - g) / 2; r = [{ x: g, y: g, w: lw, h: ih }, { x: g * 2 + lw, y: g, w: rr, h: h3 }, { x: g * 2 + lw, y: g * 2 + h3, w: rr, h: h3 }]; }
+    else if (layoutId === '3t') { var th = Math.round((ih - g) * 0.58), bh = ih - g - th, w3 = (iw - g) / 2; r = [{ x: g, y: g, w: iw, h: th }, { x: g, y: g * 2 + th, w: w3, h: bh }, { x: g * 2 + w3, y: g * 2 + th, w: w3, h: bh }]; }
+    else if (layoutId === '4grid') { rw = (iw - g) / 2; rh = (ih - g) / 2; r = [{ x: g, y: g, w: rw, h: rh }, { x: g * 2 + rw, y: g, w: rw, h: rh }, { x: g, y: g * 2 + rh, w: rw, h: rh }, { x: g * 2 + rw, y: g * 2 + rh, w: rw, h: rh }]; }
+    else if (layoutId === '4row') { rh = (ih - g * 3) / 4; for (i = 0; i < 4; i++) r.push({ x: g, y: g + i * (rh + g), w: iw, h: rh }); }
+    else if (layoutId === '6grid') { rw = (iw - g) / 2; rh = (ih - g * 2) / 3; for (var row = 0; row < 3; row++) for (c = 0; c < 2; c++) r.push({ x: g + c * (rw + g), y: g + row * (rh + g), w: rw, h: rh }); }
+    else if (layoutId === 'polaroid') {
+      for (i = 0; i < POLAROID_RECTS.length; i++) {
+        var pr = POLAROID_RECTS[i];
+        r.push({ x: g + pr.x * iw, y: g + pr.y * ih, w: pr.w * iw, h: pr.h * ih, rot: pr.rot });
+      }
+    }
+    return r;
+  }
+  function paintCollageFrame(ctx, W, H, frameId) {
+    var fr = frameDef(frameId);
+    try {
+      if (fr.id === 'gradient') {
+        var gr = ctx.createLinearGradient(0, 0, W, H);
+        gr.addColorStop(0, '#23232C'); gr.addColorStop(0.55, '#3D2029'); gr.addColorStop(1, '#7D1F37');
+        ctx.fillStyle = gr;
+      } else ctx.fillStyle = fr.css;
+      ctx.fillRect(0, 0, W, H);
+    } catch (e) {}
+  }
+  function drawCoverInRect(ctx, im, rx, ry, rw, rh, opt) {
+    opt = opt || {};
+    var iw = im.naturalWidth || im.width || 0, ih = im.naturalHeight || im.height || 0;
+    if (!iw || !ih) return;
+    var zoom = Number(opt.zoom) || 1;
+    var s = (opt.fit === 'contain' ? Math.min(rw / iw, rh / ih) : Math.max(rw / iw, rh / ih)) * zoom;
+    var dw = iw * s, dh = ih * s;
+    var fx = opt.focusX != null ? opt.focusX : 0.5, fy = opt.focusY != null ? opt.focusY : 0.5;
+    var lx = -fx * dw + (Number(opt.ox) || 0) * rw * 0.5;
+    var ly = -fy * dh + (Number(opt.oy) || 0) * rh * 0.5;
+    ctx.save();
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.translate(rx + rw / 2, ry + rh / 2);
+    if (opt.flipH) ctx.scale(-1, 1);
+    try { ctx.drawImage(im, lx, ly, dw, dh); } catch (e) {}
+    ctx.restore();
+  }
+  function drawCollageCell(ctx, r, cell, idx) {
+    var im = loadRefImage(cell.src || 'sample');
+    if (!im) return;
+    var isSample = (cell.src === 'sample' || cell.src === 'sample:cover');
+    var v = isSample ? SAMPLE_VARIANTS[idx % SAMPLE_VARIANTS.length] : null;
+    drawCoverInRect(ctx, im, r.x, r.y, r.w, r.h, {
+      zoom: ((Number(cell.zoom) || 100) / 100) * (v ? v.zoom : 1),
+      ox: (Number(cell.ox) || 0) / 100, oy: (Number(cell.oy) || 0) / 100,
+      fit: cell.fit === 'contain' ? 'contain' : 'cover',
+      focusX: v ? v.fx : 0.5, focusY: v ? v.fy : 0.5, flipH: v ? v.flipH : false
+    });
+  }
+  function drawPolaroidCell(ctx, r, cell, idx) {
+    var bw = Math.max(3, Math.min(r.w, r.h) * 0.06);
+    var br = Math.max(2, Math.min(r.w, r.h) * 0.035);
+    ctx.save();
+    ctx.translate(r.x + r.w / 2, r.y + r.h / 2);
+    ctx.rotate((r.rot || 0) * Math.PI / 180);
+    var cx = -r.w / 2, cy = -r.h / 2;
+    ctx.fillStyle = 'rgba(0,0,0,0.40)';
+    rrectPath(ctx, cx - bw + bw * 0.25, cy - bw + bw * 0.95, r.w + bw * 2, r.h + bw * 3.0, br); ctx.fill();
+    ctx.fillStyle = '#F7F5F0';
+    rrectPath(ctx, cx - bw, cy - bw, r.w + bw * 2, r.h + bw * 3.0, br); ctx.fill();
+    ctx.save();
+    rrectPath(ctx, cx, cy, r.w, r.h, Math.max(0, br * 0.5)); ctx.clip();
+    ctx.fillStyle = '#15151C'; ctx.fillRect(cx, cy, r.w, r.h);
+    drawCollageCell(ctx, { x: cx, y: cy, w: r.w, h: r.h }, cell, idx);
+    ctx.restore();
+    ctx.restore();
+  }
+  function fitFontSize(ctx, text, base, maxW, weight) {
+    var size = base, w = 0;
+    for (var i = 0; i < 16; i++) {
+      ctx.font = weight + ' ' + Math.round(size) + 'px ' + FONT_KO;
+      try { w = ctx.measureText(text).width; } catch (e) { w = size * text.length * 0.9; }
+      if (w <= maxW || size <= 12) break;
+      size -= Math.max(1, size * 0.08);
+    }
+    return Math.max(10, Math.round(size));
+  }
+  function renderCollage(canvas, opt) {
+    opt = opt || {};
+    if (!canvas) return null;
+    var c = col || defaultCollage();
+    var dims = colDims(c.ratio);
+    var outW, outH;
+    if (opt.exact) { outW = dims.w; outH = dims.h; }
+    else { var md = opt.maxDim || 720; var sc = Math.min(1, md / Math.max(dims.w, dims.h)); outW = Math.max(1, Math.round(dims.w * sc)); outH = Math.max(1, Math.round(dims.h * sc)); }
+    if (canvas.width !== outW) canvas.width = outW;
+    if (canvas.height !== outH) canvas.height = outH;
+    var ctx = null; try { ctx = canvas.getContext('2d'); } catch (err) { ctx = null; }
+    if (!ctx) return { w: outW, h: outH, ctx: null, rects: [] };
+    var S = outW / dims.w;
+    var gap = c.gap * S, radius = c.radius * S;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    paintCollageFrame(ctx, outW, outH, c.frame);
+    var rects = colRects(outW, outH, c.layout, gap);
+    var isPol = c.layout === 'polaroid';
+    for (var i = 0; i < rects.length; i++) {
+      var r = rects[i], cell = c.cells[i] || freshColCell();
+      if (isPol) { drawPolaroidCell(ctx, r, cell, i); continue; }
+      ctx.save();
+      rrectPath(ctx, r.x, r.y, r.w, r.h, Math.max(0, Math.min(radius, r.w / 2, r.h / 2)));
+      ctx.fillStyle = '#15151C'; ctx.fill(); ctx.clip();
+      drawCollageCell(ctx, r, cell, i);
+      ctx.restore();
+    }
+    if (c.filter && c.filter !== 'none') { try { applyPixelPass(ctx, outW, outH, filterTransformOf(c.filter)); } catch (e1) {} }
+    /* 날짜 스탬프 · 한 줄 문구 */
+    var u = outW / 1080;
+    var pad = Math.round(22 * u);
+    var dateW = 0;
+    if (c.date) {
+      var dstr = todayStr().replace(/-/g, '.');
+      try { ctx.font = '800 ' + Math.round(26 * u) + 'px ' + FONT_KO; dateW = ctx.measureText(dstr).width; } catch (e2) { dateW = dstr.length * 16 * u; }
+      var pillH = Math.round(40 * u), pillW = dateW + 46 * u;
+      var px1 = outW - pad, py = outH - pad - pillH / 2;
+      ctx.save();
+      ctx.fillStyle = 'rgba(10,10,16,0.72)';
+      rrectPath(ctx, px1 - pillW, py - pillH / 2, pillW, pillH, pillH / 2); ctx.fill();
+      ctx.fillStyle = '#FF6B85';
+      ctx.beginPath(); ctx.arc(px1 - pillW + 17 * u, py, 5.5 * u, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F2F2F6'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.font = '800 ' + Math.round(26 * u) + 'px ' + FONT_KO;
+      ctx.fillText(dstr, px1 - 13 * u, py + 1 * u);
+      ctx.restore();
+      dateW = pillW;
+    }
+    var cap = trimStr(c.caption).slice(0, 30);
+    if (cap) {
+      ctx.save();
+      var maxCapW = outW - pad * 2 - (c.date ? dateW + 12 * u : 0);
+      var fs = fitFontSize(ctx, cap, 28 * u, maxCapW - 36 * u, '800');
+      ctx.font = '800 ' + fs + 'px ' + FONT_KO;
+      var cw = 0; try { cw = ctx.measureText(cap).width; } catch (e3) { cw = fs * cap.length * 0.9; }
+      var boxW = Math.min(maxCapW, cw + 36 * u), boxH = Math.round(Math.max(fs * 1.5, 40 * u));
+      var bx = pad, by = outH - pad - boxH;
+      ctx.fillStyle = 'rgba(10,10,16,0.72)';
+      rrectPath(ctx, bx, by, boxW, boxH, 12 * u); ctx.fill();
+      ctx.fillStyle = '#F2F2F6'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(cap, bx + 18 * u, by + boxH / 2 + 1 * u);
+      ctx.restore();
+    }
+    if (c.stickers && c.stickers.length) drawStickers(ctx, outW, outH, { stickers: c.stickers });
+    if (opt.showSel && rects[c.sel]) {
+      var sr = rects[c.sel];
+      ctx.save();
+      ctx.translate(sr.x + sr.w / 2, sr.y + sr.h / 2);
+      ctx.rotate((sr.rot || 0) * Math.PI / 180);
+      ctx.strokeStyle = '#FF6B85'; ctx.lineWidth = Math.max(3, 6 * S); ctx.setLineDash([14 * S, 9 * S]);
+      rrectPath(ctx, -sr.w / 2 - 3 * S, -sr.h / 2 - 3 * S, sr.w + 6 * S, sr.h + 6 * S, Math.max(2, Math.min(radius + 4 * S, sr.w / 2, sr.h / 2)));
+      ctx.stroke(); ctx.restore();
+    }
+    return { w: outW, h: outH, ctx: ctx, rects: rects };
+  }
+  function renderCollagePreview() {
+    var canvas = $('#cl-canvas'); if (!canvas || !col) return null;
+    var res = renderCollage(canvas, { maxDim: 720, showSel: true });
+    if (res) clPreview = { w: res.w, h: res.h, rects: res.rects || [] };
+    return res;
+  }
+  function requestCollageRender() {
+    if (typeof requestAnimationFrame !== 'function') { renderCollagePreview(); return; }
+    if (clRaf) return;
+    clRaf = requestAnimationFrame(function () { clRaf = 0; renderCollagePreview(); });
+  }
+
+  /* ── 콜라주: 동작 ──────────────────────────────────────── */
+  function colCell() { return col.cells[col.sel] || (col.cells[col.sel] = freshColCell()); }
+  function setColLayout(id) {
+    if (!COLLAGE_LAYOUTS[id]) return null;
+    col.layout = id; col.sel = clamp(col.sel, 0, collageCellCount() - 1); colSwapArm = null;
+    syncCollageUI(); persist(); requestCollageRender();
+    return id;
+  }
+  function setColRatio(r) { if (!COLLAGE_RATIOS[r]) return null; col.ratio = r; syncCollageUI(); persist(); requestCollageRender(); return r; }
+  function setColGap(v) { col.gap = clamp(Math.round(Number(v) || 0), 0, 28); syncCollageUI(); persist(); requestCollageRender(); return col.gap; }
+  function setColRadius(v) { col.radius = clamp(Math.round(Number(v) || 0), 0, 32); syncCollageUI(); persist(); requestCollageRender(); return col.radius; }
+  function setColFrame(id) { if (COLLAGE_FRAME_IDS.indexOf(id) < 0) return null; col.frame = id; syncCollageUI(); persist(); requestCollageRender(); return id; }
+  function setColFilter(id) { if (!FILTERS[id]) return null; col.filter = id; syncCollageUI(); persist(); requestCollageRender(); return id; }
+  function setColDate(onf) { col.date = !!onf; syncCollageUI(); persist(); requestCollageRender(); return col.date; }
+  function setColCaption(s) { col.caption = trimStr(String(s == null ? '' : s)).slice(0, 30); persist(); requestCollageRender(); return col.caption; }
+  function setColFmt(f) { colFmt = f === 'jpg' ? 'jpg' : 'png'; syncCollageUI(); return colFmt; }
+  function setColZoom(v) { colCell().zoom = clamp(Math.round(Number(v) || 100), 100, 250); syncCollageUI(); persist(); requestCollageRender(); return colCell().zoom; }
+  function setColOx(v) { colCell().ox = clamp(Math.round(Number(v) || 0), -100, 100); syncCollageUI(); persist(); requestCollageRender(); return colCell().ox; }
+  function setColOy(v) { colCell().oy = clamp(Math.round(Number(v) || 0), -100, 100); syncCollageUI(); persist(); requestCollageRender(); return colCell().oy; }
+  function setColFit(f) { colCell().fit = f === 'contain' ? 'contain' : 'cover'; syncCollageUI(); persist(); requestCollageRender(); return colCell().fit; }
+  function swapColCells(a, b) {
+    if (a === b || a < 0 || b < 0 || a >= COLLAGE_MAX_CELLS || b >= COLLAGE_MAX_CELLS) return false;
+    var t = col.cells[a]; col.cells[a] = col.cells[b]; col.cells[b] = t;
+    return true;
+  }
+  function selectColCell(idx) {
+    var n = collageCellCount(); idx = clamp(Math.round(Number(idx) || 0), 0, n - 1);
+    if (colSwapArm != null) {
+      var a = colSwapArm; colSwapArm = null;
+      if (a !== idx) {
+        swapColCells(a, idx); col.sel = idx;
+        syncCollageUI(); persist(); requestCollageRender();
+        toast('칸 ' + (a + 1) + ' ↔ 칸 ' + (idx + 1) + ' 맞바꿨어요');
+        return idx;
+      }
+      syncCollageUI(); toast('같은 칸이라 바꾸지 않았어요'); return idx;
+    }
+    col.sel = idx; syncCollageUI(); persist(); requestCollageRender();
+    return col.sel;
+  }
+  function armColSwap() {
+    if (colSwapArm != null) { colSwapArm = null; syncCollageUI(); toast('칸 맞바꾸기를 취소했어요'); return false; }
+    colSwapArm = col.sel; syncCollageUI();
+    toast('바꿀 다른 칸을 탭하세요 (칸 ' + (col.sel + 1) + ' ↔ ?)');
+    return true;
+  }
+  function addColSticker(emoji, opt) {
+    opt = opt || {};
+    emoji = String(emoji || '').trim(); if (!emoji) return null;
+    if (col.stickers.length >= MAX_COL_STICKER) { toast('콜라주 스티커는 최대 ' + MAX_COL_STICKER + '개까지 넣을 수 있어요'); return null; }
+    var n = col.stickers.length; var off = ((n % 5) - 2) * 0.06;
+    var s = normalizeSticker({ id: uid('cs'), emoji: emoji, x: opt.x != null ? opt.x : clamp(0.5 + off, 0.1, 0.9), y: opt.y != null ? opt.y : clamp(0.5 - off, 0.1, 0.9), size: opt.size != null ? opt.size : 0.14 });
+    if (!s) return null;
+    col.stickers.push(s); persist(); requestCollageRender();
+    return s;
+  }
+  function undoColSticker() {
+    if (!col.stickers.length) { toast('지울 스티커가 없어요'); return false; }
+    var s = col.stickers.pop(); persist(); requestCollageRender(); toast('마지막 스티커(' + s.emoji + ')를 지웠어요'); return true;
+  }
+  function fillColSamples() {
+    var n = collageCellCount();
+    for (var i = 0; i < n; i++) { var c = col.cells[i]; c.src = 'sample'; c.zoom = 100; c.ox = 0; c.oy = 0; c.fit = 'cover'; loadRefImage('sample'); }
+    syncCollageUI(); persist(); requestCollageRender();
+    toast('샘플 일러스트로 ' + n + '칸을 채웠어요');
+    return n;
+  }
+  /* 갤러리/다중 사진: 선택한 칸부터 차례로 채우고 남으면 처음 칸부터 돌아가며 채운다 */
+  function colFillFiles(list, cb) {
+    var arr = Array.prototype.slice.call(list || []);
+    if (!arr.length) return 0;
+    var n = collageCellCount();
+    var start = col.sel; var idx = 0, done = 0;
+    (function next() {
+      if (idx >= arr.length) { syncCollageUI(); persist(); requestCollageRender(); toast(done + '장을 채웠어요'); if (cb) cb(done); return; }
+      var f = arr[idx++], slot = (start + idx - 1) % n;
+      readImageFile(f, 1200, 0.86, function (out) {
+        if (!out) { next(); return; }
+        storeImportedRef('cls-', out, function (ref) {
+          if (ref) { var c = col.cells[slot]; c.src = ref; c.zoom = 100; c.ox = 0; c.oy = 0; c.fit = 'cover'; done++; }
+          next();
+        });
+      });
+    })();
+    return arr.length;
+  }
+
+  /* ── 콜라주: 내보내기 · 보관함 · 공유 · 편집으로 보내기 ── */
+  function collageThumb() {
+    try {
+      var tc = document.createElement('canvas');
+      var tr = renderCollage(tc, { maxDim: 300 });
+      if (tr && tr.ctx) return tc.toDataURL('image/jpeg', 0.8);
+    } catch (e) {}
+    return '';
+  }
+  function collageDataUrl(fmt) {
+    fmt = fmt === 'jpg' ? 'jpg' : 'png';
+    try {
+      var c = document.createElement('canvas');
+      var res = renderCollage(c, { exact: true });
+      if (!res || !res.ctx) return '';
+      return c.toDataURL(fmt === 'jpg' ? 'image/jpeg' : 'image/png', fmt === 'jpg' ? 0.92 : undefined);
+    } catch (e) { return ''; }
+  }
+  function collageTitle() { return '콜라주 · ' + layoutName(col.layout); }
+  function colFileName(fmt) { return 'SweetSeonu_Photoshop_collage_' + todayStr().replace(/-/g, '') + '.' + (fmt === 'jpg' ? 'jpg' : 'png'); }
+  function saveCollageDownload() {
+    var url = collageDataUrl(colFmt);
+    if (!url) { toast('저장할 콜라주를 만들지 못했어요'); return false; }
+    var name = colFileName(colFmt), mime = colFmt === 'jpg' ? 'image/jpeg' : 'image/png';
+    var b = bridge();
+    if (b && b.saveFile) { try { b.saveFile(url, name, mime); toast('갤러리 Pictures/스위트서누에 저장했어요 · ' + name); return true; } catch (e) {} }
+    downloadDataUrl(url, name);
+    toast((colFmt === 'jpg' ? 'JPG' : 'PNG') + '를 내려받았어요 · ' + name);
+    return true;
+  }
+  function shareCollage() {
+    var url = collageDataUrl(colFmt);
+    if (!url) { toast('공유할 콜라주를 만들지 못했어요'); return false; }
+    var name = colFileName(colFmt), mime = colFmt === 'jpg' ? 'image/jpeg' : 'image/png';
+    var d = colDims(col.ratio);
+    var text = APP_NAME + ' 🧩\n콜라주 · ' + layoutName(col.layout) + ' · ' + d.w + '×' + d.h + '\n' + state.me.name + ' ' + state.me.handle + '\n' + APP_URL;
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(url, name, mime, text); toast('공유 창을 열었어요'); return true; } catch (e) {} }
+    downloadDataUrl(url, name); openShareFallback(text);
+    toast('이미지를 저장하고 공유 문구를 열었어요');
+    return true;
+  }
+  function saveCollageToVault(cb) {
+    var fmt = colFmt === 'jpg' ? 'jpg' : 'png';
+    var url = collageDataUrl(fmt);
+    if (!url) { toast('보관함에 저장할 콜라주를 만들지 못했어요'); if (cb) cb(null); return null; }
+    var dims = colDims(col.ratio);
+    var thumb = collageThumb() || url;
+    var id = uid('work');
+    var rec = {
+      id: id, ts: Date.now(), date: todayStr(), kind: 'collage', title: collageTitle(),
+      fmt: fmt, w: dims.w, h: dims.h, filter: col.filter, crop: 'orig',
+      edit: freshEdit(), collage: clone(col), srcRef: 'sample', thumb: thumb, dataUrl: url
+    };
+    workPut(rec, function (ok) {
+      if (!ok) toast('보관함 저장에 실패했어요 (저장 공간을 확인해 주세요)');
+      works = works.filter(function (x) { return x.id !== rec.id; });
+      works.unshift(rec);
+      works.sort(function (a, b) { return b.ts - a.ts; });
+      if (works.length > MAX_WORKS) { var drop = works.splice(MAX_WORKS); drop.forEach(function (d) { workDel(d.id); }); }
+      renderWorks();
+      if (ok) toast('보관함에 콜라주를 저장했어요 · ' + works.length + '개 (새로고침 후에도 유지돼요)');
+      if (cb) cb(rec);
+    });
+    return rec;
+  }
+  function applyEditorSource(url, msg) {
+    url = String(url || '');
+    if (url.indexOf('data:image/') !== 0) return false;
+    state.srcRef = 'idb:cur-src'; curSrcDataUrl = url;
+    hist.undo = []; hist.redo = []; updateHistUI();
+    if (compareOn) setCompare(false);
+    edit = state.edit = freshEdit();
+    syncEditorUI(); persistNow(); setTool('adjust'); switchTab('edit');
+    downscaleDataUrl(url, 1600, 0.92, function (out) {
+      curSrcDataUrl = out;
+      mediaPut('cur-src', out, function () {});
+      loadImage(out, function (im) { if (im) { srcImg = im; srcReady = true; requestRender(); } });
+    });
+    if (msg) toast(msg);
+    return true;
+  }
+  function sendCollageToEdit(urlOverride) {
+    var url = urlOverride || collageDataUrl('jpg');
+    if (!url) { toast('편집으로 보낼 콜라주를 만들지 못했어요'); return false; }
+    return applyEditorSource(url, '콜라주를 편집 스튜디오로 보냈어요 — 조정·브러시·텍스트로 이어서 편집해 보세요');
+  }
+
+  /* ── 보관함에서 고르기 (콜라주 칸 · 믹스 레이어) ─────────── */
+  function renderPickWork() {
+    var host = $('#pickwork-list'); if (!host) return;
+    setHTML(host, works.map(function (w) {
+      var kind = WORK_KINDS.indexOf(w.kind) >= 0 ? w.kind : 'edit';
+      return '<li class="pick-item"><button class="pick-btn" type="button" data-pick-id="' + esc(w.id) + '">' +
+        '<img src="' + esc(w.thumb) + '" width="120" height="120" loading="lazy" decoding="async" alt="보관함 작업">' +
+        '<span class="pick-meta"><b>' + esc(w.title) + '</b><small>' + esc(w.date) + ' · ' + esc(WORK_KIND_LABEL[kind]) + ' · ' + (w.w || 0) + '×' + (w.h || 0) + '</small></span>' +
+      '</button></li>';
+    }).join(''));
+    var emp = $('#pickwork-empty'); if (emp) emp.hidden = works.length > 0;
+  }
+  function openPickWork(target) {
+    if (!works.length) { toast('보관함이 비어 있어요 — 먼저 작업을 보관함에 저장해 주세요'); return false; }
+    pickTarget = target; renderPickWork(); openScrim('sheet-pickwork'); return true;
+  }
+  function pickWorkInto(id) {
+    var w = findWork(id); if (!w || !pickTarget) return false;
+    var t = pickTarget; pickTarget = null;
+    closeScrim('sheet-pickwork');
+    downscaleDataUrl(w.dataUrl, 1200, 0.86, function (out) {
+      storeImportedRef(t.type === 'col' ? 'cls-' : 'mxs-', out, function (ref) {
+        if (!ref) { toast('보관함 작업을 불러오지 못했어요'); return; }
+        if (t.type === 'col') {
+          var c = col.cells[t.idx]; c.src = ref; c.zoom = 100; c.ox = 0; c.oy = 0;
+          syncCollageUI(); persist(); requestCollageRender();
+          toast('보관함 작업을 칸 ' + (t.idx + 1) + '에 넣었어요');
+        } else if (t.type === 'l1' || t.type === 'l2') {
+          if (t.type === 'l1') mix.l1.src = ref; else mix.l2.src = ref;
+          syncMixUI(); persist(); requestMixRender();
+          toast('보관함 작업을 ' + (t.type === 'l1' ? 'Layer 1' : 'Layer 2') + '에 넣었어요');
+        }
+      });
+    });
+    return true;
+  }
+
+  /* ── 콜라주: 캔버스 포인터 (칸 선택 · 스티커 드래그) ─────── */
+  function canvasPosIn(cv, ev) {
+    if (!cv) return { x: 0.5, y: 0.5 };
+    var rect = cv.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0) return { x: 0.5, y: 0.5 };
+    var cx = ev.clientX != null ? ev.clientX : 0, cy = ev.clientY != null ? ev.clientY : 0;
+    return { x: round4(clamp((cx - rect.left) / rect.width, 0, 1)), y: round4(clamp((cy - rect.top) / rect.height, 0, 1)) };
+  }
+  function hitCollageCell(nx, ny) {
+    var p = clPreview; if (!p || !p.rects || !p.w) return -1;
+    var px = nx * p.w, py = ny * p.h;
+    for (var i = p.rects.length - 1; i >= 0; i--) {
+      var r = p.rects[i];
+      var dx = px - (r.x + r.w / 2), dy = py - (r.y + r.h / 2);
+      if (r.rot) {
+        var a = -r.rot * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+        var rx2 = dx * ca - dy * sa, ry2 = dx * sa + dy * ca;
+        dx = rx2; dy = ry2;
+      }
+      if (Math.abs(dx) <= r.w / 2 && Math.abs(dy) <= r.h / 2) return i;
+    }
+    return -1;
+  }
+  var clDrag = null;
+  function onClDown(ev) {
+    var cv = $('#cl-canvas'); if (!cv || !col) return;
+    var p = canvasPosIn(cv, ev);
+    for (var i = col.stickers.length - 1; i >= 0; i--) {
+      var s = col.stickers[i], half = (s.size || 0.14) * 0.62;
+      if (Math.abs(p.x - s.x) <= half && Math.abs(p.y - s.y) <= half) {
+        if (ev.preventDefault) ev.preventDefault();
+        clDrag = { target: s, ox: s.x, oy: s.y, sx: p.x, sy: p.y };
+        try { if (ev.pointerId != null && cv.setPointerCapture) cv.setPointerCapture(ev.pointerId); } catch (e) {}
+        return;
+      }
+    }
+    var hit = hitCollageCell(p.x, p.y);
+    if (hit >= 0) selectColCell(hit);
+  }
+  function onClMove(ev) {
+    if (!clDrag) return;
+    var p = canvasPosIn($('#cl-canvas'), ev);
+    var t = clDrag.target;
+    t.x = round4(clamp(clDrag.ox + (p.x - clDrag.sx), 0.03, 0.97));
+    t.y = round4(clamp(clDrag.oy + (p.y - clDrag.sy), 0.04, 0.96));
+    requestCollageRender();
+  }
+  function onClUp() { if (!clDrag) return; clDrag = null; persist(); requestCollageRender(); }
+
+  /* ── 믹스: 블렌드 · 마스크 · 빛/질감 · 렌더 ───────────────── */
+  function blendOp(id) { return BLEND_IDS.indexOf(id) >= 0 ? id : 'source-over'; }
+  function heartPath(ctx, cx, cy, s) {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + s * 0.92);
+    ctx.bezierCurveTo(cx - s * 1.45, cy - s * 0.05, cx - s * 0.78, cy - s * 1.18, cx, cy - s * 0.40);
+    ctx.bezierCurveTo(cx + s * 0.78, cy - s * 1.18, cx + s * 1.45, cy - s * 0.05, cx, cy + s * 0.92);
+    ctx.closePath();
+  }
+  function applyMixMask(octx, W, H, mask) {
+    if (!mask || mask === 'full') return;
+    octx.save();
+    octx.globalCompositeOperation = 'destination-in';
+    try {
+      if (mask === 'circle') {
+        var rr = Math.min(W, H) * 0.48;
+        var g = octx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, rr);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.86, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        octx.fillStyle = g; octx.fillRect(0, 0, W, H);
+      } else if (mask === 'heart') {
+        octx.fillStyle = '#000';
+        heartPath(octx, W / 2, H * 0.47, Math.min(W, H) * 0.25); octx.fill();
+      } else if (mask === 'diag') {
+        var dg = octx.createLinearGradient(0, 0, W, H);
+        dg.addColorStop(0, 'rgba(0,0,0,1)'); dg.addColorStop(0.55, 'rgba(0,0,0,0.55)'); dg.addColorStop(1, 'rgba(0,0,0,0)');
+        octx.fillStyle = dg; octx.fillRect(0, 0, W, H);
+      } else if (mask === 'bottom') {
+        var bg = octx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, 'rgba(0,0,0,0)'); bg.addColorStop(0.45, 'rgba(0,0,0,0.35)'); bg.addColorStop(1, 'rgba(0,0,0,1)');
+        octx.fillStyle = bg; octx.fillRect(0, 0, W, H);
+      }
+    } catch (e) {}
+    octx.restore();
+  }
+  function mixRand(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function drawMixLight(ctx, W, H, light) {
+    if (!light || light === 'none') return;
+    ctx.save();
+    try {
+      if (light === 'rose') {
+        ctx.globalCompositeOperation = 'screen';
+        var g1 = ctx.createRadialGradient(W * 0.86, H * 0.12, 0, W * 0.86, H * 0.12, W * 0.62);
+        g1.addColorStop(0, 'rgba(255,107,133,0.62)'); g1.addColorStop(0.45, 'rgba(255,107,133,0.22)'); g1.addColorStop(1, 'rgba(255,107,133,0)');
+        ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+        var g2 = ctx.createRadialGradient(W * 0.08, H * 0.9, 0, W * 0.08, H * 0.9, W * 0.56);
+        g2.addColorStop(0, 'rgba(140,120,255,0.42)'); g2.addColorStop(1, 'rgba(140,120,255,0)');
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      } else if (light === 'bokeh') {
+        ctx.globalCompositeOperation = 'screen';
+        var rnd = mixRand(20261230);
+        var cols = ['255,107,133', '230,188,116', '198,202,216', '180,140,255', '255,140,166'];
+        for (var i = 0; i < 26; i++) {
+          var x = rnd() * W, y = rnd() * H, r = (0.02 + rnd() * 0.055) * W, c = cols[Math.floor(rnd() * cols.length)], a = 0.18 + rnd() * 0.30;
+          var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, 'rgba(' + c + ',' + a.toFixed(3) + ')'); g.addColorStop(0.72, 'rgba(' + c + ',' + (a * 0.55).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + c + ',0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (light === 'grain') {
+        var t = Math.max(64, Math.round(W / 5));
+        var tc = document.createElement('canvas'); tc.width = t; tc.height = t;
+        var tx = tc.getContext('2d'); if (!tx) { ctx.restore(); return; }
+        var img = tx.createImageData(t, t); var d = img.data; var rn = mixRand(777);
+        for (var p = 0; p < d.length; p += 4) { var v = Math.floor(rn() * 255); d[p] = v; d[p + 1] = v; d[p + 2] = v; d[p + 3] = 255; }
+        tx.putImageData(img, 0, 0);
+        var pat = ctx.createPattern(tc, 'repeat');
+        if (pat) { ctx.globalAlpha = 0.22; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = pat; ctx.fillRect(0, 0, W, H); }
+      } else if (light === 'leak') {
+        ctx.globalCompositeOperation = 'screen';
+        var l1 = ctx.createRadialGradient(W * 0.04, H * 0.22, 0, W * 0.04, H * 0.22, W * 0.58);
+        l1.addColorStop(0, 'rgba(255,138,91,0.62)'); l1.addColorStop(0.5, 'rgba(255,110,90,0.22)'); l1.addColorStop(1, 'rgba(255,110,90,0)');
+        ctx.fillStyle = l1; ctx.fillRect(0, 0, W, H);
+        var l2 = ctx.createRadialGradient(W * 0.96, H * 0.72, 0, W * 0.96, H * 0.72, W * 0.52);
+        l2.addColorStop(0, 'rgba(255,80,120,0.5)'); l2.addColorStop(1, 'rgba(255,80,120,0)');
+        ctx.fillStyle = l2; ctx.fillRect(0, 0, W, H);
+        var l3 = ctx.createRadialGradient(W * 0.5, 0, 0, W * 0.5, 0, W * 0.42);
+        l3.addColorStop(0, 'rgba(255,214,160,0.4)'); l3.addColorStop(1, 'rgba(255,214,160,0)');
+        ctx.fillStyle = l3; ctx.fillRect(0, 0, W, H);
+      }
+    } catch (e) {}
+    ctx.restore();
+  }
+  function renderMix(canvas, opt) {
+    opt = opt || {};
+    if (!canvas) return null;
+    var m = mix || defaultMix();
+    var dims = mxDims(m.ratio);
+    var outW, outH;
+    if (opt.exact) { outW = dims.w; outH = dims.h; }
+    else { var md = opt.maxDim || 720; var sc = Math.min(1, md / Math.max(dims.w, dims.h)); outW = Math.max(1, Math.round(dims.w * sc)); outH = Math.max(1, Math.round(dims.h * sc)); }
+    if (canvas.width !== outW) canvas.width = outW;
+    if (canvas.height !== outH) canvas.height = outH;
+    var ctx = null; try { ctx = canvas.getContext('2d'); } catch (err) { ctx = null; }
+    if (!ctx) return { w: outW, h: outH, ctx: null };
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#0D0D12'; ctx.fillRect(0, 0, outW, outH);
+    var im1 = loadRefImage(m.l1.src || 'sample:cover');
+    if (im1) drawCoverInRect(ctx, im1, 0, 0, outW, outH, { fit: 'cover', zoom: 1, ox: 0, oy: 0 });
+    var im2 = loadRefImage(m.l2.src || 'sample:lead');
+    if (im2) {
+      var ov = document.createElement('canvas'); ov.width = outW; ov.height = outH;
+      var octx = null; try { octx = ov.getContext('2d'); } catch (e2) { octx = null; }
+      if (octx) {
+        octx.setTransform(1, 0, 0, 1, 0, 0);
+        var iw = im2.naturalWidth || im2.width || outW, ih = im2.naturalHeight || im2.height || outH;
+        var baseS = Math.max(outW / iw, outH / ih);
+        var sc2 = baseS * (clamp(Number(m.size) || 100, 40, 180) / 100);
+        var dw = iw * sc2, dh = ih * sc2;
+        var cx = outW / 2 + (Number(m.l2.ox) || 0) * outW, cy = outH / 2 + (Number(m.l2.oy) || 0) * outH;
+        octx.save();
+        octx.imageSmoothingEnabled = true; octx.imageSmoothingQuality = 'high';
+        octx.translate(cx, cy);
+        octx.rotate((Number(m.rot) || 0) * Math.PI / 180);
+        /* 같은 일러스트의 샘플 Layer 2는 좌우 반전해 이중노출 차이를 보이게 한다 */
+        if (m.l2.src === 'sample:lead' || m.l2.src === 'sample:me') octx.scale(-1, 1);
+        try { octx.drawImage(im2, -dw / 2, -dh / 2, dw, dh); } catch (e4) {}
+        octx.restore();
+        applyMixMask(octx, outW, outH, m.mask);
+        ctx.save();
+        ctx.globalAlpha = clamp(Number(m.opacity) || 0, 0, 100) / 100;
+        ctx.globalCompositeOperation = blendOp(m.blend);
+        try { ctx.drawImage(ov, 0, 0); } catch (e3) {}
+        ctx.restore();
+      }
+    }
+    drawMixLight(ctx, outW, outH, m.light);
+    return { w: outW, h: outH, ctx: ctx };
+  }
+  function renderMixPreview() {
+    var canvas = $('#mx-canvas'); if (!canvas || !mix) return null;
+    return renderMix(canvas, { maxDim: 720 });
+  }
+  function requestMixRender() {
+    if (typeof requestAnimationFrame !== 'function') { renderMixPreview(); return; }
+    if (mxRaf) return;
+    mxRaf = requestAnimationFrame(function () { mxRaf = 0; renderMixPreview(); });
+  }
+
+  /* ── 믹스: 동작 ────────────────────────────────────────── */
+  function setMxRatio(r) { if (!MIX_RATIOS[r]) return null; mix.ratio = r; syncMixUI(); persist(); requestMixRender(); return r; }
+  function setMxFmt(f) { mxFmt = f === 'jpg' ? 'jpg' : 'png'; syncMixUI(); return mxFmt; }
+  function setMxBlend(id) { if (BLEND_IDS.indexOf(id) < 0) return null; mix.blend = id; syncMixUI(); persist(); requestMixRender(); return id; }
+  function setMxOpacity(v) { mix.opacity = clamp(Math.round(Number(v) || 0), 0, 100); syncMixUI(); persist(); requestMixRender(); return mix.opacity; }
+  function setMxSize(v) { mix.size = clamp(Math.round(Number(v) || 100), 40, 180); syncMixUI(); persist(); requestMixRender(); return mix.size; }
+  function setMxRot(v) { mix.rot = clamp(Math.round(Number(v) || 0), -180, 180); syncMixUI(); persist(); requestMixRender(); return mix.rot; }
+  function setMxMask(id) { if (MIX_MASK_IDS.indexOf(id) < 0) return null; mix.mask = id; syncMixUI(); persist(); requestMixRender(); return id; }
+  function setMxLight(id) { if (MIX_LIGHT_IDS.indexOf(id) < 0) return null; mix.light = id; syncMixUI(); persist(); requestMixRender(); return id; }
+  function applyMixPreset(id) {
+    var p = null; for (var i = 0; i < MIX_PRESETS.length; i++) if (MIX_PRESETS[i].id === id) p = MIX_PRESETS[i];
+    if (!p) return null;
+    mix.blend = p.blend; mix.opacity = p.opacity; mix.size = p.size; mix.rot = p.rot; mix.mask = p.mask; mix.light = p.light;
+    syncMixUI(); persist(); requestMixRender();
+    toast('프리셋 "' + p.name + '" 적용 — 투명도 ' + p.opacity + '% · ' + blendName(p.blend) + ' · ' + maskName(p.mask));
+    return p.id;
+  }
+  function setMixLayerSrc(which, src) {
+    src = normSrc(src); if (!src) return null;
+    if (which === 'l1' || which === 1) mix.l1.src = src; else mix.l2.src = src;
+    loadRefImage(src); syncMixUI(); persist(); requestMixRender();
+    return src;
+  }
+  function swapMixLayers() {
+    var t = mix.l1.src; mix.l1.src = mix.l2.src; mix.l2.src = t;
+    loadRefImage(mix.l1.src); loadRefImage(mix.l2.src);
+    syncMixUI(); persist(); requestMixRender();
+    toast('Layer 1 ↔ Layer 2를 바꿨어요');
+    return [mix.l1.src, mix.l2.src];
+  }
+  function handleMixFile(which, file) {
+    if (!file) return false;
+    if (file.type && String(file.type).indexOf('image/') !== 0) { toast('이미지 파일만 고를 수 있어요'); return false; }
+    var isL1 = (which === 1 || which === 'l1');
+    readImageFile(file, 1400, 0.9, function (out) {
+      if (!out) { toast('사진을 읽지 못했어요'); return; }
+      storeImportedRef('mxs-', out, function (ref) {
+        if (!ref) { toast('사진을 저장하지 못했어요'); return; }
+        if (isL1) mix.l1.src = ref; else mix.l2.src = ref;
+        loadRefImage(ref); syncMixUI(); persist(); requestMixRender();
+        toast((isL1 ? 'Layer 1' : 'Layer 2') + '에 사진을 넣었어요');
+      });
+    });
+    return true;
+  }
+
+  /* ── 믹스: 내보내기 · 보관함 · 공유 · 편집으로 보내기 ────── */
+  function mixDataUrl(fmt) {
+    fmt = fmt === 'jpg' ? 'jpg' : 'png';
+    try {
+      var c = document.createElement('canvas');
+      var res = renderMix(c, { exact: true });
+      if (!res || !res.ctx) return '';
+      return c.toDataURL(fmt === 'jpg' ? 'image/jpeg' : 'image/png', fmt === 'jpg' ? 0.92 : undefined);
+    } catch (e) { return ''; }
+  }
+  function mixTitle() { return '믹스 · ' + blendName(mix.blend); }
+  function mxFileName(fmt) { return 'SweetSeonu_Photoshop_mix_' + todayStr().replace(/-/g, '') + '.' + (fmt === 'jpg' ? 'jpg' : 'png'); }
+  function saveMixDownload() {
+    var url = mixDataUrl(mxFmt);
+    if (!url) { toast('저장할 믹스를 만들지 못했어요'); return false; }
+    var name = mxFileName(mxFmt), mime = mxFmt === 'jpg' ? 'image/jpeg' : 'image/png';
+    var b = bridge();
+    if (b && b.saveFile) { try { b.saveFile(url, name, mime); toast('갤러리 Pictures/스위트서누에 저장했어요 · ' + name); return true; } catch (e) {} }
+    downloadDataUrl(url, name);
+    toast((mxFmt === 'jpg' ? 'JPG' : 'PNG') + '를 내려받았어요 · ' + name);
+    return true;
+  }
+  function shareMix() {
+    var url = mixDataUrl(mxFmt);
+    if (!url) { toast('공유할 믹스를 만들지 못했어요'); return false; }
+    var name = mxFileName(mxFmt), mime = mxFmt === 'jpg' ? 'image/jpeg' : 'image/png';
+    var d = mxDims(mix.ratio);
+    var text = APP_NAME + ' 🧪\n믹스 · ' + blendName(mix.blend) + ' · ' + maskName(mix.mask) + ' · ' + d.w + '×' + d.h + '\n' + state.me.name + ' ' + state.me.handle + '\n' + APP_URL;
+    var b = bridge();
+    if (b && b.shareFile) { try { b.shareFile(url, name, mime, text); toast('공유 창을 열었어요'); return true; } catch (e) {} }
+    downloadDataUrl(url, name); openShareFallback(text);
+    toast('이미지를 저장하고 공유 문구를 열었어요');
+    return true;
+  }
+  function saveMixToVault(cb) {
+    var fmt = mxFmt === 'jpg' ? 'jpg' : 'png';
+    var url = mixDataUrl(fmt);
+    if (!url) { toast('보관함에 저장할 믹스를 만들지 못했어요'); if (cb) cb(null); return null; }
+    var dims = mxDims(mix.ratio);
+    var thumb = '';
+    try {
+      var tc = document.createElement('canvas');
+      var tr = renderMix(tc, { maxDim: 300 });
+      if (tr && tr.ctx) thumb = tc.toDataURL('image/jpeg', 0.8);
+    } catch (e) { thumb = ''; }
+    if (!thumb) thumb = url;
+    var id = uid('work');
+    var rec = {
+      id: id, ts: Date.now(), date: todayStr(), kind: 'mix', title: mixTitle(),
+      fmt: fmt, w: dims.w, h: dims.h, filter: 'none', crop: 'orig',
+      edit: freshEdit(), mix: clone(mix), srcRef: 'sample', thumb: thumb, dataUrl: url
+    };
+    workPut(rec, function (ok) {
+      if (!ok) toast('보관함 저장에 실패했어요 (저장 공간을 확인해 주세요)');
+      works = works.filter(function (x) { return x.id !== rec.id; });
+      works.unshift(rec);
+      works.sort(function (a, b) { return b.ts - a.ts; });
+      if (works.length > MAX_WORKS) { var drop = works.splice(MAX_WORKS); drop.forEach(function (d) { workDel(d.id); }); }
+      renderWorks();
+      if (ok) toast('보관함에 믹스를 저장했어요 · ' + works.length + '개 (새로고침 후에도 유지돼요)');
+      if (cb) cb(rec);
+    });
+    return rec;
+  }
+  function sendMixToEdit(urlOverride) {
+    var url = urlOverride || mixDataUrl('jpg');
+    if (!url) { toast('편집으로 보낼 믹스를 만들지 못했어요'); return false; }
+    return applyEditorSource(url, '믹스를 편집 스튜디오로 보냈어요 — 조정·브러시·텍스트로 이어서 편집해 보세요');
+  }
+  var mxDrag = null;
+  function onMxDown(ev) {
+    var cv = $('#mx-canvas'); if (!cv || !mix) return;
+    if (ev.preventDefault) ev.preventDefault();
+    var p = canvasPosIn(cv, ev);
+    mxDrag = { ox: Number(mix.l2.ox) || 0, oy: Number(mix.l2.oy) || 0, sx: p.x, sy: p.y };
+    try { if (ev.pointerId != null && cv.setPointerCapture) cv.setPointerCapture(ev.pointerId); } catch (e) {}
+  }
+  function onMxMove(ev) {
+    if (!mxDrag) return;
+    var p = canvasPosIn($('#mx-canvas'), ev);
+    mix.l2.ox = round4(clamp(mxDrag.ox + (p.x - mxDrag.sx), -0.6, 0.6));
+    mix.l2.oy = round4(clamp(mxDrag.oy + (p.y - mxDrag.sy), -0.6, 0.6));
+    requestMixRender();
+  }
+  function onMxUp() { if (!mxDrag) return; mxDrag = null; persist(); requestMixRender(); }
+
+  /* ── 콜라주 · 믹스 UI 동기화 ────────────────────────────── */
+  function layoutIcon(layoutId) {
+    if (layoutId === '2h') return '<span class="lyt-ico" style="grid-template-columns:1fr 1fr"><i></i><i></i></span>';
+    if (layoutId === '2v') return '<span class="lyt-ico" style="grid-template-rows:1fr 1fr"><i></i><i></i></span>';
+    if (layoutId === '3l') return '<span class="lyt-ico" style="grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr"><i style="grid-row:1 / 3"></i><i></i><i></i></span>';
+    if (layoutId === '3t') return '<span class="lyt-ico" style="grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr"><i style="grid-column:1 / 3"></i><i></i><i></i></span>';
+    if (layoutId === '4grid') return '<span class="lyt-ico" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr"><i></i><i></i><i></i><i></i></span>';
+    if (layoutId === '4row') return '<span class="lyt-ico" style="grid-template-rows:repeat(4,1fr)"><i></i><i></i><i></i><i></i></span>';
+    if (layoutId === '6grid') return '<span class="lyt-ico" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    if (layoutId === 'polaroid') return '<span class="lyt-ico pol"><i style="left:8%;top:10%;transform:rotate(-7deg)"></i><i style="right:8%;top:16%;transform:rotate(6deg)"></i><i style="left:28%;bottom:6%;transform:rotate(2deg)"></i></span>';
+    return '';
+  }
+  function renderColFrames() {
+    var host = $('#cl-frames'); if (!host) return;
+    setHTML(host, COLLAGE_FRAMES.map(function (fr) {
+      return '<button class="fbtn' + (col.frame === fr.id ? ' is-on' : '') + '" data-frame="' + fr.id + '" type="button"><span class="fsw" style="background:' + fr.css + '"></span><span>' + esc(fr.name) + '</span></button>';
+    }).join(''));
+  }
+  function renderColFilters() {
+    var host = $('#cl-filters'); if (!host) return;
+    setHTML(host, FILTER_IDS.map(function (id) {
+      return '<button class="fitchip' + (col.filter === id ? ' is-on' : '') + '" data-cfilter="' + id + '" type="button">' + esc(FILTERS[id].name) + '</button>';
+    }).join(''));
+  }
+  function renderColStickers() {
+    var host = $('#cl-stickers'); if (!host) return;
+    setHTML(host, STICKERS.map(function (em) {
+      return '<button class="stk" type="button" data-cl-sticker="' + em + '">' + em + '</button>';
+    }).join(''));
+  }
+  function syncCollageUI() {
+    if (!col) return;
+    var n = collageCellCount();
+    col.sel = clamp(col.sel, 0, n - 1);
+    var host = $('#cl-layouts');
+    if (host) setHTML(host, COLLAGE_LAYOUT_IDS.map(function (id) {
+      return '<button class="lyt' + (col.layout === id ? ' is-on' : '') + '" data-layout="' + id + '" type="button">' + layoutIcon(id) + '<span>' + esc(COLLAGE_LAYOUTS[id].name) + '</span></button>';
+    }).join(''));
+    setTxt('cl-layout-now', layoutName(col.layout));
+    var ch = $('#cl-cells');
+    if (ch) {
+      var html = '';
+      for (var i = 0; i < n; i++) html += '<button class="fitchip' + (i === col.sel ? ' is-on' : '') + '" data-cl-cell="' + i + '" type="button">칸 ' + (i + 1) + '</button>';
+      setHTML(ch, html);
+    }
+    var cell = col.cells[col.sel] || freshColCell();
+    setTxt('cl-cell-info', '칸 ' + (col.sel + 1) + ' · ' + refLabel(cell.src));
+    var sels = [['cl-zoom', cell.zoom], ['cl-ox', cell.ox], ['cl-oy', cell.oy], ['cl-gap', col.gap], ['cl-radius', col.radius]];
+    for (var s = 0; s < sels.length; s++) { var inp = document.getElementById(sels[s][0]); if (inp && Number(inp.value) !== Number(sels[s][1])) inp.value = String(sels[s][1]); }
+    setTxt('cl-zoom-v', cell.zoom + '%');
+    setTxt('cl-ox-v', String(cell.ox));
+    setTxt('cl-oy-v', String(cell.oy));
+    setTxt('cl-gap-v', col.gap + 'px');
+    setTxt('cl-radius-v', col.radius + 'px');
+    $$('#cl-fit .fitchip').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-fit') === (cell.fit || 'cover')); });
+    renderColFrames();
+    renderColFilters();
+    setTxt('cl-filter-now', (FILTERS[col.filter] || FILTERS.none).name);
+    setTxt('cl-style-now', frameDef(col.frame).name + ' · ' + (FILTERS[col.filter] || FILTERS.none).name);
+    var dc = $('#cl-date'); if (dc && dc.checked !== !!col.date) dc.checked = !!col.date;
+    var capEl = $('#cl-caption'); if (capEl && capEl.value !== col.caption) capEl.value = col.caption || '';
+    if (!colStkRendered) { colStkRendered = true; renderColStickers(); }
+    $$('#cl-ratio [data-ratio]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-ratio') === col.ratio); });
+    $$('#cl-fmt [data-fmt]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-fmt') === colFmt); });
+    var d = colDims(col.ratio);
+    setTxt('cl-res', d.w + '×' + d.h);
+    setTxt('cl-sel-tag', '칸 ' + (col.sel + 1));
+    var sw = $('#cl-swap-btn');
+    if (sw) {
+      sw.classList.toggle('is-on', colSwapArm != null);
+      var wt = sw.querySelector('.act-t');
+      if (wt) wt.textContent = colSwapArm != null ? ('칸 ' + (colSwapArm + 1) + ' → 다른 칸') : '칸 맞바꾸기';
+    }
+  }
+  function renderMixChips() {
+    var hb = $('#mx-blends');
+    if (hb) setHTML(hb, BLEND_MODES.map(function (b) { return '<button class="fitchip' + (mix.blend === b.id ? ' is-on' : '') + '" data-blend="' + b.id + '" type="button" title="' + b.id + '">' + esc(b.name) + '</button>'; }).join(''));
+    var hm = $('#mx-masks');
+    if (hm) setHTML(hm, MIX_MASKS.map(function (m) { return '<button class="fitchip' + (mix.mask === m.id ? ' is-on' : '') + '" data-mask="' + m.id + '" type="button">' + esc(m.name) + '</button>'; }).join(''));
+    var hl = $('#mx-lights');
+    if (hl) setHTML(hl, MIX_LIGHTS.map(function (l) { return '<button class="fitchip' + (mix.light === l.id ? ' is-on' : '') + '" data-light="' + l.id + '" type="button">' + esc(l.name) + '</button>'; }).join(''));
+  }
+  function mixPresetMatch() {
+    for (var i = 0; i < MIX_PRESETS.length; i++) {
+      var p = MIX_PRESETS[i];
+      if (p.blend === mix.blend && p.opacity === mix.opacity && p.size === mix.size && p.rot === mix.rot && p.mask === mix.mask && p.light === mix.light) return p.id;
+    }
+    return '';
+  }
+  function renderMixPresets() {
+    var host = $('#mx-presets'); if (!host) return;
+    var cur = mixPresetMatch();
+    setHTML(host, MIX_PRESETS.map(function (p) {
+      return '<button class="preset' + (cur === p.id ? ' is-on' : '') + '" data-preset="' + p.id + '" type="button"><span>' + p.emoji + '</span>' + esc(p.name) + '</button>';
+    }).join(''));
+  }
+  function syncMixUI() {
+    if (!mix) return;
+    $$('#mx-ratio [data-ratio]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-ratio') === mix.ratio); });
+    $$('#mx-fmt [data-fmt]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-fmt') === mxFmt); });
+    var d = mxDims(mix.ratio);
+    setTxt('mx-res', d.w + '×' + d.h);
+    renderMixPresets();
+    var cur = mixPresetMatch(), curName = '';
+    for (var i = 0; i < MIX_PRESETS.length; i++) if (MIX_PRESETS[i].id === cur) curName = MIX_PRESETS[i].name;
+    setTxt('mx-preset-now', cur ? curName : '직접 설정');
+    setTxt('mx-l1-name', refLabel(mix.l1.src));
+    setTxt('mx-l2-name', refLabel(mix.l2.src));
+    renderMixChips();
+    setTxt('mx-blend-now', blendLabel(mix.blend));
+    setTxt('mx-mask-now', maskName(mix.mask));
+    setTxt('mx-light-now', lightName(mix.light));
+    var sels = [['mx-opacity', mix.opacity], ['mx-size', mix.size], ['mx-rot', mix.rot]];
+    for (var s = 0; s < sels.length; s++) { var inp = document.getElementById(sels[s][0]); if (inp && Number(inp.value) !== Number(sels[s][1])) inp.value = String(sels[s][1]); }
+    setTxt('mx-opacity-v', mix.opacity + '%');
+    setTxt('mx-size-v', mix.size + '%');
+    setTxt('mx-rot-v', mix.rot + '°');
+  }
+  function bindCanvasPointer(cv, down, move, up) {
+    if (!cv) return;
+    if (window.PointerEvent) {
+      cv.addEventListener('pointerdown', down);
+      cv.addEventListener('pointermove', move);
+      cv.addEventListener('pointerup', up);
+      cv.addEventListener('pointercancel', up);
+    } else {
+      cv.addEventListener('mousedown', down);
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', up);
+      cv.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) down(e.touches[0]); }, { passive: false });
+      cv.addEventListener('touchmove', function (e) { if (e.touches && e.touches[0]) { move(e.touches[0]); if (e.preventDefault) e.preventDefault(); } }, { passive: false });
+      cv.addEventListener('touchend', up);
+    }
+  }
+
   /* ── 탭 전환 ──────────────────────────────────────────────── */
   var activeTab = 'edit';
   function switchTab(name) {
-    if (['edit', 'vault', 'support'].indexOf(name) < 0) name = 'edit';
+    if (['edit', 'collage', 'mix', 'vault', 'support'].indexOf(name) < 0) name = 'edit';
     activeTab = name;
     $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
     $$('#tabbar [data-tab]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-tab') === name); });
+    var sb = $('#btn-support'); if (sb) sb.classList.toggle('is-on', name === 'support');
     try { window.scrollTo(0, 0); } catch (e) {}
     if (name === 'edit') { requestRender(); }
+    if (name === 'collage') { requestCollageRender(); }
+    if (name === 'mix') { requestMixRender(); }
     if (name === 'vault') { renderMe(); renderWorks(); }
     if (name === 'support') { renderSupport(); }
     return name;
@@ -3429,7 +4746,66 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
     on('acc-save', 'click', function () { saveAccount(); });
     on('stmt-save', 'click', function () { saveStatementPng(); });
     on('stmt-share', 'click', function () { shareStatementPng(); });
-    window.addEventListener('resize', function () { requestRender(); });
+
+    /* v1.1.0 — 상단 후원 버튼 · 콜라주 · 믹스 */
+    var supBtn = $('#btn-support');
+    if (supBtn) supBtn.addEventListener('click', function () { switchTab(activeTab === 'support' ? 'edit' : 'support'); });
+
+    on('cl-ratio', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-ratio]') : null; if (b) setColRatio(b.getAttribute('data-ratio')); });
+    on('cl-fmt', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-fmt]') : null; if (b) setColFmt(b.getAttribute('data-fmt')); });
+    on('cl-fill-btn', 'click', function () { var f = $('#cl-file'); if (f) f.click(); });
+    on('cl-file', 'change', function () { colFillFiles(this.files); try { this.value = ''; } catch (e) {} });
+    on('cl-sample-btn', 'click', function () { fillColSamples(); });
+    on('cl-vaultpick-btn', 'click', function () { openPickWork({ type: 'col', idx: col.sel }); });
+    on('cl-swap-btn', 'click', function () { armColSwap(); });
+    on('cl-save-btn', 'click', function () { saveCollageDownload(); });
+    on('cl-vault-btn', 'click', function () { saveCollageToVault(); });
+    on('cl-share-btn', 'click', function () { shareCollage(); });
+    on('cl-to-edit', 'click', function () { sendCollageToEdit(); });
+    on('cl-layouts', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-layout]') : null; if (b) setColLayout(b.getAttribute('data-layout')); });
+    on('cl-cells', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-cl-cell]') : null; if (b) selectColCell(Number(b.getAttribute('data-cl-cell'))); });
+    on('cl-zoom', 'input', function () { setColZoom(this.value); });
+    on('cl-ox', 'input', function () { setColOx(this.value); });
+    on('cl-oy', 'input', function () { setColOy(this.value); });
+    on('cl-gap', 'input', function () { setColGap(this.value); });
+    on('cl-radius', 'input', function () { setColRadius(this.value); });
+    on('cl-fit', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-fit]') : null; if (b) setColFit(b.getAttribute('data-fit')); });
+    on('cl-frames', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-frame]') : null; if (b) setColFrame(b.getAttribute('data-frame')); });
+    on('cl-filters', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-cfilter]') : null; if (b) setColFilter(b.getAttribute('data-cfilter')); });
+    on('cl-date', 'change', function () { setColDate(this.checked); });
+    on('cl-caption', 'input', function () { setColCaption(this.value); });
+    on('cl-stickers', 'click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-cl-sticker]') : null;
+      if (b) { var s = addColSticker(b.getAttribute('data-cl-sticker')); if (s) toast(s.emoji + ' 스티커 추가 — 캔버스에서 끌어 옮겨 보세요'); }
+    });
+    on('cl-stk-undo', 'click', function () { undoColSticker(); });
+    bindCanvasPointer($('#cl-canvas'), onClDown, onClMove, onClUp);
+
+    on('mx-ratio', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-ratio]') : null; if (b) setMxRatio(b.getAttribute('data-ratio')); });
+    on('mx-fmt', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-fmt]') : null; if (b) setMxFmt(b.getAttribute('data-fmt')); });
+    on('mx-save-btn', 'click', function () { saveMixDownload(); });
+    on('mx-vault-btn', 'click', function () { saveMixToVault(); });
+    on('mx-share-btn', 'click', function () { shareMix(); });
+    on('mx-to-edit', 'click', function () { sendMixToEdit(); });
+    on('mx-presets', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-preset]') : null; if (b) applyMixPreset(b.getAttribute('data-preset')); });
+    on('mx-l1-pick', 'click', function () { var f = $('#mx-file1'); if (f) f.click(); });
+    on('mx-l2-pick', 'click', function () { var f = $('#mx-file2'); if (f) f.click(); });
+    on('mx-file1', 'change', function () { handleMixFile(1, this.files && this.files[0]); try { this.value = ''; } catch (e) {} });
+    on('mx-file2', 'change', function () { handleMixFile(2, this.files && this.files[0]); try { this.value = ''; } catch (e) {} });
+    on('mx-l1-vault', 'click', function () { openPickWork({ type: 'l1' }); });
+    on('mx-l2-vault', 'click', function () { openPickWork({ type: 'l2' }); });
+    on('mx-l1-sample', 'click', function () { setMixLayerSrc('l1', 'sample:cover'); });
+    on('mx-l2-sample', 'click', function () { setMixLayerSrc('l2', 'sample:lead'); });
+    on('mx-swap', 'click', function () { swapMixLayers(); });
+    on('mx-blends', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-blend]') : null; if (b) setMxBlend(b.getAttribute('data-blend')); });
+    on('mx-masks', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-mask]') : null; if (b) setMxMask(b.getAttribute('data-mask')); });
+    on('mx-lights', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-light]') : null; if (b) setMxLight(b.getAttribute('data-light')); });
+    on('mx-opacity', 'input', function () { setMxOpacity(this.value); });
+    on('mx-size', 'input', function () { setMxSize(this.value); });
+    on('mx-rot', 'input', function () { setMxRot(this.value); });
+    bindCanvasPointer($('#mx-canvas'), onMxDown, onMxMove, onMxUp);
+    on('pickwork-list', 'click', function (e) { var b = e.target && e.target.closest ? e.target.closest('[data-pick-id]') : null; if (b) pickWorkInto(b.getAttribute('data-pick-id')); });
+    window.addEventListener('resize', function () { requestRender(); requestCollageRender(); requestMixRender(); });
   }
 
   function handleBack() {
@@ -3459,6 +4835,8 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
     applyTheme();
     renderMe();
     syncEditorUI();
+    syncCollageUI();
+    syncMixUI();
     updateHistUI();
     paintTipChips(3000);
     bind();
@@ -3470,6 +4848,8 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
     switchTab('edit');
     setTool('adjust');
     requestRender();
+    requestCollageRender();
+    requestMixRender();
     if (state.srcRef === 'idb:cur-src') { /* 업로드 사진 복원 대기 */ }
   }
 
@@ -3521,6 +4901,34 @@ html[data-theme="dark"] .linkbtn.danger{color:#FF8686}
       openStatement: openStatement, addAccount: openAccountSheet, saveAccount: saveAccount, setDefaultAccount: setDefaultAccount,
       armOrDeleteAccount: armOrDeleteAccount, toggleAccReveal: toggleAccReveal, copyAccount: copyAccount, saveLinksFromSheet: saveLinksFromSheet,
       openDonateLink: openDonateLink, openLinksSheet: openLinksSheet, renderSupport: renderSupport
+    },
+    collage: {
+      state: function () { return col; },
+      layouts: COLLAGE_LAYOUT_IDS, frames: COLLAGE_FRAME_IDS, ratios: COLLAGE_RATIO_IDS,
+      cellCount: function () { return collageCellCount(); },
+      setLayout: setColLayout, setRatio: setColRatio, setGap: setColGap, setRadius: setColRadius,
+      setFrame: setColFrame, setFilter: setColFilter, setDate: setColDate, setCaption: setColCaption, setFmt: setColFmt,
+      selectCell: selectColCell, armSwap: armColSwap, swapCells: swapColCells,
+      setZoom: setColZoom, setOx: setColOx, setOy: setColOy, setFit: setColFit,
+      addSticker: addColSticker, undoSticker: undoColSticker, fillSamples: fillColSamples, fillFiles: colFillFiles,
+      openPick: openPickWork, pickWork: pickWorkInto,
+      render: function () { var r = renderCollagePreview(); return r ? { w: r.w, h: r.h } : null; },
+      outDims: function () { var d = colDims(col.ratio); return { w: d.w, h: d.h }; },
+      exportData: function (fmt) { return collageDataUrl(fmt || 'png'); },
+      saveDownload: saveCollageDownload, saveToVault: saveCollageToVault, share: shareCollage, toEdit: sendCollageToEdit,
+      title: collageTitle
+    },
+    mix: {
+      state: function () { return mix; },
+      blends: BLEND_IDS, masks: MIX_MASK_IDS, lights: MIX_LIGHT_IDS, presets: MIX_PRESET_IDS, ratios: MIX_RATIO_IDS,
+      setRatio: setMxRatio, setFmt: setMxFmt, setBlend: setMxBlend, setOpacity: setMxOpacity, setSize: setMxSize, setRot: setMxRot,
+      setMask: setMxMask, setLight: setMxLight, applyPreset: applyMixPreset, setLayerSrc: setMixLayerSrc, swapLayers: swapMixLayers,
+      openPick: openPickWork, pickWork: pickWorkInto,
+      render: function () { var r = renderMixPreview(); return r ? { w: r.w, h: r.h } : null; },
+      outDims: function () { var d = mxDims(mix.ratio); return { w: d.w, h: d.h }; },
+      exportData: function (fmt) { return mixDataUrl(fmt || 'png'); },
+      saveDownload: saveMixDownload, saveToVault: saveMixToVault, share: shareMix, toEdit: sendMixToEdit,
+      title: mixTitle
     }
   };
 
