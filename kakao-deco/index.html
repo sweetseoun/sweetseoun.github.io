@@ -1558,14 +1558,21 @@ html[data-theme="light"] .badge-mint{background:var(--mint-2)}
   }
 
   /* ── 테마 시안 카드 1080×1350 ─────────────────────────────── */
-  function paintThemeCard(ctx, c, img) {
+  function paintThemeCard(ctx, c, img, bgImg) {
     var W = 1080, H = 1350;
     ctx.save();
     ctx.textBaseline = 'alphabetic';
-    // 바탕: 시티나이트 네이비
-    var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#0f1218'); bg.addColorStop(0.55, '#16233a'); bg.addColorStop(1, '#1d1a2e');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    // 바탕: 카드 배경 이미지(cardbg.jpg — 일러스트 + 시티나이트 그라데이션) 위에 네이비 오버레이
+    if (bgImg) {
+      drawImageCover(ctx, bgImg, 0, 0, W, H, 0.5, 0.2);
+      var ov = ctx.createLinearGradient(0, 0, 0, H);
+      ov.addColorStop(0, 'rgba(15,18,24,.80)'); ov.addColorStop(0.5, 'rgba(20,30,48,.84)'); ov.addColorStop(1, 'rgba(28,22,42,.92)');
+      ctx.fillStyle = ov; ctx.fillRect(0, 0, W, H);
+    } else {
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0f1218'); bg.addColorStop(0.55, '#16233a'); bg.addColorStop(1, '#1d1a2e');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    }
     try {
       var rg = ctx.createRadialGradient(900, 70, 10, 900, 70, 620);
       rg.addColorStop(0, 'rgba(56,189,248,.30)'); rg.addColorStop(1, 'rgba(56,189,248,0)');
@@ -1720,25 +1727,29 @@ html[data-theme="light"] .badge-mint{background:var(--mint-2)}
     ctx.restore();
   }
   var themeDrawToken = 0, themeDrawStamp = 0;
+  function loadThemeImages(cb) {
+    loadImg('cardbg.jpg', function (bg) {
+      if (state.chat.bgPhoto) loadImg(chatBgSrc(), function (img) { cb(img || null, bg || null); });
+      else cb(null, bg || null);
+    });
+  }
   function drawThemeCardCanvas() {
     var canvas = $('#theme-canvas'); if (!canvas) return;
     var ctx = canvas.getContext ? canvas.getContext('2d') : null; if (!ctx) return;
     var token = ++themeDrawToken;
     var c = state.chat;
-    var go = function (img) {
+    var go = function (img, bg) {
       if (token !== themeDrawToken) return;
-      try { ctx.clearRect(0, 0, canvas.width, canvas.height); paintThemeCard(ctx, c, img); } catch (e) {}
+      try { ctx.clearRect(0, 0, canvas.width, canvas.height); paintThemeCard(ctx, c, img, bg); } catch (e) {}
       themeDrawStamp = Date.now();
     };
-    if (c.bgPhoto) loadImg(chatBgSrc(), function (img) { go(img || null); });
-    else go(null);
+    loadThemeImages(go);
   }
   function makeThemeDataUrl(cb) {
     var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
     var ctx = c.getContext ? c.getContext('2d') : null;
     if (!ctx) return cb('');
-    var fin = function (img) { try { paintThemeCard(ctx, state.chat, img); cb(c.toDataURL('image/png')); } catch (e) { cb(''); } };
-    if (state.chat.bgPhoto) loadImg(chatBgSrc(), function (img) { fin(img || null); }); else fin(null);
+    loadThemeImages(function (img, bg) { try { paintThemeCard(ctx, state.chat, img, bg); cb(c.toDataURL('image/png')); } catch (e) { cb(''); } });
   }
   /* ── 채팅방 배경 1080×1920 ────────────────────────────────── */
   function paintChatBg(ctx, c, img) {
