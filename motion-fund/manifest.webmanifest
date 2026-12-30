@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 모션 펀드",
+  "short_name": "모션 펀드",
+  "description": "다크 인더스트리얼 스튜디오 로프트 감성의 움직이는 캐릭터 후원 앱 — 실시간 모션 프리셋 5종(호흡·부유·스웨이·스핀/웨이브·리듬 바운스) · 스튜디오 조명 5종 · Canvas 파티클 5종 · 터치 패럴랙스 · 후원·선물 즉시 리액션 · 캐릭터 도감 11종+내 사진 등록 · 1:1 응원 대화 · 1080×1350 무대 스냅샷 카드 · 후원·정산(카카오페이·토스·계좌 14종·MFD-YYYYMMDD-NNN·명세서 PNG) · iOS/iPadOS PWA",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/motion-fund/",
+  "start_url": "/motion-fund/",
+  "scope": "/motion-fund/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1B1713",
+  "background_color": "#0E0C0A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
