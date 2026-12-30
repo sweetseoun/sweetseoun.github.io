@@ -162,7 +162,9 @@
   /* --------------------------------------------------------- helpers */
 
   function stepSeconds(song) {
-    return (60 / clamp(song.bpm, 60, 160)) / 4;
+    /* v1.3.0: 재생 속도(rate)는 재생용 복사본에만 실린다 — 곡의 BPM은 그대로 */
+    var bpm = clamp(song.bpm, 60, 160) * clamp(Number(song.rate) || 1, 0.25, 4);
+    return (60 / Math.max(20, Math.min(400, bpm))) / 4;
   }
 
   function barSeconds(song) {
@@ -466,6 +468,24 @@
    * Builds the whole arrangement into `ctx`.
    * Returns { duration, start } — duration is the musical length (seconds).
    */
+  /** v1.3.0: 트랙별 볼륨/뮤트/솔로 — 유효 게인(0~)을 돌려준다 */
+  function mixGains(song) {
+    var mix = (song && song.mix) || {};
+    var keys = ['pad', 'bass', 'drums', 'melody'];
+    var anySolo = false;
+    for (var i = 0; i < keys.length; i++) {
+      if (mix[keys[i]] && mix[keys[i]].solo) anySolo = true;
+    }
+    var out = {};
+    for (var j = 0; j < keys.length; j++) {
+      var k = keys[j];
+      var m = mix[k] || {};
+      if (m.mute || (anySolo && !m.solo)) out[k] = 0;
+      else out[k] = clamp(m.vol == null ? 1 : Number(m.vol), 0, 2);
+    }
+    return out;
+  }
+
   function buildSong(ctx, song, opts) {
     var o = opts || {};
     var start = o.startTime == null ? ctx.currentTime + 0.08 : o.startTime;
@@ -480,10 +500,13 @@
     var prog = (song.progression && song.progression.length) ? song.progression : mood.progression;
     var drums = song.drums || mood.drums;
     var melody = song.melody || [];
+    var tr = Number(song.transpose) || 0;
+    var mg = mixGains(song);
+    var gPad = mg.pad, gBass = mg.bass, gDrums = mg.drums, gMelody = mg.melody;
 
     /* master chain */
     var out = ctx.createGain();
-    out.gain.value = 0.9;
+    out.gain.value = 0.9 * clamp(o.volume == null ? 1 : Number(o.volume), 0, 1.5);
     var comp = null;
     if (typeof ctx.createDynamicsCompressor === 'function') {
       try {
@@ -538,7 +561,12 @@
       delay = null;
     }
 
-    if (st.vinyl) vinylBed(ctx, dry, start, dur + 0.4, st.vinyl);
+    if (st.vinyl && gPad > 0) {
+      /* v1.3.0: 중간부터 재생(startTime < 0)해도 과거 시각 노드는 예약하지 않는다 */
+      var vinylStart = Math.max(start, 0);
+      var vinylDur = Math.max(0.1, start + dur + 0.4 - vinylStart);
+      vinylBed(ctx, dry, vinylStart, vinylDur, st.vinyl * gPad);
+    }
 
     var melodyByStep = {};
     for (var mi = 0; mi < melody.length; mi++) {
@@ -551,67 +579,79 @@
 
     for (var b = 0; b < bars; b++) {
       var t0 = start + b * bar;
+      if (t0 + bar <= 0) continue;   /* 이미 지나간 마디는 건너뛴다 */
       var ch = prog[b % prog.length];
       var levelScale = b === 0 ? 0.9 : 1;
-      var chordNotes = chordMidi(key, scale, ch[0], ch[1], st.padOct - 1);
+      var chordNotes = chordMidi(key, scale, ch[0], ch[1], st.padOct - 1).map(function (n) { return n + tr; });
 
       /* pad: sustained + rhythm pulses */
       var pulses = st.padPulse && st.padPulse.length ? st.padPulse : [0];
-      for (var pi = 0; pi < pulses.length; pi++) {
-        var ps = pulses[pi];
-        var pdur = pi === pulses.length - 1
-          ? bar - ps * step
-          : (pulses[pi + 1] - ps) * step;
-        var pVoice = padChord(ctx, dry, t0 + ps * step, Math.max(step * 2, pdur * 0.96), chordNotes, st, levelScale, -0.18);
-        if (delayIn && pVoice) {
-          /* send a little of the pad tail into the delay */
-          var sendG = ctx.createGain();
-          sendG.gain.value = 0.16;
-          sendG.connect(delayIn);
-          pVoice.connect(sendG);
+      if (gPad > 0) {
+        for (var pi = 0; pi < pulses.length; pi++) {
+          var ps = pulses[pi];
+          var pdur = pi === pulses.length - 1
+            ? bar - ps * step
+            : (pulses[pi + 1] - ps) * step;
+          var pAt = t0 + ps * step;
+          if (pAt < 0) continue;
+          var pVoice = padChord(ctx, dry, pAt, Math.max(step * 2, pdur * 0.96), chordNotes, st, levelScale * gPad, -0.18);
+          if (delayIn && pVoice) {
+            /* send a little of the pad tail into the delay */
+            var sendG = ctx.createGain();
+            sendG.gain.value = 0.16;
+            sendG.connect(delayIn);
+            pVoice.connect(sendG);
+          }
         }
       }
 
       /* bass */
-      var bassRoot = scaleMidi(key, scale, ch[0], 2);
+      var bassRoot = scaleMidi(key, scale, ch[0], 2) + tr;
       var bp = st.bassPattern;
-      for (var bi = 0; bi < bp.length; bi++) {
-        var note = bp[bi];
-        var bStart = t0 + note.s * step + (st.swing && note.s % 2 ? step * st.swing : 0);
-        bassNote(ctx, dry, bStart, Math.max(step * 1.1, note.l * step * 0.95), bassRoot, st, levelScale);
-        if (note.s >= 8 && note.s % 4 === 0) {
-          bassNote(ctx, dry, bStart, step * 1.0, bassRoot + 12, st, levelScale * 0.35);
+      if (gBass > 0) {
+        for (var bi = 0; bi < bp.length; bi++) {
+          var note = bp[bi];
+          var bStart = t0 + note.s * step + (st.swing && note.s % 2 ? step * st.swing : 0);
+          if (bStart < 0) continue;
+          bassNote(ctx, dry, bStart, Math.max(step * 1.1, note.l * step * 0.95), bassRoot, st, levelScale * gBass);
+          if (note.s >= 8 && note.s % 4 === 0) {
+            bassNote(ctx, dry, bStart, step * 1.0, bassRoot + 12, st, levelScale * gBass * 0.35);
+          }
         }
       }
 
       /* drums */
-      if (b > 0) {
+      if (b > 0 && gDrums > 0) {
         for (var d = 0; d < 16; d++) {
-          var swing = st.swing && d % 2 ? step * st.swing : 0;
-          if (drums.kick && drums.kick[d]) kickHit(ctx, dry, t0 + d * step + swing, 0.38 * st.kick * st.energy);
-          if (drums.snare && drums.snare[d]) snareHit(ctx, dry, t0 + d * step + swing, 0.62 * st.snare);
-          if (drums.hat && drums.hat[d]) hatHit(ctx, dry, t0 + d * step + swing, 0.6 * st.hat, drums.hat[d] === 2);
+          var dAt = t0 + d * step + (st.swing && d % 2 ? step * st.swing : 0);
+          if (dAt < 0) continue;
+          if (drums.kick && drums.kick[d]) kickHit(ctx, dry, dAt, 0.38 * st.kick * st.energy * gDrums);
+          if (drums.snare && drums.snare[d]) snareHit(ctx, dry, dAt, 0.62 * st.snare * gDrums);
+          if (drums.hat && drums.hat[d]) hatHit(ctx, dry, dAt, 0.6 * st.hat * gDrums, drums.hat[d] === 2);
         }
         if (b === bars - 1) {
           /* last-bar fill */
-          snareHit(ctx, dry, t0 + 14 * step, 0.5 * st.snare);
-          snareHit(ctx, dry, t0 + 15 * step, 0.6 * st.snare);
+          if (t0 + 14 * step >= 0) snareHit(ctx, dry, t0 + 14 * step, 0.5 * st.snare * gDrums);
+          if (t0 + 15 * step >= 0) snareHit(ctx, dry, t0 + 15 * step, 0.6 * st.snare * gDrums);
         }
       }
 
       /* melody (one-bar pattern loops) */
-      for (var s = 0; s < 16; s++) {
-        var m = melodyByStep[s];
-        if (!m || !m.first) continue;
-        var noteLen = m.len * step * 0.92;
-        var midi = scaleMidi(key, scale, m.row, 5);
-        var mt = t0 + s * step + (st.swing && s % 2 ? step * st.swing : 0);
-        var lVoice = leadNote(ctx, dry, mt, noteLen, midi, st);
-        if (delayIn && lVoice) {
-          var sG = ctx.createGain();
-          sG.gain.value = 0.42;
-          sG.connect(delayIn);
-          lVoice.connect(sG);
+      if (gMelody > 0) {
+        for (var s = 0; s < 16; s++) {
+          var m = melodyByStep[s];
+          if (!m || !m.first) continue;
+          var noteLen = m.len * step * 0.92;
+          var midi = scaleMidi(key, scale, m.row, 5) + tr;
+          var mt = t0 + s * step + (st.swing && s % 2 ? step * st.swing : 0);
+          if (mt < 0) continue;
+          var lVoice = leadNote(ctx, dry, mt, noteLen, midi, st, gMelody);
+          if (delayIn && lVoice) {
+            var sG = ctx.createGain();
+            sG.gain.value = 0.42;
+            sG.connect(delayIn);
+            lVoice.connect(sG);
+          }
         }
       }
 
@@ -621,7 +661,7 @@
       }
     }
 
-    return { duration: dur, start: start };
+    return { duration: dur, start: start, out: out };
   }
 
   /* -------------------------------------------------------- offline */
@@ -657,8 +697,9 @@
     for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
   }
 
-  /** 16-bit PCM stereo WAV from an AudioBuffer, peak-normalised to -1.2 dBFS. */
-  function encodeWav(buffer) {
+  /** 16-bit PCM stereo WAV from an AudioBuffer, peak-normalised to -1.2 dBFS.
+   *  v1.3.0: opts.normalize === false keeps the exact gain (트림/게인 편집본용). */
+  function encodeWav(buffer, opts) {
     var channels = Math.min(2, buffer.numberOfChannels);
     var length = buffer.length;
     var sampleRate = buffer.sampleRate;
@@ -667,12 +708,14 @@
     for (var c = 0; c < channels; c++) {
       var ch = buffer.getChannelData(c);
       data.push(ch);
-      for (var i = 0; i < length; i++) {
-        var v = ch[i] < 0 ? -ch[i] : ch[i];
-        if (v > peak) peak = v;
+      if (!opts || opts.normalize !== false) {
+        for (var i = 0; i < length; i++) {
+          var v = ch[i] < 0 ? -ch[i] : ch[i];
+          if (v > peak) peak = v;
+        }
       }
     }
-    var gain = peak > 0.000001 ? Math.min(4, 0.87 / peak) : 1;
+    var gain = (opts && opts.normalize === false) ? 1 : (peak > 0.000001 ? Math.min(4, 0.87 / peak) : 1);
 
     var bytes = new Uint8Array(44 + length * channels * 2);
     var view = new DataView(bytes.buffer);
@@ -795,13 +838,18 @@
       elapsedBefore = 0;
     }
 
-    function play(song, fromSecond, onTick, onEnd) {
+    var master = null;
+    var volume = 1;
+
+    function play(song, fromSecond, onTick, onEnd, opts) {
       stopNodes();
       if (!AC) throw new Error('AudioContext is not available');
       ctx = new AC();
       var start = ctx.currentTime + 0.06;
       var offset = fromSecond || 0;
-      buildSong(ctx, song, { startTime: start - offset });
+      volume = clamp((opts && opts.volume != null) ? Number(opts.volume) : 1, 0, 1.5);
+      var built = buildSong(ctx, song, { startTime: start - offset, volume: volume });
+      master = built && built.out ? built.out : null;
       current = song;
       startedAt = start;
       elapsedBefore = offset;
@@ -833,6 +881,15 @@
       state.position = 0;
       if (timer) { clearInterval(timer); timer = null; }
       stopNodes();
+      master = null;
+    }
+
+    function setVolume(v) {
+      volume = clamp(Number(v), 0, 1.5);
+      if (master && ctx) {
+        try { master.gain.value = 0.9 * volume; } catch (e) { }
+      }
+      return volume;
     }
 
     function pause() {
@@ -847,6 +904,7 @@
       play: play,
       stop: stop,
       pause: pause,
+      setVolume: setVolume,
       state: state,
       isPlaying: function () { return state.playing; },
       context: function () { return ctx; }
@@ -854,5 +912,6 @@
   }
 
   HM.createPlayer = createPlayer;
+  HM.mixGains = mixGains;
   HM.ready = true;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

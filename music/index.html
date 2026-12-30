@@ -14,11 +14,12 @@
 
   <header class="topbar" id="topbar">
     <div class="brand">
-      <span class="brand-mark"><img src="hyeri_sm.jpg" alt="" /></span>
+      <span class="brand-mark"><img id="brand-avatar" src="hyeri_sm.jpg" alt="" /></span>
       <div class="brand-txt">
-        <h1>스위트서누 뮤직</h1>
-        <p>스위트서누와 만드는 나만의 노래</p>
+        <h1 id="brand-name">스위트서누 뮤직</h1>
+        <p id="brand-intro">스위트서누와 만드는 나만의 노래</p>
       </div>
+      <button class="brand-edit" id="btn-profile" type="button" aria-label="이름·아티스트 바꾸기" title="이름·아티스트">✏️</button>
     </div>
     <button class="album-btn" id="btn-album" aria-label="내 앨범 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -60,6 +61,22 @@
           <span id="hero-mood">감성 발라드</span>
         </div>
         <div class="mood-chips" id="mood-chips"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 이름·프로필 (v1.3.0) ===================== -->
+    <section class="card profile-card" id="profile-card">
+      <div class="profile-head">
+        <span class="profile-ava"><img id="profile-avatar" src="hyeri_sm.jpg" alt="" /></span>
+        <div class="profile-txt">
+          <span class="profile-k">✏️ 이름·아티스트</span>
+          <b id="profile-name">스위트서누 뮤직</b>
+          <span id="profile-artist">아티스트 스위트서누 · 스위트서누와 만드는 나만의 노래</span>
+        </div>
+      </div>
+      <div class="profile-acts">
+        <button class="chip-btn chip-btn--accent" id="btn-profile-edit" type="button">✏️ 이름·아티스트 바꾸기</button>
+        <button class="chip-btn" id="btn-profile-reset" type="button">기본값 복원</button>
       </div>
     </section>
 
@@ -111,6 +128,62 @@
       </div>
     </section>
 
+    <!-- ===================== 노래 다루기 (v1.3.0) ===================== -->
+    <section class="card play-card" id="play-card">
+      <div class="card-head">
+        <h2><span class="head-ico">🎛️</span> 노래 다루기</h2>
+        <button class="ghost-btn" id="btn-trim-open" type="button">✂️ 자르기·편집</button>
+      </div>
+      <div class="seek-row">
+        <span class="seek-time" id="seek-now">0:00</span>
+        <input type="range" class="seek-bar" id="seek-bar" min="0" max="1000" step="1" value="0" aria-label="재생 위치" />
+        <span class="seek-time" id="seek-total">0:00</span>
+      </div>
+      <div class="play-chip-row">
+        <button class="chip-btn" id="btn-prev-song" type="button">⏮ 이전 곡</button>
+        <button class="chip-btn" id="btn-skip-back" type="button">⏪ 5초</button>
+        <button class="chip-btn" id="btn-skip-fwd" type="button">5초 ⏩</button>
+        <button class="chip-btn" id="btn-next-song" type="button">다음 곡 ⏭</button>
+      </div>
+      <div class="play-chip-row">
+        <button class="chip-btn" id="btn-ab-a" type="button">A 설정</button>
+        <button class="chip-btn" id="btn-ab-b" type="button">B 설정</button>
+        <button class="chip-btn" id="btn-ab-clear" type="button">구간 해제</button>
+      </div>
+      <p class="mix-hint" id="ab-state">A-B 구간 반복 · 아직 설정 안 함</p>
+      <div class="play-field">
+        <div class="play-field-head"><span>재생 속도</span><b id="speed-value">1.0×</b></div>
+        <div class="play-chip-row" id="speed-chips">
+          <button class="chip-btn" type="button" data-speed="0.75">0.75×</button>
+          <button class="chip-btn is-on" type="button" data-speed="1">1.0×</button>
+          <button class="chip-btn" type="button" data-speed="1.25">1.25×</button>
+          <button class="chip-btn" type="button" data-speed="1.5">1.5×</button>
+          <button class="chip-btn" type="button" data-speed="2">2.0×</button>
+        </div>
+        <input type="range" id="speed-range" min="0.5" max="2" step="0.05" value="1" aria-label="재생 속도" />
+      </div>
+      <div class="play-field">
+        <div class="play-field-head"><span>피치 (음정)</span><b id="pitch-value">0 반음</b></div>
+        <input type="range" id="pitch-range" min="-6" max="6" step="1" value="0" aria-label="피치 반음" />
+      </div>
+      <div class="play-field">
+        <div class="play-field-head"><span>연속 재생</span><span class="mix-hint" id="repeat-note">순차</span></div>
+        <div class="play-chip-row" id="repeat-modes">
+          <button class="chip-btn is-on" type="button" data-repeat="seq">순차</button>
+          <button class="chip-btn" type="button" data-repeat="one">한 곡 반복</button>
+          <button class="chip-btn" type="button" data-repeat="all">전체 반복</button>
+          <button class="chip-btn" type="button" data-repeat="shuffle">셔플</button>
+        </div>
+      </div>
+      <div class="play-field">
+        <div class="play-field-head"><span>볼륨</span><b id="vol-value">100%</b></div>
+        <div class="vol-row">
+          <button class="chip-btn" id="btn-mute" type="button" aria-pressed="false" aria-label="음소거">🔊</button>
+          <input type="range" id="vol-range" min="0" max="100" step="1" value="100" aria-label="볼륨" />
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== 사운드 ===================== -->
     <section class="card" id="sound-card">
       <div class="card-head">
@@ -149,6 +222,20 @@
       </div>
       <div class="chord-row" id="chord-row"></div>
       <p class="prog-name" id="prog-name">감성 발라드 · I – V – vi – IV</p>
+    </section>
+
+    <!-- ===================== 자유 믹싱 (v1.3.0) ===================== -->
+    <section class="card mix-card" id="mix-card">
+      <div class="card-head">
+        <h2><span class="head-ico">🎭</span> 자유 믹싱</h2>
+        <button class="ghost-btn" id="btn-mix-reset" type="button">기본값</button>
+      </div>
+      <div class="mix-block">
+        <span class="field-label">장르·무드 프리셋 — 한 번에 바꾸기</span>
+        <div class="mood-chips preset-chips" id="preset-chips"></div>
+      </div>
+      <p class="mix-hint">트랙별 볼륨 · 뮤트(M) · 솔로(S) — 솔로가 하나라도 켜지면 그 트랙만 들려요</p>
+      <div class="mix-tracks" id="mix-tracks"></div>
     </section>
 
     <!-- ===================== 시퀀서 ===================== -->
@@ -258,9 +345,9 @@
 
     <footer class="foot">
       <div class="foot-line">
-        <span>스위트서누 뮤직</span>
+        <span id="foot-brand">스위트서누 뮤직</span>
         <span class="foot-dot"></span>
-        <span id="foot-version">v1.2.0</span>
+        <span id="foot-version">v1.3.0</span>
         <span class="foot-dot"></span>
         <span>스위트서누 · 오늘도 네 편</span>
       </div>
@@ -397,7 +484,7 @@
       <footer class="sup-foot">
         <p class="sup-foot-brand">@sweetseoun</p>
         <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</p>
-        <p id="sup-foot-ver">스위트서누 뮤직 v1.2.0</p>
+        <p id="sup-foot-ver">스위트서누 뮤직 v1.3.0</p>
       </footer>
     </div>
   </section>
@@ -410,6 +497,7 @@
       <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4"/></svg>
     </button>
     <div class="transport-txt">
+      <div class="transport-artist" id="transport-artist">스위트서누</div>
       <div class="transport-title" id="transport-title">저녁의 스위트서누</div>
       <div class="transport-lyric" id="transport-lyric">재생을 눌러 스위트서누의 노래를 들어보세요</div>
     </div>
@@ -460,7 +548,21 @@
       </span>
       <span class="import-txt"><b>+ 내 노래(MP3/WAV) 넣기</b></span>
     </button>
+    <div class="album-search-row">
+      <input class="album-search" id="album-search" type="text" maxlength="30" placeholder="곡 · 아티스트 · 태그 검색" autocomplete="off" aria-label="내 앨범 검색" />
+    </div>
+    <div class="album-filters" id="album-filters">
+      <button class="chip-btn is-on" type="button" data-filter="all">전체</button>
+      <button class="chip-btn" type="button" data-filter="synth">✨ 직접 만든 곡</button>
+      <button class="chip-btn" type="button" data-filter="audio">🎵 내 노래</button>
+      <button class="chip-btn" type="button" data-filter="voice">🎙️ 녹음</button>
+    </div>
     <div class="album-list" id="album-list"></div>
+    <div class="album-empty" id="album-search-empty" hidden>
+      <span class="empty-art">🔍</span>
+      <b>찾는 노래가 없어요</b>
+      <p>다른 검색어나 필터로 찾아보세요</p>
+    </div>
     <div class="album-empty" id="album-empty">
       <span class="empty-art">💿</span>
       <b>아직 담긴 노래가 없어요</b>
@@ -486,7 +588,7 @@
       </div>
       <div class="info-row">
         <span class="info-k">버전</span>
-        <span class="info-v" id="info-version">1.2.0</span>
+        <span class="info-v" id="info-version">1.3.0</span>
       </div>
       <div class="info-row">
         <span class="info-k">패키지</span>
@@ -662,9 +764,133 @@
     </div>
   </section>
 
+  <!-- ===================== v1.3.0: ✏️ 이름·프로필 시트 ===================== -->
+  <div class="sheet-backdrop" id="profile-backdrop"></div>
+  <section class="sheet sheet--tall" id="sheet-profile" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>✏️ 이름·아티스트</h2>
+        <p>아티스트 이름 · 앱 이름 · 소개 · 대표 사진을 내 마음대로</p>
+      </div>
+      <button class="close-btn" data-close="profile" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <label class="sup-field sup-field--artist">아티스트 이름
+        <input id="prof-artist" type="text" maxlength="16" placeholder="스위트서누" autocomplete="off" />
+      </label>
+      <label class="prof-apply-all">
+        <input type="checkbox" id="prof-apply-all" checked />
+        <span>내 앨범 곡 전체에 이 아티스트 이름 적용</span>
+      </label>
+      <div class="prof-ava-row">
+        <span class="prof-ava"><img id="prof-ava-img" src="hyeri_sm.jpg" alt="" /></span>
+        <div class="prof-ava-acts">
+          <button class="chip-btn" id="btn-avatar-pick" type="button">📷 사진 선택</button>
+          <button class="chip-btn" id="btn-avatar-clear" type="button">사진 지우기</button>
+          <p class="sup-hint">사진은 320×320으로 맞춰 IndexedDB에만 저장돼요</p>
+        </div>
+      </div>
+      <label class="sup-field">스튜디오·앱 이름
+        <input id="prof-studio" type="text" maxlength="20" placeholder="스위트서누 뮤직" autocomplete="off" />
+      </label>
+      <label class="sup-field">한 줄 소개·부제
+        <input id="prof-intro" type="text" maxlength="40" placeholder="스위트서누와 만드는 나만의 노래" autocomplete="off" />
+      </label>
+      <p class="sup-err" id="prof-err" hidden></p>
+      <p class="sup-hint">바꾼 아티스트·이름·사진은 상단 헤더 · 스튜디오 카드 · 재생 바 · 내 앨범 곡 목록 · 곡 정보 수정 · 공유 문구 · 정산 명세서에 바로 반영돼요.</p>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" id="prof-reset" type="button">기본값 복원</button>
+      <button class="primary-btn" id="prof-save" type="button">저장</button>
+    </div>
+  </section>
+
+  <!-- ===================== v1.3.0: ✂️ 자르기·편집 시트 ===================== -->
+  <div class="sheet-backdrop" id="trim-backdrop"></div>
+  <section class="sheet sheet--tall" id="sheet-trim" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>✂️ 자르기·편집</h2>
+        <p id="trim-sub">구간을 자르고 페이드·볼륨을 입혀 새 노래로 만들어요</p>
+      </div>
+      <button class="close-btn" data-close="trim" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <div class="trim-summary" id="trim-summary">0:00 → 0:00 · 0.0초</div>
+      <div class="play-field">
+        <div class="play-field-head"><span>시작</span><b id="trim-start-v">0:00</b></div>
+        <input type="range" id="trim-start-range" min="0" max="100" step="0.1" value="0" aria-label="시작 지점" />
+      </div>
+      <div class="play-field">
+        <div class="play-field-head"><span>끝</span><b id="trim-end-v">0:00</b></div>
+        <input type="range" id="trim-end-range" min="0" max="100" step="0.1" value="100" aria-label="끝 지점" />
+      </div>
+      <div class="play-chip-row">
+        <button class="chip-btn" id="trim-fade-in" type="button" aria-pressed="false">페이드 인</button>
+        <button class="chip-btn" id="trim-fade-out" type="button" aria-pressed="false">페이드 아웃</button>
+        <button class="chip-btn" id="trim-reset" type="button">처음 구간으로</button>
+      </div>
+      <div class="play-field">
+        <div class="play-field-head"><span>볼륨 게인</span><b id="trim-gain-v">100%</b></div>
+        <input type="range" id="trim-gain" min="0" max="200" step="5" value="100" aria-label="볼륨 게인" />
+      </div>
+      <label class="sup-field">새 곡 제목
+        <input id="trim-title" type="text" maxlength="34" autocomplete="off" />
+      </label>
+      <label class="sup-field">아티스트
+        <input id="trim-artist" type="text" maxlength="20" autocomplete="off" />
+      </label>
+      <p class="sup-hint">편집본은 OfflineAudioContext로 다시 렌더해 44.1kHz 16bit WAV로 만들어요. 원곡은 그대로 남아요.</p>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" id="trim-save-album" type="button">내 앨범에 저장</button>
+      <button class="primary-btn" id="trim-export-wav" type="button">편집본 WAV 저장</button>
+    </div>
+  </section>
+
+  <!-- ===================== v1.3.0: ✏️ 곡 정보 수정 시트 ===================== -->
+  <div class="sheet-backdrop" id="meta-backdrop"></div>
+  <section class="sheet sheet--tall" id="sheet-meta" aria-hidden="true">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h2>✏️ 곡 정보 수정</h2>
+        <p>제목 · 아티스트 · 태그 · 메모를 자유롭게</p>
+      </div>
+      <button class="close-btn" data-close="meta" aria-label="닫기">✕</button>
+    </div>
+    <div class="sup-sheet-body">
+      <label class="sup-field">제목
+        <input id="meta-title" type="text" maxlength="34" autocomplete="off" />
+      </label>
+      <label class="sup-field">아티스트
+        <input id="meta-artist" type="text" maxlength="20" autocomplete="off" />
+      </label>
+      <label class="sup-field">장르·무드 태그
+        <input id="meta-tags" type="text" maxlength="40" placeholder="예: 발라드, 새벽, 잔잔한" autocomplete="off" />
+      </label>
+      <label class="sup-field">한 줄 메모·가사
+        <input id="meta-memo" type="text" maxlength="60" placeholder="이 곡에 대한 한 줄 메모" autocomplete="off" />
+      </label>
+      <div class="meta-file-row" id="meta-file-row" hidden>
+        <span class="sup-hint" id="meta-file-name">—</span>
+        <button class="chip-btn" id="btn-meta-replace" type="button">🎵 음원 파일 교체</button>
+      </div>
+      <p class="sup-err" id="meta-err" hidden></p>
+    </div>
+    <div class="sup-sheet-foot">
+      <button class="secondary-btn" data-close="meta" type="button">취소</button>
+      <button class="primary-btn" id="meta-save" type="button">저장</button>
+    </div>
+  </section>
+
   <div class="toast" id="toast" role="status"></div>
 
   <input type="file" id="cover-input" accept="image/*" class="hidden" />
+  <input type="file" id="avatar-input" accept="image/*" class="hidden" />
+  <input type="file" id="replace-audio-input" accept="audio/*,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/ogg" class="hidden" />
   <input type="file" id="audio-input" accept="audio/*,audio/mpeg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,audio/flac,audio/webm" multiple class="hidden" />
 </div>
 

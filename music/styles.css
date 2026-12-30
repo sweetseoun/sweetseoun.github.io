@@ -2028,3 +2028,222 @@ input[type="range"]::-moz-range-thumb {
 @media (min-width: 720px) {
   .sup-wrap { width: 100%; max-width: 560px; margin: 0 auto; }
 }
+
+/* ============================================================
+   v1.3.0 — ✏️ 이름·프로필 · 🎛️ 자유 재생 · ✂️ 자르기·편집 · 🎭 자유 믹싱 · 내 앨범 관리
+   ============================================================ */
+
+/* --------------------------------------------------- 헤더 이름·프로필 */
+.brand-txt h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-edit {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  background: rgba(255, 246, 238, 0.07);
+  border: 1px solid var(--line);
+}
+.profile-card { padding: 14px 16px; }
+.profile-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.profile-ava {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(255, 214, 184, 0.35), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.profile-ava img { width: 100%; height: 100%; object-fit: cover; }
+.profile-txt { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+.profile-k { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--peach); }
+.profile-txt b {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#profile-artist {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-acts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.prof-ava-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.prof-ava {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(255, 214, 184, 0.35), 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.prof-ava img { width: 100%; height: 100%; object-fit: cover; }
+.prof-ava-acts { min-width: 0; flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.prof-ava-acts .sup-hint { flex: 1 0 100%; }
+
+/* --------------------------------------------------- 🎛️ 노래 다루기 */
+.play-card .card-head { margin-bottom: 10px; }
+.seek-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.seek-time { flex: 0 0 auto; min-width: 34px; font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.seek-bar { flex: 1 1 auto; min-width: 0; width: 100%; height: 22px; accent-color: var(--coral); }
+.play-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.play-chip-row .chip-btn { height: 30px; }
+.chip-btn.is-on {
+  color: #35131d;
+  background: linear-gradient(135deg, var(--peach), var(--coral));
+  border-color: transparent;
+  box-shadow: 0 6px 14px -8px rgba(255, 150, 130, 0.8);
+}
+.play-field { margin-top: 11px; min-width: 0; }
+.play-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.play-field-head b { font-size: 11.5px; font-weight: 800; color: var(--peach); font-variant-numeric: tabular-nums; }
+.play-field input[type="range"] { width: 100%; min-width: 0; height: 24px; accent-color: var(--coral); }
+.play-card .mix-hint { margin: 7px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted-2); word-break: keep-all; }
+.vol-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.vol-row input[type="range"] { flex: 1 1 auto; min-width: 0; width: auto; }
+.vol-row .chip-btn { height: 30px; min-width: 42px; }
+
+/* --------------------------------------------------- 🎭 자유 믹싱 */
+.mix-card .card-head { margin-bottom: 10px; }
+.mix-block { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.preset-chips { flex-wrap: wrap; overflow-x: visible; margin-right: 0; }
+.mix-card .mix-hint { margin: 9px 0 8px; font-size: 10.5px; line-height: 1.5; color: var(--muted-2); word-break: keep-all; }
+.mix-tracks { display: flex; flex-direction: column; gap: 7px; }
+.mix-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 30px 30px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.mix-name { font-size: 11px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.mix-row input[type="range"] { width: 100%; min-width: 0; height: 22px; accent-color: var(--coral); }
+.mix-ms {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  background: rgba(255, 246, 238, 0.07);
+  border: 1px solid var(--line-soft);
+}
+.mix-ms.is-on[data-mix-mute] { color: #35131d; background: linear-gradient(135deg, #ffb0a8, #ff7f78); border-color: transparent; }
+.mix-ms.is-on[data-mix-solo] { color: #35131d; background: linear-gradient(135deg, var(--gold), var(--peach)); border-color: transparent; }
+.mix-row.is-muted .mix-name { opacity: 0.45; }
+
+/* --------------------------------------------------- ✂️ 자르기·편집 */
+.trim-summary {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(15, 8, 14, 0.42);
+  border: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--peach);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------- 내 앨범 관리 */
+.album-search-row { margin-top: 10px; }
+.album-search {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: rgba(15, 8, 14, 0.55);
+  color: var(--text);
+  font-size: 12.5px;
+  outline: none;
+  color-scheme: dark;
+}
+.album-search:focus { border-color: var(--coral); }
+.album-search::placeholder { color: var(--muted-2); }
+.album-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.album-item { flex-wrap: wrap; }
+.album-meta .album-tags { color: var(--peach); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.album-meta .album-memo { color: var(--muted-2); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.album-more { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 5px; padding-top: 2px; }
+.album-more .chip-btn { height: 27px; }
+.album-more-del { color: #ffb0aa; }
+.album-search-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--muted);
+  text-align: center;
+  padding: 18px 8px;
+}
+.album-search-empty b { font-size: 14px; color: var(--text-2); }
+.meta-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-radius: 13px;
+  background: rgba(15, 8, 14, 0.42);
+  border: 1px solid var(--line-soft);
+}
+@media (min-width: 720px) {
+  .profile-card, .play-card, .mix-card { max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+.chip-btn--accent {
+  color: #35131d;
+  background: linear-gradient(135deg, var(--peach), var(--coral));
+  border-color: transparent;
+  font-weight: 800;
+  height: 30px;
+}
+.transport-artist {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--peach);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sup-field--artist { font-size: 12.5px; color: var(--peach); }
+.sup-field--artist input {
+  min-height: 50px;
+  font-size: 17px;
+  font-weight: 800;
+  border-color: rgba(255, 197, 155, 0.55);
+  background: rgba(255, 197, 155, 0.08);
+}
+.prof-apply-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.prof-apply-all input { width: 18px; height: 18px; accent-color: var(--coral); flex: 0 0 auto; }
