@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F1ECE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0C0A" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 모션 펀드 v1.0.0 — 다크 인더스트리얼 스튜디오 로프트 감성의 움직이는 캐릭터 후원 앱. 실시간 모션 프리셋 5종(호흡·부유·스웨이·스핀/웨이브·리듬 바운스) · 스튜디오 조명 5종 · Canvas 파티클 5종(하트·별빛·스파클·장미꽃잎) · 터치 패럴랙스 · 후원·선물 즉시 리액션(점프·스핀·확대+조명 플래시+파티클 폭발+감사 말풍선) · 캐릭터 도감 11종 + 내 사진 등록(IndexedDB) · 1:1 응원 대화 · 1080×1350 무대 스냅샷 카드 PNG · 후원·정산(카카오페이·토스·계좌 14종·MFD-YYYYMMDD-NNN·명세서 PNG) · iOS/iPadOS PWA">
+<meta name="description" content="스위트서누 모션 펀드 v1.0.1 — 다크 인더스트리얼 스튜디오 로프트 감성의 움직이는 캐릭터 후원 앱. 실시간 모션 프리셋 5종(호흡·부유·스웨이·스핀/웨이브·리듬 바운스) · 스튜디오 조명 5종 · Canvas 파티클 5종(하트·별빛·스파클·장미꽃잎) · 터치 패럴랙스 · 후원·선물 즉시 리액션(점프·스핀·확대+조명 플래시+파티클 폭발+감사 말풍선) · 캐릭터 도감 11종 + 내 사진 등록(IndexedDB) · 1:1 응원 대화 · 1080×1350 무대 스냅샷 카드 PNG · 후원·정산(카카오페이·토스·계좌 14종·MFD-YYYYMMDD-NNN·명세서 PNG) · iOS/iPadOS PWA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23271F18'/%3E%3Cstop offset='1' stop-color='%230A0908'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='%23F2C47A'/%3E%3Ccircle cx='47' cy='17' r='4' fill='%23C6A6A4'/%3E%3C/svg%3E">
 <title>스위트서누 모션 펀드</title>
 <style>
@@ -630,7 +630,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
         <button class="ava-btn" id="ava-btn" type="button" aria-label="프사 바꾸기"><img id="my-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="내 프사"></button>
         <div class="studio-who">
           <p class="studio-name" id="my-name">스위트서누</p>
-          <p class="studio-sub" id="my-handle">@sweetseoun · v1.0.0</p>
+          <p class="studio-sub" id="my-handle">@sweetseoun · v1.0.1</p>
         </div>
         <button class="btn tiny" id="ava-change-btn" type="button">프사 변경</button>
         <input type="file" id="ava-input" accept="image/*" hidden>
@@ -652,7 +652,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
         <div class="stage-bubble" id="stage-bubble" hidden></div>
         <div class="stage-gift" id="stage-gift" hidden></div>
         <div class="stage-top">
-          <span class="stage-chip" id="stage-char-name">루나</span>
+          <span class="stage-chip" id="stage-char-name">강진아</span>
           <span class="stage-chip" id="stage-motion-name">호흡 · 1.0×</span>
         </div>
         <p class="stage-cheer" id="stage-cheer-view">“오늘 무대도 최고야!”</p>
@@ -856,7 +856,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b>1.0.0</b></li>
+          <li><span>버전</span><b>1.0.1</b></li>
           <li><span>무대</span><b>모션 5종 · 조명 5종 · 파티클 5종 · 터치 패럴랙스</b></li>
           <li><span>캐릭터</span><b>기본 11종 + 내 사진 등록 · 호감도 Lv.1~6</b></li>
           <li><span>저장</span><b>기기 안에만 · localStorage · IndexedDB(seonu-motionfund-media)</b></li>
@@ -941,7 +941,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
         <button class="btn" id="snap-vault" type="button">🗂 보관함 저장</button>
       </div>
       <button class="btn primary wide" id="snap-save" type="button">⬇ PNG 저장 (1080×1350)</button>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 모션 펀드 v1.0.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 모션 펀드 v1.0.1</p>
     </div>
   </div>
 </div>
@@ -952,7 +952,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
     <div class="sheet-head">
       <div class="chat-who">
         <img id="chat-ava" src="chars/lead.jpg" width="84" height="84" decoding="async" alt="대화 상대 캐릭터">
-        <div><h2 id="chat-title">루나</h2><p class="sub" id="chat-sub">시크 · Lv.1 · 💝 ₩0</p></div>
+        <div><h2 id="chat-title">강진아</h2><p class="sub" id="chat-sub">시크 · Lv.1 · 💝 ₩0</p></div>
       </div>
       <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
     </div>
@@ -1001,7 +1001,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
           <p class="mini-hint">정사각형으로 가운데 크롭해 900px JPEG로 최적화해요.</p>
         </div>
       </div>
-      <label class="field">캐릭터 이름<input id="reg-name" type="text" maxlength="12" placeholder="예: 미니 루나" autocomplete="off"></label>
+      <label class="field">캐릭터 이름<input id="reg-name" type="text" maxlength="12" placeholder="예: 미니 스타" autocomplete="off"></label>
       <div class="fgroup">
         <span class="fg-label">성격 프리셋</span>
         <div class="chip-row" id="reg-tone">
@@ -1125,7 +1125,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
       <div class="canvas-wrap"><canvas id="stmt-canvas" width="1080" height="1350" aria-label="정산 명세서 카드 미리보기"></canvas></div>
       <ul class="stmt-list" id="stmt-meta"></ul>
       <ul class="stmt-list" id="stmt-amt"></ul>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 모션 펀드 v1.0.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 모션 펀드 v1.0.1</p>
       <div class="sheet-btns">
         <button class="btn amber" id="stmt-share" type="button">공유</button>
         <button class="btn primary" id="stmt-save" type="button">명세서 PNG 저장</button>
@@ -1138,9 +1138,9 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 모션 펀드 · SWEET SEONU MOTION FUND v1.0.0 (60번)
-   · ✨ 무대(Live Motion Stage): 대표 캐릭터 루나 + 스위트서누 기본 10종(서누·실버 서누·혜리·지혁·지수·
-     작은 악마·작은 악몽·스노우·강진아·강혁) + 내 사진 캐릭터
+   스위트서누 모션 펀드 · SWEET SEONU MOTION FUND v1.0.1 (60번)
+   · ✨ 무대(Live Motion Stage): 대표 캐릭터 강진아 + 스위트서누 기본 10종(서누·실버 서누·혜리·지혁·지수·
+     작은 악마·작은 악몽·스노우·강진아 · 클래식·강혁) + 내 사진 캐릭터
      · 실시간 모션 프리셋 5종(호흡·부유·스웨이·스핀/웨이브·리듬 바운스) + 속도 슬라이더(0.5~2.5×)
      · 터치/포인터 패럴랙스(tilt·parallax) · 스튜디오 조명 5종(웜 로프트·네온 로즈·실버 문라이트·라벤더 드림·느와르 골드)
      · Canvas 경량 파티클 5종(끄기·하트·별빛·스파클·장미꽃잎) · 후원/선물 즉시 리액션(점프/스핀/확대 + 조명 플래시 + 파티클 폭발 + 감사 말풍선)
@@ -1149,7 +1149,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
      · 캐릭터 1:1 응원 대화 시트(성격 프리셋 5종별 키워드 반응 + 선물/후원 버튼 + 감사 리액션)
    · 📊 수익·정산: 카카오페이 기본 https://qr.kakaopay.com/Ej7mYPCqg · 토스 https 설정 시트 · 응원(팁) 1,000/3,000/5,000 + 직접
      · 은행 14종 최대 5개 마스킹 계좌(복사=선택 문구 시트 · 클립보드 API 0건) · 수수료/원천징수/부가세 · 모의 정산 MFD-YYYYMMDD-NNN · D+7
-     · 1080×1350 정산 명세서 PNG(@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 모션 펀드 v1.0.0)
+     · 1080×1350 정산 명세서 PNG(@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 모션 펀드 v1.0.1)
    · 🗂 내 보관함: IndexedDB(seonu-motionfund-media) cards 스토어 영구 보관 · 다시 열기 · PNG 저장·공유 · 2단계 삭제 · 프로필 카드
    · 📱 iOS/iPadOS PWA(manifest · apple-touch-icon 180 · icon-192/512 · safe-area)
    실제 계좌번호는 코드에 절대 넣지 않는다 — 계좌는 사용자가 이 기기에만 입력한다.
@@ -1164,7 +1164,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
   var APP_NAME = '스위트서누 모션 펀드';
   var APP_URL = 'https://sweetseoun.github.io/motion-fund/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.0';
+  var VERSION = '1.0.1';
   var LS = 'motionfund.data.v1';
   var LS_SUP = 'motionfund.support.v1';
   var LS_LINKS = 'motionfund.links.v1';
@@ -1233,7 +1233,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
      캐릭터 · 모션 · 조명 · 파티클 · 선물 정의
      ════════════════════════════════════════════════════════════ */
   var BASE_CHARS = [
-    { id: 'luna', name: '루나', tone: 'chic', tag: '대표 무대 캐릭터 · 로프트의 폴 스타', img: 'chars/lead.jpg', fit: 'contain', base: true },
+    { id: 'luna', name: '강진아', tone: 'chic', tag: '대표 무대 캐릭터 · 로프트의 폴 스타', img: 'chars/lead.jpg', fit: 'contain', base: true },
     { id: 'seonu', name: '서누', tone: 'warm', tag: '스위트서누의 다정한 리더', img: 'chars/seonu.jpg', fit: 'cover', base: true },
     { id: 'silver', name: '실버 서누', tone: 'chic', tag: '은발의 시크한 프로듀서', img: 'chars/silver.jpg', fit: 'cover', base: true },
     { id: 'hyeri', name: '혜리', tone: 'bright', tag: '무대를 밝히는 뮤직 스타', img: 'chars/hyeri.jpg', fit: 'cover', base: true },
@@ -1242,7 +1242,7 @@ html[data-theme="dark"] .badge-mint{color:#1B1307}
     { id: 'devil', name: '작은 악마', tone: 'playful', tag: '장난기 많은 무대의 장난꾸러기', img: 'chars/devil.jpg', fit: 'cover', base: true },
     { id: 'nightmare', name: '작은 악몽', tone: 'chic', tag: '새벽 연습실의 미스터리', img: 'chars/nightmare.jpg', fit: 'cover', base: true },
     { id: 'snow', name: '스노우', tone: 'warm', tag: '포근한 겨울빛 응원단장', img: 'chars/snow.jpg', fit: 'cover', base: true },
-    { id: 'gangjin', name: '강진아', tone: 'bright', tag: '에너지 넘치는 무대 지배자', img: 'chars/gangjin.jpg', fit: 'cover', base: true },
+    { id: 'gangjin', name: '강진아 · 클래식', tone: 'bright', tag: '클래식 화보 · 에너지 넘치는 무대 지배자', img: 'chars/gangjin.jpg', fit: 'cover', base: true },
     { id: 'kanghyuk', name: '강혁', tone: 'chic', tag: '조용히 무대를 이끄는 리더', img: 'chars/kanghyuk.jpg', fit: 'cover', base: true }
   ];
   var BASE_IDS = BASE_CHARS.map(function (c) { return c.id; });
