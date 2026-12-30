@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f0ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d22" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 앱. BGM 변경 스튜디오(내장 프리셋 6종·내 음원 업로드·볼륨), 실제 카메라·화면 공유 방송 화면(전/후면 전환·거울 반전·마이크 ON/OFF), 로컬 방송 녹화(.webm/.mp4)·저장, 방송 시작·종료 타이머, 실시간 방송 제목 변경, 실시간 채팅·자동 응원 봇, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
+<meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 앱. 실제 시청자 입장(6자리 방 코드·초대 링크·QR·무료 P2P WebRTC 영상 수신), 실시간 양방향 채팅·하트 리액션·방송 제목/BGM 동기화, BGM 변경 스튜디오(내장 프리셋 6종·내 음원 업로드·볼륨), 실제 카메라·화면 공유 방송 화면(전/후면 전환·거울 반전·마이크 ON/OFF), 로컬 방송 녹화(.webm/.mp4)·저장, 실시간 방송 제목 변경, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='1' stop-color='%23ff6ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 22c0-8 5-12 8-12s6 4 6 12c2-1 4-1 6 0 0-8 2-12 5-12s8 4 8 12c0 4-2 7-5 9 3 3 4 7 4 11 0 10-8 16-16 16s-16-6-16-16c0-4 1-8 4-11-3-2-4-5-4-9z' fill='%23fff'/%3E%3Ccircle cx='25' cy='40' r='3' fill='%239b6bff'/%3E%3Ccircle cx='39' cy='40' r='3' fill='%239b6bff'/%3E%3C/svg%3E">
 <title>스위트서누 라이브</title>
 <style>
@@ -813,6 +813,75 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   .icon-btn{width:40px;height:40px}
   .stage-modes .seg-btn{font-size:11.5px;padding:0 2px}
 }
+/* ── v1.3.0: 실시간 라이브 방 (실제 시청자 입장 · 채팅 · 제목/BGM 동기화) ── */
+.sec-tag.room.is-open{color:#fff;background:linear-gradient(135deg,#12925f,#1fb377);border-color:transparent}
+.sec-tag.room.is-fail{color:#fff;background:linear-gradient(135deg,#d63b63,#ff7094);border-color:transparent}
+.room-code-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;min-width:0}
+.room-code-box{flex:1 1 128px;min-width:0;background:var(--glass-3);border:1px dashed var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:1px;justify-content:center}
+.room-code-label{font-size:10.5px;font-weight:800;color:var(--ink-3);letter-spacing:.02em}
+.room-code-box b{font-size:25px;letter-spacing:.14em;font-weight:800;color:var(--accent-ink);line-height:1.15;white-space:nowrap}
+.room-code-box b.is-off{color:var(--ink-3);letter-spacing:.06em;font-size:20px}
+.room-actions{flex:2 1 190px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.room-actions .btn{flex:1 1 auto}
+.room-link-box{background:var(--glass-2);border:1px solid var(--line-2);border-radius:12px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.room-link{font-size:12px;font-weight:700;color:var(--ink-2);word-break:break-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.room-link.is-off{color:var(--ink-3);font-weight:600}
+.room-viewers-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.room-viewers{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;min-width:0}
+.room-viewers .empty{font-size:12px;color:var(--ink-3);line-height:1.5}
+.room-viewer{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 10px;border-radius:99px;background:var(--accent-soft);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--accent-ink);min-width:0;overflow-wrap:anywhere}
+.room-viewer i{font-style:normal;font-size:9.5px;font-weight:800;opacity:.8;font-family:var(--font-num)}
+.room-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.room-row .btn{flex:1 1 auto;min-height:42px;border-radius:12px;font-size:13px}
+.room-transport{font-size:11.5px;font-weight:700;color:var(--ink-3);min-width:0;overflow-wrap:anywhere}
+.stage-chip.real{background:rgba(18,146,95,.9)}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px;min-width:0}
+#qrCanvas{width:240px;height:240px;max-width:100%;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-sm)}
+.qr-meta{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-width:0;max-width:100%}
+.qr-meta b{font-size:22px;letter-spacing:.16em;color:var(--accent-ink)}
+.qr-meta .room-link{text-align:center}
+/* ── 시청자 모드 (v1.3.0 · ?room=XXXXXX) ── */
+body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install{display:none!important}
+#viewerView{max-width:720px;margin:0 auto;padding:12px calc(14px + env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px;min-width:0}
+.v-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.v-brand .brand-ico{font-size:22px}
+.v-brand b{display:block;font-family:var(--font-display);font-size:18px;line-height:1.15}
+.v-brand small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--ink-3)}
+.v-room-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.v-room-top .sec-tag{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.v-code-chip{font-family:var(--font-num);font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--line);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.vstage .stage-title{cursor:default}
+.v-standby{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,8,42,.28)}
+.v-standby[hidden]{display:none!important}
+.v-unmute{position:absolute;right:10px;bottom:88px;z-index:5;min-height:40px;padding:0 13px;border-radius:99px;font-size:12.5px;font-weight:800;color:#fff;background:rgba(24,12,52,.78);border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.v-unmute[aria-pressed="true"]{background:linear-gradient(135deg,#12925f,#1fb377);border-color:transparent}
+.v-unmute[hidden]{display:none!important}
+.v-bgm-now{font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--glass-2);border:1px solid var(--line-2);border-radius:12px;padding:7px 10px;word-break:keep-all;min-width:0}
+.v-reacts{display:flex;flex-wrap:wrap;gap:7px}
+.v-reacts .btn{flex:1 1 auto;min-height:44px;border-radius:12px;font-size:13px}
+.v-donate{background:var(--glass-2);border:1px solid var(--glass-brd);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chat-msg.hostmsg .who{color:var(--pink-ink)}
+.chat-msg.hostmsg .txt{font-weight:700}
+.v-ended-card{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:8px 0 2px}
+.v-ended-ico{font-size:34px;line-height:1.1}
+.v-ended-card b{font-family:var(--font-display);font-size:19px}
+.v-ended-card span{font-size:13px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.v-ended-actions{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+.v-ended-actions .btn{flex:1 1 130px}
+.v-join-note{font-size:12px;font-weight:700;color:var(--ink-2);background:var(--glass-2);border:1px solid var(--line-2);border-radius:12px;padding:7px 10px;word-break:keep-all}
+@media (max-width:374px){
+  .room-code-box b{font-size:22px}
+  .v-brand b{font-size:16px}
+}
+@media (min-width:720px){
+  #viewerView{max-width:720px;padding-top:18px}
+  .vstage{max-height:680px}
+}
+@media (min-width:1024px){
+  #viewerView{max-width:860px}
+  .vstage{max-height:720px}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
@@ -846,6 +915,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <div class="quicknav-in" id="quicknav">
     <a href="#secStudio">🔴 스튜디오</a>
     <a href="#secLive">📺 방송 화면</a>
+    <a href="#secRoom">📡 라이브 방</a>
     <a href="#secGift">🎁 선물·후원</a>
     <a href="#secEarn">🏦 수익</a>
     <a href="#secAcct">📇 계좌</a>
@@ -853,6 +923,117 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     <a href="#secCard">🎨 카드</a>
   </div>
 </nav>
+
+<!-- ══ v1.3.0: 시청자 모드 (?room=XXXXXX 또는 [🎟️ 방 코드로 입장]) ══ -->
+<section id="viewerView" hidden aria-label="라이브 시청자 모드">
+  <header class="v-head">
+    <div class="v-brand">
+      <span class="brand-ico" aria-hidden="true">🐰</span>
+      <div><b>스위트서누 라이브</b><small>📡 시청자 모드 · LIVE VIEWER</small></div>
+    </div>
+    <button class="btn btn-soft btn-sm" id="btnVHome" type="button">← 호스트 화면</button>
+  </header>
+
+  <!-- 방 입장 카드 -->
+  <div class="card glass" id="vJoinCard">
+    <div class="sec-head">
+      <h2 id="vJoinTitle">📡 라이브 시청자 입장</h2>
+      <span class="sec-tag" id="vJoinBadge">방 코드로 입장</span>
+    </div>
+    <p class="hint">호스트에게 받은 <b>6자리 방 코드</b>와 닉네임을 넣고 [🎟️ 방 입장하기]를 누르면 바로 방에 들어가요. 초대 링크(<span class="mono">?room=XXXXXX</span>)로 들어오면 방 코드가 이미 채워져 있어요.</p>
+    <label class="field-label" for="vJoinCode">방 코드 (영문·숫자 6자리)</label>
+    <input class="inp mono" id="vJoinCode" type="text" maxlength="6" placeholder="예: K7M2QX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <label class="field-label" for="vJoinName">닉네임 (최대 12자)</label>
+    <input class="inp" id="vJoinName" type="text" maxlength="12" placeholder="예: 라벤더토끼" autocomplete="off">
+    <p class="err" id="vJoinErr" role="alert" hidden></p>
+    <button class="btn btn-primary wide" id="btnVJoin" type="button">🎟️ 방 입장하기</button>
+    <p class="v-join-note" id="vJoinNote">시청자로 입장하면 카메라·마이크는 켜지지 않아요. 채팅은 이 방에 들어온 사람과 호스트에게만 보여요.</p>
+    <p class="privacy">무료 P2P(WebRTC) 방식이라 같은 Wi‑Fi·일반 LTE/5G에서 바로 연결돼요. 엄격한 회사망·통신사 방화벽에서는 TURN 중계 서버가 없어 연결되지 않을 수 있어요.</p>
+  </div>
+
+  <!-- 방 화면 (입장 후) -->
+  <div class="card glass" id="vRoom" hidden aria-label="라이브 방">
+    <div class="v-room-top">
+      <span class="badge-live on" id="vBadgeLive"><i aria-hidden="true"></i><span>LIVE</span></span>
+      <span class="sec-tag room" id="vStatus">연결 중…</span>
+      <span class="v-code-chip">🎟️ 방 코드 <b class="mono" id="vCodeChip">------</b></span>
+      <span class="v-code-chip">👥 실제 시청자 <b class="mono" id="vViewers">0</b>명</span>
+      <span class="v-code-chip">⏱ <b class="mono" id="vTimer">00:00:00</b></span>
+    </div>
+    <div class="stage vstage" id="vStage">
+      <video class="stage-video" id="viewVideo" playsinline autoplay muted hidden aria-label="호스트 라이브 영상"></video>
+      <img class="stage-img" id="vStageImg" src="cover.jpg" alt="스위트서누 라이브 일러스트">
+      <div class="stage-shade" aria-hidden="true"></div>
+      <div class="stage-top">
+        <div class="stage-top-left">
+          <span class="badge-live on"><i aria-hidden="true"></i><span>LIVE</span></span>
+        </div>
+        <div class="stage-top-right">
+          <span class="stage-chip">👥 실제 <b id="vStageViewers">0</b>명</span>
+          <span class="stage-chip">❤️ <b id="vLikes">0</b></span>
+        </div>
+      </div>
+      <div class="fx-layer" id="vFxLayer" aria-hidden="true"></div>
+      <div class="stage-bottom">
+        <span class="stage-cat" id="vStageCat">💬 토크</span>
+        <div class="stage-title" id="vStageTitle">스위트서누 라이브</div>
+        <div class="stage-host" id="vStageHost">@sweetseoun · 스위트서누</div>
+      </div>
+      <div class="v-standby" id="vStandby">
+        <div class="stage-off-card">
+          <div class="stage-off-ico" aria-hidden="true">🎥</div>
+          <b>실시간 영상 연결 대기</b>
+          <span id="vStandbyText">호스트가 카메라·화면 공유를 켜면 여기에 실시간 영상이 나와요 · 지금은 일러스트 방송 중</span>
+        </div>
+      </div>
+      <button class="v-unmute" id="btnVUnmute" type="button" aria-pressed="false" hidden>🔇 소리 켜기</button>
+    </div>
+    <p class="v-bgm-now" id="vBgmNow" role="status" aria-live="polite">🎵 BGM · OFF</p>
+    <div class="v-reacts" id="vReacts" role="group" aria-label="리액션·후원">
+      <button class="btn btn-soft btn-sm" type="button" data-react="heart">💜 하트</button>
+      <button class="btn btn-soft btn-sm" type="button" data-react="star">✨ 별</button>
+      <button class="btn btn-soft btn-sm" type="button" data-react="clap">👏 박수</button>
+      <button class="btn btn-pink btn-sm" id="btnVDonate" type="button" aria-pressed="false">💝 후원</button>
+    </div>
+    <div class="v-donate" id="vDonatePanel" hidden>
+      <div class="donate-head">💝 호스트에게 직접 후원</div>
+      <div class="donate-grid">
+        <a class="btn-donate kakao is-off" id="btnVKakao" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="d-main">💛 카카오페이 후원</span>
+          <span class="d-sub" id="vKakaoState">호스트가 링크를 설정하지 않았어요</span>
+        </a>
+        <a class="btn-donate toss is-off" id="btnVToss" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="d-main">💙 토스 후원</span>
+          <span class="d-sub" id="vTossState">호스트가 링크를 설정하지 않았어요</span>
+        </a>
+      </div>
+      <p class="privacy" id="vDonateNote">후원 버튼을 누르면 방송 채팅에 응원 알림이 남아요(모의 알림 · 실제 입금은 자동으로 확인되지 않아요). 송금 링크는 호스트가 설정한 https:// 주소만 표시돼요.</p>
+      <button class="btn btn-soft btn-sm" id="btnVDonateClose" type="button">닫기</button>
+    </div>
+    <div class="chat-card">
+      <div class="chat-head"><span>💬 실시간 채팅</span><span class="chat-count" id="vChatCount">0</span></div>
+      <div class="chat-list" id="vChatList" role="log" aria-live="polite"></div>
+      <form class="chat-form" id="vChatForm" autocomplete="off">
+        <input class="inp chat-inp" id="vChatInput" type="text" maxlength="80" placeholder="호스트에게 응원 메시지를 보내 보세요" aria-label="채팅 입력">
+        <button class="btn btn-primary" id="vChatSend" type="submit">보내기</button>
+      </form>
+    </div>
+    <button class="btn btn-stop wide" id="btnVLeave" type="button">🚪 방 나가기</button>
+  </div>
+
+  <!-- 방송 종료 카드 -->
+  <div class="card glass" id="vEnded" hidden>
+    <div class="v-ended-card">
+      <div class="v-ended-ico" aria-hidden="true">⏹</div>
+      <b>방송이 종료됐어요</b>
+      <span>호스트가 방송을 마쳤어요. 방 코드 <b class="mono" id="vEndedCode"></b> · 다시 방송을 켜면 새 방 코드로 초대해요.</span>
+      <div class="v-ended-actions">
+        <button class="btn btn-primary" id="btnVRejoin" type="button">🎟️ 다시 입장</button>
+        <button class="btn btn-soft" id="btnVLeaveEnded" type="button">🚪 나가기</button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <main class="shell" id="shell">
 
@@ -864,7 +1045,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     </div>
     <div class="hero-top">
       <span class="hero-pill">🐰 SWEETSEONU LIVE</span>
-      <span class="hero-pill soft" id="heroVer">v1.2.0</span>
+      <span class="hero-pill soft" id="heroVer">v1.3.0</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -880,6 +1061,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         <div class="hero-actions">
           <button class="btn btn-white" id="btnAva" type="button">📷 프사 변경</button>
           <button class="btn btn-white soft" id="btnProfileEdit" type="button">✏️ 편집</button>
+          <button class="btn btn-white" id="btnHeroJoin" type="button">🎟️ 방 코드로 입장</button>
         </div>
       </div>
     </div>
@@ -888,7 +1070,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <!-- ── 정직 안내 ─────────────────────────────────────── -->
   <div class="notice glass" id="honestNotice" role="note">
     <span class="notice-ico" aria-hidden="true">🎥</span>
-    <p>내 기기 카메라·화면을 직접 보며 방송 화면을 꾸미고 녹화할 수 있어요. 다른 사람에게 실시간 송출(시청 링크)하려면 스트리밍 서버(RTMP/WebRTC) 연동이 필요해요.</p>
+    <p>내 기기 카메라·화면을 직접 보며 방송 화면을 꾸미고 녹화할 수 있어요. 방송을 시작하면 6자리 방 코드·초대 링크·QR로 다른 사람이 실제로 들어와 무료 P2P(WebRTC)로 시청하고 채팅할 수 있어요. 다만 엄격한 회사망·통신사 방화벽에서는 TURN 중계 서버가 없어 연결되지 않을 수 있어요.</p>
   </div>
 
   <!-- ── 1. 방송 스튜디오 설정 ─────────────────────────── -->
@@ -971,6 +1153,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
           <span class="badge-rec" id="recBadge" hidden><i aria-hidden="true"></i>REC <b id="recTime">00:00</b></span>
         </div>
         <div class="stage-top-right">
+          <span class="stage-chip real" id="stageRealChip" hidden>👥 실제 <b id="stageRealViewers">0</b>명</span>
           <span class="stage-chip">👁 <b id="stageViewers">0</b></span>
           <span class="stage-chip">❤️ <b id="stageLikes">0</b></span>
         </div>
@@ -1043,6 +1226,39 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         <button class="btn btn-primary" id="btnChatSend" type="submit">보내기</button>
       </form>
     </div>
+  </section>
+
+  <!-- ── 2-2. 실시간 라이브 방 (v1.3.0 · 실제 시청자 입장) ── -->
+  <section class="card glass" id="secRoom" aria-labelledby="roomTitle">
+    <div class="sec-head">
+      <h2 id="roomTitle">📡 실시간 라이브 방</h2>
+      <span class="sec-tag room" id="roomBadge">오프라인/대기</span>
+    </div>
+    <p class="hint">방송을 시작하면 6자리 방 코드와 초대 링크가 만들어져요. 다른 사람이 초대 링크·QR·방 코드로 들어오면 <b>실제 시청자</b>로 표시되고, 채팅·하트·방송 제목·BGM이 실시간으로 함께 움직여요.</p>
+    <div class="room-code-row">
+      <div class="room-code-box">
+        <span class="room-code-label">방 코드 (6자리)</span>
+        <b class="mono is-off" id="roomCode">------</b>
+      </div>
+      <div class="room-actions">
+        <button class="btn btn-primary btn-sm" id="btnRoomInvite" type="button">🔗 초대 링크 복사·공유</button>
+        <button class="btn btn-soft btn-sm" id="btnRoomQr" type="button">📱 QR 코드 보기</button>
+        <button class="btn btn-soft btn-sm" id="btnRoomRetry" type="button">🔄 다시 연결</button>
+      </div>
+    </div>
+    <div class="room-link-box">
+      <span class="field-label">초대 링크</span>
+      <p class="room-link mono is-off" id="roomLink" role="status">방송을 시작하면 여기에 초대 링크가 생겨요</p>
+    </div>
+    <div class="room-viewers-head">
+      <span class="field-label">👥 실제 접속 중인 시청자 <b id="roomViewerCount">0</b>명</span>
+    </div>
+    <div class="room-viewers" id="roomViewers" aria-live="polite"><div class="empty">아직 들어온 시청자가 없어요 · [🔗 초대 링크 복사·공유]로 초대해 보세요</div></div>
+    <div class="room-row">
+      <button class="btn btn-soft toggle" id="btnBots" type="button" aria-pressed="true">🤖 테스트(봇) 채팅 <b>ON</b></button>
+      <span class="room-transport" id="roomTransport">연결 방식: 대기</span>
+    </div>
+    <p class="privacy" id="roomNote">무료 P2P(WebRTC) 방식이라 같은 Wi‑Fi·일반 LTE/5G에서 바로 작동해요. 엄격한 회사망·통신사 방화벽에서는 TURN 중계 서버가 없어 연결되지 않을 수 있어요(그때는 같은 기기의 다른 탭에서만 로컬 릴레이로 이어져요). 카메라·화면 공유 스트림은 시청자 기기로만 직접 전송되고 서버에 저장되지 않아요.</p>
   </section>
 
   <!-- ── 3. 선물·후원 ─────────────────────────────────── -->
@@ -1170,7 +1386,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 라이브 v1.2.0 · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면 · 로컬 녹화 · 모의 수익</div>
+    <div class="foot-ver">스위트서누 라이브 v1.3.0 · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면 · 로컬 녹화 · 모의 수익</div>
   </footer>
 </main>
 
@@ -1341,15 +1557,67 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   </div>
 </div>
 
+<!-- ── v1.3.0: 방 코드로 입장 시트 ─────────────────────────── -->
+<div class="scrim" id="sheetJoin" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetJoinTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetJoinTitle">🎟️ 방 코드로 입장</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint">라이브 방 코드 6자리와 닉네임을 넣으면 시청자로 들어가요. 받은 초대 링크(<span class="mono">…?room=코드</span>)를 누르면 방 코드가 이미 채워진 입장 화면이 열려요.</p>
+    <label class="field-label" for="joinCode">방 코드 (영문·숫자 6자리)</label>
+    <input class="inp mono" id="joinCode" type="text" maxlength="6" placeholder="예: K7M2QX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <label class="field-label" for="joinName">닉네임 (최대 12자)</label>
+    <input class="inp" id="joinName" type="text" maxlength="12" placeholder="예: 라벤더토끼" autocomplete="off">
+    <p class="err" id="joinErr" role="alert" hidden></p>
+    <p class="privacy">시청자로 입장하면 카메라·마이크는 켜지지 않아요 · 채팅은 이 방에 들어온 사람과 호스트에게만 보여요.</p>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn btn-primary" id="btnJoinGo" type="button">🎟️ 입장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── v1.3.0: 초대 QR 코드 시트 (자체 Canvas · 외부 이미지 없음) ── -->
+<div class="scrim" id="sheetQr" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetQrTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetQrTitle">📱 초대 QR 코드</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint">다른 사람이 휴대폰 카메라로 이 QR을 찍으면 시청자 입장 화면(초대 링크)이 열려요. QR은 이 앱이 직접 그려요(외부 이미지·서버 없음).</p>
+    <div class="qr-wrap">
+      <canvas id="qrCanvas" width="240" height="240" data-qr="0" aria-label="초대 링크 QR 코드"></canvas>
+      <div class="qr-meta">
+        <b class="mono" id="qrCodeText">------</b>
+        <span class="room-link mono" id="qrLinkText"></span>
+      </div>
+    </div>
+    <p class="err" id="qrErr" role="alert" hidden>QR을 그리지 못했어요 · 초대 링크를 직접 보내 주세요.</p>
+    <div class="sheet-foot">
+      <button class="btn btn-primary" type="button" data-close>확인</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <input type="file" id="fileAva" accept="image/*" hidden>
 <input type="file" id="fileStage" accept="image/*" hidden>
 <input type="file" id="fileBgm" accept="audio/*,.mp3,.wav,.m4a,.ogg" multiple hidden>
 
+<!-- v1.3.0: 로컬 번들 라이브러리 (CDN 아님 · 오프라인/차단 환경에서도 로드) · PeerJS 1.5.4(MIT) · qrcode-generator 1.4.4(MIT) -->
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라이브 · app.js (v1.2.0 · 47번)
+   스위트서누 라이브 · app.js (v1.3.0 · 47번)
+   📡 실시간 라이브 방(실제 시청자 입장 · 6자리 방 코드 · 초대 링크/QR 자체 Canvas ·
+   PeerJS 무료 P2P(WebRTC) 영상·채팅 + BroadcastChannel 로컬 릴레이 폴백 ·
+   실제 접속 시청자 수 · 양방향 실시간 채팅 · 하트/별/박수 리액션 · 제목/BGM 동기화 ·
+   💝 후원 버튼 모의 알림) ·
    🎵 BGM 변경 스튜디오(내장 프리셋 6종 Web Audio 합성 · 내 음원 업로드 IndexedDB ·
    🎵 BGM 선택 시트 · 볼륨 0~100% · 방송 중 변경 채팅 알림) ·
    ✏️ 실시간 방송 제목 변경(방송 전·방송 중 · 무대 제목 탭 · ✏️ 제목 변경 시트 ·
@@ -1376,7 +1644,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   var APP_NAME = '스위트서누 라이브';
   var APP_URL = 'https://sweetseoun.github.io/live/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
   var DEFAULT_TITLE = '라벤더 토끼 서누의 첫 라이브 🐰💜';
   var TITLE_MAX = 40;
   var TITLE_IDEAS = [
@@ -1616,7 +1884,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     return {
       v: 1,
       me: { name: '스위트서누', bio: '라벤더 토끼 서누의 라이브 스튜디오 🐰💜', avatar: '', streamImg: '' },
-      settings: { theme: 'auto', sound: true, bgm: false, bgmId: 'lofi', bgmVolume: 60 },
+      settings: { theme: 'auto', sound: true, bgm: false, bgmId: 'lofi', bgmVolume: 60, bots: true },
       studio: { title: '라벤더 토끼 서누의 첫 라이브 🐰💜', category: '토크', goal: 30000 },
       session: null,
       gifts: [],
@@ -1682,6 +1950,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     if (!s.settings || typeof s.settings !== 'object') s.settings = b.settings;
     if (typeof s.settings.sound !== 'boolean') s.settings.sound = true;
     if (typeof s.settings.bgm !== 'boolean') s.settings.bgm = false;
+    if (typeof s.settings.bots !== 'boolean') s.settings.bots = true;
     if (typeof s.settings.bgmId !== 'string' || !s.settings.bgmId) s.settings.bgmId = 'lofi';
     s.settings.bgmVolume = clampBgmVol(s.settings.bgmVolume == null ? 60 : s.settings.bgmVolume);
     if (s.settings.theme !== 'light' && s.settings.theme !== 'dark') s.settings.theme = 'auto';
@@ -1824,7 +2093,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm'];
+  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm', 'sheetJoin', 'sheetQr'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
@@ -2170,7 +2439,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var live = !!state.session;
     var s = state.session;
     var sec = live ? elapsedSec() : 0;
-    var viewers = live ? (s.viewers || 0) : 0;
+    var viewers = live ? liveViewersShown() : 0;
     var likes = live ? (s.likes || 0) : 0;
     var rev = live ? (s.giftTotal || 0) : 0;
     var hms = fmtHMS(sec);
@@ -2183,6 +2452,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     set('#stageLikes', fmt(likes));
     set('#statLikes', fmt(likes));
     set('#statRevenue', won(rev));
+    set('#stageRealViewers', fmt(realViewerCount()));
+    var rc = $('#stageRealChip'); if (rc) rc.hidden = !(room.role === 'host' && !!room.code);
 
     var g = goalInfo();
     set('#goalNow', fmt(g.cur));
@@ -2337,6 +2608,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       b.classList.toggle('is-on', b.getAttribute('data-mode') === stageMode);
     });
     renderCamUi();
+    if (room.role === 'host' && room.code) syncHostStream();
   }
   function attachVideoStream(stream) {
     var v = stageVideoEl();
@@ -2802,6 +3074,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
   function botChat() {
     if (!state.session) return;
+    if (!state.settings.bots) return;
     var cat = state.session.category;
     var pool = CHAT_TEMPLATES[cat] || CHAT_COMMON;
     var text = Math.random() < 0.55 ? pick(pool) : pick(CHAT_COMMON);
@@ -2818,7 +3091,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   function scheduleBot(delay) {
     if (botTimer) clearTimeout(botTimer);
     botTimer = setTimeout(function () {
-      if (!state.session) return;
+      if (!state.session || !state.settings.bots) return;
       botChat();
       scheduleBot(2800 + Math.random() * 2600);
     }, delay || (3000 + Math.random() * 2200));
@@ -2827,7 +3100,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   function scheduleAutoGift(delay) {
     if (autoGiftTimer) clearTimeout(autoGiftTimer);
     autoGiftTimer = setTimeout(function () {
-      if (!state.session) return;
+      if (!state.session || !state.settings.bots) return;
       var roll = Math.random();
       var gid = roll < 0.46 ? 'heart' : roll < 0.72 ? 'bunny' : roll < 0.90 ? 'star' : roll < 0.97 ? 'mic' : roll < 0.995 ? 'crown' : 'diamond';
       var g = giftById(gid);
@@ -2846,6 +3119,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     inp.value = '';
     sfx('chat');
     burstFx('heart', 2);
+    if (room.role === 'host' && room.code) hostBroadcast({ t: 'chat', who: state.me.name || '스위트서누', text: text.slice(0, 80), cid: 'host', host: true, mid: uid('m') });
     if (state.session) {
       state.session.likes += 1;
       renderLiveNumbers();
@@ -2937,6 +3211,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var st = $('#stageTitle'); if (st) st.textContent = t;
     updateTitleIdeasState(t);
     saveState();
+    if (room.role === 'host' && room.code) hostBroadcast({ t: 'title', title: t });
     if (changed) {
       lastTitleChange = { ts: Date.now(), title: t };
       if (opts.notify) addChatSys('✏️ 방송 제목을 "' + t + '"로 바꿨어요');
@@ -3104,6 +3379,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     startBgm();
     renderLive();
     renderBgmSheet();
+    hostSendBgmSync();
     if (changed) {
       if (state.session && state.session.live) addChatSys('🎵 BGM을 "' + info.name + '"로 바꿨어요');
       toast('🎵 BGM을 "' + info.name + '"로 바꿨어요');
@@ -3153,6 +3429,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     }
     renderLive();
     renderBgmSheet();
+    hostSendBgmSync();
     toast('🎧 "' + t.name + '" 음원을 삭제했어요');
   }
   function onBgmTrackListClick(ev) {
@@ -3263,8 +3540,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   function startLiveTimers() {
     stopLiveTimers();
     liveTickTimer = setInterval(tickLive, 1000);
-    scheduleBot(1100);
-    scheduleAutoGift(9000 + Math.random() * 5000);
+    if (state.settings.bots) {
+      scheduleBot(1100);
+      scheduleAutoGift(9000 + Math.random() * 5000);
+    }
   }
   function stopLiveTimers() {
     if (liveTickTimer) { clearInterval(liveTickTimer); liveTickTimer = null; }
@@ -3277,7 +3556,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var s = state.session;
     if (!s) return;
     var sec = elapsedSec();
-    if (sec % 2 === 0) {
+    if (sec % 2 === 0 && state.settings.bots) {
       var r = Math.random();
       var delta = r < 0.70 ? 1 + Math.floor(Math.random() * 4) : (r < 0.90 ? 0 : -1);
       s.viewers = Math.max(1, Math.min(1200, (s.viewers || 1) + delta));
@@ -3298,9 +3577,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     var goal = clampGoal($('#goalInput') ? $('#goalInput').value : state.studio.goal);
     state.studio = { title: title, category: cat, goal: goal };
     var startViewers = 2 + Math.floor(Math.random() * 4);
+    var roomCode = roomGenCode();
     state.session = {
       live: true, startedAt: Date.now(), title: title, category: cat, goal: goal,
-      viewers: startViewers, peak: startViewers, likes: 0, giftTotal: 0, giftCount: 0, items: {}
+      viewers: startViewers, peak: startViewers, likes: 0, giftTotal: 0, giftCount: 0, items: {},
+      roomCode: roomCode
     };
     renderChatReset();
     addChatSys('🔴 방송을 시작했어요! 시청자들이 하나둘 들어오고 있어요');
@@ -3308,9 +3589,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     renderStudio();
     renderLive();
     startLiveTimers();
+    hostRoomOpen(roomCode);
+    addChatSys('📡 라이브 방이 열렸어요 · 방 코드 ' + roomCode + ' · [🔗 초대 링크 복사·공유]로 시청자를 불러 보세요');
     sfx('start');
     vibrate(24);
-    toast('🔴 방송을 시작했어요 (모의)');
+    toast('🔴 방송을 시작했어요 · 방 코드 ' + roomCode);
     var sec = $('#secLive');
     try { if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
   }
@@ -3342,6 +3625,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     state.broadcasts.unshift(recItem);
     state.session = null;
     stopLiveTimers();
+    if (room.role === 'host') hostRoomClose(true);
     if (state.settings.bgm) { state.settings.bgm = false; stopBgm(); }
     saveState();
     renderStudio();
@@ -4270,6 +4554,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
         return;
       } catch (e) {}
     }
+    var st = $('#sheetShareTitle'); if (st) st.textContent = '🔗 공유하기';
     openShareSheet(text);
   }
 
@@ -4380,6 +4665,1273 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     toast('테마: ' + (next === 'light' ? '라이트' : (next === 'dark' ? '다크' : '자동')));
   }
 
+  /* ══════════════════════════════════════════════════════════════
+     실시간 라이브 방 (v1.3.0) — 실제 시청자 입장 · 채팅 · 제목/BGM 동기화
+     정적 GitHub Pages(서버 0원)에서 동작하도록:
+       1) PeerJS(공용 시그널링 0.peerjs.com + Google STUN) WebRTC 데이터·영상 P2P 연결
+       2) 같은 기기/오프라인 2탭 테스트용 BroadcastChannel 로컬 릴레이 폴백
+     호스트가 방송을 시작하면 6자리 방 코드 · 초대 링크(?room=XXXXXX) · QR(자체 Canvas)를 만든다.
+     ══════════════════════════════════════════════════════════════ */
+  var ROOM_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var ROOM_LEN = 6;
+  var ROOM_PEER_PREFIX = 'sslive-';
+  var ROOM_BC_PREFIX = 'sweetseonu.live.room.';
+  var ROOM_CHAT_MAX = 80;
+  var ROOM_NAME_MAX = 12;
+  var ROOM_MAX_CLIENTS = 60;
+  var ROOM_HB_MS = 2000;
+  var ROOM_DEAD_MS = 8000;
+  var ROOM_PEER_TIMEOUT_MS = 4000;
+  var ROOM_LOCAL_TIMEOUT_MS = 2500;
+  var LS_NICK = 'sweetseonu.live.nick.v1';
+  var ROOM_REACTIONS = { heart: '💜', star: '✨', clap: '👏' };
+  var ROOM_PEER_OPTS = {
+    host: '0.peerjs.com', port: 443, secure: true, path: '/', key: 'peerjs', debug: 0,
+    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
+  };
+
+  var room = {
+    role: null,          /* 'host' | 'viewer' | null */
+    code: '',
+    status: 'idle',      /* host: idle|opening|open|reconnecting|failed · viewer: idle|connecting|joined|reconnecting|ended|lost */
+    transport: null,     /* 'p2p' | 'local' */
+    cid: '',
+    name: '',
+    clients: {},         /* host: cid → { cid, name, via, conn, lastSeen } */
+    clientOrder: [],
+    peer: null,          /* PeerJS Peer (host 또는 viewer) */
+    conn: null,          /* viewer: DataConnection (p2p) */
+    bc: null,            /* BroadcastChannel (로컬 릴레이) */
+    calls: [],           /* viewer: MediaConnection[] */
+    hostCalls: {},       /* host: cid → MediaConnection */
+    hostStream: null,    /* host: 시청자에게 보내는 현재 스트림 */
+    hostStreamMode: 'illust',
+    retries: 0,
+    failReason: '',
+    autoBotsOff: false,
+    peerTimer: null,
+    localTimer: null,
+    hbTimer: null,
+    viewTimer: null,
+    sweepTimer: null,
+    lastHostAt: 0,
+    localOnly: false,
+    audioOn: false,
+    remoteHasAudio: false,
+    videoOn: false,
+    seen: {},            /* viewer: 최근 메시지 id */
+    viewerList: [],      /* viewer: [{cid, name}] */
+    state: null,         /* viewer: 마지막 호스트 상태 */
+    ended: false,
+    vChatCount: 0,
+    peerSignalOk: false,   /* viewer: PeerJS 시그널링 open 도달 여부 */
+    p2pConnSeen: false     /* host: PeerJS connection 이벤트 수신 여부 */
+  };
+
+  function roomSanitizeName(v, fallback) {
+    var t = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (t.length > ROOM_NAME_MAX) t = t.slice(0, ROOM_NAME_MAX);
+    if (t) return t;
+    return fallback === undefined ? '시청자' : fallback;
+  }
+  function roomSanitizeText(v, max) {
+    var t = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    max = max || ROOM_CHAT_MAX;
+    if (t.length > max) t = t.slice(0, max);
+    return t;
+  }
+  function roomGenCode(n) {
+    n = n || ROOM_LEN;
+    var out = '', i, arr = null;
+    try {
+      if (window.crypto && window.crypto.getRandomValues) { arr = new Uint8Array(n); window.crypto.getRandomValues(arr); }
+    } catch (e) { arr = null; }
+    for (i = 0; i < n; i++) {
+      var r = arr ? arr[i] : Math.floor(Math.random() * 256);
+      out += ROOM_ALPHABET.charAt(r % ROOM_ALPHABET.length);
+    }
+    return out;
+  }
+  function roomNormalizeCode(v) {
+    var s = String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.length > ROOM_LEN) s = s.slice(0, ROOM_LEN);
+    return s;
+  }
+  function roomIsValidCode(v) {
+    var s = String(v == null ? '' : v);
+    if (s.length !== ROOM_LEN) return false;
+    for (var i = 0; i < s.length; i++) if (ROOM_ALPHABET.indexOf(s.charAt(i)) < 0) return false;
+    return true;
+  }
+  function roomInviteLink(code) { return APP_URL + '?room=' + String(code || ''); }
+  function roomPeerId(code) { return ROOM_PEER_PREFIX + String(code || '').toLowerCase(); }
+  function roomBcName(code) { return ROOM_BC_PREFIX + String(code || '').toUpperCase(); }
+  function roomQueryRaw() {
+    var q = '';
+    try { q = String(window.location.search || ''); } catch (e) { q = ''; }
+    return q;
+  }
+  function roomQueryCode() {
+    var m = /[?&]room=([^&#]*)/i.exec(roomQueryRaw());
+    if (!m) return '';
+    var v;
+    try { v = decodeURIComponent(m[1]); } catch (e) { v = m[1]; }
+    return roomNormalizeCode(v);
+  }
+  function roomQueryLocal() {
+    return /[?&]local=1(&|$)/i.test(roomQueryRaw());
+  }
+  function roomPeerAvailable() {
+    try { return typeof window.Peer === 'function'; } catch (e) { return false; }
+  }
+  function roomInviteText() {
+    if (!room.code) return '';
+    return '🐰💜 스위트서누 라이브에 초대해요!\n방 코드: ' + room.code + '\n' + roomInviteLink(room.code) +
+      '\n링크를 누르거나 [🎟️ 방 코드로 입장]에 방 코드를 넣으면 시청자로 들어와요.';
+  }
+
+  /* ── BroadcastChannel 로컬 릴레이 (같은 기기 탭 · 오프라인 폴백) ── */
+  function roomBcClose() {
+    var bc = room.bc; room.bc = null;
+    if (bc) { try { bc.close(); } catch (e) {} }
+  }
+  function roomBcOpen(code) {
+    roomBcClose();
+    if (typeof window.BroadcastChannel !== 'function') return null;
+    try {
+      var bc = new window.BroadcastChannel(roomBcName(code));
+      bc.onmessage = function (ev) { roomBcOnMessage(ev && ev.data); };
+      room.bc = bc;
+      return bc;
+    } catch (e) { return null; }
+  }
+  function roomBcOnMessage(data) {
+    var m = data;
+    if (typeof m === 'string') { try { m = JSON.parse(m); } catch (e) { return; } }
+    if (!m || typeof m !== 'object') return;
+    if (room.role === 'host') {
+      if (m.to !== 'host') return;
+      hostBcOnMessage(m);
+      return;
+    }
+    if (room.role === 'viewer') {
+      if (m.from !== 'host') return;
+      if (m.to !== '*' && m.to !== room.cid) return;
+      viewerOnData(m, 'local');
+    }
+  }
+  function viewerBcSend(msg) {
+    if (room.role !== 'viewer' || !room.bc) return;
+    var out = {};
+    for (var k in msg) out[k] = msg[k];
+    out.to = 'host'; out.cid = room.cid; out.from = room.cid;
+    try { room.bc.postMessage(out); } catch (e) {}
+  }
+
+  /* ── 호스트: 방 열기 · 닫기 · PeerJS ──────────────────────── */
+  function hostViewerList() {
+    var out = [];
+    for (var i = 0; i < room.clientOrder.length; i++) {
+      var c = room.clients[room.clientOrder[i]];
+      if (c) out.push({ cid: c.cid, name: c.name, via: c.via });
+    }
+    return out;
+  }
+  function realViewerCount() {
+    return (room.role === 'host' && room.code) ? room.clientOrder.length : 0;
+  }
+  function liveViewersShown() {
+    var s = state.session; if (!s) return 0;
+    if (room.role === 'host' && room.code && !state.settings.bots) return room.clientOrder.length;
+    return s.viewers || 0;
+  }
+
+  function hostStateMessage() {
+    var info = currentBgmInfo();
+    var s = state.session;
+    return {
+      t: 'state', code: room.code, live: !!(s && s.live),
+      title: currentTitle(), cat: s ? s.category : state.studio.category,
+      hostName: state.me.name || '스위트서누',
+      startedAt: s ? Number(s.startedAt) || 0 : 0,
+      likes: s ? (s.likes || 0) : 0,
+      bgm: { on: !!state.settings.bgm, name: info.name, emoji: info.emoji, bpm: info.bpm || 0, kind: info.kind },
+      links: { kakao: linkUrlOf('kakao'), toss: linkUrlOf('toss') },
+      stage: { mode: room.hostStream ? (stageMode || 'camera') : 'illust', hasVideo: !!room.hostStream },
+      viewers: hostViewerList()
+    };
+  }
+  function hostSendTo(cl, msg) {
+    if (!cl || !msg) return;
+    var out = {};
+    for (var k in msg) out[k] = msg[k];
+    if (cl.via === 'p2p' && cl.conn) { try { cl.conn.send(out); } catch (e) {} }
+    else if (room.bc) { out.to = cl.cid; out.from = 'host'; try { room.bc.postMessage(out); } catch (e) {} }
+  }
+  function hostBroadcast(msg) {
+    if (room.role !== 'host') return;
+    var ids = Object.keys(room.clients);
+    for (var i = 0; i < ids.length; i++) hostSendTo(room.clients[ids[i]], msg);
+  }
+  function hostSendBgmSync() {
+    if (room.role !== 'host' || !room.code) return;
+    var info = currentBgmInfo();
+    hostBroadcast({ t: 'bgm', on: !!state.settings.bgm, name: info.name, emoji: info.emoji, bpm: info.bpm || 0, kind: info.kind });
+  }
+  function hostCallViewer(cl, stream) {
+    if (!room.peer || !cl || cl.via !== 'p2p' || !cl.conn || !stream) return;
+    try { room.hostCalls[cl.cid] = room.peer.call(cl.conn.peer, stream); } catch (e) {}
+  }
+  function syncHostStream() {
+    if (room.role !== 'host' || !room.code) return;
+    var want = null;
+    if (stageMode === 'camera' && cam.stream) want = cam.stream;
+    else if (stageMode === 'screen' && screenStream) want = screenStream;
+    if (want === room.hostStream) return;
+    room.hostStream = want || null;
+    if (want) {
+      var ids = Object.keys(room.clients);
+      for (var i = 0; i < ids.length; i++) {
+        var cl = room.clients[ids[i]];
+        if (cl.via === 'p2p' && cl.conn) {
+          var prev = room.hostCalls[cl.cid];
+          if (prev) { try { prev.close(); } catch (e) {} }
+          hostCallViewer(cl, want);
+        }
+      }
+    } else {
+      var cids = Object.keys(room.hostCalls);
+      for (var j = 0; j < cids.length; j++) { try { room.hostCalls[cids[j]].close(); } catch (e) {} }
+      room.hostCalls = {};
+    }
+    hostBroadcast({ t: 'stage', mode: want ? stageMode : 'illust', hasVideo: !!want });
+    renderRoom();
+  }
+
+  function hostViewersChanged() {
+    var list = hostViewerList();
+    var n = list.length;
+    var s = state.session;
+    if (s) {
+      if (n > (s.peak || 0)) s.peak = n;
+      if (!state.settings.bots) s.viewers = n;
+    }
+    hostBroadcast({ t: 'viewers', list: list, count: n });
+    renderRoom();
+    renderLiveNumbers();
+    if (state.session) saveState();
+  }
+  function hostOnViewerJoined() {
+    if (room.clientOrder.length < 1) return;
+    if (!room.autoBotsOff && state.settings.bots) {
+      room.autoBotsOff = true;
+      state.settings.bots = false;
+      if (botTimer) { clearTimeout(botTimer); botTimer = null; }
+      if (autoGiftTimer) { clearTimeout(autoGiftTimer); autoGiftTimer = null; }
+      var s = state.session;
+      if (s) s.viewers = room.clientOrder.length;
+      saveState();
+      addChatSys('👥 실제 시청자가 들어왔어요 · 테스트(봇) 채팅을 껐어요');
+      toast('👥 실제 시청자가 들어왔어요 · 테스트(봇) 채팅을 껐어요');
+      renderRoom();
+      renderLiveNumbers();
+    }
+  }
+  function hostDropClient(cid, conn) {
+    var cl = room.clients[cid];
+    if (!cl) return;
+    if (conn && cl.conn && cl.conn !== conn) return;   /* 예전 연결의 close 는 무시 */
+    delete room.clients[cid];
+    var idx = room.clientOrder.indexOf(cid);
+    if (idx >= 0) room.clientOrder.splice(idx, 1);
+    if (room.hostCalls[cid]) { try { room.hostCalls[cid].close(); } catch (e) {} delete room.hostCalls[cid]; }
+    if (cl.conn) { try { cl.conn.close(); } catch (e) {} }
+    hostViewersChanged();
+  }
+
+  function hostRegisterP2pClient(conn, cid, name) {
+    var prev = room.clients[cid];
+    if (prev && prev.conn && prev.conn !== conn) { try { prev.conn.close(); } catch (e) {} }
+    if (!prev) {
+      if (Object.keys(room.clients).length >= ROOM_MAX_CLIENTS) { try { conn.close(); } catch (e) {} return null; }
+      room.clients[cid] = { cid: cid, name: name, via: 'p2p', conn: conn, lastSeen: Date.now() };
+      room.clientOrder.push(cid);
+    } else {
+      prev.via = 'p2p'; prev.conn = conn; prev.name = name; prev.lastSeen = Date.now();
+    }
+    return room.clients[cid];
+  }
+  function hostOnPeerConnection(conn) {
+    if (!conn) return;
+    room.p2pConnSeen = true;
+    var meta = conn.metadata || {};
+    var cid = String(meta.cid || conn.peer || '').slice(0, 48);
+    var rawName = meta.name;
+    function onOpen() {
+      if (room.role !== 'host') { try { conn.close(); } catch (e) {} return; }
+      if (!cid) cid = String(conn.peer || ('p-' + Date.now()));
+      var name = roomSanitizeName(rawName);
+      var cl = hostRegisterP2pClient(conn, cid, name);
+      if (!cl) return;
+      conn.on('data', function (d) { hostOnP2pData(cid, d, conn); });
+      conn.on('close', function () { hostDropClient(cid, conn); });
+      conn.on('error', function () { hostDropClient(cid, conn); });
+      hostSendTo(cl, hostStateMessage());
+      if (room.hostStream) hostCallViewer(cl, room.hostStream);
+      hostViewersChanged();
+      hostOnViewerJoined();
+    }
+    if (conn.open) onOpen();
+    else conn.on('open', onOpen);
+  }
+  function hostOnP2pData(cid, d, conn) {
+    var c = room.clients[cid];
+    if (!c) return;
+    if (conn && c.conn && c.conn !== conn) return;
+    var msg = d;
+    if (typeof d === 'string') { try { msg = JSON.parse(d); } catch (e) { return; } }
+    if (!msg || typeof msg !== 'object') return;
+    c.lastSeen = Date.now();
+    if (c.via !== 'p2p') return;
+    hostHandleViewerMsg(c, msg);
+  }
+  function hostBcOnMessage(m) {
+    var cid = String(m.cid || '').slice(0, 48);
+    if (!cid) return;
+    var t = String(m.t || '');
+    var cl = room.clients[cid];
+    if (t === 'join') {
+      var name = roomSanitizeName(m.name);
+      if (cl) {
+        cl.lastSeen = Date.now();
+        if (cl.via !== 'local') return;   /* 이미 WebRTC(P2P)로 붙은 시청자 */
+        cl.name = name;
+      } else {
+        if (Object.keys(room.clients).length >= ROOM_MAX_CLIENTS) return;
+        cl = room.clients[cid] = { cid: cid, name: name, via: 'local', conn: null, lastSeen: Date.now() };
+        room.clientOrder.push(cid);
+      }
+      hostSendTo(cl, hostStateMessage());
+      hostViewersChanged();
+      hostOnViewerJoined();
+      return;
+    }
+    if (!cl) return;
+    cl.lastSeen = Date.now();
+    if (cl.via !== 'local') return;
+    hostHandleViewerMsg(cl, m);
+  }
+  function hostHandleViewerMsg(cl, msg) {
+    if (!msg || typeof msg !== 'object') return;
+    var t = String(msg.t || '');
+    if (t === 'join') { hostSendTo(cl, hostStateMessage()); return; }
+    if (t === 'beat' || t === 'ping') { cl.lastSeen = Date.now(); return; }
+    if (t === 'bye') { hostDropClient(cl.cid, cl.conn); return; }
+    if (t === 'chat') {
+      var text = roomSanitizeText(msg.text, ROOM_CHAT_MAX);
+      if (!text) return;
+      addChat({ who: cl.name, text: text });
+      if (state.session) state.session.likes = (state.session.likes || 0) + 1;
+      burstFx('heart', 2);
+      sfx('chat');
+      hostBroadcast({ t: 'chat', who: cl.name, text: text, cid: cl.cid, host: false, mid: String(msg.mid || '') });
+      renderLiveNumbers();
+      return;
+    }
+    if (t === 'reaction') {
+      var kind = ROOM_REACTIONS[msg.kind] ? msg.kind : 'heart';
+      burstFx(kind === 'star' ? 'star' : (kind === 'heart' ? 'heart' : 'mixed'), 4);
+      sfx('like');
+      if (state.session) { state.session.likes = (state.session.likes || 0) + 1; renderLiveNumbers(); }
+      showGiftBanner((ROOM_REACTIONS[kind] || '💜') + ' ' + cl.name + '님이 리액션을 보냈어요');
+      hostBroadcast({ t: 'reaction', kind: kind, who: cl.name, cid: cl.cid, mid: String(msg.mid || '') });
+      return;
+    }
+    if (t === 'donate') {
+      var line = '💝 ' + cl.name + '님이 후원 버튼을 눌렀어요 (모의 알림 · 실제 입금은 송금 링크에서 확인)';
+      addChatSys(line);
+      showGiftBanner('💝 ' + cl.name + '님이 응원했어요!');
+      sfx('gift');
+      hostBroadcast({ t: 'sys', text: line, mid: String(msg.mid || '') });
+      return;
+    }
+  }
+  function hostRoomSweep() {
+    if (room.role !== 'host' || !room.code) return;
+    var now = Date.now(), changed = false;
+    var ids = Object.keys(room.clients);
+    for (var i = 0; i < ids.length; i++) {
+      var cl = room.clients[ids[i]];
+      if (now - cl.lastSeen > ROOM_DEAD_MS) {
+        delete room.clients[ids[i]];
+        var idx = room.clientOrder.indexOf(ids[i]);
+        if (idx >= 0) room.clientOrder.splice(idx, 1);
+        if (room.hostCalls[ids[i]]) { try { room.hostCalls[ids[i]].close(); } catch (e) {} delete room.hostCalls[ids[i]]; }
+        if (cl.conn) { try { cl.conn.close(); } catch (e) {} }
+        changed = true;
+      }
+    }
+    if (changed) hostViewersChanged();
+    hostBroadcast({ t: 'hb', ts: now });
+  }
+  function hostRoomTimers(on) {
+    if (on) {
+      if (!room.sweepTimer) room.sweepTimer = setInterval(hostRoomSweep, ROOM_HB_MS);
+    } else {
+      if (room.sweepTimer) { clearInterval(room.sweepTimer); room.sweepTimer = null; }
+      if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    }
+  }
+  function hostRoomPeerFailed(reason) {
+    if (room.role !== 'host') return;
+    var p = room.peer; room.peer = null;
+    if (p) { try { p.destroy(); } catch (e) {} }
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    room.status = 'failed';
+    room.failReason = reason || 'network';
+    renderRoom();
+    renderLiveNumbers();
+  }
+  function hostRoomStartPeer(first) {
+    if (room.role !== 'host' || !state.session || !state.session.live) return;
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    if (room.localOnly || !roomPeerAvailable()) { hostRoomPeerFailed(!roomPeerAvailable() ? 'no-lib' : 'local-only'); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { hostRoomPeerFailed('offline'); return; }
+    var pid = roomPeerId(room.code);
+    var peer;
+    try { peer = new window.Peer(pid, ROOM_PEER_OPTS); }
+    catch (e) { hostRoomPeerFailed('ctor'); return; }
+    room.peer = peer;
+    room.status = 'opening';
+    renderRoom();
+    room.peerTimer = setTimeout(function () {
+      room.peerTimer = null;
+      if (room.peer === peer && room.status === 'opening') hostRoomPeerFailed('timeout');
+    }, 10000);
+    peer.on('open', function () {
+      if (room.peer !== peer) return;
+      if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+      room.status = 'open';
+      room.retries = 0;
+      room.failReason = '';
+      renderRoom();
+      renderLiveNumbers();
+      if (state.session) saveState();
+    });
+    peer.on('connection', function (conn) {
+      if (room.peer !== peer) return;
+      hostOnPeerConnection(conn);
+    });
+    peer.on('disconnected', function () {
+      if (room.peer !== peer) return;
+      if (room.status === 'open') { room.status = 'reconnecting'; renderRoom(); }
+      try { peer.reconnect(); } catch (e) {}
+    });
+    peer.on('error', function (err) {
+      if (room.peer !== peer) return;
+      var type = err && err.type ? String(err.type) : '';
+      if (type === 'unavailable-id' && first) {
+        /* 시그널링 서버에 같은 ID 가 아직 남아 있음 → 새 방 코드로 한 번 더 */
+        try { peer.destroy(); } catch (e) {}
+        room.peer = null;
+        roomBcClose();
+        var newCode = roomGenCode();
+        while (newCode === room.code) newCode = roomGenCode();
+        room.code = newCode;
+        room.clients = {}; room.clientOrder = [];
+        if (state.session) { state.session.roomCode = newCode; saveState(); }
+        roomBcOpen(newCode);
+        hostRoomStartPeer(false);
+        return;
+      }
+      if (type === 'peer-unavailable' || type === 'invalid-id') { hostRoomPeerFailed(type); return; }
+      if (room.status === 'open') {
+        room.status = 'reconnecting';
+        renderRoom();
+        room.retries++;
+        if (room.retries <= 2) {
+          setTimeout(function () {
+            if (room.peer === peer) { try { peer.reconnect(); } catch (e) {} }
+          }, 1500);
+          return;
+        }
+      }
+      hostRoomPeerFailed(type || 'network');
+    });
+  }
+  function hostRoomOpen(code) {
+    if (!state.session || !state.session.live) return false;
+    code = roomNormalizeCode(code);
+    if (!roomIsValidCode(code)) code = roomGenCode();
+    /* 이전 방 흔적 정리 (조용히) */
+    if (room.role === 'host') hostRoomClose(false);
+    room.role = 'host';
+    room.code = code;
+    room.status = 'opening';
+    room.transport = null;
+    room.clients = {}; room.clientOrder = []; room.hostCalls = {};
+    room.hostStream = null;
+    room.retries = 0; room.failReason = ''; room.autoBotsOff = false; room.p2pConnSeen = false;
+    room.localOnly = roomQueryLocal();
+    room.ended = false;
+    if (state.session) { state.session.roomCode = code; saveState(); }
+    roomBcOpen(code);
+    hostRoomTimers(true);
+    hostRoomStartPeer(true);
+    renderRoom();
+    renderLiveNumbers();
+    return true;
+  }
+  function hostRoomClose(sendEnd) {
+    if (room.role !== 'host') { roomBcClose(); hostRoomTimers(false); return; }
+    if (sendEnd) hostBroadcast({ t: 'end' });
+    var peer = room.peer; room.peer = null;
+    var bc = room.bc; room.bc = null;
+    room.clients = {}; room.clientOrder = []; room.hostCalls = {};
+    room.hostStream = null;
+    room.status = 'idle';
+    room.role = null;
+    room.code = '';
+    hostRoomTimers(false);
+    var finish = function () {
+      if (peer) { try { peer.destroy(); } catch (e) {} }
+      if (bc) { try { bc.close(); } catch (e) {} }
+    };
+    if (sendEnd) setTimeout(finish, 450); else finish();
+    renderRoom();
+    renderLiveNumbers();
+  }
+  function hostRoomRetry() {
+    if (room.role !== 'host' || !room.code) { toast('방송을 시작하면 방이 열려요'); return; }
+    if (room.status === 'open' || room.status === 'opening') { toast('이미 연결돼 있어요'); return; }
+    room.retries = 0;
+    room.localOnly = roomQueryLocal();
+    hostRoomStartPeer(true);
+    renderRoom();
+  }
+
+  /* ── 호스트: 방 UI ───────────────────────────────────────── */
+  function renderRoom() {
+    var isHost = room.role === 'host';
+    var badge = $('#roomBadge');
+    var label = '오프라인/대기';
+    var cls = 'sec-tag room';
+    if (isHost) {
+      if (room.status === 'opening') label = '방 여는 중…';
+      else if (room.status === 'open') { label = '실제 접속 가능 (방 코드: ' + room.code + ')'; cls += ' is-open'; }
+      else if (room.status === 'reconnecting') label = '재연결 중…';
+      else if (room.status === 'failed') { label = '연결 실패(방화벽/네트워크)'; cls += ' is-fail'; }
+    }
+    if (badge) { badge.textContent = label; badge.className = cls; }
+    var codeEl = $('#roomCode');
+    if (codeEl) {
+      codeEl.textContent = (isHost && room.code) ? room.code : '------';
+      codeEl.classList.toggle('is-off', !(isHost && room.code));
+    }
+    var linkEl = $('#roomLink');
+    if (linkEl) {
+      if (isHost && room.code) { linkEl.textContent = roomInviteLink(room.code); linkEl.classList.remove('is-off'); }
+      else { linkEl.textContent = '방송을 시작하면 여기에 초대 링크가 생겨요'; linkEl.classList.add('is-off'); }
+    }
+    var list = isHost ? hostViewerList() : [];
+    var cnt = $('#roomViewerCount'); if (cnt) cnt.textContent = String(list.length);
+    var box = $('#roomViewers');
+    if (box) {
+      if (!list.length) box.innerHTML = '<div class="empty">아직 들어온 시청자가 없어요 · [🔗 초대 링크 복사·공유]로 초대해 보세요</div>';
+      else box.innerHTML = list.map(function (v) {
+        return '<span class="room-viewer" data-cid="' + esc(v.cid) + '">👤 ' + esc(v.name) + ' <i>' + (v.via === 'p2p' ? 'P2P' : '로컬') + '</i></span>';
+      }).join('');
+    }
+    var bots = $('#btnBots');
+    if (bots) {
+      bots.classList.toggle('is-on', !!state.settings.bots);
+      bots.setAttribute('aria-pressed', state.settings.bots ? 'true' : 'false');
+      var bb = bots.querySelector('b'); if (bb) bb.textContent = state.settings.bots ? 'ON' : 'OFF';
+    }
+    var tr = $('#roomTransport');
+    if (tr) {
+      var txt = '연결 방식: 대기';
+      if (isHost && room.status === 'open') txt = '연결 방식: WebRTC P2P (무료 · 서버 없음)';
+      else if (isHost && room.status === 'opening') txt = '연결 방식: 연결하는 중…';
+      else if (isHost && room.status === 'reconnecting') txt = '연결 방식: 재연결하는 중…';
+      else if (isHost && room.status === 'failed') txt = '연결 방식: 로컬 릴레이(같은 기기 탭)만 가능';
+      tr.textContent = txt;
+    }
+    var retry = $('#btnRoomRetry');
+    if (retry) retry.disabled = !(isHost && (room.status === 'failed' || room.status === 'reconnecting'));
+    var chip = $('#stageRealChip'); if (chip) chip.hidden = !(isHost && !!room.code);
+    var rv = $('#stageRealViewers'); if (rv) rv.textContent = String(realViewerCount());
+  }
+
+  /* ── 초대 링크 · QR ──────────────────────────────────────── */
+  function shareInvite() {
+    if (room.role !== 'host' || !room.code) { toast('방송을 시작하면 초대 링크가 만들어져요'); return; }
+    var text = roomInviteText();
+    var b = bridge();
+    if (b && (b.share || b.shareText)) {
+      try {
+        if (b.share) b.share(APP_NAME + ' 라이브 초대', text); else b.shareText(APP_NAME + ' 라이브 초대', text);
+        toast('초대 링크를 공유했어요');
+        return;
+      } catch (e) {}
+    }
+    if (navigator.share) {
+      try {
+        navigator.share({ title: APP_NAME + ' 라이브 초대', text: text }).then(function () { toast('초대 링크를 공유했어요'); }).catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    var st = $('#sheetShareTitle'); if (st) st.textContent = '🔗 라이브 초대 링크';
+    openShareSheet(text);
+  }
+  function qrMatrixFor(text) {
+    var fn = null;
+    try { fn = (typeof window.qrcode === 'function') ? window.qrcode : null; } catch (e) { fn = null; }
+    if (!fn || !text) return null;
+    try {
+      var qr = fn(0, 'M');
+      qr.addData(String(text));
+      qr.make();
+      var n = qr.getModuleCount();
+      if (!n || n > 177) return null;
+      var rows = [];
+      for (var r = 0; r < n; r++) {
+        var row = [];
+        for (var c = 0; c < n; c++) row.push(!!qr.isDark(r, c));
+        rows.push(row);
+      }
+      return rows;
+    } catch (e) { return null; }
+  }
+  function drawQrCanvas(canvas, text) {
+    if (!canvas) return false;
+    var m = qrMatrixFor(text);
+    if (!m) { try { canvas.setAttribute('data-qr', '0'); } catch (e) {} return false; }
+    var n = m.length, quiet = 4, total = n + quiet * 2;
+    var ctx = null;
+    try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e) { ctx = null; }
+    if (!ctx) return false;
+    var dpr = 1;
+    try { dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1)); } catch (e) { dpr = 1; }
+    var size = Math.round(240 * dpr);
+    canvas.width = size; canvas.height = size;
+    try { canvas.style.width = '240px'; canvas.style.height = '240px'; } catch (e) {}
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+    var cell = size / total;
+    ctx.fillStyle = '#1b1035';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (m[r][c]) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    try { canvas.setAttribute('data-qr', '1'); canvas.setAttribute('data-qr-modules', String(n)); } catch (e) {}
+    return true;
+  }
+  function openQrSheet() {
+    if (room.role !== 'host' || !room.code) { toast('방송을 시작하면 초대 QR이 만들어져요'); return; }
+    var link = roomInviteLink(room.code);
+    var qct = $('#qrCodeText'); if (qct) qct.textContent = room.code;
+    var qlt = $('#qrLinkText'); if (qlt) qlt.textContent = link;
+    var err = $('#qrErr'); if (err) err.hidden = true;
+    var okDraw = drawQrCanvas($('#qrCanvas'), link);
+    if (!okDraw && err) err.hidden = false;
+    openScrim('sheetQr');
+  }
+
+  /* ── 시청자 모드 (?room=XXXXXX · [🎟️ 방 코드로 입장]) ─────── */
+  function showViewerErr(msg) {
+    var e = $('#vJoinErr'); if (!e) return;
+    if (msg) { e.textContent = msg; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
+  }
+  function enterViewerMode(code) {
+    room.role = 'viewer';
+    room.code = roomNormalizeCode(code);
+    room.status = 'idle';
+    room.transport = null;
+    room.ended = false;
+    room.state = null;
+    room.viewerList = [];
+    room.seen = {};
+    room.videoOn = false;
+    room.audioOn = false;
+    if (document.body && document.body.classList) document.body.classList.add('viewer-mode');
+    var vw = $('#viewerView'); if (vw) vw.hidden = false;
+    var vc = $('#vJoinCode'); if (vc) vc.value = room.code || '';
+    var vn = $('#vJoinName');
+    if (vn && !vn.value) {
+      var saved = '';
+      try { saved = window.localStorage.getItem(LS_NICK) || ''; } catch (e) {}
+      if (saved) vn.value = roomSanitizeName(saved, '');
+    }
+    showViewerErr('');
+    renderViewer();
+  }
+  function viewerOnData(d, via) {
+    var msg = d;
+    if (typeof d === 'string') { try { msg = JSON.parse(d); } catch (e) { return; } }
+    if (!msg || typeof msg !== 'object') return;
+    var t = String(msg.t || '');
+    if (t === 'hb') { room.lastHostAt = Date.now(); return; }
+    if (t === 'state') {
+      if (room.transport === 'p2p' && via !== 'p2p') return;
+      if (room.transport === 'local' && via !== 'local') return;
+      var first = room.status !== 'joined';
+      room.transport = via;
+      room.status = 'joined';
+      room.lastHostAt = Date.now();
+      if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+      if (room.localTimer) { clearTimeout(room.localTimer); room.localTimer = null; }
+      applyViewerState(msg);
+      if (first) viewerStartHeartbeat();
+      renderViewer();
+      if (first) toast(via === 'p2p' ? '📡 방에 입장했어요 · 실시간 연결됨' : '📡 방에 입장했어요 · 로컬 릴레이(같은 기기)');
+      return;
+    }
+    if (!room.transport) return;
+    if (via === 'local' && room.transport !== 'local') return;
+    if (via === 'p2p' && room.transport !== 'p2p') return;
+    room.lastHostAt = Date.now();
+    if (t === 'chat') {
+      var text = roomSanitizeText(msg.text, ROOM_CHAT_MAX);
+      if (!text) return;
+      if (msg.cid && msg.cid === room.cid) return;   /* 내가 보낸 메시지는 이미 표시 */
+      if (msg.mid && room.seen[msg.mid]) return;
+      if (msg.mid) room.seen[msg.mid] = 1;
+      pushVChat({ who: roomSanitizeName(msg.who, msg.host ? '스위트서누' : '시청자'), text: text, host: !!msg.host });
+      return;
+    }
+    if (t === 'reaction') {
+      if (msg.cid && msg.cid === room.cid) return;
+      if (msg.mid && room.seen[msg.mid]) return;
+      if (msg.mid) room.seen[msg.mid] = 1;
+      viewerFx(ROOM_REACTIONS[msg.kind] ? msg.kind : 'heart');
+      return;
+    }
+    if (t === 'title') {
+      if (!room.state) return;
+      room.state.title = cleanTitle(msg.title) || DEFAULT_TITLE;
+      renderViewerInfo();
+      return;
+    }
+    if (t === 'bgm') {
+      if (!room.state) return;
+      room.state.bgm = normalizeRoomBgm(msg);
+      renderViewerInfo();
+      return;
+    }
+    if (t === 'viewers') {
+      room.viewerList = sanitizeViewerList(msg.list);
+      renderViewerInfo();
+      return;
+    }
+    if (t === 'stage') { viewerOnStage(msg); return; }
+    if (t === 'sys' || t === 'donate') {
+      var line = roomSanitizeText(msg.text, 160);
+      if (line) pushVChat({ sys: true, text: line });
+      return;
+    }
+    if (t === 'end') { viewerOnEnd(); return; }
+  }
+  function normalizeRoomBgm(b) {
+    if (!b || typeof b !== 'object') return { on: false, name: 'BGM', emoji: '🎵', bpm: 0, kind: 'preset' };
+    return {
+      on: !!b.on,
+      name: roomSanitizeText(b.name, 30) || 'BGM',
+      emoji: String(b.emoji || '🎵').slice(0, 4),
+      bpm: Number(b.bpm) || 0,
+      kind: b.kind === 'custom' ? 'custom' : 'preset'
+    };
+  }
+  function sanitizeViewerList(list) {
+    var out = [];
+    if (!Array.isArray(list)) return out;
+    for (var i = 0; i < list.length && i < ROOM_MAX_CLIENTS; i++) {
+      var v = list[i];
+      if (!v || typeof v !== 'object') continue;
+      out.push({ cid: String(v.cid || '').slice(0, 48), name: roomSanitizeName(v.name) });
+    }
+    return out;
+  }
+  function applyViewerState(msg) {
+    var st = room.state || {};
+    room.state = {
+      code: roomNormalizeCode(msg.code) || room.code,
+      title: cleanTitle(msg.title) || DEFAULT_TITLE,
+      cat: CATS.indexOf(msg.cat) >= 0 ? msg.cat : '토크',
+      hostName: roomSanitizeName(msg.hostName, '스위트서누'),
+      startedAt: Number(msg.startedAt) || 0,
+      likes: Number(msg.likes) || 0,
+      bgm: normalizeRoomBgm(msg.bgm),
+      links: {
+        kakao: isHttpsUrl(msg.links && msg.links.kakao) ? msg.links.kakao : '',
+        toss: isHttpsUrl(msg.links && msg.links.toss) ? msg.links.toss : ''
+      },
+      hasVideo: !!(msg.stage && msg.stage.hasVideo && room.transport === 'p2p'),
+      mode: msg.stage && msg.stage.mode ? String(msg.stage.mode) : 'illust'
+    };
+    room.viewerList = sanitizeViewerList(msg.viewers);
+    if (msg.live === false) { viewerOnEnd(); }
+  }
+  function viewerJoin() {
+    if (room.role !== 'viewer') enterViewerMode(roomQueryCode() || '');
+    var codeEl = $('#vJoinCode'), nameEl = $('#vJoinName');
+    var code = roomNormalizeCode(codeEl && codeEl.value ? codeEl.value : room.code);
+    var rawName = nameEl && nameEl.value ? nameEl.value : room.name;
+    var name = roomSanitizeName(rawName, '');
+    if (!roomIsValidCode(code)) { showViewerErr('방 코드는 영문·숫자 6자리예요 (예: K7M2QX)'); return false; }
+    if (!name) { showViewerErr('닉네임을 1~12자로 입력해 주세요'); return false; }
+    showViewerErr('');
+    try { window.localStorage.setItem(LS_NICK, name); } catch (e) {}
+    room.code = code;
+    room.name = name;
+    room.cid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    room.viewerList = [];
+    room.seen = {};
+    room.state = null;
+    room.ended = false;
+    room.videoOn = false;
+    room.audioOn = false;
+    room.transport = null;
+    room.status = 'connecting';
+    room.localOnly = roomQueryLocal();
+    room.peerSignalOk = false;
+    room.lastHostAt = 0;
+    room.vChatCount = 0;
+    var vlist = $('#vChatList');
+    if (vlist) vlist.innerHTML = '<div class="chat-empty">💬 방에 연결되면 여기서 실시간 채팅을 나눠요</div>';
+    var vcnt = $('#vChatCount'); if (vcnt) vcnt.textContent = '0';
+    var dp = $('#vDonatePanel'); if (dp) dp.hidden = true;
+    roomBcClose();
+    roomBcOpen(code);
+    renderViewer();
+    viewerConnectPeer();
+    return true;
+  }
+  function viewerConnectPeer() {
+    if (room.localOnly || !roomPeerAvailable()) { viewerJoinLocal(false); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { viewerJoinLocal(false); return; }
+    var peer;
+    try { peer = new window.Peer(undefined, ROOM_PEER_OPTS); }
+    catch (e) { viewerJoinLocal(false); return; }
+    room.peer = peer;
+    var settled = false;
+    function fallbackToLocal() {
+      if (settled) return;
+      settled = true;
+      if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+      try { peer.destroy(); } catch (e) {}
+      if (room.peer === peer) { room.peer = null; room.conn = null; }
+      viewerJoinLocal(true);
+    }
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    room.peerTimer = setTimeout(function () {
+      room.peerTimer = null;
+      if (settled || room.peer !== peer || room.transport) return;
+      fallbackToLocal();
+    }, ROOM_PEER_TIMEOUT_MS);
+    peer.on('open', function () {
+      if (room.peer !== peer || settled) return;
+      room.peerSignalOk = true;
+      var conn = peer.connect(roomPeerId(room.code), { reliable: true, metadata: { cid: room.cid, name: room.name } });
+      if (!conn) { fallbackToLocal(); return; }
+      room.conn = conn;
+      conn.on('open', function () {
+        if (room.conn !== conn) return;
+        try { conn.send({ t: 'join', cid: room.cid, name: room.name }); } catch (e) {}
+      });
+      conn.on('data', function (d) { if (room.conn === conn) viewerOnData(d, 'p2p'); });
+      conn.on('close', function () {
+        if (room.conn !== conn) return;
+        if (!room.transport) { fallbackToLocal(); return; }
+        viewerOnTransportLost('p2p');
+      });
+      conn.on('error', function () {
+        if (room.conn !== conn) return;
+        if (!room.transport) { fallbackToLocal(); return; }
+        viewerOnTransportLost('p2p');
+      });
+    });
+    peer.on('call', function (call) { viewerOnCall(call); });
+    peer.on('error', function (err) {
+      if (room.peer !== peer) return;
+      if (!room.transport) { fallbackToLocal(); return; }
+      viewerOnTransportLost('p2p');
+    });
+    peer.on('disconnected', function () {
+      if (room.peer !== peer) return;
+      try { peer.reconnect(); } catch (e) {}
+    });
+  }
+  function viewerJoinLocal(trying) {
+    if (room.role !== 'viewer') return;
+    var p = room.peer; room.peer = null; room.conn = null;
+    if (p) { try { p.destroy(); } catch (e) {} }
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    room.transport = null;
+    roomBcOpen(room.code);
+    viewerBcSend({ t: 'join', name: room.name });
+    if (room.localTimer) clearTimeout(room.localTimer);
+    room.localTimer = setTimeout(function () {
+      room.localTimer = null;
+      if (room.status === 'joined') return;
+      if (room.status === 'connecting' || room.status === 'reconnecting') viewerSetLost();
+    }, ROOM_LOCAL_TIMEOUT_MS);
+    if (!trying) renderViewer();
+  }
+  function viewerSetLost() {
+    if (room.role !== 'viewer') return;
+    room.status = 'lost';
+    room.transport = null;
+    viewerStopHeartbeat();
+    viewerDetachRemote();
+    viewerCloseCalls();
+    showViewerErr('방을 찾지 못했어요 · 방 코드가 맞는지, 호스트가 방송 중인지 확인해 주세요');
+    renderViewer();
+  }
+  function viewerOnTransportLost(via) {
+    if (room.role !== 'viewer' || !room.cid) return;
+    if (room.status !== 'joined') return;
+    room.status = 'reconnecting';
+    renderViewer();
+    setTimeout(function () {
+      if (room.role !== 'viewer' || room.status !== 'reconnecting') return;
+      viewerReconnect();
+    }, 900);
+  }
+  function viewerReconnect() {
+    if (room.role !== 'viewer') return;
+    viewerStopHeartbeat();
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    if (room.localTimer) { clearTimeout(room.localTimer); room.localTimer = null; }
+    var p = room.peer; room.peer = null; room.conn = null;
+    if (p) { try { p.destroy(); } catch (e) {} }
+    viewerCloseCalls();
+    viewerDetachRemote();
+    room.transport = null;
+    viewerConnectPeer();
+  }
+  function viewerStartHeartbeat() {
+    viewerStopHeartbeat();
+    room.hbTimer = setInterval(function () {
+      if (room.role !== 'viewer' || room.status !== 'joined') return;
+      if (room.transport === 'p2p') { if (room.conn) { try { room.conn.send({ t: 'beat' }); } catch (e) {} } }
+      else viewerBcSend({ t: 'beat' });
+      if (room.lastHostAt && Date.now() - room.lastHostAt > ROOM_DEAD_MS + 4000) viewerOnTransportLost(room.transport);
+    }, ROOM_HB_MS);
+    room.viewTimer = setInterval(viewerTick, 1000);
+  }
+  function viewerStopHeartbeat() {
+    if (room.hbTimer) { clearInterval(room.hbTimer); room.hbTimer = null; }
+    if (room.viewTimer) { clearInterval(room.viewTimer); room.viewTimer = null; }
+  }
+  function viewerTick() {
+    if (room.role !== 'viewer') return;
+    var el = $('#vTimer');
+    if (el) el.textContent = (room.state && room.state.startedAt) ? fmtHMS(Math.max(0, Math.floor((Date.now() - room.state.startedAt) / 1000))) : '00:00:00';
+  }
+  function viewerSend(msg) {
+    if (room.role !== 'viewer' || !room.transport) return false;
+    if (room.transport === 'p2p') {
+      if (!room.conn) return false;
+      try { room.conn.send(msg); return true; } catch (e) { return false; }
+    }
+    viewerBcSend(msg);
+    return true;
+  }
+  function viewerSendChat(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (room.role !== 'viewer' || room.status !== 'joined') { toast('먼저 방에 입장해 주세요'); return; }
+    var inp = $('#vChatInput'); if (!inp) return;
+    var text = roomSanitizeText(inp.value, ROOM_CHAT_MAX);
+    if (!text) return;
+    inp.value = '';
+    pushVChat({ who: room.name, text: text, mine: true });
+    var mid = uid('c');
+    room.seen[mid] = 1;
+    viewerSend({ t: 'chat', text: text, mid: mid, name: room.name });
+    viewerFx('heart');
+  }
+  function viewerReact(kind) {
+    if (room.role !== 'viewer' || room.status !== 'joined') { toast('먼저 방에 입장해 주세요'); return; }
+    var k = ROOM_REACTIONS[kind] ? kind : 'heart';
+    viewerFx(k);
+    var mid = uid('r');
+    room.seen[mid] = 1;
+    viewerSend({ t: 'reaction', kind: k, mid: mid, name: room.name });
+  }
+  function viewerSendDonate() {
+    if (room.role !== 'viewer' || room.status !== 'joined') { toast('먼저 방에 입장해 주세요'); return; }
+    var mid = uid('d');
+    room.seen[mid] = 1;
+    viewerSend({ t: 'donate', mid: mid, name: room.name });
+    pushVChat({ sys: true, text: '💝 후원 버튼을 눌렀어요 · 응원 알림을 방송에 보냈어요 (모의 알림)' });
+  }
+  function viewerFx(kind) {
+    var layer = $('#vFxLayer'); if (!layer) return;
+    var pool = kind === 'star' ? ['✨', '⭐', '💫'] : (kind === 'clap' ? ['👏', '✨', '💜'] : ['💜', '💗', '🩷']);
+    for (var i = 0; i < 5; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'fx-el';
+      sp.textContent = pool[Math.floor(Math.random() * pool.length)];
+      sp.style.left = (8 + Math.floor(Math.random() * 80)) + '%';
+      sp.style.bottom = (10 + Math.floor(Math.random() * 22)) + '%';
+      sp.style.animationDelay = (i * 90) + 'ms';
+      sp.style.fontSize = (18 + Math.floor(Math.random() * 14)) + 'px';
+      layer.appendChild(sp);
+      (function (node) {
+        setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 3000 + i * 90);
+      })(sp);
+    }
+  }
+  function pushVChat(m) {
+    var list = $('#vChatList'); if (!list) return;
+    var empty = list.querySelector('.chat-empty'); if (empty && empty.parentNode) empty.parentNode.removeChild(empty);
+    var row = document.createElement('div');
+    var cls = 'chat-msg';
+    if (m.mine) cls += ' mine';
+    if (m.host) cls += ' hostmsg';
+    if (m.sys) cls += ' sys';
+    row.className = cls;
+    if (m.sys) {
+      var t = document.createElement('span');
+      t.className = 'txt';
+      t.textContent = m.text;
+      row.appendChild(t);
+    } else {
+      var w = document.createElement('span');
+      w.className = 'who';
+      w.textContent = m.host ? ('👑 ' + (m.who || '호스트')) : (m.who || '시청자');
+      var t2 = document.createElement('span');
+      t2.className = 'txt';
+      t2.textContent = m.text;
+      row.appendChild(w); row.appendChild(t2);
+    }
+    list.appendChild(row);
+    while (list.children.length > 60) list.removeChild(list.firstChild);
+    list.scrollTop = list.scrollHeight;
+    room.vChatCount = (room.vChatCount || 0) + 1;
+    var cnt = $('#vChatCount'); if (cnt) cnt.textContent = String(room.vChatCount);
+  }
+  function viewerAttachRemote(stream) {
+    if (!stream) return;
+    var v = $('#viewVideo'); if (!v) return;
+    var hasAudio = false;
+    try { hasAudio = !!(stream.getAudioTracks && stream.getAudioTracks().length); } catch (e) {}
+    try {
+      v.srcObject = stream;
+      v.muted = !room.audioOn;
+      v.setAttribute('playsinline', '');
+      var p = v.play ? v.play() : null;
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+    room.videoOn = true;
+    room.remoteHasAudio = hasAudio;
+    renderViewerStage();
+    if (hasAudio) toast('🔊 호스트의 소리가 들어와요 · [🔇 소리 켜기]를 누르면 소리가 나요');
+  }
+  function viewerDetachRemote() {
+    var v = $('#viewVideo'); if (!v) return;
+    try { v.pause(); } catch (e) {}
+    try { v.srcObject = null; } catch (e) {}
+    room.videoOn = false;
+    room.remoteHasAudio = false;
+    renderViewerStage();
+  }
+  function viewerOnCall(call) {
+    if (!call || room.role !== 'viewer') return;
+    try { call.answer(); } catch (e) {}
+    call.on('stream', function (stream) { if (room.role === 'viewer') viewerAttachRemote(stream); });
+    call.on('close', function () {});
+    call.on('error', function () {});
+    room.calls.push(call);
+    while (room.calls.length > 2) {
+      var old = room.calls.shift();
+      try { old.close(); } catch (e) {}
+    }
+  }
+  function viewerCloseCalls() {
+    for (var i = 0; i < room.calls.length; i++) { try { room.calls[i].close(); } catch (e) {} }
+    room.calls = [];
+  }
+  function viewerOnStage(msg) {
+    if (!room.state) return;
+    var hasVideo = !!(msg.hasVideo && room.transport === 'p2p');
+    room.state.hasVideo = hasVideo;
+    room.state.mode = String(msg.mode || 'illust');
+    if (!hasVideo) {
+      viewerCloseCalls();
+      viewerDetachRemote();
+    }
+    renderViewerStage();
+  }
+  function viewerToggleAudio() {
+    if (room.role !== 'viewer') return;
+    room.audioOn = !room.audioOn;
+    var v = $('#viewVideo');
+    if (v) {
+      v.muted = !room.audioOn;
+      if (room.audioOn) { try { var p = v.play ? v.play() : null; if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    }
+    renderViewerStage();
+    if (room.audioOn && room.videoOn && room.remoteHasAudio === false) toast('🔇 이 영상에는 소리가 없어요 · 호스트가 마이크를 켜면 들려요');
+    else toast(room.audioOn ? '🔊 소리를 켰어요' : '🔇 소리를 껐어요');
+  }
+  function viewerOnEnd() {
+    if (room.role !== 'viewer') return;
+    if (room.status === 'ended') return;
+    room.status = 'ended';
+    room.ended = true;
+    viewerStopHeartbeat();
+    viewerDetachRemote();
+    viewerCloseCalls();
+    var p = room.peer; room.peer = null; room.conn = null;
+    if (p) { try { p.destroy(); } catch (e) {} }
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    if (room.localTimer) { clearTimeout(room.localTimer); room.localTimer = null; }
+    roomBcClose();
+    pushVChat({ sys: true, text: '⏹ 방송이 종료됐어요' });
+    var ec = $('#vEndedCode'); if (ec) ec.textContent = room.code || '';
+    renderViewer();
+  }
+  function viewerLeave(silent) {
+    if (room.role !== 'viewer') return;
+    if (!silent && room.cid && room.transport) { try { viewerSend({ t: 'bye' }); } catch (e) {} }
+    viewerStopHeartbeat();
+    viewerDetachRemote();
+    viewerCloseCalls();
+    var p = room.peer; room.peer = null; room.conn = null;
+    if (p) { try { p.destroy(); } catch (e) {} }
+    roomBcClose();
+    if (room.peerTimer) { clearTimeout(room.peerTimer); room.peerTimer = null; }
+    if (room.localTimer) { clearTimeout(room.localTimer); room.localTimer = null; }
+    room.status = 'idle';
+    room.transport = null;
+    room.cid = '';
+    room.ended = false;
+    room.state = null;
+    room.viewerList = [];
+    room.videoOn = false;
+    room.audioOn = false;
+    room.localOnly = false;
+    showViewerErr('');
+    renderViewer();
+  }
+  function exitViewerToHost() {
+    viewerLeave(false);
+    room.role = null;
+    room.code = '';
+    room.status = 'idle';
+    if (document.body && document.body.classList) document.body.classList.remove('viewer-mode');
+    var vw = $('#viewerView'); if (vw) vw.hidden = true;
+    renderRoom();
+    renderLiveNumbers();
+  }
+  function renderViewerStage() {
+    var v = $('#viewVideo'), img = $('#vStageImg'), sb = $('#vStandby'), um = $('#btnVUnmute');
+    var on = !!room.videoOn;
+    if (v) v.hidden = !on;
+    if (img) img.hidden = on;
+    if (sb) sb.hidden = on;
+    if (um) {
+      um.hidden = !on;
+      um.textContent = room.audioOn ? '🔊 소리 켜짐' : '🔇 소리 켜기';
+      um.setAttribute('aria-pressed', room.audioOn ? 'true' : 'false');
+    }
+  }
+  function renderViewerInfo() {
+    var s = room.state;
+    var set = function (sel, txt) { var e = $(sel); if (e) e.textContent = txt; };
+    if (s) {
+      set('#vStageTitle', s.title);
+      set('#vStageCat', (CAT_ICO[s.cat] || '🎬') + ' ' + s.cat);
+      set('#vStageHost', '@sweetseoun · ' + s.hostName);
+      set('#vLikes', fmt(s.likes || 0));
+      var bgm = s.bgm || {};
+      set('#vBgmNow', '🎵 BGM · ' + (bgm.emoji || '🎵') + ' ' + (bgm.name || 'BGM') + (bgm.bpm ? ' (' + bgm.bpm + ' BPM)' : '') + ' · ' + (bgm.on ? 'ON' : 'OFF'));
+    }
+    var n = room.viewerList.length;
+    set('#vViewers', String(n));
+    set('#vStageViewers', String(n));
+    set('#vCodeChip', room.code || '------');
+    var badge = $('#vStatus');
+    if (badge) {
+      var st = room.status, label = '연결 중…', cls = 'sec-tag room';
+      if (st === 'joined' && room.transport === 'p2p') { label = '실시간 연결됨 (P2P)'; cls += ' is-open'; }
+      else if (st === 'joined') { label = '로컬 릴레이 (같은 기기)'; }
+      else if (st === 'reconnecting') { label = '재연결 중…'; }
+      else if (st === 'lost') { label = '연결이 끊겼어요'; cls += ' is-fail'; }
+      else if (st === 'ended') { label = '방송 종료'; }
+      badge.textContent = label; badge.className = cls;
+    }
+    var links = (s && s.links) || {};
+    var k = $('#btnVKakao'), t = $('#btnVToss'), kS = $('#vKakaoState'), tS = $('#vTossState');
+    if (k) { k.setAttribute('href', links.kakao || '#'); k.classList.toggle('is-off', !links.kakao); }
+    if (t) { t.setAttribute('href', links.toss || '#'); t.classList.toggle('is-off', !links.toss); }
+    if (kS) kS.textContent = links.kakao ? ('연결됨 · ' + hostOf(links.kakao)) : '호스트가 링크를 설정하지 않았어요';
+    if (tS) tS.textContent = links.toss ? ('연결됨 · ' + hostOf(links.toss)) : '호스트가 토스 링크를 설정하지 않았어요';
+    var jb = $('#btnVJoin');
+    if (jb) {
+      jb.disabled = room.status === 'connecting' || room.status === 'reconnecting';
+      jb.textContent = room.status === 'connecting' ? '📡 연결 중…' : (room.status === 'reconnecting' ? '🔄 재연결 중…' : '🎟️ 방 입장하기');
+    }
+    var jbadge = $('#vJoinBadge');
+    if (jbadge) jbadge.textContent = room.status === 'connecting' ? '연결 중…' : (room.status === 'reconnecting' ? '재연결 중…' : (room.status === 'lost' ? '다시 시도해 주세요' : '방 코드로 입장'));
+    var ec = $('#vEndedCode'); if (ec && room.code) ec.textContent = room.code;
+  }
+  function renderViewer() {
+    if (room.role !== 'viewer') return;
+    var st = room.status;
+    var joinCard = $('#vJoinCard'), roomEl = $('#vRoom'), endedEl = $('#vEnded');
+    var inRoom = st === 'joined' || st === 'reconnecting';
+    if (joinCard) joinCard.hidden = inRoom || st === 'ended';
+    if (roomEl) roomEl.hidden = !inRoom;
+    if (endedEl) endedEl.hidden = st !== 'ended';
+    var jcode = $('#vJoinCode'); if (jcode && !jcode.value && room.code) jcode.value = room.code;
+    renderViewerInfo();
+    renderViewerStage();
+  }
+  function joinFromSheet() {
+    var codeEl = $('#joinCode'), nameEl = $('#joinName'), errEl = $('#joinErr');
+    var code = roomNormalizeCode(codeEl ? codeEl.value : '');
+    var name = roomSanitizeName(nameEl ? nameEl.value : '', '');
+    if (!roomIsValidCode(code)) { if (errEl) { errEl.textContent = '방 코드는 영문·숫자 6자리예요 (예: K7M2QX)'; errEl.hidden = false; } return; }
+    if (!name) { if (errEl) { errEl.textContent = '닉네임을 1~12자로 입력해 주세요'; errEl.hidden = false; } return; }
+    if (errEl) errEl.hidden = true;
+    closeSheets();
+    try { window.localStorage.setItem(LS_NICK, name); } catch (e) {}
+    enterViewerMode(code);
+    var vc = $('#vJoinCode'); if (vc) vc.value = code;
+    var vn = $('#vJoinName'); if (vn) vn.value = name;
+    viewerJoin();
+  }
+  function openJoinSheet() {
+    var c = $('#joinCode'), n = $('#joinName'), e = $('#joinErr');
+    if (c) c.value = '';
+    if (n) {
+      var saved = '';
+      try { saved = window.localStorage.getItem(LS_NICK) || ''; } catch (er) {}
+      n.value = saved || '';
+    }
+    if (e) e.hidden = true;
+    openScrim('sheetJoin');
+    try { if (c && c.focus) c.focus(); } catch (er) {}
+  }
+
+  function onBotsToggle() {
+    state.settings.bots = !state.settings.bots;
+    saveState();
+    if (state.session && state.session.live) {
+      if (state.settings.bots) { scheduleBot(1200); scheduleAutoGift(9000 + Math.random() * 5000); }
+      else {
+        if (botTimer) { clearTimeout(botTimer); botTimer = null; }
+        if (autoGiftTimer) { clearTimeout(autoGiftTimer); autoGiftTimer = null; }
+      }
+    }
+    renderRoom();
+    renderLiveNumbers();
+    toast(state.settings.bots ? '🤖 테스트(봇) 채팅을 켰어요 · 실제 시청자 수는 따로 표시돼요' : '🤖 테스트(봇) 채팅을 껐어요 · 실제 시청자만 표시해요');
+  }
+
   /* ── 이벤트 ───────────────────────────────────────────────── */
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
 
@@ -4457,6 +6009,46 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     on($('#btnStartLive'), 'click', startLive);
     on($('#btnStopLive'), 'click', stopLive);
 
+    /* 실시간 라이브 방 (v1.3.0) */
+    on($('#btnRoomInvite'), 'click', shareInvite);
+    on($('#btnRoomQr'), 'click', openQrSheet);
+    on($('#btnRoomRetry'), 'click', hostRoomRetry);
+    on($('#btnHeroJoin'), 'click', openJoinSheet);
+    on($('#btnJoinGo'), 'click', joinFromSheet);
+    on($('#joinCode'), 'input', function (ev) { if (ev && ev.target) ev.target.value = roomNormalizeCode(ev.target.value); });
+    on($('#joinCode'), 'keydown', function (ev) { if (ev.key === 'Enter') { if (ev.preventDefault) ev.preventDefault(); joinFromSheet(); } });
+    on($('#btnBots'), 'click', onBotsToggle);
+
+    /* 시청자 모드 (v1.3.0 · ?room=XXXXXX) */
+    on($('#btnVJoin'), 'click', viewerJoin);
+    on($('#vJoinName'), 'keydown', function (ev) { if (ev.key === 'Enter') { if (ev.preventDefault) ev.preventDefault(); viewerJoin(); } });
+    on($('#vJoinCode'), 'input', function (ev) { if (ev && ev.target) ev.target.value = roomNormalizeCode(ev.target.value); });
+    on($('#vJoinCode'), 'keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault ? ev.preventDefault() : null; var n = $('#vJoinName'); if (n) { try { n.focus(); } catch (e) {} } }
+    });
+    on($('#vChatForm'), 'submit', viewerSendChat);
+    on($('#vReacts'), 'click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('[data-react]') : null;
+      if (!btn) return;
+      viewerReact(btn.getAttribute('data-react'));
+    });
+    on($('#btnVDonate'), 'click', function () {
+      var p = $('#vDonatePanel'); if (!p) return;
+      p.hidden = !p.hidden;
+      var b = $('#btnVDonate'); if (b) b.setAttribute('aria-pressed', p.hidden ? 'false' : 'true');
+    });
+    on($('#btnVDonateClose'), 'click', function () {
+      var p = $('#vDonatePanel'); if (p) p.hidden = true;
+      var b = $('#btnVDonate'); if (b) b.setAttribute('aria-pressed', 'false');
+    });
+    on($('#btnVKakao'), 'click', function () { viewerSendDonate(); });
+    on($('#btnVToss'), 'click', function () { viewerSendDonate(); });
+    on($('#btnVUnmute'), 'click', viewerToggleAudio);
+    on($('#btnVLeave'), 'click', function () { viewerLeave(false); });
+    on($('#btnVRejoin'), 'click', function () { viewerJoin(); });
+    on($('#btnVLeaveEnded'), 'click', function () { viewerLeave(false); });
+    on($('#btnVHome'), 'click', exitViewerToHost);
+
     /* 방송 화면 */
     on($('#btnStageImg'), 'click', function () { var f = $('#fileStage'); if (f) f.click(); });
     on($('#fileStage'), 'change', function (ev) {
@@ -4493,6 +6085,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       else { stopBgm(); toast('BGM을 껐어요'); }
       renderLive();
       renderBgmSheet();
+      hostSendBgmSync();
     });
     /* BGM 변경 스튜디오 (v1.2.0) */
     on($('#btnBgmPick'), 'click', openBgmSheet);
@@ -4520,6 +6113,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       burstFx('heart', 3);
       sfx('like');
       vibrate(10);
+      if (room.role === 'host' && room.code) hostBroadcast({ t: 'reaction', kind: 'heart', who: state.me.name || '스위트서누', cid: 'host', mid: uid('r') });
     });
 
     /* 채팅 */
@@ -4617,6 +6211,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     renderProfile();
     renderStudio();
     renderLive();
+    renderRoom();
     renderGifts();
     renderEarn();
     renderAccounts();
@@ -4664,6 +6259,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
     } else {
       addChatSys('💜 스위트서누 라이브에 오신 걸 환영해요 · [🔴 방송 시작]으로 라이브를 켜 보세요');
     }
+    /* v1.3.0: ?room=XXXXXX → 시청자 모드 (호스트 이어하기·봇 타이머는 켜지 않는다) */
+    if (/[?&]room=/i.test(roomQueryRaw())) {
+      enterViewerMode(roomQueryCode());
+    } else if (state.session && state.session.live) {
+      var rc = roomNormalizeCode(state.session.roomCode);
+      if (!roomIsValidCode(rc)) { rc = roomGenCode(); state.session.roomCode = rc; saveState(); }
+      hostRoomOpen(rc);
+    }
 
     window.__live = {
       APP_VERSION: VERSION, LS_KEY: LS, LS_IOS_HINT: LS_IOS_HINT,
@@ -4702,7 +6305,26 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
       cameraSupported: cameraSupported, screenSupported: screenSupported,
       getStageMode: function () { return stageMode; },
       getRecState: function () { return { active: rec.active, pending: rec.pending, mime: rec.mime, chunks: rec.chunks.length, startedAt: rec.startedAt, ownsStream: rec.ownsStream }; },
-      hasCamera: function () { return !!cam.stream; }, hasScreen: function () { return !!screenStream; }
+      hasCamera: function () { return !!cam.stream; }, hasScreen: function () { return !!screenStream; },
+      /* v1.3.0: 실시간 라이브 방 */
+      ROOM_ALPHABET: ROOM_ALPHABET, ROOM_LEN: ROOM_LEN, ROOM_PEER_PREFIX: ROOM_PEER_PREFIX, ROOM_CHAT_MAX: ROOM_CHAT_MAX,
+      roomGenCode: roomGenCode, roomNormalizeCode: roomNormalizeCode, roomIsValidCode: roomIsValidCode,
+      roomInviteLink: roomInviteLink, roomInviteText: roomInviteText, roomQueryCode: roomQueryCode,
+      getRoom: function () {
+        return {
+          role: room.role, code: room.code, status: room.status, transport: room.transport, cid: room.cid, name: room.name,
+          clients: hostViewerList(), viewerList: room.viewerList.slice(), videoOn: !!room.videoOn, ended: !!room.ended,
+          hostStream: !!room.hostStream, failReason: room.failReason || '',
+          peerSignalOk: !!room.peerSignalOk, p2pConnSeen: !!room.p2pConnSeen,
+          state: room.state ? JSON.parse(JSON.stringify(room.state)) : null
+        };
+      },
+      hostRoomOpen: hostRoomOpen, hostRoomClose: hostRoomClose, hostRoomRetry: hostRoomRetry,
+      enterViewerMode: enterViewerMode, viewerJoin: viewerJoin, viewerLeave: viewerLeave, viewerSend: viewerSend,
+      viewerSendChat: viewerSendChat, viewerReact: viewerReact, viewerSendDonate: viewerSendDonate,
+      viewerToggleAudio: viewerToggleAudio, exitViewerToHost: exitViewerToHost,
+      shareInvite: shareInvite, openQrSheet: openQrSheet, drawQrCanvas: drawQrCanvas, qrMatrixFor: qrMatrixFor,
+      joinFromSheet: joinFromSheet, openJoinSheet: openJoinSheet, onBotsToggle: onBotsToggle, syncHostStream: syncHostStream
     };
     window.__handleBack = handleBack;
   }
