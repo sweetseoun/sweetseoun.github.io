@@ -622,6 +622,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .stage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;background:#140b2a}
 .stage-video.mirror{transform:scaleX(-1)}
 .stage-video[hidden]{display:none!important}
+/* v1.3.2: 방송 화면 안 방 코드 칩 */
+.stage-chip.room-code{font-family:var(--font-num);letter-spacing:.08em;background:rgba(155,107,255,.28);border-color:rgba(196,162,255,.6)}
 /* v1.3.1: 화면 공유(MediaProjection)·사진 슬라이드 캔버스 — 잘리지 않게 맞춰 넣는다 */
 #stageCanvas{object-fit:contain;background:#120d22}
 #stageCanvas[hidden]{display:none!important}
@@ -976,7 +978,7 @@ button.stage-chip:active{transform:scale(.96)}
     </div>
     <p class="hint">호스트에게 받은 <b>6자리 방 코드</b>와 닉네임을 넣고 [🎟️ 방 입장하기]를 누르면 바로 방에 들어가요. 초대 링크(<span class="mono">?room=XXXXXX</span>)로 들어오면 방 코드가 이미 채워져 있어요.</p>
     <label class="field-label" for="vJoinCode">방 코드 (영문·숫자 6자리)</label>
-    <input class="inp mono" id="vJoinCode" type="text" maxlength="6" placeholder="예: K7M2QX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <input class="inp mono" id="vJoinCode" type="text" maxlength="6" placeholder="예: K7M2QX (초대 링크 붙여넣기 가능)" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <label class="field-label" for="vJoinName">닉네임 (최대 12자)</label>
     <input class="inp" id="vJoinName" type="text" maxlength="12" placeholder="예: 라벤더토끼" autocomplete="off">
     <p class="err" id="vJoinErr" role="alert" hidden></p>
@@ -1080,7 +1082,7 @@ button.stage-chip:active{transform:scale(.96)}
     </div>
     <div class="hero-top">
       <span class="hero-pill">🐰 SWEETSEONU LIVE</span>
-      <span class="hero-pill soft" id="heroVer">v1.3.1</span>
+      <span class="hero-pill soft" id="heroVer">v1.3.2</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -1190,6 +1192,7 @@ button.stage-chip:active{transform:scale(.96)}
           <span class="badge-rec" id="recBadge" hidden><i aria-hidden="true"></i>REC <b id="recTime">00:00</b></span>
         </div>
         <div class="stage-top-right">
+          <button class="stage-chip room-code" id="stageRoomChip" type="button" hidden title="방 코드 · 눌러서 QR 코드 보기">🏷 <b id="stageRoomCode">------</b></button>
           <button class="stage-chip real" id="stageRealChip" type="button" hidden title="접속 중인 실제 시청자 명단 보기">👥 실제 <b id="stageRealViewers">0</b>명</button>
           <span class="stage-chip">👁 <b id="stageViewers">0</b></span>
           <span class="stage-chip">❤️ <b id="stageLikes">0</b></span>
@@ -1283,6 +1286,7 @@ button.stage-chip:active{transform:scale(.96)}
       <div class="room-actions">
         <button class="btn btn-primary btn-sm" id="btnRoomInvite" type="button">🔗 초대 링크 복사·공유</button>
         <button class="btn btn-soft btn-sm" id="btnRoomQr" type="button">📱 QR 코드 보기</button>
+        <button class="btn btn-soft btn-sm" id="btnRoomCode" type="button">🏷️ 방 코드만 보내기</button>
         <button class="btn btn-soft btn-sm" id="btnRoomRetry" type="button">🔄 다시 연결</button>
       </div>
     </div>
@@ -1427,7 +1431,7 @@ button.stage-chip:active{transform:scale(.96)}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 라이브 v1.3.1 · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면(안드로이드 화면 공유 MediaProjection) · 로컬 녹화 · 모의 수익</div>
+    <div class="foot-ver">스위트서누 라이브 v1.3.2 · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면(안드로이드 화면 공유 MediaProjection) · 로컬 녹화 · 모의 수익</div>
   </footer>
 </main>
 
@@ -1625,7 +1629,7 @@ button.stage-chip:active{transform:scale(.96)}
     </div>
     <p class="hint">라이브 방 코드 6자리와 닉네임을 넣으면 시청자로 들어가요. 받은 초대 링크(<span class="mono">…?room=코드</span>)를 누르면 방 코드가 이미 채워진 입장 화면이 열려요.</p>
     <label class="field-label" for="joinCode">방 코드 (영문·숫자 6자리)</label>
-    <input class="inp mono" id="joinCode" type="text" maxlength="6" placeholder="예: K7M2QX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <input class="inp mono" id="joinCode" type="text" maxlength="6" placeholder="예: K7M2QX (초대 링크 붙여넣기 가능)" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <label class="field-label" for="joinName">닉네임 (최대 12자)</label>
     <input class="inp" id="joinName" type="text" maxlength="12" placeholder="예: 라벤더토끼" autocomplete="off">
     <p class="err" id="joinErr" role="alert" hidden></p>
@@ -1694,7 +1698,7 @@ button.stage-chip:active{transform:scale(.96)}
 <script src="vendor/qrcode.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라이브 · app.js (v1.3.1 · 47번)
+   스위트서누 라이브 · app.js (v1.3.2 · 47번)
    📡 실시간 라이브 방(실제 시청자 입장 · 6자리 방 코드 · 초대 링크/QR 자체 Canvas ·
    PeerJS 무료 P2P(WebRTC) 영상·채팅 + BroadcastChannel 로컬 릴레이 폴백 ·
    실제 접속 시청자 수 · 양방향 실시간 채팅 · 하트/별/박수 리액션 · 제목/BGM 동기화 ·
@@ -1727,7 +1731,7 @@ button.stage-chip:active{transform:scale(.96)}
   var APP_NAME = '스위트서누 라이브';
   var APP_URL = 'https://sweetseoun.github.io/live/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.3.1';
+  var VERSION = '1.3.2';
   var DEFAULT_TITLE = '라벤더 토끼 서누의 첫 라이브 🐰💜';
   var TITLE_MAX = 40;
   var TITLE_IDEAS = [
@@ -5243,6 +5247,59 @@ button.stage-chip:active{transform:scale(.96)}
     return true;
   }
   function roomInviteLink(code) { return APP_URL + '?room=' + String(code || ''); }
+  /**
+   * v1.3.2: 붙여넣은 초대 링크(https://sweetseoun.github.io/live/?room=K7M2QX)나 문장에서도 방 코드를 찾아낸다.
+   * 입력칸에 링크를 그대로 붙여 넣어도 입장되게 하기 위한 것. 없으면 ''.
+   */
+  function roomCodeFromText(v) {
+    var raw = String(v == null ? '' : v);
+    if (!raw) return '';
+    var m = /[?&]room=([A-Za-z0-9]+)/i.exec(raw);
+    if (m) { var c0 = roomNormalizeCode(m[1]); if (roomIsValidCode(c0)) return c0; }
+    var direct = roomNormalizeCode(raw);
+    if (direct.length === ROOM_LEN && roomIsValidCode(direct)) return direct;
+    /* 문장·링크 속에서 6자리 코드 찾기 — 대문자로 보고 허용 문자 6자리 연속을 훑는다 */
+    var up = raw.toUpperCase();
+    var runs = up.match(/[A-Z0-9]+/g) || [];
+    for (var i = 0; i < runs.length; i++) {
+      if (runs[i].length === ROOM_LEN && roomIsValidCode(runs[i])) return runs[i];
+    }
+    for (var j = 0; j < runs.length; j++) {
+      var r = runs[j];
+      if (r.length > ROOM_LEN) {
+        for (var k = 0; k + ROOM_LEN <= r.length; k++) {
+          var seg = r.slice(k, k + ROOM_LEN);
+          if (roomIsValidCode(seg)) return seg;
+        }
+      }
+    }
+    return '';
+  }
+  /* v1.3.2: 방 코드만 보내기(초대 링크 없이 코드만) — 카톡·문자로 코드만 알려 줄 때 */
+  function roomCodeText() {
+    if (!room.code) return '';
+    return '🐰💜 스위트서누 라이브 방 코드: ' + room.code + '\n앱 [🎟️ 방 코드로 입장]에서 이 6자리를 넣으면 시청자로 들어와요.';
+  }
+  function shareRoomCode() {
+    if (room.role !== 'host' || !room.code) { toast('방송을 시작하면 방 코드가 만들어져요'); return; }
+    var text = roomCodeText();
+    var b = bridge();
+    if (b && (b.share || b.shareText)) {
+      try {
+        if (b.share) b.share(APP_NAME + ' 방 코드', text); else b.shareText(APP_NAME + ' 방 코드', text);
+        toast('방 코드를 보냈어요 · ' + room.code);
+        return;
+      } catch (e) {}
+    }
+    if (navigator.share) {
+      try {
+        navigator.share({ title: APP_NAME + ' 방 코드', text: text }).then(function () { toast('방 코드를 보냈어요 · ' + room.code); }).catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    var st = $('#sheetShareTitle'); if (st) st.textContent = '🏷️ 방 코드 보내기';
+    openShareSheet(text);
+  }
   function roomPeerId(code) { return ROOM_PEER_PREFIX + String(code || '').toLowerCase(); }
   function roomBcName(code) { return ROOM_BC_PREFIX + String(code || '').toUpperCase(); }
   function roomQueryRaw() {
@@ -5815,6 +5872,13 @@ button.stage-chip:active{transform:scale(.96)}
     }
     var retry = $('#btnRoomRetry');
     if (retry) retry.disabled = !(isHost && (room.status === 'failed' || room.status === 'reconnecting'));
+    /* v1.3.2: 방송 화면 안에도 방 코드 칩(눌러서 QR) — 스튜디오로 돌아가지 않아도 코드를 보낼 수 있게 */
+    var codeChip = $('#stageRoomChip');
+    if (codeChip) {
+      codeChip.hidden = !(isHost && !!room.code);
+      var cc = codeChip.querySelector('b'); if (cc) cc.textContent = room.code || '------';
+    }
+    var codeBtn = $('#btnRoomCode'); if (codeBtn) codeBtn.disabled = !(isHost && !!room.code);
     var chip = $('#stageRealChip'); if (chip) chip.hidden = !(isHost && !!room.code);
     var rv = $('#stageRealViewers'); if (rv) rv.textContent = String(realViewerCount());
   }
@@ -6037,7 +6101,7 @@ button.stage-chip:active{transform:scale(.96)}
   function viewerJoin() {
     if (room.role !== 'viewer') enterViewerMode(roomQueryCode() || '');
     var codeEl = $('#vJoinCode'), nameEl = $('#vJoinName');
-    var code = roomNormalizeCode(codeEl && codeEl.value ? codeEl.value : room.code);
+    var code = roomCodeFromText(codeEl && codeEl.value ? codeEl.value : '') || roomNormalizeCode(room.code);
     var rawName = nameEl && nameEl.value ? nameEl.value : room.name;
     var name = roomSanitizeName(rawName, '');
     if (!roomIsValidCode(code)) { showViewerErr('방 코드는 영문·숫자 6자리예요 (예: K7M2QX)'); return false; }
@@ -6467,9 +6531,9 @@ button.stage-chip:active{transform:scale(.96)}
   }
   function joinFromSheet() {
     var codeEl = $('#joinCode'), nameEl = $('#joinName'), errEl = $('#joinErr');
-    var code = roomNormalizeCode(codeEl ? codeEl.value : '');
+    var code = roomCodeFromText(codeEl ? codeEl.value : '');
     var name = roomSanitizeName(nameEl ? nameEl.value : '', '');
-    if (!roomIsValidCode(code)) { if (errEl) { errEl.textContent = '방 코드는 영문·숫자 6자리예요 (예: K7M2QX)'; errEl.hidden = false; } return; }
+    if (!roomIsValidCode(code)) { if (errEl) { errEl.textContent = '방 코드는 영문·숫자 6자리예요 (예: K7M2QX) · 받은 초대 링크를 통째로 붙여 넣어도 돼요'; errEl.hidden = false; } return; }
     if (!name) { if (errEl) { errEl.textContent = '닉네임을 1~12자로 입력해 주세요'; errEl.hidden = false; } return; }
     if (errEl) errEl.hidden = true;
     closeSheets();
@@ -6593,7 +6657,32 @@ button.stage-chip:active{transform:scale(.96)}
     on($('#btnRoomRetry'), 'click', hostRoomRetry);
     on($('#btnHeroJoin'), 'click', openJoinSheet);
     on($('#btnJoinGo'), 'click', joinFromSheet);
-    on($('#joinCode'), 'input', function (ev) { if (ev && ev.target) ev.target.value = roomNormalizeCode(ev.target.value); });
+    /* v1.3.2: 코드 칸 — 링크를 통째로 붙여 넣거나 길게 들어오면 코드만 뽑고, 아니면 정규화 */
+    var onCodeInput = function (ev) {
+      if (!ev || !ev.target) return;
+      var t = String(ev.target.value || '');
+      if (t.length > ROOM_LEN || /[?&=\/]/.test(t)) {
+        var c = roomCodeFromText(t);
+        if (c) { ev.target.value = c; return; }
+      }
+      ev.target.value = roomNormalizeCode(t);
+    };
+    on($('#joinCode'), 'input', onCodeInput);
+    on($('#vJoinCode'), 'input', onCodeInput);
+    /* v1.3.2: 받은 초대 링크를 코드 칸에 그대로 붙여 넣어도 코드만 뽑아 넣는다 */
+    var onCodePaste = function (ev) {
+      try {
+        var dt = ev.clipboardData || window.clipboardData;
+        var t = dt && dt.getData ? dt.getData('text') : '';
+        var c = roomCodeFromText(t);
+        if (c) { if (ev.preventDefault) ev.preventDefault(); ev.target.value = c; }
+      } catch (e) {}
+    };
+    on($('#joinCode'), 'paste', onCodePaste);
+    on($('#vJoinCode'), 'paste', onCodePaste);
+    /* v1.3.2: 방 코드만 보내기 · 방송 화면 코드 칩(눌러서 QR) */
+    on($('#btnRoomCode'), 'click', shareRoomCode);
+    on($('#stageRoomChip'), 'click', openQrSheet);
     on($('#joinCode'), 'keydown', function (ev) { if (ev.key === 'Enter') { if (ev.preventDefault) ev.preventDefault(); joinFromSheet(); } });
     on($('#btnBots'), 'click', onBotsToggle);
 
@@ -6929,6 +7018,7 @@ button.stage-chip:active{transform:scale(.96)}
       viewerSendChat: viewerSendChat, viewerReact: viewerReact, viewerSendDonate: viewerSendDonate,
       viewerToggleAudio: viewerToggleAudio, exitViewerToHost: exitViewerToHost,
       shareInvite: shareInvite, openQrSheet: openQrSheet, drawQrCanvas: drawQrCanvas, qrMatrixFor: qrMatrixFor,
+      shareRoomCode: shareRoomCode, roomCodeFromText: roomCodeFromText, roomCodeText: roomCodeText,
       joinFromSheet: joinFromSheet, openJoinSheet: openJoinSheet, onBotsToggle: onBotsToggle, syncHostStream: syncHostStream,
       openViewerSheet: openViewerSheet, renderViewerSheet: renderViewerSheet, roomAvatarOf: roomAvatarOf
     };
