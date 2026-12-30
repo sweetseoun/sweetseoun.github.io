@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F2FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16121F" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 라디오 v1.1.0 — 라벤더 크림·소프트 화이트·차콜 블랙·로즈 퍼플 감성의 24시간 감성 라디오 &amp; DJ 스튜디오. 자체 Web Audio 라디오 채널 6종(로파이 밤산책·라벤더 팝·새벽 피아노·카페 보사노바·레트로 신스·힐링 앰비언트) · 실시간 이퀄라이저 · 수면 타이머 · 음성 사연 녹음(MediaRecorder)·내 음원 가져오기 · 청취자 사연·신청곡 보드 · 실시간 라이브 방(6자리 방 코드·초대 링크 ?room=XXXXXX·Canvas QR·무료 P2P WebRTC로 다른 폰·컴퓨터에서 입장·실제 청취자 명단·채팅·사연·하트·선물 모의 알림 동기화) · 유료 사연 후원·스폰서 배너·VIP 패스·선물 4종 · 계좌 14종·RAD-YYYYMMDD-NNN 모의 정산·1080×1350 정산 명세서 &amp; 방송 인증 카드 PNG · iOS/iPadOS PWA">
+<meta name="description" content="스위트서누 라디오 v1.2.0 — 라벤더 크림·소프트 화이트·차콜 블랙·로즈 퍼플 감성의 24시간 감성 라디오 &amp; DJ·성우 스튜디오. 자체 Web Audio 라디오 채널 6종(로파이 밤산책·라벤더 팝·새벽 피아노·카페 보사노바·레트로 신스·힐링 앰비언트) · 실시간 이퀄라이저 · 수면 타이머 · 음성 사연 녹음(MediaRecorder)·내 음원 가져오기 · 청취자 사연·신청곡 보드 · 실시간 라이브 방(6자리 방 코드·초대 링크 ?room=XXXXXX·Canvas QR·무료 P2P WebRTC로 다른 폰·컴퓨터에서 입장·실제 청취자 명단·채팅·사연·하트·선물 모의 알림 동기화) · 🎭 성우·보이스 연기 스튜디오(연기 대본 프리셋 8종+내 대본·큰 글씨 텔레프롬프터·보이스 프리셋 7종+피치/톤/에코/볼륨·보이스 녹음·IndexedDB 보이스 클립·성우 프로필·보이스 팩 4종 의뢰·성우 프로필 카드 PNG·방송 유형 📻 라디오 DJ / 🎭 성우 연기 실시간 동기화) · 유료 사연 후원·스폰서 배너·VIP 패스·선물 4종 · 계좌 14종·RAD-YYYYMMDD-NNN 모의 정산·1080×1350 정산 명세서 &amp; 방송 인증 카드 PNG · iOS/iPadOS PWA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239B6FD8'/%3E%3Cstop offset='1' stop-color='%23D98BB5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='12' y='22' width='28' height='22' rx='6' fill='%23FFFDFB'/%3E%3Ccircle cx='22' cy='33' r='5' fill='%239B6FD8'/%3E%3Cpath d='M35 26l10-5v14l-10-5z' fill='%23FFFDFB'/%3E%3C/svg%3E">
 <title>스위트서누 라디오</title>
 <style>
 /* ─────────────────────────────────────────────────────────────
-   스위트서누 라디오 · SWEET SEONU RADIO (61번 · v1.1.0)
+   스위트서누 라디오 · SWEET SEONU RADIO (61번 · v1.2.0)
    재료: 라벤더 크림 · 소프트 화이트 · 차콜 블랙 · 로즈 퍼플 (라이트/다크)
    성능: 유리 블러 0건 · CSS filter 0건 · blur 0건 · transform/opacity 모션 · 경량 Canvas 이퀄라이저
    ───────────────────────────────────────────────────────────── */
@@ -605,6 +605,49 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
 @media (max-width:359px){
   .v-gifts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* ── v1.2.0 성우·보이스 연기 스튜디오 ────────────────────── */
+.onair-type-badge{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--panel);color:var(--ink-2);border:1px solid var(--line);line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.onair-type-badge.is-voice{background:var(--rose-soft);color:var(--rose-2);border-color:var(--rose)}
+.hero-type{margin-top:4px;min-width:0}
+.room-type-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--panel);color:var(--ink-2);border:1px solid var(--line);line-height:1.4;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.room-type-badge.is-voice{background:var(--rose-soft);color:var(--rose-2);border-color:var(--rose)}
+.v-type-banner{border-radius:14px;border:1px solid var(--rose);background:var(--rose-soft);color:var(--rose-2);font-size:12.5px;font-weight:800;padding:9px 12px;text-align:center;word-break:keep-all;line-height:1.4}
+.va-packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.va-pack{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 10px;border-radius:15px;border:1px solid var(--line);background:var(--panel-2);min-width:0;text-align:left}
+.va-pack .vp-emo{font-size:18px;line-height:1.2}
+.va-pack b{font-size:12.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.va-pack small{font-family:var(--font-num);font-size:12.5px;font-weight:800;color:var(--lav-2)}
+.va-pack em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-3);line-height:1.35;word-break:keep-all}
+.va-pack.is-on{border-color:var(--lav);background:var(--lav-soft);box-shadow:inset 0 0 0 1px var(--lav)}
+.va-fx-grid .srow input[type=range]{width:100%;min-width:0}
+.va-rec-row{flex-wrap:wrap}
+.va-mon-btn{background:var(--lav);border-color:var(--lav)}
+.va-mon-btn.is-on{background:var(--char);border-color:var(--char)}
+.va-script-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.va-onair-seg{max-width:420px}
+.sheet-prompter{height:92vh;max-height:92vh}
+.pr-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 8px;min-width:0}
+.pr-tool-group{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 170px}
+.pr-lab{font-size:10.5px;font-weight:800;color:var(--ink-3);white-space:nowrap}
+.pr-tool-group b{font-family:var(--font-num);font-size:12px;font-weight:800;color:var(--lav-2);min-width:34px;text-align:center}
+.pr-tool-group input[type=range]{flex:1;min-width:0}
+.pr-btn{min-height:34px;min-width:40px;padding:3px 9px;border-radius:11px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:12px;font-weight:800}
+.pr-bar{display:flex;align-items:center;gap:8px;padding:0 14px 8px;min-width:0;flex-wrap:wrap}
+.pr-bar .btn{flex:1 1 auto}
+.pr-progress{font-family:var(--font-num);font-size:12px;font-weight:800;color:var(--ink-3);min-width:36px;text-align:right}
+.pr-legend{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px;min-width:0}
+.pr-leg{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--panel-2);border:1px solid var(--line)}
+.pr-leg.a{color:var(--lav-2);border-color:var(--lav);background:var(--lav-soft)}
+.pr-leg.b{color:var(--rose-2);border-color:var(--rose);background:var(--rose-soft)}
+.pr-leg.n{color:var(--ink-3)}
+.pr-text{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0 12px 12px;padding:14px 14px 48px;border-radius:18px;border:1px solid var(--line);background:var(--bg-2);min-width:0}
+.pr-line{font-size:var(--pr-size,34px);line-height:1.62;font-weight:800;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;padding:6px 4px;margin:0 0 6px}
+.pr-line .pr-who{display:inline-block;font-size:.5em;font-weight:800;border-radius:999px;padding:2px 9px;margin-right:7px;vertical-align:middle;background:var(--panel);border:1px solid var(--line)}
+.pr-line.role-a{color:var(--lav-2)}
+.pr-line.role-a .pr-who{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-2)}
+.pr-line.role-b{color:var(--rose-2)}
+.pr-line.role-b .pr-who{background:var(--rose-soft);border-color:var(--rose);color:var(--rose-2)}
+.pr-line.role-n{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -651,6 +694,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
             <p class="hero-ch" id="ch-name">로파이 밤산책</p>
             <p class="hero-desc" id="ch-desc">툭툭 끊기는 비트와 보랏빛 네온이 흐르는 밤 산책</p>
             <p class="hero-dj" id="hero-dj">🎙 DJ 스위트서누 · 서누 DJ</p>
+            <p class="hero-type"><span class="onair-type-badge" id="onair-type-badge">📻 라디오 DJ 방송 중</span></p>
           </div>
         </div>
         <div class="viz-wrap"><canvas class="viz-canvas" id="viz-canvas" width="640" height="156" aria-hidden="true"></canvas></div>
@@ -679,6 +723,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <div class="room-strip-top">
           <span class="room-live-pill"><i></i>LIVE</span>
           <span class="room-strip-code">🎟️ 방 코드 <b id="room-strip-code">------</b></span>
+          <span class="room-type-badge" id="room-type-badge">📻 라디오 DJ 방송 중</span>
           <button class="room-strip-count" id="btn-real-viewers" type="button" title="실제 청취자 명단 보기">👥 실제 청취자 <b id="real-viewer-count">0</b>명</button>
         </div>
         <div class="stage-roster" id="stage-roster" hidden aria-label="지금 들어와 있는 실제 청취자"></div>
@@ -710,9 +755,110 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     <!-- ══ 탭 2 · 🎙️ 스튜디오 ════════════════════════════════ -->
     <section class="view" id="view-studio" data-view="studio" hidden>
       <div class="view-head">
-        <h1 class="view-title">🎙️ 내 방송 &amp; DJ 스튜디오</h1>
-        <p class="view-sub">음성 사연을 녹음하고, 내 음원을 틀고, 청취자 사연·신청곡을 받아 읽어 줘요.</p>
+        <h1 class="view-title">🎙️ 내 방송 &amp; DJ · 성우 스튜디오</h1>
+        <p class="view-sub">라디오 DJ와 🎭 성우 연기를 한 곳에서 — 연기 대본·프롬프터·보이스 이펙트·녹음·성우 의뢰까지.</p>
       </div>
+
+      <!-- ══ v1.2.0: 방송 유형 전환 (무대 배지 · 청취자 화면 즉시 동기화) ══ -->
+      <section class="panel" id="panel-onair-type">
+        <div class="panel-head">
+          <h2 class="panel-title">🎭 지금 방송 유형</h2>
+          <span class="panel-note" id="onair-type-note">📻 라디오 DJ</span>
+        </div>
+        <div class="seg va-onair-seg" id="onair-type-seg" role="tablist" aria-label="방송 유형">
+          <button type="button" data-onair="dj" class="is-on">📻 라디오 DJ</button>
+          <button type="button" data-onair="voice">🎭 성우 연기</button>
+        </div>
+        <p class="mini-hint">톡 눌러 전환하면 무대 배지와 실시간 청취자 화면에 바로 동기화돼요 — 🎭 성우 연기 → <b>🎭 성우 연기 방송 중</b> 배너.</p>
+      </section>
+
+      <!-- ══ v1.2.0: 성우 대본 보드 & 프롬프터 ══════════════════ -->
+      <section class="panel" id="panel-va-script">
+        <div class="panel-head">
+          <h2 class="panel-title">🎭 성우 대본 보드 <small id="va-script-note">기본 8종 · 내 대본 0개</small></h2>
+          <button class="linkbtn" id="va-script-add" type="button">＋ 내 대본 등록</button>
+        </div>
+        <p class="mini-hint">마음에 드는 대본을 골라 [🎬 프롬프터로 열기]를 누르면 큰 글씨 프롬프터가 열려요. <b>2인 대화</b> 대본은 A/B 역할이 다른 색으로 표시돼요.</p>
+        <div class="list" id="va-script-list"></div>
+      </section>
+
+      <!-- ══ v1.2.0: 실시간 보이스 이펙트 & 녹음 ═════════════════ -->
+      <section class="panel" id="panel-va-voice">
+        <div class="panel-head">
+          <h2 class="panel-title">🎛️ 실시간 보이스 이펙트 · 녹음 <small id="va-fx-note">원본</small></h2>
+          <span class="panel-note" id="va-clip-note">내 보이스 클립 0개</span>
+        </div>
+        <div class="chip-row va-fx-presets" id="va-fx-presets">
+          <button class="fitchip is-on" type="button" data-fx-preset="orig">원본</button>
+          <button class="fitchip" type="button" data-fx-preset="warm">따뜻한 라디오 DJ</button>
+          <button class="fitchip" type="button" data-fx-preset="phone">라디오 전화음</button>
+          <button class="fitchip" type="button" data-fx-preset="cave">리버브/동굴</button>
+          <button class="fitchip" type="button" data-fx-preset="fairy">하이톤/요정</button>
+          <button class="fitchip" type="button" data-fx-preset="deep">로우톤/중저음</button>
+          <button class="fitchip" type="button" data-fx-preset="studio">에코/방송실</button>
+        </div>
+        <div class="two-col va-fx-grid">
+          <div class="srow"><label for="fx-pitch">🎵 피치 (반음) <b id="fx-pitch-v">0</b></label><input type="range" id="fx-pitch" min="-6" max="6" step="1" value="0" aria-label="피치 (반음)"></div>
+          <div class="srow"><label for="fx-tone">🎚 톤 <b id="fx-tone-v">0</b></label><input type="range" id="fx-tone" min="-10" max="10" step="1" value="0" aria-label="톤"></div>
+          <div class="srow"><label for="fx-echo">🌀 에코 <b id="fx-echo-v">0%</b></label><input type="range" id="fx-echo" min="0" max="100" step="1" value="0" aria-label="에코"></div>
+          <div class="srow"><label for="fx-volume">🔊 마이크 볼륨 <b id="fx-volume-v">100%</b></label><input type="range" id="fx-volume" min="0" max="100" step="1" value="100" aria-label="마이크 볼륨"></div>
+        </div>
+        <div class="rec-row va-rec-row">
+          <button class="rec-btn va-mon-btn" id="va-mon-btn" type="button">🎧 미리 듣기</button>
+          <button class="rec-btn" id="va-rec-btn" type="button">🎙 보이스 녹음</button>
+          <span class="rec-time" id="va-rec-time">00:00</span>
+        </div>
+        <p class="rec-state" id="va-rec-state">대기 중 — [🎙 보이스 녹음]을 누르면 이펙트가 적용된 소리로 녹음돼요</p>
+        <div class="three-col">
+          <label class="field">클립 이름<input id="va-rec-name" type="text" maxlength="30" placeholder="비우면 자동" autocomplete="off"></label>
+          <label class="field">역할 태그<input id="va-rec-role" type="text" maxlength="20" placeholder="예: 주인공" autocomplete="off"></label>
+          <label class="field">감정 태그<input id="va-rec-emo" type="text" maxlength="20" placeholder="예: 달콤" autocomplete="off"></label>
+        </div>
+        <button class="btn wide" id="va-demo-btn" type="button">🎬 샘플 데모 녹음 (무음 3초 · 마이크 없이 체험)</button>
+        <p class="mini-hint" id="va-mic-note">마이크 권한이 없어도 [🎬 샘플 데모 녹음]으로 프리셋·태그·보관 흐름을 그대로 체험할 수 있어요. 보이스 클립은 이 기기 IndexedDB(seonu-radio-media media 스토어, clip-…)에만 보관돼요.</p>
+        <div class="list" id="va-clip-list"></div>
+        <div class="empty" id="va-clip-empty">아직 보관한 보이스 클립이 없어요.<br>[🎙 보이스 녹음] 또는 [🎬 샘플 데모 녹음]으로 첫 클립을 만들어 보세요 🎭</div>
+      </section>
+
+      <!-- ══ v1.2.0: 성우 프로필 · 보이스 팩 의뢰 ═══════════════ -->
+      <section class="panel" id="panel-va-profile">
+        <div class="panel-head">
+          <h2 class="panel-title">🌟 성우 프로필 · 보이스 의뢰</h2>
+          <button class="linkbtn lav" id="va-card-btn" type="button">🖼️ 성우 프로필 카드</button>
+        </div>
+        <div class="two-col">
+          <label class="field">활동명<input id="va-stage-name" type="text" maxlength="16" placeholder="예: 서누" autocomplete="off"></label>
+          <label class="field">전문 톤 태그<input id="va-tones" type="text" maxlength="40" placeholder="예: 달콤 · 차분 · 악역" autocomplete="off"></label>
+        </div>
+        <div class="two-col">
+          <label class="field">한 줄 소개<input id="va-intro" type="text" maxlength="40" placeholder="예: 귀를 녹이는 달콤한 새벽 보이스" autocomplete="off"></label>
+          <label class="field">⭐ 샘플 대표 클립<select id="va-sample-clip"><option value="">없음 (대표 클립 선택 안 함)</option></select></label>
+        </div>
+        <button class="btn primary wide" id="va-profile-save" type="button">💾 성우 프로필 저장</button>
+        <p class="mini-hint" id="va-profile-note">🎙 활동명을 저장해 주세요 · 대표 클립 없음</p>
+        <div class="stat-grid">
+          <div class="stat"><b id="va-stat-scripts">8개</b><small>연기 대본</small></div>
+          <div class="stat"><b id="va-stat-clips">0개</b><small>보이스 클립</small></div>
+          <div class="stat"><b id="va-stat-orders">0건</b><small>성우 의뢰</small></div>
+        </div>
+        <div class="panel-head" style="margin-top:2px">
+          <h3 class="panel-title">🎙 성우 의뢰 · 보이스 팩 가격표 <small id="va-order-note">성우 의뢰 0건 · 모의 수익 ₩0</small></h3>
+        </div>
+        <div class="va-packs" id="va-packs">
+          <button class="va-pack is-on" type="button" data-pack="morning"><span class="vp-emo">⏰</span><b>모닝콜</b><small>₩5,000</small><em>기분 좋은 아침을 여는 30초 보이스</em></button>
+          <button class="va-pack" type="button" data-pack="cheer"><span class="vp-emo">🎉</span><b>축하 메시지</b><small>₩10,000</small><em>생일·기념일·합격 축하 메시지</em></button>
+          <button class="va-pack" type="button" data-pack="story"><span class="vp-emo">💌</span><b>사연 대독</b><small>₩15,000</small><em>사연을 감성 보이스로 대독</em></button>
+          <button class="va-pack" type="button" data-pack="ad"><span class="vp-emo">📣</span><b>광고·내레이션</b><small>₩30,000</small><em>가게·브랜드 홍보 내레이션</em></button>
+        </div>
+        <div class="two-col">
+          <label class="field">의뢰인 (닉네임)<input id="va-order-name" type="text" maxlength="16" placeholder="예: 라벤더토끼" autocomplete="off"></label>
+          <label class="field">요청 메모 (40자)<input id="va-order-note" type="text" maxlength="40" placeholder="예: 내일 아침 7시 모닝콜" autocomplete="off"></label>
+        </div>
+        <button class="btn lav wide" id="va-order-btn" type="button">🎙 모닝콜 의뢰 신청 (모의 · ₩5,000)</button>
+        <p class="mini-hint">신청하면 모의 수익으로 기록되고 💝 후원·정산의 정산 가능 금액(RAD-YYYYMMDD-NNN)에 그대로 합산돼요 — 실제 결제·입금은 없어요.</p>
+        <div class="list" id="va-order-list"></div>
+        <div class="empty" id="va-order-empty">아직 성우 의뢰가 없어요.<br>보이스 팩을 고르고 [🎙 의뢰 신청 (모의)]을 눌러 보세요.</div>
+      </section>
 
       <section class="panel" id="panel-rec">
         <div class="panel-head">
@@ -826,6 +972,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
           <div class="rev-card"><span class="rk">📣 스폰서·협찬</span><span class="rv" id="rev-sponsor">₩0</span><div class="rev-bar"><i id="rev-bar-sponsor" style="width:0%"></i></div></div>
           <div class="rev-card"><span class="rk">👑 VIP 청취자 패스</span><span class="rv" id="rev-vip">₩0</span><div class="rev-bar"><i id="rev-bar-vip" style="width:0%"></i></div></div>
           <div class="rev-card"><span class="rk">🎁 선물 4종</span><span class="rv" id="rev-gift">₩0</span><div class="rev-bar"><i id="rev-bar-gift" style="width:0%"></i></div></div>
+          <div class="rev-card"><span class="rk">🎙 성우 의뢰</span><span class="rv" id="rev-voice">₩0</span><div class="rev-bar"><i id="rev-bar-voice" style="width:0%"></i></div></div>
         </div>
       </section>
 
@@ -1003,7 +1150,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       <footer class="company-band">
         <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
         <p id="foot-line">@sweetseoun · sweetseoun.github.io/radio/</p>
-        <p>스위트서누 라디오 v1.1.0 · 이 기기와 무료 P2P(WebRTC) 라이브 방에서 동작해요</p>
+        <p>스위트서누 라디오 v1.2.0 · 이 기기와 무료 P2P(WebRTC) 라이브 방에서 동작해요</p>
       </footer>
     </section>
   </main>
@@ -1052,6 +1199,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       <span class="v-chip">⏱ <b id="v-timer">00:00</b></span>
     </div>
     <div class="stage-roster" id="v-roster" hidden aria-label="지금 함께 듣고 있는 청취자"></div>
+    <div class="v-type-banner" id="v-type-banner" hidden>🎭 성우 연기 방송 중</div>
     <div class="v-now">
       <div class="v-now-art"><img id="v-ch-img" src="chars/lead.jpg" width="720" height="720" decoding="async" alt="지금 방송 중인 채널"></div>
       <div class="v-now-info">
@@ -1116,7 +1264,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <button class="btn" id="cert-vault" type="button">🗂 보관함 저장</button>
       </div>
       <button class="btn primary wide" id="cert-save" type="button">⬇ PNG 저장 (1080×1350)</button>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.1.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.0</p>
     </div>
   </div>
 </div>
@@ -1136,7 +1284,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <button class="btn" id="stmt-vault" type="button">🗂 보관함 저장</button>
       </div>
       <button class="btn primary wide" id="stmt-save" type="button">⬇ PNG 저장 (1080×1350)</button>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.1.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.0</p>
     </div>
   </div>
 </div>
@@ -1307,6 +1455,106 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   </div>
 </div>
 
+<!-- ══ 🎬 v1.2.0 큰 글씨 텔레프롬프터 ═══════════════════════ -->
+<div class="scrim" id="sheet-prompter" role="dialog" aria-modal="true" aria-labelledby="pr-title">
+  <div class="sheet sheet-prompter">
+    <div class="sheet-head">
+      <div><h2 id="pr-title">🎬 프롬프터</h2><p class="sub" id="pr-sub">큰 글씨로 읽으며 자동 스크롤해요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="pr-tools">
+      <div class="pr-tool-group"><span class="pr-lab">글자 크기</span>
+        <button class="pr-btn" id="pr-size-dec" type="button" aria-label="글자 작게">A−</button>
+        <b id="pr-size-v">34px</b>
+        <button class="pr-btn" id="pr-size-inc" type="button" aria-label="글자 크게">A+</button>
+      </div>
+      <div class="pr-tool-group"><span class="pr-lab">속도</span>
+        <input type="range" id="pr-speed" min="1" max="10" step="1" value="3" aria-label="자동 스크롤 속도">
+        <b id="pr-speed-v">x3</b>
+      </div>
+    </div>
+    <div class="pr-bar">
+      <button class="btn lav" id="pr-play" type="button">⏵ 자동 스크롤 시작</button>
+      <button class="btn tiny" id="pr-script-edit" type="button" hidden>✏️ 이 대본 수정</button>
+      <span class="pr-progress" id="pr-progress">0%</span>
+    </div>
+    <div class="pr-legend" id="pr-legend" hidden></div>
+    <div class="pr-text" id="pr-text" tabindex="0"></div>
+  </div>
+</div>
+
+<!-- ══ ✍️ 내 대본 등록 · 수정 ═══════════════════════════════ -->
+<div class="scrim" id="sheet-script" role="dialog" aria-modal="true" aria-labelledby="sc-title-h">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="sc-title-h">✍️ 내 대본 등록</h2><p class="sub">저장하면 대본 보드에 남고 이 기기(localStorage)에 영구 보관돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="two-col">
+        <label class="field">대본 제목 (30자)<input id="sc-title" type="text" maxlength="30" placeholder="예: 새벽 마무리 멘트" autocomplete="off"></label>
+        <label class="field">톤 태그 (20자)<input id="sc-tone" type="text" maxlength="20" placeholder="예: 달콤 · 포근" autocomplete="off"></label>
+      </div>
+      <div class="field">역할 구성
+        <div class="seg" id="sc-role">
+          <button type="button" data-sc-role="1" class="is-on">🎙 1인 낭독</button>
+          <button type="button" data-sc-role="2">👥 2인 대화 (A: / B:)</button>
+        </div>
+      </div>
+      <label class="field">대본 내용 (최대 600자 · 2인 대화는 줄마다 A: / B: 로 시작)
+        <textarea id="sc-text" maxlength="600" placeholder="A: 안녕하세요!&#10;B: 오늘도 함께해요 💜"></textarea>
+      </label>
+      <p class="form-err" id="sc-err" role="alert" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="sc-save" type="button">💾 대본 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 🏷 보이스 클립 이름 · 태그 ═══════════════════════════ -->
+<div class="scrim" id="sheet-clip" role="dialog" aria-modal="true" aria-labelledby="clip-title-h">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="clip-title-h">🏷 보이스 클립 이름 · 태그</h2><p class="sub">역할·감정 태그를 붙여 두면 나중에 찾기 쉬워요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">클립 이름 (30자)<input id="clip-name" type="text" maxlength="30" placeholder="예: 달콤한 오프닝 테이크 2" autocomplete="off"></label>
+      <div class="two-col">
+        <label class="field">역할 태그<input id="clip-role" type="text" maxlength="20" placeholder="예: DJ · 주인공 · 악역" autocomplete="off"></label>
+        <label class="field">감정 태그<input id="clip-emo" type="text" maxlength="20" placeholder="예: 달콤 · 긴장 · 웃음" autocomplete="off"></label>
+      </div>
+      <p class="form-err" id="clip-err" role="alert" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="clip-save" type="button">💾 저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 🎙 v1.2.0 성우 프로필 · 보이스 카드 (1080×1350) ══════ -->
+<div class="scrim" id="sheet-vacard" role="dialog" aria-modal="true" aria-labelledby="vacard-title">
+  <div class="sheet sheet-tall">
+    <div class="sheet-head">
+      <div><h2 id="vacard-title">🎙 성우 프로필 · 보이스 카드</h2><p class="sub" id="vacard-sub">활동명·전문 톤·보이스 통계를 1080×1350 카드로</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="canvas-wrap"><canvas id="vacard-canvas" width="1080" height="1350" aria-label="성우 프로필 카드 미리보기"></canvas></div>
+      <ul class="stmt-list" id="vacard-meta"></ul>
+      <div class="sheet-btns">
+        <button class="btn lav" id="vacard-share" type="button">📤 공유</button>
+        <button class="btn" id="vacard-vault" type="button">🗂 보관함 저장</button>
+      </div>
+      <button class="btn primary wide" id="vacard-save" type="button">⬇ PNG 저장 (1080×1350)</button>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.0</p>
+    </div>
+  </div>
+</div>
+
 <div id="room-banner" role="status" aria-live="polite"></div>
 <div id="gift-fly" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1316,12 +1564,16 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
 <script src="vendor/qrcode.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라디오 · SWEET SEONU RADIO v1.1.0 (61번)
+   스위트서누 라디오 · SWEET SEONU RADIO v1.2.0 (61번)
    · 📻 방송: 자체 Web Audio 24시간 감성 라디오 채널 6종(로파이 밤산책 · 라벤더 팝 · 새벽 피아노 ·
      카페 보사노바 · 레트로 신스 · 힐링 앰비언트) · 실시간 이퀄라이저 Canvas · 수면 타이머(15/30/60분) · 볼륨
    · 🎙️ 스튜디오: 음성 사연·미니 라디오 녹음(MediaRecorder, 거부 시 텍스트 사연/오디오 파일 폴백) · 내 음원(audio/*) 가져오기
      · 청취자 사연 & 신청곡 보드(후원 뱃지 · 읽어주기 speechSynthesis · 즐겨찾기 · 재생 완료 · 리액션)
      · 실시간 라이브 방(6자리 방 코드 · 초대 링크 ?room=XXXXXX · 자체 Canvas QR · 무료 P2P WebRTC로 다른 폰·컴퓨터에서 입장 · 실제 청취자 명단 · 채팅·사연·하트·선물 모의 알림 동기화)
+   · 🎭 v1.2.0 성우·보이스 연기 스튜디오: 대본 프리셋 8종 + 내 대본 CRUD(localStorage) · 큰 글씨 프롬프터(글자 크기·자동 스크롤·A/B 역할 색 구분)
+     · 보이스 프리셋 7종 + 피치/톤/에코/마이크 볼륨 Web Audio 체인 · MediaRecorder 보이스 녹음 · 마이크 없을 때 샘플 데모 녹음
+     · IndexedDB 내 보이스 클립(이름·역할·감정 태그 · 재생/다운로드/삭제) · 성우 프로필 · 보이스 팩 4종 의뢰(모의 수익 → 후원·정산 합산) · 1080×1350 성우 프로필 카드 PNG
+     · 방송 유형 칩(📻 라디오 DJ / 🎭 성우 연기) → 무대 배지·청취자 화면 실시간 동기화(🎭 성우 연기 방송 중)
    · 💝 수익·정산: 유료 사연 후원(카카오페이 기본 https://qr.kakaopay.com/Ej7mYPCqg · 토스 설정) · 스폰서 배너 슬롯
      · VIP 청취자 패스 · 선물 4종(하트·커피·마이크·꽃다발) · 은행 14종 최대 5개 마스킹 계좌 · 수수료/원천징수/부가세
      · RAD-YYYYMMDD-NNN 모의 정산(D+7 · 요청됨→검토중→완료) · 1080×1350 정산 명세서 & 방송 인증 카드 PNG
@@ -1339,11 +1591,13 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   var APP_NAME = '스위트서누 라디오';
   var APP_URL = 'https://sweetseoun.github.io/radio/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var LS = 'seonu-radio-v1';
   var LS_SUP = 'seonu-radio-sup-v1';
   var LS_LINKS = 'seonu-radio-links-v1';
   var LS_CARDS = 'seonu-radio-cards-v1';
+  var LS_VA = 'seonu-radio-va-v1';
+  var LS_VA_CLIPS = 'seonu-radio-va-clips-v1';
   var DB_NAME = 'seonu-radio-media';
   var DB_VER = 1;
   var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
@@ -1365,9 +1619,43 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     mic: { name: '마이크', emoji: '🎤', price: 3000 },
     bouquet: { name: '꽃다발', emoji: '💐', price: 5000 }
   };
-  var TIP_KINDS = ['tip', 'story', 'gift', 'vip', 'sponsor'];
-  var TIP_KIND_LABEL = { tip: '💝 후원', story: '💌 유료 사연', gift: '🎁 선물', vip: '👑 VIP 패스', sponsor: '📣 스폰서' };
+  var TIP_KINDS = ['tip', 'story', 'gift', 'vip', 'sponsor', 'voice'];
+  var TIP_KIND_LABEL = { tip: '💝 후원', story: '💌 유료 사연', gift: '🎁 선물', vip: '👑 VIP 패스', sponsor: '📣 스폰서', voice: '🎙 성우 의뢰' };
   var SPEECH_MAX = 200;
+
+  /* ── v1.2.0 성우·보이스 연기 스튜디오 상수 ───────────────── */
+  var MAX_VA_SCRIPTS = 30, MAX_VA_CLIPS = 20, VA_SCRIPT_MAX = 600, VA_TITLE_MAX = 30;
+  var VA_PROMPTER_MIN = 20, VA_PROMPTER_MAX = 72, VA_PROMPTER_DEFAULT = 34, VA_PROMPTER_SPEED = 3;
+  var VA_REC_MAX_MS = 120000, VA_DEMO_MS = 3000;
+  var VA_FX_PRESETS = [
+    { id: 'orig', name: '원본', pitch: 0, tone: 0, echo: 0, volume: 100, band: 'full' },
+    { id: 'warm', name: '따뜻한 라디오 DJ', pitch: -1, tone: -4, echo: 12, volume: 95, band: 'full' },
+    { id: 'phone', name: '라디오 전화음', pitch: 0, tone: 0, echo: 6, volume: 90, band: 'phone' },
+    { id: 'cave', name: '리버브/동굴', pitch: -2, tone: -2, echo: 65, volume: 90, band: 'full' },
+    { id: 'fairy', name: '하이톤/요정', pitch: 5, tone: 5, echo: 18, volume: 90, band: 'full' },
+    { id: 'deep', name: '로우톤/중저음', pitch: -4, tone: -5, echo: 8, volume: 95, band: 'full' },
+    { id: 'studio', name: '에코/방송실', pitch: 0, tone: 1, echo: 30, volume: 100, band: 'full' }
+  ];
+  var VA_PACKS = [
+    { id: 'morning', name: '모닝콜', emoji: '⏰', price: 5000, desc: '기분 좋은 아침을 여는 30초 모닝콜 보이스' },
+    { id: 'cheer', name: '축하 메시지', emoji: '🎉', price: 10000, desc: '생일·기념일·합격을 축하하는 맞춤 메시지' },
+    { id: 'story', name: '사연 대독', emoji: '💌', price: 15000, desc: '사연을 감성 보이스로 대독해 드려요' },
+    { id: 'ad', name: '광고·내레이션', emoji: '📣', price: 30000, desc: '가게·브랜드 광고·홍보 내레이션 (30~60초)' }
+  ];
+  var VA_ONAIR = {
+    dj: { id: 'dj', label: '📻 라디오 DJ', badge: '📻 라디오 DJ 방송 중' },
+    voice: { id: 'voice', label: '🎭 성우 연기', badge: '🎭 성우 연기 방송 중' }
+  };
+  var DEFAULT_VA_SCRIPTS = [
+    { id: 'va-open', preset: true, title: '달콤한 DJ 오프닝', role: 1, tone: '달콤 · 포근', text: '안녕하세요, 달콤한 밤을 여는 DJ 스위트서누입니다.\n오늘 하루도 정말 수고 많으셨어요.\n지금부터 당신의 창가에 작은 위로를 틀어 드릴게요.\n숨을 한 번 깊게 쉬고, 이 노래와 함께 시작해 볼까요?' },
+    { id: 'va-dawn', preset: true, title: '새벽 감성 낭독', role: 1, tone: '차분 · 감성', text: '새벽 세 시, 세상에서 가장 조용한 시간입니다.\n잠들지 못한 당신의 창문에 작은 별 하나가 걸려 있어요.\n오늘 흘린 눈물은 내일의 당신을 조금 더 단단하게 만들어 줄 거예요.\n잘 자요. 그리고 내일도 반드시 좋은 일이 있을 거예요.' },
+    { id: 'va-villain', preset: true, title: '악역/빌런 독백', role: 1, tone: '냉소 · 위압', text: '흥, 어리석은 것들. 힘을 합친다고 달라질 것 같으냐?\n이 도시의 모든 그림자는 내가 정했고, 네가 숨 쉬는 밤공기조차 내 계획의 일부다.\n두렵다면 지금 당장 무릎을 꿇어라. …… 하지만 너는 그렇게 하지 않겠지.\n그렇다면 내가 아주 특별한 밤을 선물해 주마.' },
+    { id: 'va-idol', preset: true, title: '밝은 아이돌 인사', role: 2, tone: '발랄 · 상큼', text: 'A: 안녕하세요! 여러분을 만나러 달려온 스위트서누입니다!\nB: 오늘 라디오도 함께해 주셔서 진심으로 감사해요!\nA: 여러분의 하루에 행복한 멜로디를 더해 드릴게요. 준비되셨나요?\nB: 하나, 둘, 셋 — 우리 모두 함께 웃어 볼까요?' },
+    { id: 'va-mystery', preset: true, title: '미스터리 라디오 드라마', role: 2, tone: '속삭임 · 긴장', text: 'A: 여보세요? 이 방송, 정말 나 혼자 듣고 있는 건가요?\nB: ……당신 말고도 한 명 더 듣고 있어요.\nA: 누, 누구요? 지금 그 소리는 대체 뭡니까?\nB: 라디오 너머에서 누군가 당신의 이름을 부르고 있군요. ……아주 다정하게요.' },
+    { id: 'va-asmr', preset: true, title: 'ASMR 굿나잇', role: 1, tone: '나긋 · 속삭임', text: '오늘도 정말 고생 많으셨어요.\n이제 불을 끄고, 푹신한 베개에 머리를 대요.\n하루의 소음을 천천히 내려놓고, 숨을 내쉬어요. 스르륵……\n내일의 나는 오늘의 나보다 한 뼘 더 반짝일 거예요. 굿나잇.' },
+    { id: 'va-ad', preset: true, title: '광고 내레이션', role: 1, tone: '밝음 · 또렷', text: '지친 하루 끝, 한 모금의 여유가 필요할 때.\n달빛 베이커리의 갓 구운 크루아상이 오늘 밤 당신을 기다립니다.\n라디오를 듣고 계신 분께는 오늘만 10% 할인!\n달빛 베이커리 — 당신의 밤을 더 달콤하게.' },
+    { id: 'va-storyread', preset: true, title: '사연 대독', role: 1, tone: '다정 · 잔잔', text: '오늘은 은하수 님이 보내 준 사연을 읽어 드립니다.\n“DJ님, 새벽마다 듣는 라디오가 저에게는 작은 친구 같아요.\n오늘 하루는 조금 힘들었지만, 내일은 웃을 수 있기를 바라며 이 글을 남깁니다.”\n은하수 님, 오늘 정말 수고 많으셨어요. 당신의 내일은 분명 따뜻할 거예요.' }
+  ];
 
   /* ── 작은 도구 ─────────────────────────────────────────────── */
   function esc(s) {
@@ -1645,10 +1933,10 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   function normalizeCard(r) {
     if (!r || typeof r !== 'object') return null;
     var id = String(r.id || '').slice(0, 32); if (!id) return null;
-    var type = r.type === 'stmt' ? 'stmt' : 'cert';
+    var type = r.type === 'stmt' ? 'stmt' : (r.type === 'vacard' ? 'vacard' : 'cert');
     return {
       id: id, type: type,
-      title: trimStr(r.title).slice(0, 40) || (type === 'stmt' ? '정산 명세서' : '방송 인증 카드'),
+      title: trimStr(r.title).slice(0, 40) || (type === 'stmt' ? '정산 명세서' : (type === 'vacard' ? '성우 프로필 카드' : '방송 인증 카드')),
       sub: trimStr(r.sub).slice(0, 60),
       date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : todayStr(),
       ts: Number(r.ts) || Date.now(),
@@ -1726,6 +2014,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     var el = document.getElementById(id); if (!el) return false;
     el.classList.remove('is-on');
     openSheetIds = openSheetIds.filter(function (x) { return x !== id; });
+    if (id === 'sheet-prompter') { try { prompterStop(true); } catch (e) {} }
     return true;
   }
   function closeAllSheets() { openSheetIds.slice().forEach(closeScrim); }
@@ -2764,6 +3053,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       dj: { name: state.me.name, tagline: state.me.tagline },
       ch: { id: ch.id, name: ch.name, desc: ch.desc, emoji: ch.emoji, bpm: ch.bpm },
       playing: !!state.playing, likes: room.likes || 0, ment: state.live.ment || '',
+      onairType: (va && va.type === 'voice') ? 'voice' : 'dj',
       stories: sts, viewers: hostViewerList()
     };
   }
@@ -3184,6 +3474,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       }).join('');
     }
     var retry = $('#live-retry-btn'); if (retry) retry.disabled = !(hasRoom && (room.status === 'failed' || room.status === 'reconnecting'));
+    try { renderOnAirType(); } catch (e) {}
     renderViewerSheet();
   }
   function updateLiveUI() { renderRoom(); return true; }
@@ -3408,6 +3699,12 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     setTxt('v-play-state', st ? (st.playing ? '▶ DJ가 지금 재생 중' : '⏸ DJ가 잠시 멈췄어요') : '연결 중…');
     setTxt('v-host', st ? ('🎙 DJ ' + st.djName + ' · ' + st.djTag) : '🎙 DJ 스위트서누');
     setTxt('v-ment', st ? (st.ment ? ('🎙 ' + st.ment) : '🎙 DJ 멘트가 아직 없어요') : '🎙 DJ 멘트가 아직 없어요');
+    var vtb = $('#v-type-banner');
+    if (vtb) {
+      var voiceOn = !!(st && st.onairType === 'voice');
+      vtb.hidden = !voiceOn;
+      if (voiceOn) vtb.textContent = '🎭 성우 연기 방송 중';
+    }
     var lb = $('#v-listen-btn'); if (lb) lb.textContent = room.vListening ? '⏸ 같이 듣기 멈춤' : '🎧 같이 듣기';
     renderViewerSheet();
     renderVStories();
@@ -3449,6 +3746,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       playing: !!msg.playing,
       likes: Math.max(0, Number(msg.likes) || 0),
       ment: roomSanitizeText(msg.ment, ROOM_MENT_MAX),
+      onairType: msg.onairType === 'voice' ? 'voice' : 'dj',
       stories: sanitizeStoryList(msg.stories)
     };
     room.viewerList = sanitizeViewerList(msg.viewers);
@@ -3811,6 +4109,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     renderAudioLists();
     updateLiveUI();
     renderLiveChat();
+    try { renderVaUI(); } catch (e) {}
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -4105,7 +4404,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     setTxt('rev-total', won(total));
     setTxt('rev-avail', won(availableRevenue()));
     setTxt('rev-note', '최근 ' + sup.tips.length + '건');
-    var kinds = ['story', 'sponsor', 'vip', 'gift'];
+    var kinds = ['story', 'sponsor', 'vip', 'gift', 'voice'];
     for (var i = 0; i < kinds.length; i++) {
       var k = kinds[i], v = revenueByKind(k);
       setTxt('rev-' + k, won(v));
@@ -4115,7 +4414,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     var list = $('#tip-list'); if (!list) return;
     var html = sup.tips.slice(0, 8).map(function (t) {
       var label = TIP_KIND_LABEL[t.kind] || '💝 후원';
-      var head = t.kind === 'gift' ? (label + ' · ' + (t.giftName || '선물')) : (label + ' · ' + (t.note || t.planName || '후원'));
+      var head = t.kind === 'gift' ? (label + ' · ' + (t.giftName || '선물')) : (t.kind === 'voice' ? (label + ' · ' + (t.planName || t.note || '보이스 의뢰')) : (label + ' · ' + (t.note || t.planName || '후원')));
       var sub = [];
       if (t.from) sub.push(t.from);
       if (t.note && t.kind !== 'gift') sub.push(t.note);
@@ -4565,6 +4864,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   function redrawOpenCards() {
     if (openSheetIds.indexOf('sheet-cert') >= 0) drawCert();
     else if (openSheetIds.indexOf('sheet-stmt') >= 0) { var p = findPayout(stmtCurrentId); if (p) drawStatement(p); }
+    else if (openSheetIds.indexOf('sheet-vacard') >= 0) { try { drawVACard(); } catch (e) {} }
   }
   function drawCircleImage(x, src, cx, cy, r) {
     var im = cachedImage(src);
@@ -4826,8 +5126,8 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   }
   function openCard(id) {
     var rec = findCard(id); if (!rec) return null;
-    var sheetId = rec.type === 'stmt' ? 'sheet-stmt' : 'sheet-cert';
-    var cid = rec.type === 'stmt' ? 'stmt-canvas' : 'cert-canvas';
+    var sheetId = rec.type === 'stmt' ? 'sheet-stmt' : (rec.type === 'vacard' ? 'sheet-vacard' : 'sheet-cert');
+    var cid = rec.type === 'stmt' ? 'stmt-canvas' : (rec.type === 'vacard' ? 'vacard-canvas' : 'cert-canvas');
     var c = document.getElementById(cid);
     if (c) {
       var x = null; try { x = c.getContext('2d'); } catch (e) { x = null; }
@@ -4837,17 +5137,18 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     }
     var rows = [['카드', rec.title], ['저장일', rec.date], ['내용', rec.sub || rec.title], ['출처', '보관함에 저장된 카드']];
     if (rec.type === 'stmt') { setTxt('stmt-sub', rec.title + ' · ' + rec.date + ' · 보관함'); fillStmtList('stmt-meta', rows); }
+    else if (rec.type === 'vacard') { setTxt('vacard-sub', rec.title + ' · ' + rec.date + ' · 보관함'); fillStmtList('vacard-meta', rows); }
     else { setTxt('cert-sub', rec.title + ' · ' + rec.date + ' · 보관함'); fillStmtList('cert-meta', rows); }
     openScrim(sheetId);
     return rec;
   }
   function saveCard(id) {
     var rec = findCard(id); if (!rec) return null;
-    return saveDataUrlPng(rec.dataUrl, (rec.type === 'stmt' ? 'SweetSeonu_Radio_statement_' : 'SweetSeonu_Radio_cert_') + rec.date.replace(/-/g, '') + '.png');
+    return saveDataUrlPng(rec.dataUrl, (rec.type === 'stmt' ? 'SweetSeonu_Radio_statement_' : (rec.type === 'vacard' ? 'SweetSeonu_Radio_voicecard_' : 'SweetSeonu_Radio_cert_')) + rec.date.replace(/-/g, '') + '.png');
   }
   function shareCard(id) {
     var rec = findCard(id); if (!rec) return null;
-    var text = '📻 스위트서누 라디오 · ' + rec.title + '\n' + rec.date + (rec.sub ? ' · ' + rec.sub : '') + '\n' + APP_URL;
+    var text = (rec.type === 'vacard' ? '🎙 스위트서누 라디오 · ' : '📻 스위트서누 라디오 · ') + rec.title + '\n' + rec.date + (rec.sub ? ' · ' + rec.sub : '') + '\n' + APP_URL;
     var b = bridge();
     if (b && b.shareFile) { try { b.shareFile(rec.dataUrl, 'SweetSeonu_Radio_card.png', 'image/png', text); lastShare = { via: 'bridge-file', text: text }; toast('공유 창을 열었어요'); return lastShare; } catch (e) {} }
     return openShareText('📤 공유', '아래 문구를 선택해 길게 눌러 복사해 보내 보세요', text);
@@ -4881,6 +5182,980 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
      이벤트 연결 · 부트 · window.__mini (검증용 API)
      ════════════════════════════════════════════════════════════ */
   var lastCertMeta = null;
+
+  /* ════════════════════════════════════════════════════════════
+     🎭 v1.2.0 성우·보이스 연기 스튜디오
+     · 성우 대본 보드(프리셋 8종 + 내 대본 CRUD localStorage) · 큰 글씨 프롬프터(크기·자동 스크롤·A/B 색)
+     · Web Audio 보이스 이펙트 체인(프리셋 7종 + 피치/톤/에코/볼륨) · MediaRecorder 보이스 녹음 · 샘플 데모 녹음
+     · IndexedDB 내 보이스 클립(이름·역할·감정 태그 · 재생/다운로드/삭제/대표 지정)
+     · 성우 프로필 · 보이스 팩 4종 의뢰(모의 수익 → 후원·정산 합산) · 1080×1350 성우 프로필 카드 PNG
+     · 방송 유형 칩(📻 라디오 DJ / 🎭 성우 연기) → 무대 배지·청취자 화면 즉시 동기화
+     ════════════════════════════════════════════════════════════ */
+  var va = defaultVa();
+  function defaultVa() {
+    return {
+      type: 'dj', scripts: [],
+      prompter: { size: VA_PROMPTER_DEFAULT, speed: VA_PROMPTER_SPEED },
+      fx: { preset: 'orig', pitch: 0, tone: 0, echo: 0, volume: 100, band: 'full' },
+      clips: [], profile: { stageName: '', intro: '', tones: '', sampleClipId: '' }, packId: 'morning'
+    };
+  }
+  function normalizeVaScript(s) {
+    if (!s || typeof s !== 'object') return null;
+    var id = String(s.id || '').slice(0, 32); if (!id) return null;
+    var title = trimStr(s.title).slice(0, VA_TITLE_MAX); if (!title) return null;
+    var text = trimStr(s.text).slice(0, VA_SCRIPT_MAX); if (!text) return null;
+    return {
+      id: id, title: title, role: Number(s.role) === 2 ? 2 : 1, tone: trimStr(s.tone).slice(0, 20),
+      text: text, ts: Number(s.ts) || Date.now()
+    };
+  }
+  function normalizeVaClip(c) {
+    if (!c || typeof c !== 'object') return null;
+    var id = String(c.id || '').slice(0, 32); if (!id) return null;
+    return {
+      id: id, name: trimStr(c.name).slice(0, 30) || '보이스 클립',
+      role: trimStr(c.role).slice(0, 20), emotion: trimStr(c.emotion).slice(0, 20),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(c.date)) ? String(c.date) : todayStr(), ts: Number(c.ts) || Date.now(),
+      dur: Math.max(0, Math.round(Number(c.dur) || 0)), size: Math.max(0, Math.round(Number(c.size) || 0)),
+      mime: trimStr(c.mime).slice(0, 40) || 'audio/webm', mediaKey: 'clip-' + id, demo: !!c.demo, fx: trimStr(c.fx).slice(0, 30)
+    };
+  }
+  function fxPresetOf(id) {
+    for (var i = 0; i < VA_FX_PRESETS.length; i++) if (VA_FX_PRESETS[i].id === id) return VA_FX_PRESETS[i];
+    return null;
+  }
+  function loadVa() {
+    var raw = storageGet(LS_VA);
+    var v = defaultVa();
+    if (raw && typeof raw === 'object') {
+      v.type = raw.type === 'voice' ? 'voice' : 'dj';
+      if (Array.isArray(raw.scripts)) {
+        for (var i = 0; i < raw.scripts.length && v.scripts.length < MAX_VA_SCRIPTS; i++) {
+          var sc = normalizeVaScript(raw.scripts[i]);
+          if (sc && !DEFAULT_VA_SCRIPTS.some(function (p) { return p.id === sc.id; }) && !v.scripts.some(function (x) { return x.id === sc.id; })) v.scripts.push(sc);
+        }
+      }
+      if (raw.prompter && typeof raw.prompter === 'object') {
+        var sz = Number(raw.prompter.size); v.prompter.size = isFinite(sz) ? clamp(Math.round(sz), VA_PROMPTER_MIN, VA_PROMPTER_MAX) : VA_PROMPTER_DEFAULT;
+        var sp = Number(raw.prompter.speed); v.prompter.speed = isFinite(sp) ? clamp(Math.round(sp), 1, 10) : VA_PROMPTER_SPEED;
+      }
+      if (raw.fx && typeof raw.fx === 'object') {
+        var fx = raw.fx;
+        var pid = fxPresetOf(fx.preset) ? fx.preset : (fx.preset === 'custom' ? 'custom' : 'orig');
+        var def = fxPresetOf(pid) || VA_FX_PRESETS[0];
+        var pi = Number(fx.pitch), tn = Number(fx.tone), ec = Number(fx.echo), vl = Number(fx.volume);
+        v.fx = {
+          preset: pid,
+          pitch: isFinite(pi) ? clamp(Math.round(pi), -6, 6) : def.pitch,
+          tone: isFinite(tn) ? clamp(Math.round(tn), -10, 10) : def.tone,
+          echo: isFinite(ec) ? clamp(Math.round(ec), 0, 100) : def.echo,
+          volume: isFinite(vl) ? clamp(Math.round(vl), 0, 100) : def.volume,
+          band: fx.band === 'phone' ? 'phone' : 'full'
+        };
+      }
+      if (Array.isArray(raw.clips)) {
+        for (var j = 0; j < raw.clips.length && v.clips.length < MAX_VA_CLIPS; j++) {
+          var cl = normalizeVaClip(raw.clips[j]);
+          if (cl && !v.clips.some(function (x) { return x.id === cl.id; })) v.clips.push(cl);
+        }
+      }
+      if (raw.profile && typeof raw.profile === 'object') {
+        v.profile.stageName = trimStr(raw.profile.stageName).slice(0, 16);
+        v.profile.intro = trimStr(raw.profile.intro).slice(0, 40);
+        v.profile.tones = trimStr(raw.profile.tones).slice(0, 40);
+        v.profile.sampleClipId = String(raw.profile.sampleClipId || '').slice(0, 32);
+        if (v.profile.sampleClipId && !v.clips.some(function (x) { return x.id === v.profile.sampleClipId; })) v.profile.sampleClipId = '';
+      }
+      if (raw.packId && findVaPack(raw.packId)) v.packId = raw.packId;
+    }
+    va = v;
+    return va;
+  }
+  function saveVa() { storageSet(LS_VA, va); }
+
+  /* ── 대본 보드 ──────────────────────────────────────────── */
+  var scriptArmedId = null, scriptArmedTimer = 0, scriptEditingId = null, scriptRole = 1;
+  function allVaScripts() {
+    var out = DEFAULT_VA_SCRIPTS.slice();
+    for (var i = 0; i < va.scripts.length; i++) out.push(va.scripts[i]);
+    return out;
+  }
+  function findVaScript(id) {
+    for (var i = 0; i < DEFAULT_VA_SCRIPTS.length; i++) if (DEFAULT_VA_SCRIPTS[i].id === id) return DEFAULT_VA_SCRIPTS[i];
+    for (var j = 0; j < va.scripts.length; j++) if (va.scripts[j].id === id) return va.scripts[j];
+    return null;
+  }
+  function renderVaScripts() {
+    var list = $('#va-script-list'); if (!list) return;
+    setTxt('va-script-note', '기본 ' + DEFAULT_VA_SCRIPTS.length + '종 · 내 대본 ' + va.scripts.length + '개');
+    var all = allVaScripts();
+    var html = all.map(function (s) {
+      var isCustom = !s.preset;
+      var raw = String(s.text || '');
+      var preview = raw.replace(/\n+/g, ' ').slice(0, 70);
+      var armed = scriptArmedId === s.id;
+      return '<div class="item va-script-card' + (isCustom ? ' is-custom' : ' is-preset') + '" data-script-row="' + esc(s.id) + '">' +
+        '<div class="item-top"><div class="item-title">' + (isCustom ? '✍️ ' : '📜 ') + esc(s.title) + '</div>' +
+        '<span class="badge ' + (Number(s.role) === 2 ? 'rose' : 'lav') + '">' + (Number(s.role) === 2 ? '👥 2인 대화' : '🎙 1인 낭독') + '</span></div>' +
+        '<div class="item-sub">🎭 ' + esc(s.tone || '톤 자유') + ' · ' + raw.length + '자 · ' + (isCustom ? '내 대본' : '기본 프리셋') + '</div>' +
+        '<div class="item-text va-script-preview">' + esc(preview) + (raw.length > 70 ? '…' : '') + '</div>' +
+        '<div class="item-actions">' +
+        '<button class="linkbtn lav" type="button" data-scr-act="prompt" data-scr-id="' + esc(s.id) + '">🎬 프롬프터로 열기</button>' +
+        (isCustom
+          ? '<button class="linkbtn" type="button" data-scr-act="edit" data-scr-id="' + esc(s.id) + '">✏️ 수정</button>'
+          : '<button class="linkbtn" type="button" data-scr-act="copy" data-scr-id="' + esc(s.id) + '">📋 내 대본으로 복제</button>') +
+        (isCustom
+          ? '<button class="linkbtn' + (armed ? ' is-armed' : ' danger') + '" type="button" data-scr-act="del" data-scr-id="' + esc(s.id) + '">' + (armed ? '한 번 더!' : '🗑 삭제') + '</button>'
+          : '') +
+        '</div></div>';
+    }).join('');
+    setHTML(list, html);
+  }
+  function showScriptErr(msg) {
+    var el = $('#sc-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg; return false;
+  }
+  function paintScriptRole() {
+    $$('#sc-role [data-sc-role]').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-sc-role')) === scriptRole); });
+  }
+  function setScriptRole(r) { scriptRole = Number(r) === 2 ? 2 : 1; paintScriptRole(); return scriptRole; }
+  function openScriptSheet(id, mode) {
+    var s = id ? findVaScript(id) : null;
+    scriptEditingId = (s && !s.preset && mode !== 'copy') ? s.id : null;
+    var titleEl = $('#sc-title'), toneEl = $('#sc-tone'), textEl = $('#sc-text');
+    if (s) {
+      if (titleEl) titleEl.value = mode === 'copy' ? (trimStr(s.title).slice(0, VA_TITLE_MAX - 5) + ' (복제)') : s.title;
+      if (toneEl) toneEl.value = s.tone || '';
+      if (textEl) textEl.value = s.text || '';
+      scriptRole = Number(s.role) === 2 ? 2 : 1;
+    } else {
+      if (titleEl) titleEl.value = '';
+      if (toneEl) toneEl.value = '';
+      if (textEl) textEl.value = '';
+      scriptRole = 1;
+    }
+    setTxt('sc-title-h', scriptEditingId ? '✏️ 내 대본 수정' : (mode === 'copy' ? '📋 내 대본으로 복제' : '✍️ 내 대본 등록'));
+    paintScriptRole();
+    showScriptErr('');
+    openScrim('sheet-script');
+    return { id: scriptEditingId, mode: scriptEditingId ? 'edit' : (mode === 'copy' ? 'copy' : 'new'), role: scriptRole };
+  }
+  function saveScriptFromSheet() {
+    var titleEl = $('#sc-title'), toneEl = $('#sc-tone'), textEl = $('#sc-text');
+    var title = trimStr(titleEl ? titleEl.value : '').slice(0, VA_TITLE_MAX);
+    var tone = trimStr(toneEl ? toneEl.value : '').slice(0, 20);
+    var text = trimStr(textEl ? textEl.value : '').slice(0, VA_SCRIPT_MAX);
+    if (!title) { showScriptErr('대본 제목을 1~30자로 입력해 주세요'); return null; }
+    if (!text) { showScriptErr('대본 내용을 1~600자로 입력해 주세요'); return null; }
+    var rec = null;
+    if (scriptEditingId) {
+      rec = findVaScript(scriptEditingId);
+      if (!rec || rec.preset) { showScriptErr('수정할 내 대본을 찾지 못했어요'); return null; }
+      rec.title = title; rec.tone = tone; rec.text = text; rec.role = scriptRole; rec.ts = Date.now();
+      saveVa(); renderVaScripts(); renderVaStats(); closeScrim('sheet-script');
+      toast('✏️ 내 대본을 수정했어요 · ' + rec.title);
+      refreshPrompterFromScript(rec);
+      return rec;
+    }
+    if (va.scripts.length >= MAX_VA_SCRIPTS) { showScriptErr('내 대본은 ' + MAX_VA_SCRIPTS + '개까지 등록할 수 있어요'); return null; }
+    rec = normalizeVaScript({ id: uid('scr'), title: title, tone: tone, text: text, role: scriptRole, ts: Date.now() });
+    if (!rec) { showScriptErr('대본을 저장하지 못했어요'); return null; }
+    va.scripts.unshift(rec); saveVa(); renderVaScripts(); renderVaStats(); closeScrim('sheet-script');
+    toast('✍️ 내 대본을 등록했어요 · ' + rec.title);
+    return rec;
+  }
+  function deleteVaScript(id) {
+    var s = null; for (var i = 0; i < va.scripts.length; i++) if (va.scripts[i].id === id) s = va.scripts[i];
+    if (!s) return false;
+    if (scriptArmedId !== id) {
+      scriptArmedId = id;
+      if (scriptArmedTimer) clearTimeout(scriptArmedTimer);
+      scriptArmedTimer = setTimeout(function () { scriptArmedId = null; scriptArmedTimer = 0; renderVaScripts(); }, 3000);
+      renderVaScripts(); toast('한 번 더 누르면 대본이 삭제돼요');
+      return false;
+    }
+    if (scriptArmedTimer) { clearTimeout(scriptArmedTimer); scriptArmedTimer = 0; }
+    scriptArmedId = null;
+    va.scripts = va.scripts.filter(function (x) { return x.id !== id; });
+    saveVa(); renderVaScripts(); renderVaStats();
+    toast('🗑 내 대본을 삭제했어요');
+    return true;
+  }
+
+  /* ── 프롬프터 ───────────────────────────────────────────── */
+  var prompter = { id: null, title: '', role: 1, lines: [], playing: false, timer: 0, pos: 0 };
+  function prompterLinesFor(script) {
+    var raw = String(script.text || '').split(/\r?\n/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var ln = trimStr(raw[i]); if (!ln) continue;
+      var m = /^([AB])\s*[:：]\s*(.*)$/.exec(ln);
+      if (m) out.push({ who: m[1], cls: 'role-' + m[1].toLowerCase(), text: m[2] });
+      else out.push({ who: '', cls: 'role-n', text: ln });
+    }
+    return out;
+  }
+  function paintPrompterSize() {
+    var box = $('#pr-text'); if (!box) return;
+    try { box.style.setProperty('--pr-size', va.prompter.size + 'px'); } catch (e) { box.style.fontSize = va.prompter.size + 'px'; }
+    setTxt('pr-size-v', va.prompter.size + 'px');
+  }
+  function renderPrompter() {
+    var box = $('#pr-text'); if (!box) return;
+    var html = prompter.lines.map(function (ln) {
+      if (ln.who) return '<p class="pr-line ' + ln.cls + '"><span class="pr-who">🎙 ' + ln.who + '</span>' + esc(ln.text) + '</p>';
+      return '<p class="pr-line ' + ln.cls + '">' + esc(ln.text) + '</p>';
+    }).join('');
+    setHTML(box, html);
+    paintPrompterSize();
+    setTxt('pr-speed-v', 'x' + va.prompter.speed);
+    var sp = $('#pr-speed'); if (sp && String(sp.value) !== String(va.prompter.speed)) sp.value = String(va.prompter.speed);
+    var lg = $('#pr-legend');
+    if (lg) {
+      if (prompter.role === 2) {
+        lg.hidden = false;
+        setHTML(lg, '<span class="pr-leg a">🎙 A</span><span class="pr-leg b">🎙 B</span><span class="pr-leg n">2인 대화 — 역할별로 글자 색이 달라요</span>');
+      } else { lg.hidden = true; setHTML(lg, ''); }
+    }
+  }
+  function openPrompter(id) {
+    var s = findVaScript(id); if (!s) { toast('대본을 찾지 못했어요'); return null; }
+    prompterStop(true);
+    prompter = { id: s.id, title: s.title, role: Number(s.role) === 2 ? 2 : 1, lines: prompterLinesFor(s), playing: false, timer: 0, pos: 0 };
+    setTxt('pr-title', '🎬 ' + s.title);
+    setTxt('pr-sub', (prompter.role === 2 ? '👥 2인 대화' : '🎙 1인 낭독') + ' · ' + (s.tone || '톤 자유') + ' · 큰 글씨로 읽으며 자동 스크롤해요');
+    setTxt('pr-progress', '0%');
+    renderPrompter();
+    var box = $('#pr-text'); if (box) { try { box.scrollTop = 0; } catch (e) {} }
+    var eb = $('#pr-script-edit'); if (eb) eb.hidden = !!s.preset;
+    openScrim('sheet-prompter');
+    return { id: prompter.id, title: prompter.title, role: prompter.role, lines: prompter.lines.length };
+  }
+  function refreshPrompterFromScript(s) {
+    if (!s || prompter.id !== s.id) return false;
+    if (openSheetIds.indexOf('sheet-prompter') < 0) return false;
+    prompter.title = s.title; prompter.role = Number(s.role) === 2 ? 2 : 1; prompter.lines = prompterLinesFor(s); prompter.pos = 0;
+    setTxt('pr-title', '🎬 ' + s.title);
+    setTxt('pr-sub', (prompter.role === 2 ? '👥 2인 대화' : '🎙 1인 낭독') + ' · ' + (s.tone || '톤 자유') + ' · 큰 글씨로 읽으며 자동 스크롤해요');
+    setTxt('pr-progress', '0%');
+    renderPrompter();
+    return true;
+  }
+  function prompterSize(delta) {
+    va.prompter.size = clamp(va.prompter.size + (Number(delta) || 0), VA_PROMPTER_MIN, VA_PROMPTER_MAX);
+    saveVa(); paintPrompterSize();
+    return va.prompter.size;
+  }
+  function setPrompterSpeed(v) {
+    var n = Number(v); if (!isFinite(n)) n = VA_PROMPTER_SPEED;
+    va.prompter.speed = clamp(Math.round(n), 1, 10);
+    saveVa(); setTxt('pr-speed-v', 'x' + va.prompter.speed);
+    var sp = $('#pr-speed'); if (sp && String(sp.value) !== String(va.prompter.speed)) sp.value = String(va.prompter.speed);
+    return va.prompter.speed;
+  }
+  function prompterBtn() {
+    var b = $('#pr-play');
+    if (b) { b.textContent = prompter.playing ? '⏸ 자동 스크롤 정지' : '⏵ 자동 스크롤 시작'; b.classList.toggle('lav', !prompter.playing); }
+  }
+  function prompterTick() {
+    var box = $('#pr-text'); if (!box) { prompterStop(true); return; }
+    var sh = Number(box.scrollHeight) || 0, ch = Number(box.clientHeight) || 0;
+    var max = Math.max(0, sh - ch);
+    if (max <= 0) { setTxt('pr-progress', '100%'); prompterStop(true); return; }
+    prompter.pos = Math.min(max, prompter.pos + va.prompter.speed * 0.6);
+    try { box.scrollTop = prompter.pos; } catch (e) {}
+    var pct = Math.round(Math.min(1, prompter.pos / max) * 100);
+    setTxt('pr-progress', pct + '%');
+    if (prompter.pos >= max) { prompterStop(true); toast('🎬 대본 끝까지 읽었어요'); }
+  }
+  function prompterToggle() {
+    if (prompter.playing) { prompterStop(); return false; }
+    if (!prompter.id) { toast('먼저 대본을 프롬프터로 열어 주세요'); return false; }
+    prompter.playing = true;
+    prompter.timer = setInterval(prompterTick, 60);
+    prompterBtn();
+    return true;
+  }
+  function prompterStop(silent) {
+    if (prompter.timer) { clearInterval(prompter.timer); prompter.timer = 0; }
+    prompter.playing = false;
+    prompterBtn();
+    return !silent;
+  }
+  function getPrompter() {
+    return { id: prompter.id, title: prompter.title, role: prompter.role, lines: prompter.lines.length, playing: prompter.playing, pos: prompter.pos, size: va.prompter.size, speed: va.prompter.speed };
+  }
+
+  /* ── 보이스 이펙트 (Web Audio) ──────────────────────────── */
+  var vaFx = { chain: null, monitoring: false, state: 'idle', stateMsg: '' };
+  function setMicState(state, msg) { vaFx.state = state; vaFx.stateMsg = msg; setTxt('va-rec-state', msg); }
+  function vaStopTracks(stream) {
+    try { if (stream && stream.getTracks) stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+  }
+  function makePitchShifter(ctx, getSemis) {
+    var sp = ctx.createScriptProcessor(4096, 1, 1);
+    var N = 8192, ring = new Float32Array(N), w = 0, rpos = N - 1024;
+    sp.onaudioprocess = function (ev) {
+      try {
+        var inp = ev.inputBuffer.getChannelData(0), out = ev.outputBuffer.getChannelData(0);
+        var semis = Number(getSemis()) || 0, len = inp.length, i;
+        if (!semis) { for (i = 0; i < len; i++) { ring[w] = inp[i]; w = (w + 1) % N; } out.set(inp); rpos = w - 1024; if (rpos < 0) rpos += N; return; }
+        var ratio = Math.pow(2, semis / 12), WINDOW = 1536, TARGET = 1024, FADE = 128, xf = 0, oldR = rpos;
+        for (i = 0; i < len; i++) {
+          ring[w] = inp[i];
+          var drift = (w - rpos + N) % N;
+          if (drift > WINDOW || drift < 128) { oldR = rpos; rpos = w - TARGET; if (rpos < 0) rpos += N; xf = FADE; }
+          rpos += ratio; if (rpos >= N) rpos -= N;
+          oldR += ratio; if (oldR >= N) oldR -= N;
+          var idx = rpos | 0; if (idx >= N) idx = N - 1;
+          var v = ring[idx];
+          if (xf > 0) { var oi = oldR | 0; if (oi >= N) oi = N - 1; var t = 1 - (xf / FADE); v = ring[oi] * (1 - t) + v * t; xf--; }
+          out[i] = v;
+          w = (w + 1) % N;
+        }
+      } catch (e) {}
+    };
+    return sp;
+  }
+  function vaFxBuild(stream) {
+    var Ctor = audioCtor(); if (!Ctor) return null;
+    var ctx; try { ctx = new Ctor(); } catch (e) { return null; }
+    var src; try { src = ctx.createMediaStreamSource(stream); } catch (e) { try { ctx.close(); } catch (e2) {} return null; }
+    var nodes = [src];
+    var toneLo = null, toneHi = null, dry = null, delay = null, fb = null, wet = null, sum = null, gain = null, mon = null, sink = null, dest = null, shifter = null;
+    try {
+      toneLo = ctx.createBiquadFilter(); toneLo.type = 'lowshelf'; toneLo.frequency.value = 320; toneLo.gain.value = 0; nodes.push(toneLo);
+      toneHi = ctx.createBiquadFilter(); toneHi.type = 'highshelf'; toneHi.frequency.value = 2500; toneHi.gain.value = 0; nodes.push(toneHi);
+    } catch (e) { toneLo = null; toneHi = null; }
+    try {
+      dry = ctx.createGain(); dry.gain.value = 1; nodes.push(dry);
+      sum = ctx.createGain(); sum.gain.value = 1; nodes.push(sum);
+      gain = ctx.createGain(); gain.gain.value = 1; nodes.push(gain);
+      mon = ctx.createGain(); mon.gain.value = 0; nodes.push(mon);
+      if (ctx.createDelay) {
+        delay = ctx.createDelay(1.0); delay.delayTime.value = 0.22; nodes.push(delay);
+        fb = ctx.createGain(); fb.gain.value = 0; nodes.push(fb);
+        wet = ctx.createGain(); wet.gain.value = 0; nodes.push(wet);
+      }
+      if (ctx.createMediaStreamDestination) { dest = ctx.createMediaStreamDestination(); }
+    } catch (e) {}
+    try { if (ctx.createScriptProcessor) { shifter = makePitchShifter(ctx, function () { return va.fx.pitch; }); } } catch (e) { shifter = null; }
+    var chain = { ctx: ctx, stream: stream, nodes: nodes, toneLo: toneLo, toneHi: toneHi, dry: dry, delay: delay, fb: fb, wet: wet, sum: sum, gain: gain, mon: mon, dest: dest, shifter: shifter, monitorOn: false };
+    try {
+      var node = src;
+      if (shifter) { node.connect(shifter); node = shifter; nodes.push(shifter); }
+      if (toneLo) { node.connect(toneLo); node = toneLo; }
+      if (toneHi) { node.connect(toneHi); node = toneHi; }
+      if (dry) node.connect(dry);
+      if (delay) node.connect(delay);
+      if (delay && fb) { delay.connect(fb); fb.connect(delay); }
+      if (delay && wet) delay.connect(wet);
+      if (sum) { if (dry) dry.connect(sum); if (wet) wet.connect(sum); }
+      if (sum && gain) sum.connect(gain);
+      if (gain && mon) { gain.connect(mon); mon.connect(ctx.destination); }
+      if (gain && dest) gain.connect(dest);
+      /* ScriptProcessor 가 소리를 내도록 0 볼륨 싱크 연결 */
+      if (shifter && ctx.createGain) { sink = ctx.createGain(); sink.gain.value = 0; shifter.connect(sink); sink.connect(ctx.destination); nodes.push(sink); }
+    } catch (e) {}
+    applyFxLive(chain);
+    return chain;
+  }
+  function applyFxLive(chain) {
+    chain = chain || vaFx.chain; if (!chain) return false;
+    var fx = va.fx;
+    try {
+      if (chain.toneLo) {
+        if (fx.band === 'phone') { chain.toneLo.type = 'highpass'; chain.toneLo.frequency.value = 350; chain.toneLo.gain.value = 0; }
+        else { chain.toneLo.type = 'lowshelf'; chain.toneLo.frequency.value = 320; chain.toneLo.gain.value = fx.tone < 0 ? -fx.tone * 1.5 : 0; }
+      }
+      if (chain.toneHi) {
+        if (fx.band === 'phone') { chain.toneHi.type = 'lowpass'; chain.toneHi.frequency.value = 3200; chain.toneHi.gain.value = 0; }
+        else { chain.toneHi.type = 'highshelf'; chain.toneHi.frequency.value = 2500; chain.toneHi.gain.value = fx.tone > 0 ? fx.tone * 1.2 : 0; }
+      }
+      if (chain.delay) chain.delay.delayTime.value = 0.18 + fx.echo * 0.003;
+      if (chain.wet) chain.wet.gain.value = (fx.echo / 100) * 0.75;
+      if (chain.fb) chain.fb.gain.value = (fx.echo / 100) * 0.5;
+      if (chain.gain) chain.gain.value = fx.volume / 100;
+      if (chain.mon) chain.mon.gain.value = chain.monitorOn ? 1 : 0;
+    } catch (e) {}
+    return true;
+  }
+  function fxLabel() {
+    var p = fxPresetOf(va.fx.preset);
+    if (p) return p.name;
+    return '직접 조절 (피치 ' + (va.fx.pitch > 0 ? '+' : '') + va.fx.pitch + ' · 톤 ' + (va.fx.tone > 0 ? '+' : '') + va.fx.tone + ' · 에코 ' + va.fx.echo + '%)';
+  }
+  function fxShortLabel() { var p = fxPresetOf(va.fx.preset); return p ? p.name : '직접 조절'; }
+  function renderFxUI() {
+    var fx = va.fx;
+    $$('#va-fx-presets [data-fx-preset]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-fx-preset') === fx.preset); });
+    setTxt('va-fx-note', fxLabel());
+    var vals = { 'fx-pitch': fx.pitch, 'fx-tone': fx.tone, 'fx-echo': fx.echo, 'fx-volume': fx.volume };
+    for (var id in vals) { var el = document.getElementById(id); if (el && String(el.value) !== String(vals[id])) el.value = String(vals[id]); }
+    setTxt('fx-pitch-v', (fx.pitch > 0 ? '+' : '') + fx.pitch);
+    setTxt('fx-tone-v', fx.tone === 0 ? '0' : ((fx.tone > 0 ? '+' : '') + fx.tone));
+    setTxt('fx-echo-v', fx.echo + '%');
+    setTxt('fx-volume-v', fx.volume + '%');
+    var mb = $('#va-mon-btn');
+    if (mb) { mb.textContent = vaFx.monitoring ? '⏹ 미리 듣기 정지' : '🎧 미리 듣기'; mb.classList.toggle('is-on', !!vaFx.monitoring); }
+    var rb = $('#va-rec-btn');
+    if (rb) { var on = vaRec.state === 'rec'; rb.textContent = on ? '⏹ 녹음 끝내기' : '🎙 보이스 녹음'; rb.classList.toggle('is-rec', on); }
+    var db = $('#va-demo-btn'); if (db) { db.textContent = vaDemo.active ? '⏹ 샘플 데모 녹음 정지' : '🎬 샘플 데모 녹음 (무음 3초 · 마이크 없이 체험)'; }
+  }
+  function setFxPreset(id) {
+    var p = fxPresetOf(id); if (!p) return null;
+    va.fx = { preset: p.id, pitch: p.pitch, tone: p.tone, echo: p.echo, volume: p.volume, band: p.band };
+    saveVa(); renderFxUI(); applyFxLive();
+    if (vaFx.chain && (vaFx.monitoring || vaRec.state === 'rec')) setMicState('on', (vaRec.state === 'rec' ? '● 보이스 녹음 중… 최대 2분 · ' : '🎧 미리 듣는 중 · ') + fxLabel());
+    return { id: va.fx.preset, name: p.name };
+  }
+  function setFxSlider(key, val) {
+    var n = Number(val); if (!isFinite(n)) n = 0;
+    if (key === 'pitch') va.fx.pitch = clamp(Math.round(n), -6, 6);
+    else if (key === 'tone') va.fx.tone = clamp(Math.round(n), -10, 10);
+    else if (key === 'echo') va.fx.echo = clamp(Math.round(n), 0, 100);
+    else if (key === 'volume') va.fx.volume = clamp(Math.round(n), 0, 100);
+    else return null;
+    va.fx.preset = 'custom';
+    saveVa(); renderFxUI(); applyFxLive();
+    return va.fx[key];
+  }
+  function vaChainDestroy() {
+    var ch = vaFx.chain; vaFx.chain = null;
+    if (!ch) return false;
+    try { if (ch.ctx && ch.ctx.close) ch.ctx.close(); } catch (e) {}
+    try { ch.nodes.forEach(function (n) { try { n.disconnect(); } catch (e) {} }); } catch (e) {}
+    vaStopTracks(ch.stream);
+    return true;
+  }
+  function vaMaybeTeardown() {
+    if (vaRec.state === 'rec') return;
+    if (vaFx.monitoring) return;
+    if (vaFx.chain) vaChainDestroy();
+  }
+  function vaMicSession() {
+    if (vaFx.chain) {
+      try { if (vaFx.chain.ctx && vaFx.chain.ctx.state === 'suspended' && vaFx.chain.ctx.resume) vaFx.chain.ctx.resume(); } catch (e) {}
+      return Promise.resolve(vaFx.chain);
+    }
+    var md = null; try { md = navigator.mediaDevices; } catch (e) { md = null; }
+    if (!md || typeof md.getUserMedia !== 'function' || !audioCtor()) return Promise.reject(new Error('no-mic'));
+    return md.getUserMedia({ audio: true, video: false }).then(function (stream) {
+      var chain = vaFxBuild(stream);
+      if (!chain) { vaStopTracks(stream); throw new Error('no-audio'); }
+      vaFx.chain = chain;
+      applyFxLive(chain);
+      return chain;
+    });
+  }
+  function vaMonitorToggle() { return vaFx.monitoring ? vaMonitorStop() : vaMonitorStart(); }
+  function vaMonitorStart() {
+    if (vaFx.monitoring) return true;
+    vaFx.monitoring = true;
+    setMicState('starting', '🎧 마이크를 여는 중…');
+    renderFxUI();
+    vaMicSession().then(function (chain) {
+      if (!vaFx.monitoring) { vaMaybeTeardown(); renderFxUI(); return; }
+      chain.monitorOn = true;
+      applyFxLive(chain);
+      try { if (chain.ctx && chain.ctx.state === 'suspended' && chain.ctx.resume) chain.ctx.resume(); } catch (e) {}
+      setMicState('on', '🎧 미리 듣는 중 · ' + fxLabel());
+      renderFxUI();
+      toast('🎧 이펙트 미리 듣기 시작 · ' + fxLabel());
+    }).catch(function (err) {
+      vaFx.monitoring = false;
+      var msg = (err && err.message === 'no-mic') ? '이 환경에서는 마이크를 열 수 없어요 — 아래 [🎬 샘플 데모 녹음]으로 보이스 흐름을 체험해 보세요' : '마이크 권한이 거부됐어요 — 아래 [🎬 샘플 데모 녹음]으로 보이스 흐름을 체험해 보세요';
+      setMicState('error', msg);
+      renderFxUI();
+      toast(msg);
+      vaMaybeTeardown();
+    });
+    return true;
+  }
+  function vaMonitorStop() {
+    vaFx.monitoring = false;
+    if (vaFx.chain) vaFx.chain.monitorOn = false;
+    applyFxLive();
+    vaMaybeTeardown();
+    setMicState('idle', '🎧 미리 듣기 꺼짐 · [🎙 보이스 녹음]은 이펙트가 적용된 소리로 저장돼요');
+    renderFxUI();
+    return false;
+  }
+
+  /* ── 보이스 녹음 (MediaRecorder) + 샘플 데모 ───────────── */
+  var vaRec = { mr: null, chunks: [], state: 'idle', startedAt: 0, timer: 0 };
+  var vaDemo = { active: false, startedAt: 0, timer: 0, endsAt: 0 };
+  function vaRecFallback(msg) { setMicState('error', msg); renderFxUI(); toast(msg); }
+  function vaRecTick() {
+    var el = (Date.now() - vaRec.startedAt) / 1000;
+    setTxt('va-rec-time', fmtDur(el));
+    if (el * 1000 >= VA_REC_MAX_MS) vaRecStop();
+  }
+  function vaRecStart() {
+    if (vaRec.state === 'rec' || vaRec.state === 'pending') return true;
+    if (vaDemo.active) vaDemoCancel();
+    if (typeof window.MediaRecorder === 'undefined') { vaRecFallback('이 환경에서는 녹음할 수 없어요 — 아래 [🎬 샘플 데모 녹음]으로 보이스 흐름을 체험해 보세요'); return false; }
+    vaRec.state = 'pending';
+    setMicState('starting', '🎙 마이크를 여는 중…');
+    renderFxUI();
+    vaMicSession().then(function (chain) {
+      if (vaRec.state !== 'pending') return;
+      var recStream = (chain.dest && chain.dest.stream) ? chain.dest.stream : chain.stream;
+      var mr;
+      try { mr = new MediaRecorder(recStream); } catch (e) { vaRec.state = 'idle'; vaMaybeTeardown(); renderFxUI(); vaRecFallback('녹음을 시작하지 못했어요 — 아래 [🎬 샘플 데모 녹음]으로 체험해 보세요'); return; }
+      vaRec.mr = mr; vaRec.chunks = []; vaRec.startedAt = Date.now(); vaRec.state = 'rec';
+      mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) vaRec.chunks.push(ev.data); };
+      mr.onstop = function () { vaFinishRec(); };
+      try { mr.start(); } catch (e) { vaRec.state = 'idle'; vaRec.mr = null; vaMaybeTeardown(); renderFxUI(); vaRecFallback('녹음을 시작하지 못했어요 — 아래 [🎬 샘플 데모 녹음]으로 체험해 보세요'); return; }
+      vaRec.timer = setInterval(vaRecTick, 250);
+      setMicState('on', '● 보이스 녹음 중… 최대 2분 · ' + fxLabel());
+      renderFxUI();
+      toast('🎙 보이스 녹음 시작 · ' + fxLabel());
+    }).catch(function (err) {
+      vaRec.state = 'idle';
+      renderFxUI();
+      vaRecFallback((err && err.message === 'no-mic') ? '이 환경에서는 마이크를 열 수 없어요 — 아래 [🎬 샘플 데모 녹음]으로 보이스 흐름을 체험해 보세요' : '마이크 권한이 거부됐어요 — 아래 [🎬 샘플 데모 녹음]으로 보이스 흐름을 체험해 보세요');
+      vaMaybeTeardown();
+    });
+    return true;
+  }
+  function vaRecStop() {
+    if (vaRec.state !== 'rec' || !vaRec.mr) return false;
+    if (vaRec.timer) { clearInterval(vaRec.timer); vaRec.timer = 0; }
+    vaRec.state = 'processing';
+    setMicState('on', '보이스 클립을 저장하고 있어요…');
+    try { vaRec.mr.stop(); } catch (e) { vaRec.state = 'idle'; vaRec.mr = null; setTxt('va-rec-time', '00:00'); vaMaybeTeardown(); vaRecFallback('녹음을 끝내지 못했어요 — 아래 [🎬 샘플 데모 녹음]으로 체험해 보세요'); }
+    return true;
+  }
+  function vaFinishRec() {
+    var elapsed = Math.max(1, Math.round((Date.now() - vaRec.startedAt) / 1000));
+    var mime = (vaRec.mr && vaRec.mr.mimeType) || 'audio/webm';
+    var chunks = vaRec.chunks.slice(); vaRec.chunks = [];
+    vaRec.mr = null; vaRec.state = 'idle';
+    if (vaRec.timer) { clearInterval(vaRec.timer); vaRec.timer = 0; }
+    setTxt('va-rec-time', '00:00');
+    if (!chunks.length) { setMicState('idle', '녹음된 소리가 없어요 — 다시 시도하거나 [🎬 샘플 데모 녹음]을 이용해 보세요'); vaMaybeTeardown(); renderFxUI(); return null; }
+    var blob;
+    try { blob = new Blob(chunks, { type: mime }); } catch (e) { vaMaybeTeardown(); renderFxUI(); return null; }
+    if (blob.size > 8 * 1024 * 1024) { toast('녹음이 너무 커요(8MB 초과) — 조금 짧게 녹음해 주세요'); vaMaybeTeardown(); renderFxUI(); return null; }
+    vaMaybeTeardown();
+    var nameInput = $('#va-rec-name'), roleInput = $('#va-rec-role'), emoInput = $('#va-rec-emo');
+    var autoName = '보이스 클립 ' + pad2(va.clips.length + 1);
+    var name = trimStr(nameInput ? nameInput.value : '').slice(0, 30) || autoName;
+    var role = trimStr(roleInput ? roleInput.value : '').slice(0, 20);
+    var emo = trimStr(emoInput ? emoInput.value : '').slice(0, 20);
+    try {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var c = addClip({ name: name, role: role, emotion: emo, dataUrl: String(reader.result), dur: elapsed, size: blob.size, mime: mime, demo: false, fx: fxShortLabel() });
+        if (c) toast('🎙 보이스 클립을 저장했어요 · ' + c.name + ' (' + fmtDur(elapsed) + ')');
+        setMicState('idle', '🎙 저장 완료 · [🎧 미리 듣기]로 이펙트를 확인하거나 다음 녹음을 해 보세요');
+        renderFxUI();
+      };
+      reader.readAsDataURL(blob);
+    } catch (e) { renderFxUI(); return null; }
+    if (nameInput) nameInput.value = '';
+    if (roleInput) roleInput.value = '';
+    if (emoInput) emoInput.value = '';
+    return { name: name, dur: elapsed, size: blob.size, mime: mime };
+  }
+  function makeDemoWavUrl(seconds) {
+    var sr = 8000, n = Math.floor(sr * seconds);
+    var bytes = new Uint8Array(44 + n * 2);
+    function wstr(o, s) { for (var i = 0; i < s.length; i++) bytes[o + i] = s.charCodeAt(i); }
+    function w32(o, v) { bytes[o] = v & 255; bytes[o + 1] = (v >> 8) & 255; bytes[o + 2] = (v >> 16) & 255; bytes[o + 3] = (v >> 24) & 255; }
+    function w16(o, v) { bytes[o] = v & 255; bytes[o + 1] = (v >> 8) & 255; }
+    wstr(0, 'RIFF'); w32(4, 36 + n * 2); wstr(8, 'WAVE'); wstr(12, 'fmt '); w32(16, 16); w16(20, 1); w16(22, 1); w32(24, sr); w32(28, sr * 2); w16(32, 2); w16(34, 16); wstr(36, 'data'); w32(40, n * 2);
+    var notes = [523.25, 659.25, 783.99, 659.25];
+    for (var i = 0; i < n; i++) {
+      var t = i / sr, seg = Math.floor(t / 0.5) % notes.length, f = notes[seg];
+      var env = Math.min(1, (t % 0.5) / 0.02) * Math.min(1, (0.5 - (t % 0.5)) / 0.06);
+      var v = Math.sin(2 * Math.PI * f * t) * 0.32 * env;
+      v = Math.max(-1, Math.min(1, v));
+      w16(44 + i * 2, v < 0 ? Math.round(v * 32768) : Math.round(v * 32767));
+    }
+    var bin = '';
+    for (var j = 0; j < bytes.length; j++) bin += String.fromCharCode(bytes[j]);
+    var b64 = '';
+    try { b64 = btoa(bin); } catch (e) { b64 = ''; }
+    return 'data:audio/wav;base64,' + b64;
+  }
+  function vaDemoCancel() {
+    vaDemo.active = false;
+    if (vaDemo.timer) { clearInterval(vaDemo.timer); vaDemo.timer = 0; }
+  }
+  function vaDemoStart() {
+    if (vaDemo.active) { vaDemoCancel(); setTxt('va-rec-time', '00:00'); setMicState('idle', '샘플 데모 녹음을 멈췄어요'); renderFxUI(); return false; }
+    if (vaRec.state === 'rec') { toast('녹음 중에는 데모를 시작할 수 없어요'); return false; }
+    vaDemo.active = true; vaDemo.startedAt = Date.now(); vaDemo.endsAt = vaDemo.startedAt + VA_DEMO_MS;
+    setTxt('va-rec-time', '00:00');
+    setMicState('on', '🎬 샘플 데모 녹음 중… 무음 3초 타이머 (마이크 없이도 흐름 체험)');
+    vaDemo.timer = setInterval(function () {
+      var el = (Date.now() - vaDemo.startedAt) / 1000;
+      setTxt('va-rec-time', fmtDur(el));
+      if (Date.now() >= vaDemo.endsAt) vaDemoFinish();
+    }, 120);
+    renderFxUI();
+    toast('🎬 샘플 데모 녹음 시작 · 무음 3초');
+    return true;
+  }
+  function vaDemoFinish() {
+    if (!vaDemo.active) return null;
+    vaDemoCancel();
+    var dur = 2;
+    var dataUrl = makeDemoWavUrl(dur);
+    var nameInput = $('#va-rec-name'), roleInput = $('#va-rec-role'), emoInput = $('#va-rec-emo');
+    var name = trimStr(nameInput ? nameInput.value : '').slice(0, 30) || ('샘플 데모 ' + pad2(va.clips.length + 1));
+    var role = trimStr(roleInput ? roleInput.value : '').slice(0, 20) || '데모';
+    var emo = trimStr(emoInput ? emoInput.value : '').slice(0, 20) || '테스트';
+    var c = addClip({ name: name, role: role, emotion: emo, dataUrl: dataUrl, dur: dur, size: Math.round(dataUrl.length * 3 / 4), mime: 'audio/wav', demo: true, fx: fxShortLabel() });
+    if (nameInput) nameInput.value = '';
+    if (roleInput) roleInput.value = '';
+    if (emoInput) emoInput.value = '';
+    setTxt('va-rec-time', '00:00');
+    setMicState('idle', '🎬 샘플 데모 클립을 저장했어요 — 이펙트 프리셋을 바꿔 다시 녹음해 볼 수 있어요');
+    if (c) toast('🎬 샘플 데모 클립 저장 · ' + c.name + ' (' + dur + '초)');
+    renderFxUI();
+    return c || null;
+  }
+
+  /* ── 내 보이스 클립 (IndexedDB media 스토어 clip-… · 없으면 localStorage 폴백) ── */
+  var clipUrls = {}, playingClipId = null, clipEl = null, clipArmedId = null, clipArmedTimer = 0, clipEditingId = null;
+  function findVaClip(id) { for (var i = 0; i < va.clips.length; i++) if (va.clips[i].id === id) return va.clips[i]; return null; }
+  function clipMapGet() { var m = storageGet(LS_VA_CLIPS); return (m && typeof m === 'object') ? m : {}; }
+  function clipStoreSave(id, dataUrl, cb) {
+    clipUrls[id] = dataUrl;
+    if (!hasIdb()) { var m = clipMapGet(); m[id] = dataUrl; if (cb) cb(storageSet(LS_VA_CLIPS, m)); return; }
+    mediaPut('clip-' + id, dataUrl, function (ok) {
+      if (!ok) { var m2 = clipMapGet(); m2[id] = dataUrl; ok = storageSet(LS_VA_CLIPS, m2); }
+      if (cb) cb(ok);
+    });
+  }
+  function clipStoreGet(id, cb) {
+    if (clipUrls[id]) { cb(clipUrls[id]); return; }
+    mediaGet('clip-' + id, function (val) {
+      if (val) { clipUrls[id] = val; cb(val); return; }
+      var m = clipMapGet(); var fb = m[id] || '';
+      if (fb) clipUrls[id] = fb;
+      cb(fb || null);
+    });
+  }
+  function clipStoreDel(id) {
+    delete clipUrls[id];
+    if (hasIdb()) { try { mediaDel('clip-' + id); } catch (e) {} }
+    var m = clipMapGet();
+    if (m[id]) { delete m[id]; storageSet(LS_VA_CLIPS, m); }
+  }
+  function addClip(meta) {
+    if (!meta || !meta.dataUrl) return null;
+    if (va.clips.length >= MAX_VA_CLIPS) { toast('보이스 클립은 ' + MAX_VA_CLIPS + '개까지 보관할 수 있어요'); return null; }
+    var id = uid('clip');
+    var c = normalizeVaClip({ id: id, name: meta.name, role: meta.role, emotion: meta.emotion, date: todayStr(), ts: Date.now(), dur: meta.dur, size: meta.size, mime: meta.mime, demo: !!meta.demo, fx: meta.fx });
+    if (!c) return null;
+    clipStoreSave(id, String(meta.dataUrl), function (ok) { if (!ok) toast('보이스 클립을 기기 보관함(IndexedDB)에 저장하지 못했어요'); });
+    va.clips.unshift(c); saveVa();
+    renderVaClips(); renderVaProfileOptions(); renderVaStats();
+    return c;
+  }
+  function stopClip() {
+    if (clipEl) { try { clipEl.pause(); } catch (e) {} clipEl = null; }
+    if (playingClipId) { playingClipId = null; renderVaClips(); }
+  }
+  function toggleClip(id) {
+    var c = findVaClip(id); if (!c) return null;
+    if (playingClipId === id) { stopClip(); return null; }
+    stopClip(); try { stopMyAudio(); } catch (e) {}
+    if (state.playing) pauseRadio();
+    if (typeof window.Audio !== 'function') { toast('이 기기에서는 오디오 재생을 지원하지 않아요'); return null; }
+    playingClipId = id; renderVaClips();
+    clipStoreGet(id, function (url) {
+      if (playingClipId !== id) return;
+      if (!url) { toast('보이스 클립을 찾지 못했어요'); playingClipId = null; renderVaClips(); return; }
+      try {
+        clipEl = new Audio(url);
+        clipEl.onended = function () { if (playingClipId === id) { playingClipId = null; renderVaClips(); } };
+        var p = clipEl.play();
+        if (p && typeof p.catch === 'function') p.catch(function () { toast('이 기기에서는 재생할 수 없어요'); if (playingClipId === id) { playingClipId = null; renderVaClips(); } });
+      } catch (e) { toast('이 기기에서는 재생할 수 없어요'); playingClipId = null; renderVaClips(); }
+    });
+    return id;
+  }
+  function downloadClip(id) {
+    var c = findVaClip(id); if (!c) return null;
+    clipStoreGet(id, function (url) {
+      if (!url) { toast('보이스 클립을 찾지 못했어요'); return; }
+      var ext = /wav/.test(c.mime) ? 'wav' : 'webm';
+      var filename = 'SweetSeonu_Voice_' + c.date.replace(/-/g, '') + '_' + String(id).slice(-4) + '.' + ext;
+      var b = bridge();
+      if (b && b.saveFile) { try { b.saveFile(url, filename, c.mime || 'audio/webm'); lastSaved = { filename: filename, via: 'bridge' }; toast('보이스 클립을 저장했어요 · ' + filename); return; } catch (e) {} }
+      try {
+        var a = document.createElement('a'); a.href = url; a.download = filename; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {} }, 400);
+        lastSaved = { filename: filename, via: 'download' };
+        toast('보이스 클립을 저장했어요 · ' + filename);
+      } catch (e) { toast('보이스 클립을 저장하지 못했어요'); }
+    });
+    return c.name;
+  }
+  function deleteClip(id) {
+    var c = findVaClip(id); if (!c) return false;
+    if (clipArmedId !== id) {
+      clipArmedId = id;
+      if (clipArmedTimer) clearTimeout(clipArmedTimer);
+      clipArmedTimer = setTimeout(function () { clipArmedId = null; clipArmedTimer = 0; renderVaClips(); }, 3000);
+      renderVaClips(); toast('한 번 더 누르면 보이스 클립이 삭제돼요');
+      return false;
+    }
+    if (clipArmedTimer) { clearTimeout(clipArmedTimer); clipArmedTimer = 0; }
+    clipArmedId = null;
+    if (playingClipId === id) stopClip();
+    clipStoreDel(id);
+    va.clips = va.clips.filter(function (x) { return x.id !== id; });
+    if (va.profile.sampleClipId === id) va.profile.sampleClipId = '';
+    saveVa(); renderVaClips(); renderVaProfileUI(); renderVaStats();
+    toast('🗑 보이스 클립을 삭제했어요');
+    return true;
+  }
+  function setSampleClip(id) {
+    var c = findVaClip(id); if (!c) return null;
+    va.profile.sampleClipId = (va.profile.sampleClipId === id) ? '' : id;
+    saveVa(); renderVaClips(); renderVaProfileUI();
+    toast(va.profile.sampleClipId ? ('⭐ 대표 클립: ' + c.name) : '대표 클립을 해제했어요');
+    return va.profile.sampleClipId;
+  }
+  function showClipErr(msg) {
+    var el = $('#clip-err'); if (!el) return false;
+    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
+    el.hidden = false; el.textContent = msg; return false;
+  }
+  function openClipSheet(id) {
+    var c = findVaClip(id); if (!c) return null;
+    clipEditingId = id;
+    var n = $('#clip-name'), r = $('#clip-role'), e = $('#clip-emo');
+    if (n) n.value = c.name; if (r) r.value = c.role || ''; if (e) e.value = c.emotion || '';
+    showClipErr('');
+    openScrim('sheet-clip');
+    return { id: id };
+  }
+  function saveClipFromSheet() {
+    var c = findVaClip(clipEditingId); if (!c) { showClipErr('수정할 클립을 찾지 못했어요'); return null; }
+    var name = trimStr(($('#clip-name') || {}).value || '').slice(0, 30);
+    if (!name) { showClipErr('클립 이름을 1~30자로 입력해 주세요'); return null; }
+    c.name = name;
+    c.role = trimStr(($('#clip-role') || {}).value || '').slice(0, 20);
+    c.emotion = trimStr(($('#clip-emo') || {}).value || '').slice(0, 20);
+    saveVa(); renderVaClips(); renderVaProfileUI(); renderVaProfileOptions(); closeScrim('sheet-clip');
+    toast('🏷 보이스 클립 정보를 저장했어요 · ' + c.name);
+    return c;
+  }
+  function renderVaClips() {
+    var list = $('#va-clip-list'); if (!list) return;
+    setTxt('va-clip-note', '내 보이스 클립 ' + va.clips.length + '개');
+    var html = va.clips.map(function (c) {
+      var playing = playingClipId === c.id, armed = clipArmedId === c.id;
+      var tags = [];
+      if (c.role) tags.push('역할 ' + c.role);
+      if (c.emotion) tags.push('감정 ' + c.emotion);
+      if (c.fx) tags.push(c.fx);
+      if (c.demo) tags.push('샘플 데모');
+      var isSample = va.profile.sampleClipId === c.id;
+      return '<div class="item va-clip-row" data-clip-row="' + esc(c.id) + '"><div class="item-top"><div class="item-title">' + (isSample ? '⭐ ' : '🎙 ') + esc(c.name) + '</div>' +
+        '<span class="badge ' + (c.demo ? 'dim' : 'lav') + '">' + (c.dur ? fmtDur(c.dur) : '–') + '</span></div>' +
+        '<div class="item-sub">' + esc(c.date) + ' · ' + fmtSize(c.size) + (tags.length ? ' · ' + esc(tags.join(' · ')) : '') + '</div>' +
+        '<div class="item-actions">' +
+        '<button class="linkbtn' + (playing ? ' lav' : '') + '" type="button" data-clip-act="play" data-clip-id="' + esc(c.id) + '">' + (playing ? '⏹ 정지' : '▶ 재생') + '</button>' +
+        '<button class="linkbtn" type="button" data-clip-act="dl" data-clip-id="' + esc(c.id) + '">⬇ 다운로드</button>' +
+        '<button class="linkbtn" type="button" data-clip-act="tag" data-clip-id="' + esc(c.id) + '">🏷 이름·태그</button>' +
+        '<button class="linkbtn' + (isSample ? ' is-on' : '') + '" type="button" data-clip-act="sample" data-clip-id="' + esc(c.id) + '">' + (isSample ? '⭐ 대표 클립' : '☆ 대표 지정') + '</button>' +
+        '<button class="linkbtn' + (armed ? ' is-armed' : ' danger') + '" type="button" data-clip-act="del" data-clip-id="' + esc(c.id) + '">' + (armed ? '한 번 더!' : '🗑 삭제') + '</button>' +
+        '</div></div>';
+    }).join('');
+    setHTML(list, html);
+    var empty = $('#va-clip-empty'); if (empty) empty.hidden = va.clips.length > 0;
+  }
+
+  /* ── 성우 프로필 · 보이스 팩 의뢰 (→ 후원·정산 합산) ────── */
+  function findVaPack(id) { for (var i = 0; i < VA_PACKS.length; i++) if (VA_PACKS[i].id === id) return VA_PACKS[i]; return null; }
+  function vaOrders() {
+    if (!sup || !Array.isArray(sup.tips)) return [];
+    return sup.tips.filter(function (t) { return t && t.kind === 'voice'; });
+  }
+  function vaOrdersTotal() {
+    var o = vaOrders(), s = 0;
+    for (var i = 0; i < o.length; i++) s += Number(o[i].amount) || 0;
+    return s;
+  }
+  function renderVaStats() {
+    setTxt('va-stat-scripts', (DEFAULT_VA_SCRIPTS.length + va.scripts.length) + '개');
+    setTxt('va-stat-clips', va.clips.length + '개');
+    setTxt('va-stat-orders', vaOrders().length + '건');
+  }
+  function renderVaProfileOptions() {
+    var sel = $('#va-sample-clip'); if (!sel) return;
+    var cur = va.profile.sampleClipId || '';
+    var html = '<option value="">없음 (대표 클립 선택 안 함)</option>' + va.clips.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.emotion ? ' · ' + esc(c.emotion) : '') + '</option>';
+    }).join('');
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+    try { sel.value = findVaClip(cur) ? cur : ''; } catch (e) {}
+  }
+  function renderVaProfileUI() {
+    var p = va.profile;
+    var n = $('#va-stage-name'); if (n && document.activeElement !== n) n.value = p.stageName || '';
+    var t = $('#va-tones'); if (t && document.activeElement !== t) t.value = p.tones || '';
+    var i = $('#va-intro'); if (i && document.activeElement !== i) i.value = p.intro || '';
+    renderVaProfileOptions();
+    var sc = findVaClip(p.sampleClipId);
+    setTxt('va-profile-note', (p.stageName ? ('🎙 활동명 ' + p.stageName) : '🎙 활동명을 저장해 주세요') + (sc ? (' · ⭐ 대표 클립 ' + sc.name) : ' · 대표 클립 없음'));
+  }
+  function saveVaProfile(o) {
+    o = o || {};
+    var nameEl = $('#va-stage-name'), introEl = $('#va-intro'), tonesEl = $('#va-tones'), selEl = $('#va-sample-clip');
+    var stageName = trimStr(o.stageName != null ? o.stageName : (nameEl ? nameEl.value : '')).slice(0, 16);
+    var intro = trimStr(o.intro != null ? o.intro : (introEl ? introEl.value : '')).slice(0, 40);
+    var tones = trimStr(o.tones != null ? o.tones : (tonesEl ? tonesEl.value : '')).slice(0, 40);
+    var sampleId = o.sampleClipId != null ? String(o.sampleClipId) : (selEl ? selEl.value : '');
+    if (!stageName) { toast('활동명을 1~16자로 입력해 주세요'); return null; }
+    if (sampleId && !findVaClip(sampleId)) sampleId = '';
+    va.profile = { stageName: stageName, intro: intro, tones: tones, sampleClipId: sampleId };
+    saveVa(); renderVaProfileUI(); renderVaClips(); renderVaStats();
+    toast('🎙 성우 프로필을 저장했어요 · ' + stageName);
+    return va.profile;
+  }
+  function renderVaPacks() {
+    $$('.va-pack[data-pack]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-pack') === va.packId); });
+    var p = findVaPack(va.packId) || VA_PACKS[0];
+    setTxt('va-order-btn', '🎙 ' + p.name + ' 의뢰 신청 (모의 · ' + won(p.price) + ')');
+  }
+  function pickVaPack(id) {
+    var p = findVaPack(id); if (!p) return null;
+    va.packId = p.id; saveVa(); renderVaPacks();
+    return p.id;
+  }
+  function renderVaOrders() {
+    var list = $('#va-order-list'); if (!list) return;
+    var orders = vaOrders();
+    setTxt('va-order-note', '성우 의뢰 ' + orders.length + '건 · 모의 수익 ' + won(vaOrdersTotal()));
+    var html = orders.slice(0, 6).map(function (t) {
+      return '<div class="item va-order-row" data-va-order="' + esc(t.id) + '"><div class="item-top"><div class="item-title">🎙 ' + esc(t.planName || '보이스 의뢰') + ' · ' + esc(t.from || '의뢰인') + '</div>' +
+        '<span class="badge lav">' + won(t.amount) + '</span></div>' +
+        '<div class="item-sub">' + esc(t.date) + (t.note ? ' · ' + esc(t.note) : '') + ' · 💝 후원·정산에 합산</div></div>';
+    }).join('');
+    setHTML(list, html);
+    var empty = $('#va-order-empty'); if (empty) empty.hidden = orders.length > 0;
+  }
+  function submitVaOrder(packId, clientArg, noteArg) {
+    var p = findVaPack(packId || va.packId) || VA_PACKS[0];
+    var client = trimStr(clientArg != null ? clientArg : (($('#va-order-name') || {}).value || '')).slice(0, 16);
+    var note = trimStr(noteArg != null ? noteArg : (($('#va-order-note') || {}).value || '')).slice(0, 40);
+    var rec = addTip({ amount: p.price, kind: 'voice', note: note || (p.name + ' 의뢰'), from: client || '의뢰인', planName: p.name });
+    if (!rec) return null;
+    var ni = $('#va-order-note'); if (ni) ni.value = '';
+    renderVaOrders(); renderVaStats();
+    toast('🎙 ' + p.name + ' 의뢰 접수 (모의) · ' + won(p.price) + ' · 누적 수익 ' + won(totalRevenue()));
+    return rec;
+  }
+
+  /* ── 방송 유형 (📻 라디오 DJ / 🎭 성우 연기) ────────────── */
+  function onAirTypeInfo(t) { return t === 'voice' ? VA_ONAIR.voice : VA_ONAIR.dj; }
+  function renderOnAirType() {
+    var info = onAirTypeInfo(va.type);
+    $$('#onair-type-seg [data-onair]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-onair') === info.id); });
+    setTxt('onair-type-note', info.label);
+    var badge = $('#onair-type-badge');
+    if (badge) { badge.textContent = info.badge; badge.classList.toggle('is-voice', info.id === 'voice'); }
+    var rb = $('#room-type-badge');
+    if (rb) { rb.textContent = info.badge; rb.classList.toggle('is-voice', info.id === 'voice'); }
+  }
+  function setOnAirType(t) {
+    t = t === 'voice' ? 'voice' : 'dj';
+    va.type = t; saveVa(); renderOnAirType();
+    try { broadcastOnAir(); } catch (e) {}
+    toast(t === 'voice' ? '🎭 성우 연기 모드로 전환 · 🎭 성우 연기 방송 중' : '📻 라디오 DJ 모드로 전환');
+    return va.type;
+  }
+
+  /* ── 1080×1350 성우 프로필 · 보이스 카드 ───────────────── */
+  function drawVACard() {
+    var c = $('#vacard-canvas'); if (!c) return null;
+    var x = null; try { x = c.getContext('2d'); } catch (e) { x = null; }
+    if (!x) return null;
+    var W = 1080, H = 1350;
+    var p = va.profile;
+    var stageName = p.stageName || state.me.name;
+    var intro = p.intro || state.me.bio;
+    var tones = p.tones || '달콤 · 차분 · 나레이션';
+    var sc = findVaClip(p.sampleClipId);
+    var orders = vaOrders();
+    var scriptCount = DEFAULT_VA_SCRIPTS.length + va.scripts.length;
+    try {
+      var g = x.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#FBF8FF'); g.addColorStop(0.5, '#EFE6FC'); g.addColorStop(1, '#F7E4F1');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(155,111,216,.16)'; x.beginPath(); x.arc(980, 150, 230, 0, Math.PI * 2); x.fill();
+      x.fillStyle = 'rgba(217,139,181,.18)'; x.beginPath(); x.arc(70, 1290, 250, 0, Math.PI * 2); x.fill();
+      if (!drawCoverImage(x, 'cardbg.jpg', W, H)) { /* 배경 로드 전이면 그라디언트만 */ }
+      cRound(x, 48, 48, W - 96, H - 96, 48); x.fillStyle = 'rgba(255,253,251,.84)'; x.fill();
+      x.strokeStyle = 'rgba(155,111,216,.35)'; x.lineWidth = 3; x.stroke();
+      cRound(x, 96, 96, 390, 56, 28); x.fillStyle = '#221D2E'; x.fill();
+      cText(x, '● VOICE STUDIO · RADIO 61', 291, 133, cfont(800, 24), '#FBF8FF', 'center');
+      cText(x, 'VOICE ACTOR PROFILE', 984, 132, cfont(700, 22), '#7C7390', 'right');
+      x.save(); x.beginPath(); x.arc(540, 318, 148, 0, Math.PI * 2); x.closePath(); x.fillStyle = '#FFFDFB'; x.fill(); x.restore();
+      drawCircleImage(x, avatarSrc(), 540, 318, 140);
+      x.strokeStyle = '#C4679A'; x.lineWidth = 8; x.beginPath(); x.arc(540, 318, 140, 0, Math.PI * 2); x.stroke();
+      cText(x, '🎙 성우 프로필 카드', 540, 544, cfont(800, 64), '#221D2E', 'center');
+      cTextFit(x, stageName, 540, 620, 800, 50, '#5F39AE', 880, 'center');
+      cTextFit(x, '“' + intro + '”', 540, 674, 700, 28, '#4C465C', 860, 'center');
+      cRound(x, 96, 718, 888, 106, 30); x.fillStyle = '#EDE3FC'; x.fill(); x.strokeStyle = '#C8B2F2'; x.lineWidth = 2; x.stroke();
+      cText(x, '🎭 전문 톤 태그', 136, 760, cfont(800, 24), '#7C7390');
+      cTextFit(x, tones, 136, 804, 800, 34, '#221D2E', 808);
+      var stats = [['🎭 연기 대본', scriptCount + '개'], ['🎙 보이스 클립', va.clips.length + '개'], ['💼 성우 의뢰', orders.length + '건']];
+      for (var i = 0; i < stats.length; i++) {
+        var sx = 96 + i * 300;
+        cRound(x, sx, 848, 288, 118, 26); x.fillStyle = '#FFFDFB'; x.fill(); x.strokeStyle = '#E1D8F0'; x.lineWidth = 2; x.stroke();
+        cText(x, stats[i][0], sx + 144, 892, cfont(700, 22), '#7C7390', 'center');
+        cTextFit(x, stats[i][1], sx + 144, 938, 800, 30, '#221D2E', 250, 'center');
+      }
+      cRound(x, 96, 988, 888, 92, 26); x.fillStyle = '#FBE8F2'; x.fill(); x.strokeStyle = '#E7B9D2'; x.lineWidth = 2; x.stroke();
+      cText(x, '⭐ 대표 샘플 클립', 136, 1030, cfont(800, 23), '#A34C7C');
+      cTextFit(x, sc ? (sc.name + (sc.emotion ? ' · ' + sc.emotion : '') + (sc.role ? ' · ' + sc.role : '')) : '아직 지정 전 · 보이스 클립에서 ⭐ 대표 지정', 136, 1064, 800, 28, '#221D2E', 808);
+      cText(x, '보이스 팩 · 모닝콜 5,000 / 축하 메시지 10,000 / 사연 대독 15,000 / 광고·내레이션 30,000', 540, 1130, cfont(700, 21), '#7C7390', 'center');
+      x.strokeStyle = '#E1D8F0'; x.beginPath(); x.moveTo(96, 1164); x.lineTo(984, 1164); x.stroke();
+      cText(x, '🎭 방송 유형: ' + onAirTypeInfo(va.type).label + ' · 스위트서누 라디오 v' + VERSION, 540, 1204, cfont(700, 22), '#4A3480', 'center');
+      cText(x, '@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458', 540, 1246, cfont(700, 21), '#7C7390', 'center');
+      cText(x, 'sweetseoun.github.io/radio/', 540, 1280, cfont(700, 21), '#7C7390', 'center');
+    } catch (e) { return null; }
+    return {
+      type: 'vacard', title: '성우 프로필 카드 · ' + stageName,
+      sub: todayStr() + ' · 🎙 ' + stageName + (sc ? ' · ⭐ ' + sc.name : ''),
+      meta: [['활동명', stageName], ['한 줄 소개', intro], ['전문 톤 태그', tones], ['대표 클립', sc ? sc.name : '미지정'], ['연기 대본', scriptCount + '개'], ['보이스 클립', va.clips.length + '개'], ['성우 의뢰', orders.length + '건'], ['버전', '스위트서누 라디오 v' + VERSION]]
+    };
+  }
+  function openVACard() {
+    var m = drawVACard();
+    setTxt('vacard-sub', m ? m.sub : (todayStr() + ' · 🎙 성우 프로필 카드'));
+    fillStmtList('vacard-meta', m ? m.meta : [['활동명', va.profile.stageName || state.me.name], ['버전', '스위트서누 라디오 v' + VERSION]]);
+    openScrim('sheet-vacard');
+    return m;
+  }
+  function vaCardShareText() {
+    var p = va.profile;
+    return '🎙 스위트서누 라디오 성우 프로필 카드\n' + (p.stageName || state.me.name) + (p.intro ? ' · ' + p.intro : '') + '\n🎭 ' + (p.tones || '달콤 · 차분 · 나레이션') + '\n' + APP_URL;
+  }
+
+  function renderVaUI() {
+    renderOnAirType();
+    renderVaScripts();
+    renderFxUI();
+    renderVaClips();
+    renderVaProfileUI();
+    renderVaPacks();
+    renderVaOrders();
+    renderVaStats();
+  }
 
   function onClick(e) {
     var t = e && e.target;
@@ -4964,6 +6239,52 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     if ((el = t.closest('[data-vgift]'))) { viewerSendGift(el.getAttribute('data-vgift')); return; }
     if ((el = t.closest('#v-story-send'))) { viewerSendStory((($('#v-story-kind') || {}).value) || 'story'); return; }
     if ((el = t.closest('#v-chat-send'))) { viewerSendChat(); return; }
+
+    /* v1.2.0 성우·보이스 연기 스튜디오 */
+    if ((el = t.closest('#onair-type-seg [data-onair]'))) { setOnAirType(el.getAttribute('data-onair')); return; }
+    if ((el = t.closest('#va-script-add'))) { openScriptSheet(null); return; }
+    if ((el = t.closest('#sc-role [data-sc-role]'))) { setScriptRole(el.getAttribute('data-sc-role')); return; }
+    if ((el = t.closest('#sc-save'))) { saveScriptFromSheet(); return; }
+    if ((el = t.closest('[data-scr-act]'))) {
+      var vact = el.getAttribute('data-scr-act'), vsid = el.getAttribute('data-scr-id');
+      if (vact === 'prompt') openPrompter(vsid);
+      else if (vact === 'edit') openScriptSheet(vsid);
+      else if (vact === 'copy') openScriptSheet(vsid, 'copy');
+      else if (vact === 'del') deleteVaScript(vsid);
+      return;
+    }
+    if ((el = t.closest('#pr-size-dec'))) { prompterSize(-4); return; }
+    if ((el = t.closest('#pr-size-inc'))) { prompterSize(4); return; }
+    if ((el = t.closest('#pr-play'))) { prompterToggle(); return; }
+    if ((el = t.closest('#pr-script-edit'))) { if (prompter.id) openScriptSheet(prompter.id); return; }
+    if ((el = t.closest('#va-fx-presets [data-fx-preset]'))) { setFxPreset(el.getAttribute('data-fx-preset')); return; }
+    if ((el = t.closest('#va-mon-btn'))) { vaMonitorToggle(); return; }
+    if ((el = t.closest('#va-rec-btn'))) { if (vaRec.state === 'rec') vaRecStop(); else vaRecStart(); return; }
+    if ((el = t.closest('#va-demo-btn'))) { vaDemoStart(); return; }
+    if ((el = t.closest('[data-clip-act]'))) {
+      var cact = el.getAttribute('data-clip-act'), clid = el.getAttribute('data-clip-id');
+      if (cact === 'play') toggleClip(clid);
+      else if (cact === 'dl') downloadClip(clid);
+      else if (cact === 'tag') openClipSheet(clid);
+      else if (cact === 'sample') setSampleClip(clid);
+      else if (cact === 'del') deleteClip(clid);
+      return;
+    }
+    if ((el = t.closest('#clip-save'))) { saveClipFromSheet(); return; }
+    if ((el = t.closest('#va-profile-save'))) { saveVaProfile(); return; }
+    if ((el = t.closest('#va-card-btn'))) { openVACard(); return; }
+    if ((el = t.closest('#vacard-save'))) {
+      saveCanvasPng($('#vacard-canvas'), 'SweetSeonu_Radio_voicecard_' + todayStr().replace(/-/g, '') + '.png'); return;
+    }
+    if ((el = t.closest('#vacard-share'))) {
+      shareCanvasPng($('#vacard-canvas'), 'SweetSeonu_Radio_voicecard_' + todayStr().replace(/-/g, '') + '.png', vaCardShareText()); return;
+    }
+    if ((el = t.closest('#vacard-vault'))) {
+      var vc = $('#vacard-canvas'); var vdu = ''; try { vdu = vc ? vc.toDataURL('image/png') : ''; } catch (e6) {}
+      putVaultCard('vacard', '성우 프로필 카드 · ' + (va.profile.stageName || state.me.name), va.profile.intro || todayStr(), vdu); return;
+    }
+    if ((el = t.closest('.va-pack[data-pack]'))) { pickVaPack(el.getAttribute('data-pack')); return; }
+    if ((el = t.closest('#va-order-btn'))) { submitVaOrder(); return; }
 
     /* 수익·정산 */
     if ((el = t.closest('#btn-links-set'))) { openLinksSheet(); return; }
@@ -5052,6 +6373,11 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     var t = e && e.target; if (!t || !t.id) return;
     if (t.id === 'vol-range') setVolume(t.value);
     else if (t.id === 'fee-rate') setFeeRate(t.value);
+    else if (t.id === 'fx-pitch') setFxSlider('pitch', t.value);
+    else if (t.id === 'fx-tone') setFxSlider('tone', t.value);
+    else if (t.id === 'fx-echo') setFxSlider('echo', t.value);
+    else if (t.id === 'fx-volume') setFxSlider('volume', t.value);
+    else if (t.id === 'pr-speed') setPrompterSpeed(t.value);
   }
   function onChange(e) {
     var t = e && e.target; if (!t || !t.id) return;
@@ -5094,7 +6420,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   }
 
   function boot() {
-    loadState(); loadLinks(); loadSup();
+    loadState(); loadLinks(); loadSup(); loadVa();
     loadImage('chars/lead.jpg'); loadImage('cardbg.jpg');
     applyTheme();
     restoreAvatar();
@@ -5164,8 +6490,20 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       saveMe: saveMe, resetMe: resetMe, handleAvatarFile: handleAvatarFile, openMeSheet: openMeSheet,
       engineAvailable: engineAvailable, engineActive: function () { return !!engine.active; }, engineCtxState: function () { return engine.ctx ? engine.ctx.state : ''; }, vizFrames: function () { return viz.frames; },
       lastShare: function () { return lastShare; }, lastExternal: function () { return lastExternal; }, lastSaved: function () { return lastSaved; }, lastSpoken: function () { return lastSpoken; },
-      keys: { LS: LS, LS_SUP: LS_SUP, LS_LINKS: LS_LINKS, LS_CARDS: LS_CARDS, DB: DB_NAME },
-      constants: { TIP_MIN: TIP_MIN, TIP_MAX: TIP_MAX, MAX_ACCOUNTS: MAX_ACCOUNTS, MAX_CARDS: MAX_CARDS, SETTLE_DAYS: SETTLE_DAYS, DEFAULT_FEE_RATE: DEFAULT_FEE_RATE }
+      keys: { LS: LS, LS_SUP: LS_SUP, LS_LINKS: LS_LINKS, LS_CARDS: LS_CARDS, LS_VA: LS_VA, LS_VA_CLIPS: LS_VA_CLIPS, DB: DB_NAME },
+      constants: { TIP_MIN: TIP_MIN, TIP_MAX: TIP_MAX, MAX_ACCOUNTS: MAX_ACCOUNTS, MAX_CARDS: MAX_CARDS, SETTLE_DAYS: SETTLE_DAYS, DEFAULT_FEE_RATE: DEFAULT_FEE_RATE, MAX_VA_SCRIPTS: MAX_VA_SCRIPTS, MAX_VA_CLIPS: MAX_VA_CLIPS },
+      /* v1.2.0 성우·보이스 연기 */
+      getVa: function () { return JSON.parse(JSON.stringify(va)); },
+      getVaScripts: function () { return JSON.parse(JSON.stringify(allVaScripts())); },
+      openScriptSheet: openScriptSheet, saveScriptFromSheet: saveScriptFromSheet, deleteVaScript: deleteVaScript, setScriptRole: setScriptRole,
+      openPrompter: openPrompter, prompterToggle: prompterToggle, prompterStop: function () { return prompterStop(); }, prompterSize: prompterSize, setPrompterSpeed: setPrompterSpeed, getPrompter: getPrompter,
+      setFxPreset: setFxPreset, setFxSlider: setFxSlider, getFx: function () { return JSON.parse(JSON.stringify(va.fx)); },
+      vaFxActive: function () { return !!(vaFx.chain && vaFx.chain.ctx); }, vaMonitoring: function () { return !!vaFx.monitoring; }, vaRecState: function () { return vaRec.state; }, vaDemoActive: function () { return !!vaDemo.active; }, vaMicState: function () { return vaFx.state; },
+      vaMonitorToggle: vaMonitorToggle, vaRecStart: vaRecStart, vaRecStop: vaRecStop, vaDemoStart: vaDemoStart,
+      getClips: function () { return JSON.parse(JSON.stringify(va.clips)); }, addClip: addClip, clipStoreGet: function (id, cb) { clipStoreGet(id, cb); }, toggleClip: toggleClip, downloadClip: downloadClip, deleteClip: deleteClip, setSampleClip: setSampleClip, openClipSheet: openClipSheet, saveClipFromSheet: saveClipFromSheet,
+      saveVaProfile: saveVaProfile, pickVaPack: pickVaPack, submitVaOrder: submitVaOrder,
+      getVaPacks: function () { return JSON.parse(JSON.stringify(VA_PACKS)); }, getVaOrders: function () { return JSON.parse(JSON.stringify(vaOrders())); }, getFxPresets: function () { return JSON.parse(JSON.stringify(VA_FX_PRESETS)); },
+      openVACard: openVACard, drawVACard: drawVACard, setOnAirType: setOnAirType, getOnAirType: function () { return va.type; }
     };
   }
 

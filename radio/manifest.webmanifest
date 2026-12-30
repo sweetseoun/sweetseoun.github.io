@@ -1,7 +1,7 @@
 {
   "name": "스위트서누 라디오",
   "short_name": "라디오",
-  "description": "라벤더 크림·소프트 화이트·차콜 블랙·로즈 퍼플 감성의 24시간 감성 라디오 & DJ 스튜디오 — 자체 Web Audio 채널 6종(로파이 밤산책·라벤더 팝·새벽 피아노·카페 보사노바·레트로 신스·힐링 앰비언트) · 실시간 이퀄라이저 · 수면 타이머 · 음성 사연 녹음·내 음원 가져오기 · 청취자 사연·신청곡 보드 · 실시간 라이브 방(6자리 방 코드·초대 링크 ?room=XXXXXX·Canvas QR·무료 P2P WebRTC 입장·실제 청취자 명단·채팅·사연·하트·선물 모의 알림) · 유료 사연 후원·스폰서 배너·VIP 패스·선물 4종 · 계좌 14종·RAD-YYYYMMDD-NNN 모의 정산·1080×1350 정산 명세서 & 방송 인증 카드 PNG · iOS/iPadOS PWA",
+  "description": "라벤더 크림·소프트 화이트·차콜 블랙·로즈 퍼플 감성의 24시간 감성 라디오 & DJ·성우 스튜디오 — 자체 Web Audio 채널 6종(로파이 밤산책·라벤더 팝·새벽 피아노·카페 보사노바·레트로 신스·힐링 앰비언트) · 실시간 이퀄라이저 · 수면 타이머 · 음성 사연 녹음·내 음원 가져오기 · 청취자 사연·신청곡 보드 · 실시간 라이브 방(6자리 방 코드·초대 링크 ?room=XXXXXX·Canvas QR·무료 P2P WebRTC 입장·실제 청취자 명단·채팅·사연·하트·선물 모의 알림) · 🎭 성우·보이스 연기 스튜디오(연기 대본 프리셋 8종+내 대본·큰 글씨 프롬프터·보이스 프리셋 7종+피치/톤/에코/볼륨·보이스 녹음·IndexedDB 보이스 클립·성우 프로필·보이스 팩 4종 의뢰·성우 프로필 카드 PNG·방송 유형 📻 라디오 DJ/🎭 성우 연기 실시간 동기화) · 유료 사연 후원·스폰서 배너·VIP 패스·선물 4종 · 계좌 14종·RAD-YYYYMMDD-NNN 모의 정산·1080×1350 정산 명세서 & 방송 인증 카드 PNG · iOS/iPadOS PWA",
   "lang": "ko",
   "dir": "ltr",
   "id": "/radio/",
@@ -12,8 +12,22 @@
   "theme_color": "#7C52CC",
   "background_color": "#F6F2FC",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }
