@@ -622,6 +622,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .stage-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block;background:#140b2a}
 .stage-video.mirror{transform:scaleX(-1)}
 .stage-video[hidden]{display:none!important}
+/* v1.3.1: 화면 공유(MediaProjection)·사진 슬라이드 캔버스 — 잘리지 않게 맞춰 넣는다 */
+#stageCanvas{object-fit:contain;background:#120d22}
+#stageCanvas[hidden]{display:none!important}
+.guide-actions{display:flex;flex-direction:column;gap:8px}
+.guide-actions .btn{width:100%}
 .badge-rec{
   display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;
   font-family:var(--font-num);font-size:11px;font-weight:800;letter-spacing:.05em;color:#fff;
@@ -1075,7 +1080,7 @@ button.stage-chip:active{transform:scale(.96)}
     </div>
     <div class="hero-top">
       <span class="hero-pill">🐰 SWEETSEONU LIVE</span>
-      <span class="hero-pill soft" id="heroVer">v1.3.0</span>
+      <span class="hero-pill soft" id="heroVer">v1.3.1</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -1170,11 +1175,13 @@ button.stage-chip:active{transform:scale(.96)}
       <button class="seg-btn" type="button" data-mode="camera">📷 카메라</button>
       <button class="seg-btn" type="button" data-mode="screen">🖥️ 화면 공유</button>
     </div>
-    <p class="hint">내 기기 카메라·화면을 방송 화면에 그대로 띄워 보면서 꾸미고, 원하는 순간을 영상으로 녹화해 저장할 수 있어요.</p>
+    <p class="hint">내 기기 카메라·화면을 방송 화면에 그대로 띄워 보면서 꾸미고, 원하는 순간을 영상으로 녹화해 저장할 수 있어요. 안드로이드 폰 APK에서는 <b>폰 화면 그대로 공유</b>(화면 캡처 동의 창), PC 브라우저에서는 창·탭 공유, 그 밖의 모바일 웹에서는 <b>사진 슬라이드</b>나 <b>카메라</b>로 바로 방송할 수 있어요.</p>
     <p class="cam-note" id="camNote" role="status" hidden></p>
     <div class="stage" id="stage">
       <img class="stage-img" id="stageImg" src="cover.jpg" alt="방송 일러스트">
       <video class="stage-video" id="stageVideo" playsinline autoplay muted hidden aria-label="카메라·화면 미리보기"></video>
+      <!-- v1.3.1: 안드로이드 화면 공유(MediaProjection) 프레임 · 사진 슬라이드가 그려지는 무대 캔버스 -->
+      <canvas class="stage-video" id="stageCanvas" width="720" height="900" hidden aria-label="화면 공유 미리보기"></canvas>
       <div class="stage-shade" aria-hidden="true"></div>
       <div class="stage-top">
         <div class="stage-top-left">
@@ -1221,6 +1228,8 @@ button.stage-chip:active{transform:scale(.96)}
       <div class="cam-status" id="screenStatus">🖥️ 화면 공유 중 · 공유를 끝내려면 [⏹️ 화면 공유 끄기]를 눌러 주세요</div>
       <div class="cam-actions">
         <button class="btn btn-stop btn-sm" id="btnScreenOff" type="button">⏹️ 화면 공유 끄기</button>
+        <button class="btn btn-soft btn-sm" id="btnScreenSlide" type="button">🖼️ 사진 슬라이드</button>
+        <button class="btn btn-soft btn-sm" id="btnScreenCam" type="button">📷 카메라로 전환</button>
       </div>
     </div>
     <div class="live-stats" role="group" aria-label="방송 지표">
@@ -1418,7 +1427,7 @@ button.stage-chip:active{transform:scale(.96)}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 라이브 v1.3.0 · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면 · 로컬 녹화 · 모의 수익</div>
+    <div class="foot-ver">스위트서누 라이브 v1.3.1 · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면(안드로이드 화면 공유 MediaProjection) · 로컬 녹화 · 모의 수익</div>
   </footer>
 </main>
 
@@ -1653,8 +1662,31 @@ button.stage-chip:active{transform:scale(.96)}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- ── v1.3.1: 화면 공유 지원 안내 시트 (모바일 웹·미지원 환경 원탭 대안) ── -->
+<div class="scrim" id="sheetScreenGuide" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetScreenGuideTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetScreenGuideTitle">🖥️ 화면 공유 안내</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint" id="screenGuideText">안드로이드 웹 브라우저에서는 화면 공유가 제한됩니다.</p>
+    <div class="guide-actions">
+      <button class="btn btn-primary" id="btnGuideSlide" type="button">🖼 사진·이미지 슬라이드로 방송</button>
+      <button class="btn btn-soft" id="btnGuideCam" type="button">📷 내 카메라로 방송 전환</button>
+      <button class="btn btn-soft" id="btnGuideRetry" type="button" hidden>🔄 다시 시도</button>
+    </div>
+    <p class="privacy">PC는 크롬·엣지 최신 버전의 https://sweetseoun.github.io/live/ 에서, 안드로이드 폰은 스위트서누 라이브 APK에서 화면 공유가 동작해요. 스위트서누 라이브 APK는 https://sweetseoun.github.io/apk/SweetSeonu_Live.apk 에서 내려받을 수 있어요.</p>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="fileAva" accept="image/*" hidden>
 <input type="file" id="fileStage" accept="image/*" hidden>
+<!-- v1.3.1: 사진·이미지 슬라이드 방송용 (여러 장) -->
+<input type="file" id="fileSlide" accept="image/*" multiple hidden>
 <input type="file" id="fileBgm" accept="audio/*,.mp3,.wav,.m4a,.ogg" multiple hidden>
 
 <!-- v1.3.0: 로컬 번들 라이브러리 (CDN 아님 · 오프라인/차단 환경에서도 로드) · PeerJS 1.5.4(MIT) · qrcode-generator 1.4.4(MIT) -->
@@ -1662,7 +1694,7 @@ button.stage-chip:active{transform:scale(.96)}
 <script src="vendor/qrcode.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라이브 · app.js (v1.3.0 · 47번)
+   스위트서누 라이브 · app.js (v1.3.1 · 47번)
    📡 실시간 라이브 방(실제 시청자 입장 · 6자리 방 코드 · 초대 링크/QR 자체 Canvas ·
    PeerJS 무료 P2P(WebRTC) 영상·채팅 + BroadcastChannel 로컬 릴레이 폴백 ·
    실제 접속 시청자 수 · 양방향 실시간 채팅 · 하트/별/박수 리액션 · 제목/BGM 동기화 ·
@@ -1673,7 +1705,9 @@ button.stage-chip:active{transform:scale(.96)}
    추천 제목 칩 6종 · 빠른 지우기 ✕ · 지난 방송 기록 제목 수정) ·
    🔴 LIVE 방송 스튜디오(제목·카테고리·목표·타이머) ·
    📺 방송 화면 — 일러스트 / 📷 실제 카메라(전·후면 전환·거울 반전·마이크 ON/OFF·끄기) /
-   🖥️ 화면 공유(getDisplayMedia) · 🎬 로컬 방송 녹화(MediaRecorder → .webm/.mp4 저장) ·
+   🖥️ 화면 공유(안드로이드 APK = MediaProjection 네이티브 브리지 → 무대 <canvas> · PC = getDisplayMedia ·
+   미지원 모바일 웹 = 안내 시트 + 사진 슬라이드/카메라 원탭 폴백 v1.3.1) ·
+   🎬 로컬 방송 녹화(MediaRecorder → .webm/.mp4 저장) ·
    토끼 일러스트/내 사진·효과음/BGM·시청자·좋아요·목표 게이지 ·
    💬 실시간 채팅 + 자동 응원 봇 + 선물 팝업/하트·별 이펙트 ·
    🎁 선물 6종 · 💛 카카오페이 · 💙 토스 후원 · ⚙ 송금 링크 설정 ·
@@ -1693,7 +1727,7 @@ button.stage-chip:active{transform:scale(.96)}
   var APP_NAME = '스위트서누 라이브';
   var APP_URL = 'https://sweetseoun.github.io/live/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.3.0';
+  var VERSION = '1.3.1';
   var DEFAULT_TITLE = '라벤더 토끼 서누의 첫 라이브 🐰💜';
   var TITLE_MAX = 40;
   var TITLE_IDEAS = [
@@ -2142,7 +2176,7 @@ button.stage-chip:active{transform:scale(.96)}
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm', 'sheetJoin', 'sheetQr', 'sheetViewers'];
+  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm', 'sheetJoin', 'sheetQr', 'sheetViewers', 'sheetScreenGuide'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
@@ -2548,6 +2582,12 @@ button.stage-chip:active{transform:scale(.96)}
   var stageMode = 'illust';   /* illust | camera | screen */
   var cam = { stream: null, facing: 'user', mirror: false, micOn: true, busy: false, token: 0 };
   var screenStream = null;
+  /* v1.3.1: 안드로이드 APK 네이티브 화면 공유(MediaProjection) — 프레임을 무대 캔버스에 그리고 captureStream 으로 송출 */
+  var nativeScreen = { active: false, starting: false, token: 0, canvas: null, ctx: null, decoding: false, frames: 0, dropped: 0, w: 0, h: 0, lastAt: 0, stream: null, resolver: null };
+  /* v1.3.1: 사진·이미지 슬라이드(캔버스) 방송 송출 — 화면 공유를 못 쓰는 환경의 원탭 대안 */
+  var photoSlide = { active: false, imgs: [], idx: 0, timer: null, ctx: null, count: 0, startedAt: 0 };
+  var STAGE_CANVAS_W = 720, STAGE_CANVAS_H = 900, STAGE_CAPTURE_FPS = 12;
+  var PHOTO_SLIDE_MS = 3000, PHOTO_SLIDE_MAX = 12;
   var rec = { active: false, pending: false, stopping: false, recorder: null, stream: null, chunks: [], startedAt: 0, timer: null, mime: '', ownsStream: false, canvas: null, img: null, raf: null };
 
   function mediaDevices() {
@@ -2555,7 +2595,24 @@ button.stage-chip:active{transform:scale(.96)}
     catch (e) { return null; }
   }
   function cameraSupported() { var m = mediaDevices(); return !!(m && typeof m.getUserMedia === 'function'); }
-  function screenSupported() { var m = mediaDevices(); return !!(m && typeof m.getDisplayMedia === 'function'); }
+  /* v1.3.1: AndroidBridge.isScreenShareSupported() — APK(MediaProjection) 네이티브 화면 공유 브리지 */
+  function nativeScreenBridge() {
+    var b = bridge();
+    if (!b) return null;
+    try {
+      if (typeof b.isScreenShareSupported === 'function' && b.isScreenShareSupported()) return b;
+    } catch (e) {}
+    return null;
+  }
+  function nativeScreenSupported() { return !!nativeScreenBridge(); }
+  function webScreenSupported() { var m = mediaDevices(); return !!(m && typeof m.getDisplayMedia === 'function'); }
+  function screenSupported() { return nativeScreenSupported() || webScreenSupported(); }
+  /* 어느 경로로 화면을 공유할 수 있는지: native(안드로이드 APK) · web(PC getDisplayMedia) · none */
+  function screenShareKind() {
+    if (nativeScreenSupported()) return 'native';
+    if (webScreenSupported()) return 'web';
+    return 'none';
+  }
   function audioTracksOf(stream) {
     try { return stream && stream.getAudioTracks ? stream.getAudioTracks() : []; } catch (e) { return []; }
   }
@@ -2567,6 +2624,7 @@ button.stage-chip:active{transform:scale(.96)}
     } catch (e) {}
   }
   function stageVideoEl() { return $('#stageVideo'); }
+  function stageCanvasEl() { return $('#stageCanvas'); }
   function detachVideo() {
     var v = stageVideoEl();
     if (!v) return;
@@ -2580,6 +2638,9 @@ button.stage-chip:active{transform:scale(.96)}
     if (stageMode !== 'screen') detachVideo();
   }
   function stopScreenStream() {
+    /* v1.3.1: 네이티브(MediaProjection)·사진 슬라이드도 함께 정리한다 */
+    if (nativeScreen.active || nativeScreen.starting) stopNativeScreen(true);
+    stopPhotoSlide();
     var s = screenStream;
     screenStream = null;
     stopStream(s);
@@ -2608,10 +2669,12 @@ button.stage-chip:active{transform:scale(.96)}
   function fallbackToIllust(reason) {
     stageMode = 'illust';
     cam.busy = false;
+    nativeScreen.starting = false;
     detachVideo();
     applyStageUi();
     if (reason) {
-      setCamNote('📷 ' + reason + ' · 기본 일러스트 화면으로 돌아왔어요');
+      var icon = /화면/.test(reason) ? '🖥️ ' : '📷 ';
+      setCamNote(icon + reason + ' · 기본 일러스트 화면으로 돌아왔어요');
       toast(reason + ' · 기본 일러스트 화면으로 돌아왔어요');
     }
   }
@@ -2641,13 +2704,15 @@ button.stage-chip:active{transform:scale(.96)}
     var off = $('#btnCamOff'); if (off) off.disabled = cam.busy && !hasStream;
   }
   function applyStageUi() {
-    var img = $('#stageImg'), vid = stageVideoEl();
+    var img = $('#stageImg'), vid = stageVideoEl(), scr = stageCanvasEl();
     var isIllust = stageMode === 'illust';
+    var showCanvas = stageMode === 'screen' && (nativeScreen.active || photoSlide.active);
     if (img) img.hidden = !isIllust;
     if (vid) {
-      vid.hidden = isIllust;
+      vid.hidden = isIllust || showCanvas;
       if (vid.classList) vid.classList.toggle('mirror', stageMode === 'camera' && !!cam.mirror);
     }
+    if (scr) scr.hidden = !showCanvas;
     var btnImg = $('#btnStageImg'); if (btnImg) btnImg.hidden = !isIllust;
     var camBar = $('#camBar'); if (camBar) camBar.hidden = stageMode !== 'camera';
     var scrBar = $('#screenBar'); if (scrBar) scrBar.hidden = stageMode !== 'screen';
@@ -2657,6 +2722,7 @@ button.stage-chip:active{transform:scale(.96)}
       b.classList.toggle('is-on', b.getAttribute('data-mode') === stageMode);
     });
     renderCamUi();
+    renderScreenUi();
     if (room.role === 'host' && room.code) syncHostStream();
   }
   function attachVideoStream(stream) {
@@ -2730,8 +2796,32 @@ button.stage-chip:active{transform:scale(.96)}
     });
   }
 
+  /* v1.3.1: 화면 공유를 못 쓰는 환경(모바일 웹 브라우저·iOS Safari 등)의 친절한 안내 시트 */
+  function openScreenGuideSheet(kind) {
+    var ua = '';
+    try { ua = String((navigator && navigator.userAgent) || ''); } catch (e) {}
+    var mobile = /Android|iPhone|iPad|iPod/i.test(ua);
+    var t = $('#screenGuideText');
+    var retry = $('#btnGuideRetry');
+    if (kind === 'denied') {
+      if (t) t.textContent = '화면 공유 동의를 끝내지 못했어요(취소). [🔄 다시 시도]를 눌러 시스템 화면 공유 창에서 [지금 시작]을 골라 주세요. 그 대신 [🖼 사진·이미지 슬라이드로 방송]이나 [📷 내 카메라로 방송 전환]으로도 바로 방송할 수 있어요.';
+      if (retry) retry.hidden = false;
+    } else {
+      if (t) {
+        t.textContent = mobile
+          ? '안드로이드 웹 브라우저에서는 화면 공유가 제한됩니다. 스위트서누 라이브 APK(안드로이드)에서는 폰 화면을 그대로 공유할 수 있어요. 지금 바로는 아래 [🖼 사진·이미지 슬라이드로 방송] 또는 [📷 내 카메라로 방송 전환]으로 방송을 이어 가 보세요.'
+          : '이 브라우저에서는 화면 공유를 쓸 수 없어요. PC 크롬·엣지 최신 버전이나 스위트서누 라이브 APK에서 화면 공유가 동작해요. 대신 아래 [🖼 사진·이미지 슬라이드로 방송] 또는 [📷 내 카메라로 방송 전환]으로 바로 방송할 수 있어요.';
+      }
+      if (retry) retry.hidden = true;
+    }
+    openScrim('sheetScreenGuide');
+  }
+
   function startScreen() {
-    if (!screenSupported()) {
+    var nb = nativeScreenBridge();
+    if (nb) return startNativeScreen(nb);
+    if (!webScreenSupported()) {
+      openScreenGuideSheet();
       fallbackToIllust('이 기기·브라우저에서는 화면 공유를 지원하지 않아요');
       return Promise.resolve(false);
     }
@@ -2762,10 +2852,12 @@ button.stage-chip:active{transform:scale(.96)}
       toast('🖥️ 화면 공유를 시작했어요');
       return true;
     }
-    function fail(err) {
+    function fail(err, allowGuide) {
       if (token !== cam.token) return false;
       cam.busy = false;
+      var name = err && err.name ? String(err.name) : '';
       fallbackToIllust(mediaErrorReason(err, 'screen'));
+      if (allowGuide && (name === 'TypeError' || name === 'NotSupportedError')) openScreenGuideSheet();
       return false;
     }
     var p;
@@ -2779,10 +2871,317 @@ button.stage-chip:active{transform:scale(.96)}
         /* 오디오 동반 요청을 못 받는 브라우저는 video 단독으로 한 번 더 시도 */
         var p2;
         try { p2 = md.getDisplayMedia({ video: true }); } catch (e2) { p2 = Promise.reject(e2); }
-        return Promise.resolve(p2).then(function (stream2) { return succeed(stream2); }, function (err2) { return fail(err2 || err); });
+        return Promise.resolve(p2).then(function (stream2) { return succeed(stream2); }, function (err2) { return fail(err2 || err, true); });
       }
-      return fail(err);
+      return fail(err, false);
     });
+  }
+
+  /* ── v1.3.1: 안드로이드 네이티브 화면 공유(MediaProjection) ────────── */
+  function startNativeScreen(nb) {
+    if (rec.active || rec.pending) {
+      toast('녹화 중에는 화면 모드를 바꿀 수 없어요 · 먼저 [⏹ 녹화 종료·저장]을 눌러 주세요');
+      return Promise.resolve(false);
+    }
+    var token = ++cam.token;
+    cam.busy = true;
+    nativeScreen.token = token;
+    nativeScreen.starting = true;
+    stageMode = 'screen';
+    setCamNote('');
+    applyStageUi();
+    var resolveFn = null;
+    var pr = new Promise(function (res) { resolveFn = res; });
+    nativeScreen.resolver = function (ok) { if (resolveFn) { var f = resolveFn; resolveFn = null; f(!!ok); } };
+    try {
+      nb.startScreenShare();
+    } catch (e) {
+      nativeScreen.starting = false;
+      var rf = nativeScreen.resolver; nativeScreen.resolver = null;
+      fallbackToIllust('화면 공유를 시작하지 못했어요');
+      if (rf) rf(false);
+    }
+    return pr;
+  }
+
+  /* 네이티브(Java) 가 시스템 동의 창 결과를 알려 준다: onNativeScreenShareResult(ok, reason) */
+  function onNativeScreenShareResult(ok, reason) {
+    if (!nativeScreen.starting) {
+      if (ok) {
+        if (stageMode === 'screen' && !nativeScreen.active) { nativeScreenBegin(); }
+        else {
+          var b = nativeScreenBridge();
+          if (b && typeof b.stopScreenShare === 'function') { try { b.stopScreenShare(); } catch (e) {} }
+        }
+      }
+      return;
+    }
+    nativeScreen.starting = false;
+    cam.busy = false;
+    if (ok) {
+      nativeScreenBegin();
+    } else {
+      var msg = '화면 공유 권한이 거부됐어요';
+      if (reason === 'error') msg = '화면 공유를 시작하지 못했어요';
+      else if (reason === 'unsupported') msg = '이 기기에서는 화면 공유를 지원하지 않아요';
+      fallbackToIllust(msg);
+      if (reason === 'unsupported') openScreenGuideSheet();
+      else if (reason !== 'error') openScreenGuideSheet('denied');
+    }
+    var r = nativeScreen.resolver; nativeScreen.resolver = null;
+    if (r) r(!!ok);
+  }
+
+  function paintStageCanvasPlaceholder(text) {
+    var c = stageCanvasEl(), ctx = nativeScreen.ctx;
+    if (!c || !ctx) return;
+    try {
+      ctx.fillStyle = '#140b2a';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#e9dcff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text || '화면 공유를 준비하고 있어요…', c.width / 2, c.height / 2);
+    } catch (e) {}
+  }
+
+  function nativeScreenBegin() {
+    var c = stageCanvasEl();
+    if (!c || typeof c.getContext !== 'function') {
+      var b0 = nativeScreenBridge();
+      if (b0 && typeof b0.stopScreenShare === 'function') { try { b0.stopScreenShare(); } catch (e) {} }
+      fallbackToIllust('화면 공유를 시작하지 못했어요');
+      return;
+    }
+    cam.token++;
+    stopCameraStream();
+    stopStream(screenStream); screenStream = null;
+    nativeScreen.active = true;
+    nativeScreen.starting = false;
+    nativeScreen.decoding = false;
+    nativeScreen.frames = 0; nativeScreen.dropped = 0; nativeScreen.w = 0; nativeScreen.h = 0; nativeScreen.lastAt = 0;
+    nativeScreen.canvas = c;
+    nativeScreen.ctx = null;
+    try { c.width = STAGE_CANVAS_W; c.height = STAGE_CANVAS_H; nativeScreen.ctx = c.getContext('2d'); } catch (e) { nativeScreen.ctx = null; }
+    paintStageCanvasPlaceholder('화면 공유를 준비하고 있어요…');
+    var stream = null;
+    try { stream = (typeof c.captureStream === 'function') ? c.captureStream(STAGE_CAPTURE_FPS) : null; } catch (e) { stream = null; }
+    screenStream = stream || null;
+    nativeScreen.stream = stream || null;
+    cam.busy = false;
+    stageMode = 'screen';
+    setCamNote('');
+    applyStageUi();
+    toast('🖥️ 화면 공유를 시작했어요 · 안드로이드 화면을 실시간으로 보내요');
+    vibrate(14);
+    return true;
+  }
+
+  /* 네이티브가 JPEG 프레임을 보낸다: onNativeScreenFrame(dataUrl, w, h) */
+  function onNativeScreenFrame(dataUrl, w, h) {
+    if (!nativeScreen.active) return;
+    if (typeof dataUrl !== 'string' || dataUrl.indexOf('data:image/') !== 0) return;
+    if (nativeScreen.decoding) { nativeScreen.dropped++; return; }   /* 아직 그리는 중이면 이전 프레임은 건너뛴다 */
+    nativeScreen.decoding = true;
+    var img = new Image();
+    img.onload = function () {
+      nativeScreen.decoding = false;
+      if (!nativeScreen.active) return;
+      drawNativeFrame(img, Number(w) || img.naturalWidth || img.width || 0, Number(h) || img.naturalHeight || img.height || 0);
+    };
+    img.onerror = function () { nativeScreen.decoding = false; };
+    img.src = dataUrl;
+  }
+
+  function drawNativeFrame(img, w, h) {
+    var c = nativeScreen.canvas, ctx = nativeScreen.ctx;
+    if (!c || !ctx) return;
+    var cw = c.width, ch = c.height;
+    try {
+      ctx.fillStyle = '#120d22';
+      ctx.fillRect(0, 0, cw, ch);
+      var iw = img.naturalWidth || img.width || w || cw;
+      var ih = img.naturalHeight || img.height || h || ch;
+      if (!iw || !ih) return;
+      var s = Math.min(cw / iw, ch / ih);
+      var dw = iw * s, dh = ih * s;
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    } catch (e) { return; }
+    nativeScreen.frames++;
+    nativeScreen.w = img.naturalWidth || img.width || w || 0;
+    nativeScreen.h = img.naturalHeight || img.height || h || 0;
+    nativeScreen.lastAt = Date.now();
+    if (nativeScreen.frames === 1) renderScreenUi();
+  }
+
+  /* 네이티브가 화면 공유 중지를 알린다(알림 [화면 공유 끄기] · 시스템 중지) */
+  function onNativeScreenStop(reason) {
+    if (!nativeScreen.active && !nativeScreen.starting) return;
+    var wasActive = nativeScreen.active;
+    nativeScreen.active = false;
+    nativeScreen.starting = false;
+    nativeScreen.decoding = false;
+    nativeScreen.frames = 0;
+    var s = screenStream;
+    screenStream = null;
+    stopStream(s);
+    nativeScreen.stream = null;
+    if (stageMode === 'screen' && wasActive) {
+      fallbackToIllust('화면 공유가 끝나서');
+    } else {
+      applyStageUi();
+    }
+  }
+
+  /* 화면 공유 끄기 — 브리지에 중지를 요청하고 페이지 상태를 정리한다 */
+  function stopNativeScreen(notifyNative) {
+    var was = nativeScreen.active || nativeScreen.starting;
+    nativeScreen.active = false;
+    nativeScreen.starting = false;
+    nativeScreen.decoding = false;
+    nativeScreen.frames = 0;
+    nativeScreen.stream = null;
+    if (notifyNative) {
+      var b = nativeScreenBridge();
+      if (b && typeof b.stopScreenShare === 'function') { try { b.stopScreenShare(); } catch (e) {} }
+    }
+    try {
+      var ctx = nativeScreen.ctx;
+      if (ctx && nativeScreen.canvas) ctx.clearRect(0, 0, nativeScreen.canvas.width, nativeScreen.canvas.height);
+    } catch (e) {}
+    return was;
+  }
+
+  /* 화면 공유 바 상태 문구 */
+  function renderScreenUi() {
+    var st = $('#screenStatus');
+    if (!st) return;
+    if (stageMode === 'screen' && nativeScreen.active) {
+      st.textContent = '🖥️ 안드로이드 화면 공유 중 · 다른 앱으로 가도 화면이 계속 나가요 · 끄려면 [⏹️ 화면 공유 끄기]';
+    } else if (stageMode === 'screen' && nativeScreen.starting) {
+      st.textContent = '🖥️ 화면 공유 동의 창을 기다리는 중이에요 · [지금 시작]을 눌러 주세요';
+    } else if (stageMode === 'screen' && photoSlide.active) {
+      st.textContent = '🖼️ 사진 슬라이드 방송 중 · 사진 ' + photoSlide.imgs.length + '장 · ' + Math.min(photoSlide.idx + 1, photoSlide.imgs.length) + '/' + photoSlide.imgs.length + ' · ' + (PHOTO_SLIDE_MS / 1000) + '초마다 넘어가요';
+    } else {
+      st.textContent = '🖥️ 화면 공유 중 · 공유를 끝내려면 [⏹️ 화면 공유 끄기]를 눌러 주세요';
+    }
+  }
+
+  /* ── v1.3.1: 사진·이미지 슬라이드(캔버스) 방송 송출 ──────────────── */
+  function stopPhotoSlide() {
+    if (photoSlide.timer) { try { clearInterval(photoSlide.timer); } catch (e) {} photoSlide.timer = null; }
+    photoSlide.active = false;
+    photoSlide.imgs = [];
+    photoSlide.idx = 0;
+    photoSlide.count = 0;
+  }
+
+  function drawPhotoSlideFrame() {
+    var c = stageCanvasEl(), ctx = photoSlide.ctx;
+    if (!c || !ctx) return;
+    var img = photoSlide.imgs[photoSlide.idx];
+    if (!img) return;
+    var cw = c.width, ch = c.height;
+    try {
+      ctx.fillStyle = '#120d22';
+      ctx.fillRect(0, 0, cw, ch);
+      var iw = img.naturalWidth || img.width || cw;
+      var ih = img.naturalHeight || img.height || ch;
+      if (!iw || !ih) return;
+      var s = Math.min(cw / iw, ch / ih);
+      var dw = iw * s, dh = ih * s;
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      /* 아래쪽에 사진 번호 점 표시 */
+      var n = photoSlide.imgs.length;
+      if (n > 1) {
+        var dotW = 18, gap = 8;
+        var total = n * dotW + (n - 1) * gap;
+        var x0 = (cw - total) / 2, y0 = ch - 34;
+        for (var i = 0; i < n; i++) {
+          ctx.fillStyle = i === photoSlide.idx ? '#c4a2ff' : 'rgba(255,255,255,.45)';
+          ctx.fillRect(x0 + i * (dotW + gap), y0, dotW, 6);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function readPhotoFile(file) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof FileReader === 'undefined') { resolve(''); return; }
+        var r = new FileReader();
+        r.onload = function () { resolve(String(r.result || '')); };
+        r.onerror = function () { resolve(''); };
+        r.readAsDataURL(file);
+      } catch (e) { resolve(''); }
+    });
+  }
+
+  function loadPhotoImage(dataUrl) {
+    return new Promise(function (resolve) {
+      if (!dataUrl) { resolve(null); return; }
+      try {
+        var img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { resolve(null); };
+        img.src = dataUrl;
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function startPhotoSlide(files) {
+    if (rec.active || rec.pending) {
+      toast('녹화 중에는 화면 모드를 바꿀 수 없어요 · 먼저 [⏹ 녹화 종료·저장]을 눌러 주세요');
+      return Promise.resolve(false);
+    }
+    var list = Array.prototype.slice.call(files || []).filter(function (f) {
+      var t = (f && f.type) || ''; var n = (f && f.name) || '';
+      return /^image\//i.test(t) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(n);
+    }).slice(0, PHOTO_SLIDE_MAX);
+    if (!list.length) { toast('사진 파일(JPG·PNG)을 골라 주세요'); return Promise.resolve(false); }
+    toast('🖼️ 사진을 불러오는 중이에요…');
+    return Promise.all(list.map(readPhotoFile)).then(function (urls) {
+      return Promise.all(urls.map(loadPhotoImage));
+    }).then(function (imgs) {
+      imgs = imgs.filter(Boolean);
+      if (!imgs.length) { toast('사진을 읽지 못했어요 · 다른 사진으로 다시 시도해 주세요'); return false; }
+      return beginPhotoSlide(imgs);
+    });
+  }
+
+  function beginPhotoSlide(imgs) {
+    cam.token++;
+    cam.busy = false;
+    if (nativeScreen.active || nativeScreen.starting) stopNativeScreen(true);
+    stopPhotoSlide();
+    stopCameraStream();
+    stopStream(screenStream); screenStream = null;
+    var c = stageCanvasEl();
+    var ctx = null;
+    if (c && typeof c.getContext === 'function') { try { c.width = STAGE_CANVAS_W; c.height = STAGE_CANVAS_H; ctx = c.getContext('2d'); } catch (e) { ctx = null; } }
+    if (!c || !ctx) { toast('이 기기에서는 사진 슬라이드 방송을 지원하지 않아요'); return false; }
+    photoSlide.active = true;
+    photoSlide.imgs = imgs;
+    photoSlide.idx = 0;
+    photoSlide.ctx = ctx;
+    photoSlide.count = imgs.length;
+    photoSlide.startedAt = Date.now();
+    drawPhotoSlideFrame();
+    var stream = null;
+    try { stream = (typeof c.captureStream === 'function') ? c.captureStream(STAGE_CAPTURE_FPS) : null; } catch (e) { stream = null; }
+    screenStream = stream || null;
+    stageMode = 'screen';
+    setCamNote('');
+    photoSlide.timer = setInterval(function () {
+      if (!photoSlide.active || !photoSlide.imgs.length) return;
+      photoSlide.idx = (photoSlide.idx + 1) % photoSlide.imgs.length;
+      drawPhotoSlideFrame();
+      renderScreenUi();
+    }, PHOTO_SLIDE_MS);
+    applyStageUi();
+    toast('🖼️ 사진 슬라이드 방송을 시작했어요 · 사진 ' + imgs.length + '장 · ' + (PHOTO_SLIDE_MS / 1000) + '초마다 넘어가요');
+    return true;
   }
 
   function setStageMode(mode) {
@@ -3061,8 +3460,14 @@ button.stage-chip:active{transform:scale(.96)}
     } catch (e) { toast('녹화 영상을 저장하지 못했어요'); }
   }
 
-  /* 앱이 뒤로 가거나 종료될 때 카메라·화면 공유·녹화를 거두고 기본 일러스트로 돌아간다 */
+  /* 앱이 뒤로 가거나 종료될 때 카메라·화면 공유·녹화를 거두고 기본 일러스트로 돌아간다
+     v1.3.1: 안드로이드 화면 공유(MediaProjection) 중에는 Java 가 onPause 에서 이 함수를 부르지 않는다
+     (다른 앱을 보여 주려고 앱을 벗어나도 폰 화면이 계속 나가야 하기 때문). 웹에서는 그대로 정리한다. */
   function onAppPause() {
+    if (nativeScreen.active) {
+      toast('🖥️ 화면 공유 중이라 앱을 벗어나도 송출을 계속해요');
+      return false;
+    }
     var wasRec = rec.active;
     if (rec.active) stopRecording();
     rec.pending = false;
@@ -3070,6 +3475,7 @@ button.stage-chip:active{transform:scale(.96)}
     cam.busy = false;
     stopCameraStream();
     stopScreenStream();
+    stopPhotoSlide();
     detachVideo();
     stageMode = 'illust';
     setCamNote(wasRec ? '앱이 뒤로 가서 녹화를 마무리하고 카메라·화면 공유를 껐어요' : '');
@@ -6241,6 +6647,22 @@ button.stage-chip:active{transform:scale(.96)}
     on($('#btnCamMic'), 'click', toggleMic);
     on($('#btnCamOff'), 'click', function () { setStageMode('illust'); });
     on($('#btnScreenOff'), 'click', function () { setStageMode('illust'); });
+    /* v1.3.1: 화면 공유 바 — 사진 슬라이드 방송 · 카메라 전환 */
+    on($('#btnScreenSlide'), 'click', function () { var el = $('#fileSlide'); if (el) { try { el.click(); } catch (e) {} } });
+    on($('#fileSlide'), 'change', function (ev) {
+      var inp = ev.target;
+      var files = inp && inp.files ? Array.prototype.slice.call(inp.files) : [];
+      if (files.length) startPhotoSlide(files);
+      try { if (inp) inp.value = ''; } catch (e) {}
+    });
+    on($('#btnScreenCam'), 'click', function () { setStageMode('camera'); });
+    /* v1.3.1: 화면 공유 안내 시트 — 원탭 대안 */
+    on($('#btnGuideSlide'), 'click', function () {
+      closeSheets();
+      var el = $('#fileSlide'); if (el) { try { el.click(); } catch (e) {} }
+    });
+    on($('#btnGuideCam'), 'click', function () { closeSheets(); setStageMode('camera'); });
+    on($('#btnGuideRetry'), 'click', function () { closeSheets(); setStageMode('screen'); });
     on($('#btnRec'), 'click', startRecording);
     on($('#btnRecStop'), 'click', stopRecording);
     on($('#btnSfx'), 'click', function () {
@@ -6475,6 +6897,17 @@ button.stage-chip:active{transform:scale(.96)}
       flipCamera: flipCamera, toggleMirror: toggleMirror, toggleMic: toggleMic,
       startRecording: startRecording, stopRecording: stopRecording, onAppPause: onAppPause,
       cameraSupported: cameraSupported, screenSupported: screenSupported,
+      /* v1.3.1: 화면 공유 — 안드로이드 네이티브(MediaProjection) · 웹 getDisplayMedia · 사진 슬라이드 폴백 */
+      screenShareKind: screenShareKind, nativeScreenSupported: nativeScreenSupported, webScreenSupported: webScreenSupported,
+      startNativeScreen: startNativeScreen, onNativeScreenShareResult: onNativeScreenShareResult,
+      onNativeScreenFrame: onNativeScreenFrame, onNativeScreenStop: onNativeScreenStop, stopNativeScreen: stopNativeScreen,
+      openScreenGuideSheet: openScreenGuideSheet, startPhotoSlide: startPhotoSlide, stopPhotoSlide: stopPhotoSlide,
+      getNativeScreen: function () {
+        return { active: !!nativeScreen.active, starting: !!nativeScreen.starting, frames: nativeScreen.frames || 0, dropped: nativeScreen.dropped || 0, w: nativeScreen.w || 0, h: nativeScreen.h || 0, stream: !!nativeScreen.stream };
+      },
+      getPhotoSlide: function () {
+        return { active: !!photoSlide.active, count: photoSlide.imgs.length, idx: photoSlide.idx, intervalMs: PHOTO_SLIDE_MS };
+      },
       getStageMode: function () { return stageMode; },
       getRecState: function () { return { active: rec.active, pending: rec.pending, mime: rec.mime, chunks: rec.chunks.length, startedAt: rec.startedAt, ownsStream: rec.ownsStream }; },
       hasCamera: function () { return !!cam.stream; }, hasScreen: function () { return !!screenStream; },
