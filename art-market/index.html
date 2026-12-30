@@ -2333,17 +2333,32 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
     if (canvas.__key === key) return true;
     var im = cachedImage(src);
     if (!im) { loadImage(src, function (loaded) { if (loaded) drawCharCard(c, src); }); return false; }
+    var needBg = c.bg === 'ivory';
+    var bgIm = needBg ? cachedImage('cardbg.jpg') : null;
+    if (needBg && !bgIm && !canvas.__bgTried) {
+      canvas.__bgTried = true;
+      loadImage('cardbg.jpg', function (loaded) { if (loaded) drawCharCard(c, src); });
+      return false;
+    }
     try {
-      paintCharCard(ctx, c, im);
-      canvas.__key = key;
+      paintCharCard(ctx, c, im, bgIm);
+      canvas.__key = key + (bgIm ? '|bg' : '');
       return true;
     } catch (e) { return false; }
   }
-  function paintCharCard(ctx, c, im) {
+  function paintCharCard(ctx, c, im, bgIm) {
     var pal = BG_COLORS[c.bg] || BG_COLORS.ivory;
-    var g = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
-    g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    if (c.bg === 'ivory' && bgIm) {
+      /* 카드 배경(cardbg.jpg = 첨부 일러스트) 위에 아이보리 크림 워시를 살짝 덮어 글자를 읽기 좋게 */
+      var bw = bgIm.naturalWidth || bgIm.width || 1080, bh = bgIm.naturalHeight || bgIm.height || 1350;
+      var bs = Math.max(CARD_W / bw, CARD_H / bh);
+      ctx.drawImage(bgIm, (CARD_W - bw * bs) / 2, (CARD_H - bh * bs) / 2, bw * bs, bh * bs);
+      ctx.fillStyle = 'rgba(252,248,240,0.80)'; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    } else {
+      var g = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
+      g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    }
     var ink = pal[2], sub = pal[3];
     try {
       var rg = ctx.createRadialGradient(930, 90, 10, 930, 90, 560);
@@ -2426,7 +2441,7 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
     setHTML($('#charcard-meta'), charCardMeta(c));
     setTxt('charcard-sub', '1080×1350 · ' + c.name + ' 프로필 카드 · ' + priceLabel(c.price));
     openScrim('sheet-charcard');
-    var canvas = $('#charcard-canvas'); if (canvas) canvas.__key = '';
+    var canvas = $('#charcard-canvas'); if (canvas) { canvas.__key = ''; canvas.__bgTried = false; }
     resolveSrc(c.img, function (src) { if (src) drawCharCard(c, src); });
     return c;
   }
