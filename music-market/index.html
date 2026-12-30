@@ -57,7 +57,6 @@
   --font-display:"Jua","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --font-num:"Barlow Condensed","JetBrains Mono","Pretendard",monospace;
-  --grain:radial-gradient(rgba(180,90,40,.04) 1px, transparent 1px);
   --on-accent:#ffffff;
   --on-accent-soft:rgba(255,255,255,.92);
 }
@@ -75,7 +74,6 @@
     --shadow-sm:0 1px 2px rgba(0,0,0,.5);
     --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
     --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
-    --grain:radial-gradient(rgba(255,200,160,.035) 1px, transparent 1px);
     --on-accent:#2a1408;
     --on-accent-soft:rgba(42,20,8,.78);
   }
@@ -93,7 +91,6 @@ html[data-theme="dark"]{
   --shadow-sm:0 1px 2px rgba(0,0,0,.5);
   --shadow:0 2px 6px rgba(0,0,0,.45), 0 20px 46px -24px rgba(0,0,0,.9);
   --shadow-lg:0 8px 18px rgba(0,0,0,.5), 0 34px 80px -30px rgba(0,0,0,.95);
-  --grain:radial-gradient(rgba(255,200,160,.035) 1px, transparent 1px);
   --on-accent:#2a1408;
   --on-accent-soft:rgba(42,20,8,.78);
 }
@@ -102,7 +99,7 @@ html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   min-height:100vh;font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--ink);
-  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow-x:hidden;
+  background:var(--bg);overflow-x:hidden;
   padding-bottom:env(safe-area-inset-bottom);
 }
 body.modal-open{overflow:hidden}
@@ -118,7 +115,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 /* ── app frame ───────────────────────────────────────── */
 .app{
   position:relative;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
-  background:var(--bg);background-image:var(--grain);background-size:6px 6px;overflow:clip;
+  background:var(--bg);overflow:clip;
 }
 @media (min-width:760px){
   body{padding:24px 0;background:linear-gradient(160deg,#ffe9d8 0%,#fff6ee 45%,#e2f1fb 100%)}
@@ -131,8 +128,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .topbar{
   position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:calc(9px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left));
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  background:var(--bg);
   border-bottom:1px solid var(--line-2);
 }
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
@@ -156,8 +152,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 /* ── page · views ────────────────────────────────────── */
 .page{flex:1;max-width:480px;width:100%;margin:0 auto;padding:9px max(14px, env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;min-width:0}
 body.has-player .page{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
-.view{display:flex;flex-direction:column;gap:12px;min-width:0;animation:viewIn .28s ease both}
-@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view{display:flex;flex-direction:column;gap:12px;min-width:0}
 .view-head{padding:6px 4px 0}
 .view-title{font-family:var(--font-display);font-weight:400;font-size:22px;letter-spacing:-.01em}
 .view-sub{font-size:12px;color:var(--ink-3);margin-top:2px;font-weight:600}
@@ -448,21 +443,21 @@ body.has-player .page{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
 .tabbar{
   position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:45;width:100%;max-width:480px;
   display:flex;align-items:stretch;gap:2px;padding:6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-  background:color-mix(in srgb, var(--panel) 92%, transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  background:var(--panel);
   border-top:1px solid var(--line-2);
 }
 .tab{
   position:relative;flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   font-size:10.5px;font-weight:800;color:var(--ink-3);border-radius:16px;transition:background .15s,color .15s;
 }
-.tab .ic{font-size:19px;line-height:1;filter:grayscale(.55);opacity:.75}
+.tab .ic{font-size:19px;line-height:1;opacity:.7}
 .tab.is-on{color:var(--peach-2);background:color-mix(in srgb, var(--peach-soft) 70%, transparent)}
-.tab.is-on .ic{filter:none;opacity:1}
+.tab.is-on .ic{opacity:1}
 
 /* ── overlays (sheets) ───────────────────────────────── */
 .scrim{
   position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
-  background:rgba(26,14,8,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  background:rgba(26,14,8,.58);
   opacity:0;pointer-events:none;transition:opacity .18s;
 }
 .scrim.is-on{opacity:1;pointer-events:auto}
@@ -513,7 +508,6 @@ body.has-player .page{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
 body.sheet-open #toast{top:calc(12px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-12px)}
 body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){
-  .view{animation:none}
   .btn,.chip,.tcard{transition:none}
 }
 /* ── 좁은 화면(360px) 상단바 ───────────────────────────── */
@@ -578,7 +572,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     <!-- ══ 탭 1 · 마켓 ═══════════════════════════════════ -->
     <section class="view" id="view-market" data-view="market">
       <div class="cover-hero">
-        <img src="cover.jpg" id="hero-cover" alt="스위트서누 뮤직 마켓 표지">
+        <img src="cover.jpg" id="hero-cover" alt="스위트서누 뮤직 마켓 표지" decoding="async" fetchpriority="high">
         <div class="hero-shade"></div>
         <div class="hero-copy">
           <p class="hero-kicker">INDIE MUSIC MARKET</p>
@@ -589,7 +583,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 
       <div class="my-card" id="my-card">
         <div class="my-ava-wrap">
-          <img id="my-ava" class="my-ava" src="chars/me.jpg" alt="내 프로필 사진">
+          <img id="my-ava" class="my-ava" src="chars/me.jpg" alt="내 프로필 사진" decoding="async">
           <button class="ava-edit" id="ava-change-btn" type="button">프사 변경</button>
           <input type="file" id="my-ava-file" accept="image/*" hidden>
         </div>
@@ -664,7 +658,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
           <span class="panel-note" id="up-cover-name">기본 표지</span>
         </div>
         <div class="cover-row">
-          <img id="up-cover-preview" class="cover-thumb" src="cover.jpg" alt="커버 미리보기">
+          <img id="up-cover-preview" class="cover-thumb" src="cover.jpg" alt="커버 미리보기" loading="lazy" decoding="async">
           <div>
             <label class="btn tiny" for="up-cover">커버 이미지 선택</label>
             <input type="file" id="up-cover" accept="image/*" hidden>
@@ -895,7 +889,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.2.2</b></li>
+          <li><span>버전</span><b id="app-ver">1.2.3</b></li>
           <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -912,7 +906,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 
   <!-- 미니 플레이어 -->
   <div class="player" id="player" hidden>
-    <img class="pl-cover" id="pl-cover" src="cover.jpg" alt="">
+    <img class="pl-cover" id="pl-cover" src="cover.jpg" alt="" loading="lazy" decoding="async">
     <div class="pl-main">
       <p class="pl-title" id="pl-title">–</p>
       <p class="pl-artist" id="pl-artist">–</p>
@@ -940,7 +934,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
-      <div class="buy-track"><img id="buy-cover" src="cover.jpg" alt=""><div><b id="buy-track-title">–</b><small id="buy-track-meta">–</small></div></div>
+      <div class="buy-track"><img id="buy-cover" src="cover.jpg" alt="" loading="lazy" decoding="async"><div><b id="buy-track-title">–</b><small id="buy-track-meta">–</small></div></div>
       <div class="lic-list" id="buy-lic-list">
         <label class="lic-opt" id="buy-opt-personal"><input type="radio" name="buy-lic" id="buy-lic-personal" value="personal" checked><span class="lic-main"><b>개인 소장</b><small>내가 듣고 소장하는 용도</small></span><span class="lic-price" id="buy-price-personal">₩0</span></label>
         <label class="lic-opt" id="buy-opt-commercial"><input type="radio" name="buy-lic" id="buy-lic-commercial" value="commercial"><span class="lic-main"><b>영상 BGM 상업용</b><small>유튜브·영상 배경음악으로 사용 (2×)</small></span><span class="lic-price" id="buy-price-commercial">₩0</span></label>
@@ -964,7 +958,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       <button class="sheet-close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="sheet-body">
-      <div class="buy-track"><img id="tip-cover" src="cover.jpg" alt=""><div><b id="tip-track-title">–</b><small id="tip-track-meta">–</small></div></div>
+      <div class="buy-track"><img id="tip-cover" src="cover.jpg" alt="" loading="lazy" decoding="async"><div><b id="tip-track-title">–</b><small id="tip-track-meta">–</small></div></div>
       <div class="tip-amounts">
         <button class="tip-amt" data-tip="1000" id="tip-1000" type="button">₩1,000</button>
         <button class="tip-amt" data-tip="3000" id="tip-3000" type="button">₩3,000</button>
@@ -1240,7 +1234,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 
 <script>
 /* ═════════════════════════════════════════════════════════════
-   스위트서누 뮤직 마켓 v1.2.2 — app logic
+   스위트서누 뮤직 마켓 v1.2.3 — app logic
    인디 뮤직 업로드 · 판매(모의) · 후원(모의) · 수익 대시보드 · 카드 PNG
    + 정산 계좌 관리(마스킹) · 수수료/세금 자동 계산 · 정산 명세서 PNG
    + 토스·카카오페이 후원 버튼 · 송금 링크 설정(localStorage)
@@ -1249,7 +1243,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   'use strict';
 
   var APP_NAME = '스위트서누 뮤직 마켓';
-  var VERSION = '1.2.2';
+  var VERSION = '1.2.3';
   var APP_URL = 'https://sweetseoun.github.io/music-market/';
   var APP_PATH = 'sweetseoun.github.io/music-market/';
   var HANDLE = '@sweetseoun';
@@ -1652,13 +1646,21 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     } catch (e) { state = freshState(); }
   }
   var persistWarned = false;
+  var persistTimer = null;
   function persist() {
+    if (persistTimer) { clearTimeout(persistTimer); persistTimer = null; }
     try { localStorage.setItem(LS, JSON.stringify(state)); return true; }
     catch (e) {
       if (!persistWarned) { persistWarned = true; toast('저장 공간이 부족해 이번 변경은 임시로만 남아요'); }
       return false;
     }
   }
+  /* 슬라이더처럼 input 이벤트가 연달아 오는 곳의 저장은 180ms 디바운스 */
+  function persistSoon() {
+    if (persistTimer) clearTimeout(persistTimer);
+    persistTimer = setTimeout(function () { persistTimer = null; persist(); }, 180);
+  }
+  function flushPersist() { if (persistTimer) persist(); }
 
   /* ── 미디어 저장소: IndexedDB 우선, 안 되면 data URL / 메모리 ── */
   var mediaCache = {};       // key -> dataUrl (images)
@@ -1826,13 +1828,18 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   function isDark() { return state.settings.theme === 'dark' || (state.settings.theme === 'auto' && prefersDark()); }
   function applyTheme() {
     var t = state.settings.theme || 'auto';
-    document.documentElement.setAttribute('data-theme', t);
+    if (document.documentElement.getAttribute('data-theme') !== t) document.documentElement.setAttribute('data-theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark() ? '#1a1310' : '#fff6ee');
-    $$('#theme-seg button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-theme-opt') === t); });
-    var b = bridge();
-    if (b && b.setTheme) { try { b.setTheme(isDark()); } catch (e) {} }
+    var tc = isDark() ? '#1a1310' : '#fff6ee';
+    if (meta && meta.getAttribute('content') !== tc) meta.setAttribute('content', tc);
+    $$('#theme-seg button').forEach(function (b) { setClass(b, 'is-on', b.getAttribute('data-theme-opt') === t); });
+    if (appliedDark !== isDark()) {
+      appliedDark = isDark();
+      var b = bridge();
+      if (b && b.setTheme) { try { b.setTheme(appliedDark); } catch (e) {} }
+    }
   }
+  var appliedDark = null;
 
   /* ══════════════════════════════════════════════════════════
      플레이어 — 내장 비트(Web Audio 합성) + 내 음원(<audio>)
@@ -1956,7 +1963,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       finishPlayback();
       return;
     }
-    updatePlayerUI();
+    /* 250ms마다 부르는 tick — 진행 바·시간 글자만 가볍게 갱신한다(카드 목록·innerHTML 건드리지 않음) */
+    updatePlayerProgress();
   }
   function finishPlayback() {
     stopInternal(true);
@@ -2027,32 +2035,69 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     updatePlayerUI();
     renderMarket();
   }
-  function updatePlayerUI() {
-    var el = $('#player'); if (!el) return;
-    if (!player.trackId) { el.hidden = true; document.body.classList.remove('has-player'); return; }
-    var t = getTrack(player.trackId);
-    if (!t) { el.hidden = true; document.body.classList.remove('has-player'); return; }
-    el.hidden = false;
-    document.body.classList.add('has-player');
-    var cov = $('#pl-cover'); if (cov) cov.src = trackCoverSrc(t);
-    var tt = $('#pl-title'); if (tt) tt.textContent = t.title;
-    var ta = $('#pl-artist'); if (ta) ta.textContent = t.artist + ' · ' + t.genre;
+  /* 곡 카드 하나만 골라 찾는다(전체 카드 순회 제거) */
+  function cardEl(id) {
+    var host = $('#track-list'); if (!host) return null;
+    var cards = host.querySelectorAll('.tcard');
+    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute('data-id') === id) return cards[i];
+    return null;
+  }
+  /* 카드 안의 재생 횟수·좋아요 수만 제자리에서 갱신 */
+  function refreshCardMeta(card, id) {
+    if (!card) return;
+    var t = getTrack(id); if (!t) return;
+    var m = card.querySelector('.tmeta');
+    if (m) { var mt = '▶ ' + fmtNum(t.plays) + ' · ♥ ' + fmtNum(t.likes) + ' · ' + (t.price > 0 ? won(t.price) : '무료'); if (m.textContent !== mt) m.textContent = mt; }
+    var lb = card.querySelector('[data-act="like"]');
+    if (lb) {
+      if (lb.textContent !== '♥ ' + fmtNum(t.likes)) lb.textContent = '♥ ' + fmtNum(t.likes);
+      setClass(lb, 'is-on', !!t.liked);
+    }
+  }
+  function setCardPlaying(id, on) {
+    var card = cardEl(id); if (!card) return;
+    setClass(card, 'is-playing', !!on);
+    var b = card.querySelector('[data-act="play"]');
+    if (b) { setClass(b, 'is-playing', !!on); var bt = on ? '⏸ 일시정지' : '▶ 미리 듣기'; if (b.textContent !== bt) b.textContent = bt; }
+    var pb = card.querySelector('.tplay-badge'); if (pb) { var pt = on ? '❚❚' : '▶'; if (pb.textContent !== pt) pb.textContent = pt; }
+    refreshCardMeta(card, id);
+  }
+  /* 진행 바·시간·재생 버튼 글자만 갱신 (playerTick 이 250ms마다 호출) */
+  function updatePlayerProgress() {
     var dur = player.dur > 0 ? player.dur : SYNTH_DUR;
     var pct = clamp((player.pos / dur) * 100, 0, 100);
-    var fill = $('#pl-fill'); if (fill) fill.style.width = pct.toFixed(1) + '%';
-    var tm = $('#pl-time'); if (tm) tm.textContent = mmss(player.pos);
-    var du = $('#pl-dur'); if (du) du.textContent = mmss(dur);
-    var tg = $('#pl-toggle'); if (tg) tg.textContent = player.playing ? '⏸' : '▶';
-    $$('#track-list [data-act="play"]').forEach(function (b) {
-      var card = b.closest ? b.closest('.tcard') : null;
-      var id = card ? card.getAttribute('data-id') : '';
-      var on = id === player.trackId && player.playing;
-      b.classList.toggle('is-playing', on);
-      b.textContent = on ? '⏸ 일시정지' : '▶ 미리 듣기';
-    });
-    $$('#track-list .tcard').forEach(function (c) {
-      c.classList.toggle('is-playing', c.getAttribute('data-id') === player.trackId && player.playing);
-    });
+    var fill = $('#pl-fill');
+    if (fill) { var w = pct.toFixed(1) + '%'; if (fill.style.width !== w) fill.style.width = w; }
+    setText('#pl-time', mmss(player.pos));
+    setText('#pl-dur', mmss(dur));
+    setText('#pl-toggle', player.playing ? '⏸' : '▶');
+  }
+  var playerUiTrackId = null, playerUiPlaying = false;
+  function updatePlayerUI() {
+    var el = $('#player'); if (!el) return;
+    var t = player.trackId ? getTrack(player.trackId) : null;
+    if (!t) {
+      if (!el.hidden) el.hidden = true;
+      setClass(document.body, 'has-player', false);
+      if (playerUiTrackId) setCardPlaying(playerUiTrackId, false);
+      playerUiTrackId = null; playerUiPlaying = false;
+      return;
+    }
+    if (el.hidden) el.hidden = false;
+    setClass(document.body, 'has-player', true);
+    /* 곡이 바뀔 때만 커버·제목·아티스트를 다시 쓴다 */
+    if (playerUiTrackId !== t.id) {
+      var cov = $('#pl-cover'); var cs = trackCoverSrc(t); if (cov && cov.getAttribute('src') !== cs) cov.src = cs;
+      setText('#pl-title', t.title);
+      setText('#pl-artist', t.artist + ' · ' + t.genre);
+    }
+    var playing = !!player.playing;
+    if (playerUiTrackId !== t.id || playerUiPlaying !== playing) {
+      if (playerUiTrackId && playerUiTrackId !== t.id) setCardPlaying(playerUiTrackId, false);
+      playerUiTrackId = t.id; playerUiPlaying = playing;
+      setCardPlaying(t.id, playing);
+    }
+    updatePlayerProgress();
   }
   function advancePlayer(sec) {
     sec = Number(sec) || 0;
@@ -2103,12 +2148,32 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   var activeTab = 'market';
   var genreFilter = '전체';
 
+  /* 렌더 캐시: 내용 서명이 그대로면 innerHTML·Canvas를 다시 만들지 않는다 */
+  var renderSig = {};
+  var searchTimer = null, settleTimer = null;
+  function sigChanged(key, val) {
+    if (renderSig[key] === val) return false;
+    renderSig[key] = val;
+    return true;
+  }
+  /* 값이 다를 때만 글자를 바꾼다(불필요한 DOM 변경·리플로우 방지) */
+  function setText(el, v) {
+    if (typeof el === 'string') el = $(el);
+    if (el && el.textContent !== v) el.textContent = v;
+    return el;
+  }
+  function setClass(el, cls, on) {
+    if (el && el.classList.contains(cls) !== !!on) el.classList.toggle(cls, !!on);
+  }
+  /* 이미지 주소(data URL · idb 참조 · 파일명)를 짧은 서명으로 — 길이와 끝부분으로 구분 */
+  function mediaSig(s) { s = String(s == null ? '' : s); return s.length + ':' + s.slice(-24); }
+
   function renderProfile() {
-    var nm = $('#my-name'); if (nm) nm.textContent = state.me.name;
-    var hd = $('#my-handle'); if (hd) hd.textContent = HANDLE;
-    var bio = $('#my-bio'); if (bio) bio.textContent = state.me.bio || '한 줄 소개를 편집해 보세요';
-    var av = $('#my-ava'); if (av) av.src = avatarSrc();
-    var hc = $('#hero-cover'); if (hc) hc.src = coverSrc();
+    setText('#my-name', state.me.name);
+    setText('#my-handle', HANDLE);
+    setText('#my-bio', state.me.bio || '한 줄 소개를 편집해 보세요');
+    var av = $('#my-ava'); var asrc = avatarSrc(); if (av && av.getAttribute('src') !== asrc) av.src = asrc;
+    var hc = $('#hero-cover'); var csrc = coverSrc(); if (hc && hc.getAttribute('src') !== csrc) hc.src = csrc;
   }
 
   function trackCardHtml(t) {
@@ -2128,7 +2193,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     return '' +
       '<article class="tcard' + (t.mine ? ' is-mine' : '') + (playing ? ' is-playing' : '') + '" data-id="' + esc(t.id) + '">' +
         '<div class="thead">' +
-          '<div class="tcover"><img src="' + esc(cover) + '" alt="' + esc(t.title) + ' 커버" loading="lazy"><span class="tplay-badge" aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span></div>' +
+          '<div class="tcover"><img src="' + esc(cover) + '" alt="' + esc(t.title) + ' 커버" loading="lazy" decoding="async"><span class="tplay-badge" aria-hidden="true">' + (playing ? '❚❚' : '▶') + '</span></div>' +
           '<div class="tmain">' +
             '<div class="ttop"><b class="ttitle">' + esc(t.title) + '</b>' + badges + '</div>' +
             '<p class="tartist">' + esc(t.artist) + mood + '</p>' +
@@ -2163,47 +2228,55 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       return hay.indexOf(q) >= 0;
     });
     var host = $('#track-list'); if (!host) return;
-    host.innerHTML = list.map(trackCardHtml).join('');
-    var cnt = $('#mkt-count'); if (cnt) cnt.textContent = list.length + '곡';
+    /* 재생 횟수·좋아요는 카드 안에서 부분 갱신하므로 서명에서 뺀다 */
+    var sigParts = [];
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      sigParts.push([t.id, t.title, t.artist, t.genre, t.price, t.desc || '', (t.mood || []).join(','), mediaSig(trackCoverSrc(t)), t.link || '', t.mine ? 1 : 0].join('~'));
+    }
+    if (sigChanged('market', sigParts.join('|'))) host.innerHTML = list.map(trackCardHtml).join('');
+    setText('#mkt-count', list.length + '곡');
     var emp = $('#track-empty'); if (emp) emp.hidden = list.length > 0;
     $$('#genre-chips [data-genre]').forEach(function (b) {
-      b.classList.toggle('is-on', b.getAttribute('data-genre') === genreFilter);
+      setClass(b, 'is-on', b.getAttribute('data-genre') === genreFilter);
     });
   }
 
   function renderRevenue() {
     var st = streamRevenue(), sa = salesRevenue(), ti = tipsRevenue(), tot = totalRevenue(), avail = availableRevenue();
-    function set(id, v) { var el = $(id); if (el) el.textContent = v; }
-    set('#rev-total', won(tot));
-    set('#rev-stream', won(st));
-    set('#rev-sales', won(sa));
-    set('#rev-tips', won(ti));
-    set('#rev-sales-sub', state.purchases.length + '건');
-    set('#rev-tips-sub', state.tips.length + '건');
-    set('#rev-stream-sub', '재생 ' + fmtNum(state.stats.playsTotal) + '회 × ₩' + STREAM_RATE);
-    set('#payout-avail', '출금 가능 ' + won(avail));
-    var sub = $('#rev-sub'); if (sub) sub.textContent = '데모 · 정산 시뮬레이션 모드 — 실제 결제·정산은 서버/PG 연동 후 반영돼요';
+    setText('#rev-total', won(tot));
+    setText('#rev-stream', won(st));
+    setText('#rev-sales', won(sa));
+    setText('#rev-tips', won(ti));
+    setText('#rev-sales-sub', state.purchases.length + '건');
+    setText('#rev-tips-sub', state.tips.length + '건');
+    setText('#rev-stream-sub', '재생 ' + fmtNum(state.stats.playsTotal) + '회 × ₩' + STREAM_RATE);
+    setText('#payout-avail', '출금 가능 ' + won(avail));
+    setText('#rev-sub', '데모 · 정산 시뮬레이션 모드 — 실제 결제·정산은 서버/PG 연동 후 반영돼요');
 
-    // 차트
+    // 차트 — 7일 값이 그대로면 SVG를 다시 만들지 않는다
     var days = last7();
     var vals = days.map(function (d) { return dailyTotal(d.key); });
-    var max = Math.max.apply(null, vals.concat([1]));
-    var baseY = 118, plotH = 84, barW = 24, gap = 18, x0 = 22;
-    var parts = ['<line class="ch-base" x1="12" y1="' + baseY + '" x2="308" y2="' + baseY + '"/>'];
-    days.forEach(function (d, i) {
-      var v = vals[i];
-      var h = v > 0 ? Math.max(4, Math.round(v / max * plotH)) : 3;
-      var x = x0 + i * (barW + gap), y = baseY - h;
-      var cls = 'ch-bar' + (v <= 0 ? ' zero' : '') + (d.today ? ' is-today' : '');
-      parts.push('<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" data-date="' + d.key + '" data-amt="' + v + '"/>');
-      if (v > 0) parts.push('<text class="ch-val" x="' + (x + barW / 2) + '" y="' + (y - 4) + '" text-anchor="middle">' + esc(compactWon(v)) + '</text>');
-      parts.push('<text class="ch-label" x="' + (x + barW / 2) + '" y="137" text-anchor="middle">' + (d.today ? '오늘' : d.label) + '</text>');
-    });
-    var svg = $('#rev-chart'); if (svg) svg.innerHTML = parts.join('');
+    var chartSig = days.map(function (d) { return d.key + (d.today ? '*' : ''); }).join(',') + '|' + vals.join(',');
+    if (sigChanged('revChart', chartSig)) {
+      var max = Math.max.apply(null, vals.concat([1]));
+      var baseY = 118, plotH = 84, barW = 24, gap = 18, x0 = 22;
+      var parts = ['<line class="ch-base" x1="12" y1="' + baseY + '" x2="308" y2="' + baseY + '"/>'];
+      days.forEach(function (d, i) {
+        var v = vals[i];
+        var h = v > 0 ? Math.max(4, Math.round(v / max * plotH)) : 3;
+        var x = x0 + i * (barW + gap), y = baseY - h;
+        var cls = 'ch-bar' + (v <= 0 ? ' zero' : '') + (d.today ? ' is-today' : '');
+        parts.push('<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" data-date="' + d.key + '" data-amt="' + v + '"/>');
+        if (v > 0) parts.push('<text class="ch-val" x="' + (x + barW / 2) + '" y="' + (y - 4) + '" text-anchor="middle">' + esc(compactWon(v)) + '</text>');
+        parts.push('<text class="ch-label" x="' + (x + barW / 2) + '" y="137" text-anchor="middle">' + (d.today ? '오늘' : d.label) + '</text>');
+      });
+      var svg = $('#rev-chart'); if (svg) svg.innerHTML = parts.join('');
+    }
     var total7 = vals.reduce(function (a, b) { return a + b; }, 0);
-    set('#chart-note', '7일 합계 ' + won(total7));
+    setText('#chart-note', '7일 합계 ' + won(total7));
 
-    // 최근 내역
+    // 최근 내역 — 내용이 바뀔 때만 다시 그린다
     var ledger = [];
     state.purchases.forEach(function (p) {
       ledger.push({ kind: 'sale', ico: '💳', title: p.title, sub: licById(p.license).name + ' · ' + p.date, amt: p.price, ts: p.ts });
@@ -2212,37 +2285,44 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       ledger.push({ kind: 'tip', ico: '💝', title: p.title, sub: '후원(팁) · ' + p.date, amt: p.amount, ts: p.ts });
     });
     ledger.sort(function (a, b) { return b.ts - a.ts; });
-    var ll = $('#ledger-list');
-    if (ll) {
-      if (!ledger.length) ll.innerHTML = '<li class="led-empty">아직 판매·후원 내역이 없어요.<br>마켓에서 곡을 구매하거나 후원하면 여기에 쌓여요.</li>';
-      else ll.innerHTML = ledger.map(function (x) {
-        return '<li class="led-item ' + x.kind + '"><span class="led-ico" aria-hidden="true">' + x.ico + '</span>' +
-          '<div class="led-main"><p class="led-title">' + esc(x.title) + '</p><p class="led-sub">' + esc(x.sub) + '</p></div>' +
-          '<b class="led-amt">+' + won(x.amt) + '</b></li>';
-      }).join('');
+    var ledgerSig = ledger.map(function (x) { return [x.kind, x.title, x.sub, x.amt, x.ts].join('~'); }).join('|');
+    if (sigChanged('revLedger', ledgerSig)) {
+      var ll = $('#ledger-list');
+      if (ll) {
+        if (!ledger.length) ll.innerHTML = '<li class="led-empty">아직 판매·후원 내역이 없어요.<br>마켓에서 곡을 구매하거나 후원하면 여기에 쌓여요.</li>';
+        else ll.innerHTML = ledger.map(function (x) {
+          return '<li class="led-item ' + x.kind + '"><span class="led-ico" aria-hidden="true">' + x.ico + '</span>' +
+            '<div class="led-main"><p class="led-title">' + esc(x.title) + '</p><p class="led-sub">' + esc(x.sub) + '</p></div>' +
+            '<b class="led-amt">+' + won(x.amt) + '</b></li>';
+        }).join('');
+      }
     }
-    set('#ledger-count', ledger.length + '건');
+    setText('#ledger-count', ledger.length + '건');
 
-    var pl = $('#payout-list');
-    if (pl) {
-      if (!state.payouts.length) pl.innerHTML = '<li class="led-empty">아직 정산 요청이 없어요.</li>';
-      else pl.innerHTML = state.payouts.slice().sort(function (a, b) { return b.ts - a.ts; }).map(function (p) {
-        var stIdx = PAY_STATUSES.indexOf(p.status); if (stIdx < 0) stIdx = 0;
-        var stCls = stIdx === 2 ? ' is-done' : (stIdx === 1 ? ' is-review' : '');
-        var nextLabel = stIdx === 0 ? '검토중으로' : (stIdx === 1 ? '완료(모의)로' : '');
-        return '<li class="led-item pay-item" data-pay-id="' + esc(p.id) + '">' +
-          '<span class="led-ico" aria-hidden="true">🏦</span>' +
-          '<div class="led-main">' +
-            '<p class="led-title">정산 요청 (데모) <span class="pay-status' + stCls + '">' + esc(p.status) + '</span></p>' +
-            '<p class="led-sub">' + esc(p.date) + ' · ' + esc(payoutWhere(p)) + ' · 입금 없음</p>' +
-            '<p class="led-sub">총 ' + won(p.amount) + ' → 실수령 ' + won(p.net) + ' · 예정일 ' + esc(p.dueDate) + '</p>' +
-            '<div class="pay-acts">' +
-              (nextLabel ? '<button class="link-btn" type="button" data-pact="status">' + nextLabel + '</button>' : '') +
-              '<button class="link-btn warm" type="button" data-pact="statement">정산 명세서</button>' +
+    var pays = state.payouts.slice().sort(function (a, b) { return b.ts - a.ts; });
+    var paySig = pays.map(function (p) { return [p.id, p.status, p.amount, p.net, p.dueDate, p.date, payoutWhere(p)].join('~'); }).join('|');
+    if (sigChanged('revPayouts', paySig)) {
+      var pl = $('#payout-list');
+      if (pl) {
+        if (!pays.length) pl.innerHTML = '<li class="led-empty">아직 정산 요청이 없어요.</li>';
+        else pl.innerHTML = pays.map(function (p) {
+          var stIdx = PAY_STATUSES.indexOf(p.status); if (stIdx < 0) stIdx = 0;
+          var stCls = stIdx === 2 ? ' is-done' : (stIdx === 1 ? ' is-review' : '');
+          var nextLabel = stIdx === 0 ? '검토중으로' : (stIdx === 1 ? '완료(모의)로' : '');
+          return '<li class="led-item pay-item" data-pay-id="' + esc(p.id) + '">' +
+            '<span class="led-ico" aria-hidden="true">🏦</span>' +
+            '<div class="led-main">' +
+              '<p class="led-title">정산 요청 (데모) <span class="pay-status' + stCls + '">' + esc(p.status) + '</span></p>' +
+              '<p class="led-sub">' + esc(p.date) + ' · ' + esc(payoutWhere(p)) + ' · 입금 없음</p>' +
+              '<p class="led-sub">총 ' + won(p.amount) + ' → 실수령 ' + won(p.net) + ' · 예정일 ' + esc(p.dueDate) + '</p>' +
+              '<div class="pay-acts">' +
+                (nextLabel ? '<button class="link-btn" type="button" data-pact="status">' + nextLabel + '</button>' : '') +
+                '<button class="link-btn warm" type="button" data-pact="statement">정산 명세서</button>' +
+              '</div>' +
             '</div>' +
-          '</div>' +
-          '<b class="led-amt small">' + won(p.amount) + '</b></li>';
-      }).join('');
+            '<b class="led-amt small">' + won(p.amount) + '</b></li>';
+        }).join('');
+      }
     }
     renderSettleUI();
     renderLinksUI();
@@ -2253,8 +2333,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var t = donateUrl('toss'), k = donateUrl('kakaopay');
     var set = function (id, v, on) {
       var el = $(id); if (!el) return;
-      el.textContent = v;
-      if (el.parentNode) el.parentNode.classList.toggle('is-on', !!on);
+      setText(el, v);
+      if (el.parentNode) setClass(el.parentNode, 'is-on', !!on);
     };
     set('#link-status-toss', t ? ('설정됨 · ' + shortLink(t)) : '미설정 · 링크 입력 필요', !!t);
     set('#link-status-kakaopay', k ? ('설정됨 · ' + shortLink(k)) : '미설정 · 링크 입력 필요', !!k);
@@ -2265,44 +2345,50 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var def = defaultAccount();
     var host = $('#acc-list');
     if (host) {
-      host.innerHTML = list.map(function (a) {
-        var isDef = !!def && def.id === a.id;
-        var show = !!revealedAccounts[a.id];
-        var armed = armedAccId === a.id;
-        var bits = [a.owner ? ('예금주 ' + a.owner) : '예금주 미입력'];
-        if (a.kind === '법인') bits.push('법인(주식회사 스위트서누)');
-        else if (a.kind) bits.push(a.kind);
-        if (a.memo) bits.push(a.memo);
-        return '<li class="acc-card' + (isDef ? ' is-default' : '') + '" data-acc-id="' + esc(a.id) + '">' +
-          '<div class="acc-top"><b class="acc-bank">' + esc(accBankLabel(a)) + '</b>' +
-            (isDef ? '<span class="badge peach">기본 정산 계좌</span>' : '') +
-            '<span class="badge">' + esc(a.kind || '개인') + '</span></div>' +
-          '<p class="acc-num" data-acc-num>' + esc(show ? a.number : maskAccount(a.number)) + '</p>' +
-          '<p class="acc-sub">' + esc(bits.join(' · ')) + '</p>' +
-          '<div class="acc-acts">' +
-            '<button class="link-btn" type="button" data-aact="reveal">' + (show ? '번호 숨기기' : '번호 보기') + '</button>' +
-            (isDef ? '' : '<button class="link-btn warm" type="button" data-aact="default">기본 지정</button>') +
-            '<button class="link-btn" type="button" data-aact="edit">수정</button>' +
-            '<button class="link-btn danger' + (armed ? ' is-armed' : '') + '" type="button" data-aact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
-          '</div>' +
-        '</li>';
-      }).join('');
+      var sig = [def ? def.id : '', armedAccId || ''].join('#') + '|';
+      list.forEach(function (a) {
+        sig += [a.id, a.bank, a.bankName || '', a.owner || '', a.number, a.kind || '', a.memo || '', revealedAccounts[a.id] ? 1 : 0].join('~') + '|';
+      });
+      if (sigChanged('accs', sig)) {
+        host.innerHTML = list.map(function (a) {
+          var isDef = !!def && def.id === a.id;
+          var show = !!revealedAccounts[a.id];
+          var armed = armedAccId === a.id;
+          var bits = [a.owner ? ('예금주 ' + a.owner) : '예금주 미입력'];
+          if (a.kind === '법인') bits.push('법인(주식회사 스위트서누)');
+          else if (a.kind) bits.push(a.kind);
+          if (a.memo) bits.push(a.memo);
+          return '<li class="acc-card' + (isDef ? ' is-default' : '') + '" data-acc-id="' + esc(a.id) + '">' +
+            '<div class="acc-top"><b class="acc-bank">' + esc(accBankLabel(a)) + '</b>' +
+              (isDef ? '<span class="badge peach">기본 정산 계좌</span>' : '') +
+              '<span class="badge">' + esc(a.kind || '개인') + '</span></div>' +
+            '<p class="acc-num" data-acc-num>' + esc(show ? a.number : maskAccount(a.number)) + '</p>' +
+            '<p class="acc-sub">' + esc(bits.join(' · ')) + '</p>' +
+            '<div class="acc-acts">' +
+              '<button class="link-btn" type="button" data-aact="reveal">' + (show ? '번호 숨기기' : '번호 보기') + '</button>' +
+              (isDef ? '' : '<button class="link-btn warm" type="button" data-aact="default">기본 지정</button>') +
+              '<button class="link-btn" type="button" data-aact="edit">수정</button>' +
+              '<button class="link-btn danger' + (armed ? ' is-armed' : '') + '" type="button" data-aact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+      }
     }
-    var cnt = $('#acc-count'); if (cnt) cnt.textContent = list.length + '/' + MAX_ACCOUNTS;
+    setText('#acc-count', list.length + '/' + MAX_ACCOUNTS);
     var emp = $('#acc-empty'); if (emp) emp.hidden = list.length > 0;
     var pa = $('#payout-acct');
     if (pa) {
       if (def) {
-        pa.classList.remove('is-empty');
-        pa.innerHTML = '기본 정산 계좌 · <b>' + esc(accBankLabel(def)) + ' ' + esc(maskAccount(def.number)) + '</b>' + (def.owner ? ' (' + esc(def.owner) + ')' : '');
+        setClass(pa, 'is-empty', false);
+        var paHtml = '기본 정산 계좌 · <b>' + esc(accBankLabel(def)) + ' ' + esc(maskAccount(def.number)) + '</b>' + (def.owner ? ' (' + esc(def.owner) + ')' : '');
+        if (sigChanged('payoutAcct', 'h:' + paHtml)) pa.innerHTML = paHtml;
       } else {
-        pa.classList.add('is-empty');
-        pa.textContent = '기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요';
+        setClass(pa, 'is-empty', true);
+        setText(pa, '기본 정산 계좌가 없어요 — 정산 계좌를 먼저 등록해 주세요');
       }
     }
-    var sn = $('#studio-acc-note'); if (sn) sn.textContent = def ? (accBankLabel(def) + ' · ' + list.length + '개') : '미등록';
-    var sl = $('#studio-acc-line');
-    if (sl) sl.textContent = def ? (accBankLabel(def) + ' ' + maskAccount(def.number) + (def.owner ? ' · 예금주 ' + def.owner : '') + ' (기본 정산 계좌)') : '등록된 정산 계좌가 없어요. 계좌를 등록하면 정산 요청에 자동으로 쓰여요.';
+    setText('#studio-acc-note', def ? (accBankLabel(def) + ' · ' + list.length + '개') : '미등록');
+    setText('#studio-acc-line', def ? (accBankLabel(def) + ' ' + maskAccount(def.number) + (def.owner ? ' · 예금주 ' + def.owner : '') + ' (기본 정산 계좌)') : '등록된 정산 계좌가 없어요. 계좌를 등록하면 정산 요청에 자동으로 쓰여요.');
     var ab = $('#acc-add-btn'); if (ab) ab.disabled = false;
   }
 
@@ -2310,22 +2396,21 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var cfg = settleConfig();
     var rEl = $('#fee-rate');
     if (rEl && Number(rEl.value) !== Number(cfg.feeRate)) rEl.value = String(cfg.feeRate);
-    var rv = $('#fee-rate-v'); if (rv) rv.textContent = fmtRate(cfg.feeRate) + '%';
-    $$('#fee-chips [data-fee]').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-fee')) === Number(cfg.feeRate)); });
-    $$('#wh-seg [data-wh]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-wh') === cfg.whKind); });
-    var vc = $('#vat-chk'); if (vc) vc.checked = !!cfg.vat;
+    setText('#fee-rate-v', fmtRate(cfg.feeRate) + '%');
+    $$('#fee-chips [data-fee]').forEach(function (b) { setClass(b, 'is-on', Number(b.getAttribute('data-fee')) === Number(cfg.feeRate)); });
+    $$('#wh-seg [data-wh]').forEach(function (b) { setClass(b, 'is-on', b.getAttribute('data-wh') === cfg.whKind); });
+    var vc = $('#vat-chk'); if (vc && vc.checked !== !!cfg.vat) vc.checked = !!cfg.vat;
     var c = settleCalc(availableRevenue(), cfg);
-    var set = function (id, v) { var el = $(id); if (el) el.textContent = v; };
-    set('#st-gross', won(c.gross));
-    set('#st-fee-rate', fmtRate(c.feeRate) + '%');
-    set('#st-fee', '-' + won(c.fee));
-    set('#st-vat', c.vatOn ? ('-' + won(c.vat)) : '미적용');
-    var vr = $('#st-vat-row'); if (vr) vr.classList.toggle('is-off', !c.vatOn);
-    set('#st-vat-rate', VAT_RATE + '%');
-    set('#st-wh-rate', fmtRate(c.whRate) + '%');
-    set('#st-wh-kind', c.whKind);
-    set('#st-wh', '-' + won(c.wh));
-    set('#st-net', won(c.net));
+    setText('#st-gross', won(c.gross));
+    setText('#st-fee-rate', fmtRate(c.feeRate) + '%');
+    setText('#st-fee', '-' + won(c.fee));
+    setText('#st-vat', c.vatOn ? ('-' + won(c.vat)) : '미적용');
+    var vr = $('#st-vat-row'); if (vr) setClass(vr, 'is-off', !c.vatOn);
+    setText('#st-vat-rate', VAT_RATE + '%');
+    setText('#st-wh-rate', fmtRate(c.whRate) + '%');
+    setText('#st-wh-kind', c.whKind);
+    setText('#st-wh', '-' + won(c.wh));
+    setText('#st-net', won(c.net));
   }
 
   function updateCalc() {
@@ -2333,73 +2418,84 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     if (!pEl || !sEl || !prEl) return null;
     var plays = Number(pEl.value) || 0, sales = Number(sEl.value) || 0, price = Number(prEl.value) || 0;
     var st = plays * STREAM_RATE, sa = sales * price, total = st + sa;
-    var v1 = $('#calc-plays-v'), v2 = $('#calc-sales-v'), v3 = $('#calc-price-v');
-    if (v1) v1.textContent = fmtNum(plays) + '회';
-    if (v2) v2.textContent = fmtNum(sales) + '곡';
-    if (v3) v3.textContent = won(price);
-    var cs = $('#calc-stream'); if (cs) cs.textContent = '스트리밍 ' + won(st);
-    var csa = $('#calc-sales-amt'); if (csa) csa.textContent = '판매 ' + won(sa);
-    var ct = $('#calc-total'); if (ct) ct.textContent = won(total);
+    setText('#calc-plays-v', fmtNum(plays) + '회');
+    setText('#calc-sales-v', fmtNum(sales) + '곡');
+    setText('#calc-price-v', won(price));
+    setText('#calc-stream', '스트리밍 ' + won(st));
+    setText('#calc-sales-amt', '판매 ' + won(sa));
+    setText('#calc-total', won(total));
     return { plays: plays, sales: sales, price: price, stream: st, salesAmt: sa, total: total };
   }
 
   function renderStudio() {
-    // 내가 올린 곡
+    // 내가 올린 곡 — 목록이 그대로면 다시 그리지 않는다
     var mine = state.tracks.slice().sort(function (a, b) { return b.ts - a.ts; });
     var ml = $('#my-tracks');
     if (ml) {
-      ml.innerHTML = mine.map(function (t) {
-        var armed = armedDelId === t.id;
-        return '<li class="mine-item" data-id="' + esc(t.id) + '">' +
-          '<div class="tcover" style="width:52px;height:52px;border-radius:13px"><img src="' + esc(trackCoverSrc(viewOf(t))) + '" alt="" loading="lazy"></div>' +
-          '<div class="mine-main">' +
-            '<p class="mine-title">' + esc(t.title) + '</p>' +
-            '<p class="mine-meta">' + esc(t.genre) + ' · ' + (t.price > 0 ? won(t.price) : '무료') + ' · ▶ ' + fmtNum(t.plays || 0) + ' · ' + esc(t.date) + '</p>' +
-            '<div class="mine-acts">' +
-              '<button class="link-btn" type="button" data-mact="edit">수정</button>' +
-              '<button class="link-btn warm" type="button" data-mact="price">가격 변경</button>' +
-              '<button class="link-btn danger' + (armed ? ' is-armed' : '') + '" type="button" data-mact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
+      var mineSig = mediaSig(coverSrc()) + '|' + mine.map(function (t) {
+        return [t.id, t.title, t.genre, t.price, t.plays || 0, t.date, mediaSig(trackCoverSrc(viewOf(t))), armedDelId === t.id ? 1 : 0].join('~');
+      }).join('|');
+      if (sigChanged('studioMine', mineSig)) {
+        ml.innerHTML = mine.map(function (t) {
+          var armed = armedDelId === t.id;
+          return '<li class="mine-item" data-id="' + esc(t.id) + '">' +
+            '<div class="tcover" style="width:52px;height:52px;border-radius:13px"><img src="' + esc(trackCoverSrc(viewOf(t))) + '" alt="" loading="lazy" decoding="async"></div>' +
+            '<div class="mine-main">' +
+              '<p class="mine-title">' + esc(t.title) + '</p>' +
+              '<p class="mine-meta">' + esc(t.genre) + ' · ' + (t.price > 0 ? won(t.price) : '무료') + ' · ▶ ' + fmtNum(t.plays || 0) + ' · ' + esc(t.date) + '</p>' +
+              '<div class="mine-acts">' +
+                '<button class="link-btn" type="button" data-mact="edit">수정</button>' +
+                '<button class="link-btn warm" type="button" data-mact="price">가격 변경</button>' +
+                '<button class="link-btn danger' + (armed ? ' is-armed' : '') + '" type="button" data-mact="del">' + (armed ? '정말 삭제?' : '삭제') + '</button>' +
+              '</div>' +
             '</div>' +
-          '</div>' +
-        '</li>';
-      }).join('');
+          '</li>';
+        }).join('');
+      }
     }
-    var me = $('#mine-count'); if (me) me.textContent = mine.length + '곡';
+    setText('#mine-count', mine.length + '곡');
     var mte = $('#my-tracks-empty'); if (mte) mte.hidden = mine.length > 0;
 
     // 구매한 곡
     var bought = state.purchases.slice().sort(function (a, b) { return b.ts - a.ts; });
     var bl = $('#bought-list');
     if (bl) {
-      bl.innerHTML = bought.map(function (p) {
-        return '<li class="led-item" data-bid="' + esc(p.trackId) + '">' +
-          '<span class="led-ico" aria-hidden="true">🎵</span>' +
-          '<div class="led-main"><p class="led-title">' + esc(p.title) + '</p><p class="led-sub">' + esc(licById(p.license).name) + ' · ' + esc(p.date) + '</p></div>' +
-          '<b class="led-amt small">' + won(p.price) + '</b>' +
-          '<button class="link-btn" type="button" data-bact="play" data-id="' + esc(p.trackId) + '">▶</button>' +
-          '<button class="link-btn warm" type="button" data-bact="download" data-id="' + esc(p.trackId) + '">⬇ 다운로드</button>' +
-        '</li>';
-      }).join('');
+      var boughtSig = bought.map(function (p) { return [p.id || '', p.trackId, p.title, p.license, p.price, p.date, p.ts].join('~'); }).join('|');
+      if (sigChanged('studioBought', boughtSig)) {
+        bl.innerHTML = bought.map(function (p) {
+          return '<li class="led-item" data-bid="' + esc(p.trackId) + '">' +
+            '<span class="led-ico" aria-hidden="true">🎵</span>' +
+            '<div class="led-main"><p class="led-title">' + esc(p.title) + '</p><p class="led-sub">' + esc(licById(p.license).name) + ' · ' + esc(p.date) + '</p></div>' +
+            '<b class="led-amt small">' + won(p.price) + '</b>' +
+            '<button class="link-btn" type="button" data-bact="play" data-id="' + esc(p.trackId) + '">▶</button>' +
+            '<button class="link-btn warm" type="button" data-bact="download" data-id="' + esc(p.trackId) + '">⬇ 다운로드</button>' +
+          '</li>';
+        }).join('');
+      }
     }
-    var bc = $('#bought-count'); if (bc) bc.textContent = bought.length + '곡';
+    setText('#bought-count', bought.length + '곡');
     var be = $('#bought-empty'); if (be) be.hidden = bought.length > 0;
 
     // 카드 종류 seg
     var kind = state.settings.cardKind || 'album';
-    $$('#card-kind button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-kind') === kind); });
+    $$('#card-kind button').forEach(function (b) { setClass(b, 'is-on', b.getAttribute('data-kind') === kind); });
 
-    // 카드에 담을 곡 select
+    // 카드에 담을 곡 select — 곡 목록(제목·아티스트)이 그대로면 그 선택을 유지한 채 건드리지 않는다
     var sel = $('#card-track');
     if (sel) {
       var all = marketTracks();
-      var cur = sel.value;
-      sel.innerHTML = all.map(function (t) {
-        return '<option value="' + esc(t.id) + '">' + esc(t.title) + ' — ' + esc(t.artist) + (t.mine ? ' (내 곡)' : '') + '</option>';
-      }).join('');
-      var exists = all.some(function (t) { return t.id === cur; });
-      if (exists) sel.value = cur; else if (all.length) sel.value = all[0].id;
+      var optSig = all.map(function (t) { return [t.id, t.title, t.artist, t.mine ? 1 : 0].join('~'); }).join('|');
+      if (sigChanged('studioCardTrack', optSig)) {
+        var cur = sel.value;
+        sel.innerHTML = all.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.title) + ' — ' + esc(t.artist) + (t.mine ? ' (내 곡)' : '') + '</option>';
+        }).join('');
+        var exists = all.some(function (t) { return t.id === cur; });
+        if (exists) sel.value = cur; else if (all.length) sel.value = all[0].id;
+      }
     }
-    drawCard();
+    // 카드 Canvas(1080×1350)는 담을 곡·종류·수치가 바뀔 때만 다시 그린다
+    if (sigChanged('card', cardSig())) drawCard();
   }
 
   function renderAll() {
@@ -2576,6 +2672,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     if (state.likes[id]) delete state.likes[id]; else state.likes[id] = true;
     persist();
     renderMarket();
+    refreshCardMeta(cardEl(id), id);
     updatePlayerUI();
   }
 
@@ -3065,8 +3162,22 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     ctx.beginPath(); ctx.moveTo(120, 1190); ctx.lineTo(CARD_W - 120, 1190); ctx.stroke();
     paintFooter(ctx);
   }
+  /* 카드 그림에 영향을 주는 값들의 서명 — 그대로면 Canvas를 다시 그리지 않는다 */
+  function cardSig() {
+    var kind = state.settings.cardKind || 'album';
+    var sel = $('#card-track');
+    var id = sel && sel.value ? sel.value : '';
+    var t = id ? getTrack(id) : null;
+    if (!t) t = marketTracks()[0] || null;
+    var sig = [kind, id, todayStr(), mediaSig(coverSrc()), mediaSig(avatarSrc())].join('~');
+    if (t) sig += '#' + [t.id, t.title, t.artist, t.genre, t.price, t.plays, t.likes, t.mine ? 1 : 0, mediaSig(trackCoverSrc(t))].join('~');
+    if (kind === 'report') sig += '@' + [totalRevenue(), streamRevenue(), salesRevenue(), tipsRevenue(), state.me.name].join('~');
+    return sig;
+  }
   function drawCard() {
     var canvas = $('#card-canvas'); if (!canvas) return;
+    /* 직접 부른 경우에도 서명을 맞춰 둬서 다음 renderStudio 가 같은 그림을 또 그리지 않게 한다 */
+    try { renderSig.card = cardSig(); } catch (e) {}
     var ctx = null;
     try { ctx = canvas.getContext('2d'); } catch (e) { ctx = null; }
     if (!ctx) return;
@@ -3205,7 +3316,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     activeTab = name;
     $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
     $$('#tabbar .tab').forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-tab') === name); });
-    if (name === 'market') renderMarket();
+    if (name === 'market') { if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; } renderMarket(); }
     else if (name === 'revenue') renderRevenue();
     else if (name === 'studio') renderStudio();
     else if (name === 'upload') { /* form is live */ }
@@ -3952,7 +4063,11 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var th = $('#theme-btn'); if (th) th.addEventListener('click', cycleTheme);
 
     // 마켓: 검색 · 장르 · 카드 버튼
-    var ms = $('#mkt-search'); if (ms) ms.addEventListener('input', renderMarket);
+    /* 검색어 입력: 180ms 디바운스 — 연속 타이핑 중에는 목록을 다시 그리지 않는다 */
+    var ms = $('#mkt-search'); if (ms) ms.addEventListener('input', function () {
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { searchTimer = null; renderMarket(); }, 180);
+    });
     var gc = $('#genre-chips');
     if (gc) gc.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-genre]') : null;
@@ -4091,17 +4206,20 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     });
 
     // 정산 계산 설정 (수수료율 · 원천징수 · 부가세)
+    /* 수수료율 슬라이더: 드래그 중에는 상태만 바꾸고, 180ms 멈출 때 한 번만 다시 그리고 저장한다 */
     var feeRateEl = $('#fee-rate');
     if (feeRateEl) feeRateEl.addEventListener('input', function () {
       var v = Number(feeRateEl.value);
       if (!isFinite(v)) v = DEFAULT_FEE_RATE;
       settleConfig().feeRate = clamp(Math.round(v * 10) / 10, 0, 30);
-      persist(); renderSettleUI();
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () { settleTimer = null; renderSettleUI(); persist(); }, 180);
     });
     var feeChips = $('#fee-chips');
     if (feeChips) feeChips.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-fee]') : null;
       if (!b) return;
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
       settleConfig().feeRate = clamp(Number(b.getAttribute('data-fee')) || 0, 0, 30);
       persist(); renderSettleUI();
     });
@@ -4109,11 +4227,13 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     if (whSeg) whSeg.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-wh]') : null;
       if (!b) return;
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
       settleConfig().whKind = b.getAttribute('data-wh') === '사업자·법인' ? '사업자·법인' : '개인';
       persist(); renderSettleUI();
     });
     var vatChk = $('#vat-chk');
     if (vatChk) vatChk.addEventListener('change', function () {
+      if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
       settleConfig().vat = !!vatChk.checked;
       persist(); renderSettleUI();
     });
@@ -4223,6 +4343,9 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     applyTheme();
     renderAll();
     resolveMediaRefs();
+    /* 앱을 백그라운드로 보내기 전에 디바운스 대기 중인 저장을 바로 꺼내 쓴다 */
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flushPersist(); });
+    window.addEventListener('pagehide', flushPersist);
     window.__mini = {
       version: VERSION,
       state: function () { return state; },
@@ -4276,6 +4399,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
           if (cfg.whKind === '개인' || cfg.whKind === '사업자·법인') s.whKind = cfg.whKind;
           if (cfg.vat != null) s.vat = !!cfg.vat;
         }
+        if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
         persist(); renderSettleUI();
         return s;
       },
@@ -4331,7 +4455,14 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
         };
       },
       last7: last7,
-      dailyTotal: dailyTotal
+      dailyTotal: dailyTotal,
+      /* 테스트·디버그용: 디바운스 대기 중인 검색·정산 렌더/저장을 즉시 반영 */
+      flushInputs: function () {
+        if (searchTimer) { clearTimeout(searchTimer); searchTimer = null; renderMarket(); }
+        if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; renderSettleUI(); persist(); }
+        flushPersist();
+        return true;
+      }
     };
     window.__handleBack = handleBack;
   }
