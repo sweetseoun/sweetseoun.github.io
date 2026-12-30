@@ -299,7 +299,7 @@ body.has-player .page{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
 .pl-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pl-artist{font-size:10.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
 .pl-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
-.pl-bar span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--peach),var(--amber))}
+.pl-bar span{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--peach),var(--amber));transform:scaleX(0);transform-origin:left center;will-change:transform}
 .pl-meta{font-family:var(--font-num);font-size:9.5px;opacity:.72;margin-top:2px;letter-spacing:.03em}
 .pl-btn{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:14px;flex:none}
 .pl-close{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;opacity:.7;flex:none}
@@ -889,7 +889,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
           <button data-theme-opt="dark" type="button">다크</button>
         </div>
         <ul class="about-list">
-          <li><span>버전</span><b id="app-ver">1.2.3</b></li>
+          <li><span>버전</span><b id="app-ver">1.2.4</b></li>
           <li><span>모드</span><b>데모 · 정산 시뮬레이션</b></li>
           <li><span>저장</span><b>이 기기 안에만 · localStorage · IndexedDB</b></li>
           <li><span>핸들</span><b>@sweetseoun</b></li>
@@ -1234,7 +1234,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 
 <script>
 /* ═════════════════════════════════════════════════════════════
-   스위트서누 뮤직 마켓 v1.2.3 — app logic
+   스위트서누 뮤직 마켓 v1.2.4 — app logic
    인디 뮤직 업로드 · 판매(모의) · 후원(모의) · 수익 대시보드 · 카드 PNG
    + 정산 계좌 관리(마스킹) · 수수료/세금 자동 계산 · 정산 명세서 PNG
    + 토스·카카오페이 후원 버튼 · 송금 링크 설정(localStorage)
@@ -1243,7 +1243,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   'use strict';
 
   var APP_NAME = '스위트서누 뮤직 마켓';
-  var VERSION = '1.2.3';
+  var VERSION = '1.2.4';
   var APP_URL = 'https://sweetseoun.github.io/music-market/';
   var APP_PATH = 'sweetseoun.github.io/music-market/';
   var HANDLE = '@sweetseoun';
@@ -1844,9 +1844,46 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   /* ══════════════════════════════════════════════════════════
      플레이어 — 내장 비트(Web Audio 합성) + 내 음원(<audio>)
      ══════════════════════════════════════════════════════════ */
-  var audioCtx = null;
+  var audioCtx = null, audioLatencyHint = '';
   var player = { trackId: null, playing: false, mode: null, pos: 0, dur: 0, basePos: 0, startedAt: 0, audio: null, synth: null, fake: true };
-  var tickerId = null;
+  var tickerId = null, synthTimer = null, progressRaf = null, plRefs = {};
+  /* 합성 음원 스케줄러: 1.2초 앞까지 미리 예약하고 120ms마다 보충한다(UI tick·화면 갱신과 분리) */
+  var LOOKAHEAD = 1.2, LOOKAHEAD_GUARD = 24;
+  function plEl(id) { return plRefs[id] || (plRefs[id] = document.getElementById(id)); }
+  function ensureAudioContext() {
+    if (audioCtx) return audioCtx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { audioCtx = new AC({ latencyHint: 'playback' }); audioLatencyHint = 'playback'; }
+    catch (e) {
+      try { audioCtx = new AC(); audioLatencyHint = 'default'; } catch (e2) { audioCtx = null; audioLatencyHint = ''; }
+    }
+    return audioCtx;
+  }
+  function ensureSynthTimer() {
+    if (synthTimer) return;
+    synthTimer = setInterval(function () {
+      if (!player.synth || !player.playing) { clearInterval(synthTimer); synthTimer = null; return; }
+      scheduleSynth(player.synth);
+    }, 120);
+  }
+  function stopSynthTimer() { if (synthTimer) { clearInterval(synthTimer); synthTimer = null; } }
+  /* 진행 바는 rAF 로 부드럽게 — 진행 바의 transform·시간 글자만 바꾼다(레이아웃·재렌더 없음) */
+  function startProgressLoop() {
+    if (progressRaf || typeof requestAnimationFrame !== 'function') return;
+    function loop() {
+      progressRaf = null;
+      if (!player.trackId || !player.playing) return;
+      player.pos = computePos();
+      updatePlayerProgress();
+      progressRaf = requestAnimationFrame(loop);
+    }
+    progressRaf = requestAnimationFrame(loop);
+  }
+  function stopProgressLoop() {
+    if (progressRaf && typeof cancelAnimationFrame === 'function') { try { cancelAnimationFrame(progressRaf); } catch (e) {} }
+    progressRaf = null;
+  }
 
   function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function patternFor(t) {
@@ -1859,8 +1896,17 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   function scheduleSynth(s) {
     var ctx = s.ctx, pat = s.pattern;
     if (!ctx || typeof ctx.currentTime !== 'number') return;
-    var guard = 0, notes = pat.notes;
-    while (s.nextTime < ctx.currentTime + 0.4 && guard < 12) {
+    /* 첫 탭 직후 AudioContext 가 아직 잠겨 있으면(resume 중) 시간이 흐르기 시작한 뒤에 예약을 시작한다 */
+    if (ctx.state && ctx.state !== 'running') return;
+    if (s.startAt == null) { s.startAt = ctx.currentTime + 0.14; s.nextTime = s.startAt; }
+    /* 메인 스레드가 잠깐 멈춰 예약 시각을 놓쳤으면 밀린 음을 한꺼번에 터뜨리지 않고 건너뛴다(소리 끊김·갈림 방지) */
+    if (s.nextTime < ctx.currentTime - 0.03) {
+      var missed = Math.ceil((ctx.currentTime - s.nextTime) / s.stepDur);
+      s.step += missed;
+      s.nextTime += missed * s.stepDur;
+    }
+    var guard = 0, notes = pat.notes, horizon = ctx.currentTime + LOOKAHEAD;
+    while (s.nextTime < horizon && guard < LOOKAHEAD_GUARD) {
       guard++;
       var idx = s.step;
       var when = s.nextTime;
@@ -1896,23 +1942,26 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   }
   function startSynth(t, fromPos) {
     player.mode = 'synth'; player.fake = true; player.dur = SYNTH_DUR;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
+    var ctx = ensureAudioContext();
+    if (!ctx) return;
     try {
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e) {} }
+      if (ctx.state !== 'running' && ctx.resume) {
+        try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
+      }
       var pat = patternFor(t);
-      var master = audioCtx.createGain();
+      var master = ctx.createGain();
       master.gain.value = 0.22;
-      master.connect(audioCtx.destination);
+      master.connect(ctx.destination);
       var stepDur = 60 / pat.bpm / 2;
-      var startAt = (typeof audioCtx.currentTime === 'number' ? audioCtx.currentTime : 0) + 0.06;
       var base = Math.max(0, Number(fromPos) || 0);
-      player.synth = {
-        ctx: audioCtx, master: master, pattern: pat, stepDur: stepDur, startAt: startAt,
-        basePos: base, nextTime: startAt, step: Math.floor(base / stepDur)
+      var st = {
+        ctx: ctx, master: master, pattern: pat, stepDur: stepDur, startAt: null,
+        basePos: base, nextTime: 0, step: Math.floor(base / stepDur)
       };
+      player.synth = st;
       player.fake = false;
+      scheduleSynth(st);        /* 바로 1.2초 앞까지 예약 */
+      ensureSynthTimer();       /* 이후 120ms 마다 보충 (UI tick 250ms 와 분리) */
     } catch (e) { player.synth = null; player.fake = true; }
   }
   function startAudio(t) {
@@ -1921,17 +1970,20 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       if (player.trackId !== t.id || !player.playing) return;
       if (!url) { player.fake = true; player.dur = SYNTH_DUR; return; }
       try {
-        var a = new Audio(url);
+        var a = new Audio();
         a.preload = 'auto';
+        a.src = url;
         a.onloadedmetadata = function () { try { if (a.duration && isFinite(a.duration)) { player.dur = a.duration; updatePlayerUI(); } } catch (e) {} };
         a.onended = function () { if (player.trackId === t.id) finishPlayback(); };
         player.audio = a; player.fake = false;
+        try { a.load(); } catch (e) {}
         var pr = a.play();
         if (pr && pr.catch) pr.catch(function () { player.fake = true; if (!player.dur) player.dur = SYNTH_DUR; });
       } catch (e) { player.fake = true; player.dur = SYNTH_DUR; }
     });
   }
   function stopInternal(resetPos) {
+    stopSynthTimer();
     if (player.synth) { try { player.synth.master.disconnect(); } catch (e) {} player.synth = null; }
     if (player.audio) { try { player.audio.pause(); } catch (e) {} player.audio = null; }
     if (resetPos) { player.pos = 0; player.basePos = 0; }
@@ -1943,8 +1995,10 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     if (!player.trackId) return 0;
     if (player.mode === 'synth' && player.synth && player.synth.ctx && typeof player.synth.ctx.currentTime === 'number') {
       var s = player.synth;
-      scheduleSynth(s);
-      return (s.basePos + Math.max(0, s.ctx.currentTime - s.startAt)) % SYNTH_DUR;
+      if (s.startAt == null) return s.basePos % SYNTH_DUR;
+      var el2 = s.ctx.currentTime - s.startAt;
+      if (el2 < 0) return s.basePos % SYNTH_DUR;
+      return (s.basePos + el2) % SYNTH_DUR;
     }
     if (player.mode === 'audio' && player.audio && !player.fake) {
       try {
@@ -1970,6 +2024,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     stopInternal(true);
     player.playing = false;
     stopTicker();
+    stopProgressLoop();
     updatePlayerUI();
     renderMarket();
   }
@@ -1991,6 +2046,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     recordPlay(t);
     if (t.audioKey) startAudio(t); else startSynth(t, 0);
     startTicker();
+    startProgressLoop();
     updatePlayerUI();
     renderMarket();
     renderRevenue();
@@ -2003,6 +2059,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     if (player.synth) { try { player.synth.master.disconnect(); } catch (e) {} player.synth = null; }
     player.playing = false;
     stopTicker();
+    stopProgressLoop();
+    stopSynthTimer();
     updatePlayerUI();
     renderMarket();
   }
@@ -2018,6 +2076,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       player.basePos = player.pos;
     }
     startTicker();
+    startProgressLoop();
     updatePlayerUI();
     renderMarket();
   }
@@ -2032,6 +2091,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     stopInternal(true);
     player.trackId = null; player.playing = false; player.audio = null; player.synth = null;
     stopTicker();
+    stopProgressLoop();
     updatePlayerUI();
     renderMarket();
   }
@@ -2062,15 +2122,19 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var pb = card.querySelector('.tplay-badge'); if (pb) { var pt = on ? '❚❚' : '▶'; if (pb.textContent !== pt) pb.textContent = pt; }
     refreshCardMeta(card, id);
   }
-  /* 진행 바·시간·재생 버튼 글자만 갱신 (playerTick 이 250ms마다 호출) */
+  /* 진행 바·시간·재생 버튼 글자만 갱신 (rAF 진행 루프 + 250ms 안전 tick) */
   function updatePlayerProgress() {
     var dur = player.dur > 0 ? player.dur : SYNTH_DUR;
     var pct = clamp((player.pos / dur) * 100, 0, 100);
-    var fill = $('#pl-fill');
-    if (fill) { var w = pct.toFixed(1) + '%'; if (fill.style.width !== w) fill.style.width = w; }
-    setText('#pl-time', mmss(player.pos));
-    setText('#pl-dur', mmss(dur));
-    setText('#pl-toggle', player.playing ? '⏸' : '▶');
+    var fill = plEl('pl-fill');
+    if (fill) {
+      /* width 가 아니라 transform:scaleX — 레이아웃 없이 합성 레이어에서만 다시 그린다 */
+      var tf = 'scaleX(' + (pct / 100).toFixed(4) + ')';
+      if (fill.style.transform !== tf) fill.style.transform = tf;
+    }
+    setText(plEl('pl-time'), mmss(player.pos));
+    setText(plEl('pl-dur'), mmss(dur));
+    setText(plEl('pl-toggle'), player.playing ? '⏸' : '▶');
   }
   var playerUiTrackId = null, playerUiPlaying = false;
   function updatePlayerUI() {
@@ -2494,8 +2558,13 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
         if (exists) sel.value = cur; else if (all.length) sel.value = all[0].id;
       }
     }
-    // 카드 Canvas(1080×1350)는 담을 곡·종류·수치가 바뀔 때만 다시 그린다
-    if (sigChanged('card', cardSig())) drawCard();
+    // 카드 Canvas(1080×1350)는 담을 곡·종류·수치가 바뀔 때만 다시 그린다.
+    // 다른 탭에서 바뀐 카드는 스튜디오 탭에 들어올 때 그린다(이름 저장 직후 Canvas 가 메인 스레드를 막지 않게).
+    var csig = cardSig(), drawn = renderSig.card;
+    if (drawn !== csig) {
+      if (drawn === undefined || activeTab === 'studio') { renderSig.card = csig; drawCard(); }
+      else renderSig.card = null;
+    }
   }
 
   function renderAll() {
@@ -2593,8 +2662,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     n = Math.round(Number(n) || 0);
     if (n < 100 || n > 100000) return false;
     tipCtx.amount = n;
-    $$('#sheet-tip .tip-amt').forEach(function (b) { b.classList.toggle('is-on', Number(b.getAttribute('data-tip')) === n); });
-    var tt = $('#tip-total'); if (tt) tt.textContent = won(n);
+    $$('#sheet-tip .tip-amt').forEach(function (b) { setClass(b, 'is-on', Number(b.getAttribute('data-tip')) === n); });
+    setText('#tip-total', won(n));
     return true;
   }
   function confirmTip() {
@@ -2622,8 +2691,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
      ══════════════════════════════════════════════════════════ */
   function showLinkErr(msg) {
     var el = $('#links-err'); if (!el) return false;
-    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
-    el.hidden = false; el.textContent = msg;
+    if (!msg) { if (!el.hidden) el.hidden = true; setText(el, ''); return false; }
+    if (el.hidden) el.hidden = false; setText(el, msg);
     return false;
   }
   function openLinksSheet(focusKind) {
@@ -2684,8 +2753,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 
   function showUpErr(msg) {
     var el = $('#up-err'); if (!el) return;
-    if (!msg) { el.hidden = true; el.textContent = ''; return; }
-    el.hidden = false; el.textContent = msg;
+    if (!msg) { if (!el.hidden) el.hidden = true; setText(el, ''); return; }
+    if (el.hidden) el.hidden = false; setText(el, msg);
   }
   function readDataUrl(file, cb) {
     if (!file) return;
@@ -2695,6 +2764,53 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       reader.onerror = function () { toast('사진을 읽지 못했어요'); };
       reader.readAsDataURL(file);
     } catch (e) { toast('사진을 읽지 못했어요'); }
+  }
+  /* 사진 파일 → 적정 해상도(최대 maxSide px) JPEG data URL 로 비동기 축소.
+     원본을 통째로 base64 로 읽어(localStorage·DOM·디코더에 얹히던) 멈춤을 없앤다.
+     · createObjectURL + Image 로 백그라운드 디코드 → offscreen canvas 로 축소 → toDataURL(JPEG, quality)
+     · createObjectURL·canvas 를 못 쓰는 환경(jsdom 등)이나 이미 작은 파일은 원본 data URL 그대로(폴백). */
+  function readScaledImage(file, maxSide, quality, cb) {
+    if (!file) return;
+    var url = null;
+    try { if (window.URL && URL.createObjectURL && window.Image) url = URL.createObjectURL(file); } catch (e) { url = null; }
+    if (!url) {
+      readDataUrl(file, function (dataUrl) { cb(dataUrl.indexOf('data:image/') === 0 ? dataUrl : null); });
+      return;
+    }
+    var img = new Image();
+    var settled = false;
+    function revoke() { try { URL.revokeObjectURL(url); } catch (e) {} }
+    function finish(dataUrl) {
+      if (settled) return;
+      settled = true; revoke();
+      if (dataUrl && dataUrl.indexOf('data:image/') === 0) { cb(dataUrl); return; }
+      /* 축소 실패 → 원본 data URL 폴백(이미지가 아니면 null) */
+      readDataUrl(file, function (raw) { cb(raw.indexOf('data:image/') === 0 ? raw : null); });
+    }
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { finish(null); return; }
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        if (scale >= 1 && (!file.size || file.size < 140 * 1024)) {
+          /* 이미 작은 그림은 원본 그대로(투명 PNG 보존) */
+          finish(null);
+          return;
+        }
+        var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement('canvas');
+        cv.width = tw; cv.height = th;
+        var ctx = cv.getContext('2d');
+        if (!ctx) { finish(null); return; }
+        /* 투명 PNG 는 흰 바탕 위에 합성해 JPEG 로 — 앨범 커버·프사는 사진이 대부분 */
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th);
+        ctx.drawImage(img, 0, 0, tw, th);
+        var out = cv.toDataURL('image/jpeg', quality || 0.82);
+        finish(out);
+      } catch (e) { finish(null); }
+    };
+    img.onerror = function () { finish(null); };
+    try { img.src = url; } catch (e) { finish(null); }
   }
   function onAudioFile(file) {
     showUpErr('');
@@ -2719,14 +2835,23 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   }
   function onCoverFile(file) {
     if (!file) return;
-    readDataUrl(file, function (dataUrl) {
-      if (dataUrl.indexOf('data:image/') !== 0) { showUpErr('이미지 파일만 커버로 쓸 수 있어요.'); return; }
+    var nm = $('#up-cover-name'); if (nm) nm.textContent = '사진 준비 중…';
+    showUpErr('');
+    readScaledImage(file, 640, 0.82, function (dataUrl) {
+      if (!dataUrl) { if (nm && nm.textContent === '사진 준비 중…') nm.textContent = '기본 표지'; showUpErr('이미지 파일만 커버로 쓸 수 있어요.'); return; }
       var key = 'img_' + Date.now();
       pending.coverRef = dataUrl; pending.coverData = dataUrl;
+      /* 미리보기 <img> 노드 하나만 교체 — 폼·목록 전체를 다시 그리지 않는다 */
       var pv = $('#up-cover-preview'); if (pv) pv.src = dataUrl;
-      var nm = $('#up-cover-name'); if (nm) nm.textContent = '커스텀 커버';
+      var nm2 = $('#up-cover-name'); if (nm2) nm2.textContent = '커스텀 커버';
       storeImage(key, dataUrl, function (ref) {
         if (pending.coverData === dataUrl) pending.coverRef = ref;
+        else if (ref && ref !== dataUrl) {
+          /* 이 커버로 이미 게시된 곡이 있으면 data URL 대신 IndexedDB 참조로 바꿔 localStorage 를 가볍게 유지 */
+          for (var i = 0; i < state.tracks.length; i++) {
+            if (state.tracks[i].cover === dataUrl) { state.tracks[i].cover = ref; persist(); renderMarket(); break; }
+          }
+        }
         toast('앨범 커버를 넣었어요');
       });
     });
@@ -2841,8 +2966,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
   }
   function showEtErr(msg) {
     var el = $('#et-err'); if (!el) return;
-    if (!msg) { el.hidden = true; el.textContent = ''; return; }
-    el.hidden = false; el.textContent = msg;
+    if (!msg) { if (!el.hidden) el.hidden = true; setText(el, ''); return; }
+    if (el.hidden) el.hidden = false; setText(el, msg);
   }
   function saveTrackEdit() {
     var t = findRaw(editId); if (!t) return false;
@@ -2918,39 +3043,52 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var b = $('#pf-bio'); if (b) b.value = state.me.bio || '';
     openScrim('sheet-profile');
   }
+  /* 이름·소개 저장: 바뀐 것만 제자리 갱신한다(전체 renderAll·차트·계좌·스튜디오 재생성·Canvas 재그리기 없음).
+     입력 중에는 시트 입력칸 값을 건드리지 않고(리스너 없음), [저장]을 눌렀을 때 한 번만 저장한다. */
   function saveProfile(name, bio) {
     var n = name != null ? name : (($('#pf-name') || {}).value || '');
     n = trim(n);
     if (!n) { toast('아티스트 이름을 입력해 주세요'); return false; }
-    state.me.name = n.slice(0, 16);
-    if (bio != null) state.me.bio = trim(bio).slice(0, 50);
-    else if ($('#pf-bio')) state.me.bio = trim($('#pf-bio').value).slice(0, 50);
+    var newName = n.slice(0, 16);
+    var newBio = bio != null ? trim(bio).slice(0, 50) : (($('#pf-bio') || {}).value != null ? trim($('#pf-bio').value).slice(0, 50) : state.me.bio || '');
+    var nameChanged = state.me.name !== newName;
+    var bioChanged = (state.me.bio || '') !== newBio;
+    if (!nameChanged && !bioChanged) { closeScrim('sheet-profile'); return true; }
+    state.me.name = newName; state.me.bio = newBio;
     persist();
     closeScrim('sheet-profile');
-    renderAll();
+    renderProfile();
+    if (nameChanged) renderMarket();          /* 내 곡 카드의 아티스트 글자만 바뀜 — 서명 비교로 한 번 갱신 */
+    /* 수익 리포트/앨범 카드는 이름이 쓰이므로 서명만 무효화 — 스튜디오 탭에 있을 때만 지금 그리고, 아니면 들어올 때 */
+    renderSig.card = null;
+    if (activeTab === 'studio') renderStudio();
     toast('프로필을 저장했어요');
     return true;
   }
+  /* 프사·표지: 화면에는 바로 반영하되, localStorage 에는 IndexedDB 참조('idb:…')만 저장한다.
+     (예전에는 큰 base64 data URL 을 곧바로 persist() 해서 JSON.stringify 가 메인 스레드를 막았다)
+     IndexedDB 가 없는 환경(jsdom 등)은 storeImage 가 동기 폴백으로 data URL 을 그대로 돌려준다. */
   function applyAvatar(dataUrl) {
     if (!dataUrl) return;
-    state.me.avatar = dataUrl; persist(); renderAll(); drawCard();
+    state.me.avatar = dataUrl; renderAll(); drawCard();
     var key = 'ava_' + Date.now();
     storeImage(key, dataUrl, function (ref) {
       if (state.me.avatar !== dataUrl) return;
       state.me.avatar = ref; persist(); renderAll(); drawCard();
-      toast('프사가 바뀌었어요');
     });
+    /* IndexedDB 저장이 오래 걸리면(드묾) data URL 이라도 저장해 변경을 잃지 않게 한다 */
+    setTimeout(function () { if (state.me.avatar === dataUrl) persist(); }, 1200);
     toast('프사가 바뀌었어요');
   }
   function applyCover(dataUrl) {
     if (!dataUrl) return;
-    state.me.cover = dataUrl; persist(); renderAll(); drawCard();
+    state.me.cover = dataUrl; renderAll(); drawCard();
     var key = 'cov_' + Date.now();
     storeImage(key, dataUrl, function (ref) {
       if (state.me.cover !== dataUrl) return;
       state.me.cover = ref; persist(); renderAll(); drawCard();
-      toast('표지가 바뀌었어요');
     });
+    setTimeout(function () { if (state.me.cover === dataUrl) persist(); }, 1200);
     toast('표지가 바뀌었어요');
   }
 
@@ -3366,8 +3504,8 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
 
   function showAccErr(msg) {
     var el = $('#acc-err'); if (!el) return false;
-    if (!msg) { el.hidden = true; el.textContent = ''; return false; }
-    el.hidden = false; el.textContent = msg;
+    if (!msg) { if (!el.hidden) el.hidden = true; setText(el, ''); return false; }
+    if (el.hidden) el.hidden = false; setText(el, msg);
     return false;
   }
   function accKindNote(kind) {
@@ -4112,7 +4250,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     if (ab && af) ab.addEventListener('click', function () { try { af.click(); } catch (e) {} });
     if (af) af.addEventListener('change', function () {
       var f = af.files && af.files[0]; if (!f) return;
-      readDataUrl(f, function (dataUrl) { applyAvatar(dataUrl); try { af.value = ''; } catch (e) {} });
+      readScaledImage(f, 320, 0.85, function (dataUrl) { if (dataUrl) applyAvatar(dataUrl); try { af.value = ''; } catch (e) {} });
     });
     var meb = $('#my-edit-btn'); if (meb) meb.addEventListener('click', openProfileSheet);
 
@@ -4133,7 +4271,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var tc = $('#tip-custom'); if (tc) tc.addEventListener('input', function () {
       var n = Number(tc.value);
       if (n >= 100 && n <= 100000) setTipAmount(n);
-      else if (tipCtx) { tipCtx.amount = 0; $$('#sheet-tip .tip-amt').forEach(function (b) { b.classList.remove('is-on'); }); var tt = $('#tip-total'); if (tt) tt.textContent = won(0); }
+      else if (tipCtx) { tipCtx.amount = 0; $$('#sheet-tip .tip-amt').forEach(function (b) { setClass(b, 'is-on', false); }); setText('#tip-total', won(0)); }
     });
     var tcf = $('#tip-confirm'); if (tcf) tcf.addEventListener('click', confirmTip);
 
@@ -4298,7 +4436,7 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
     var pfc = $('#pf-cover-btn'); if (pfc) pfc.addEventListener('click', function () { var cf = $('#my-cover-file'); if (cf) { try { cf.click(); } catch (e) {} } });
     var cf = $('#my-cover-file'); if (cf) cf.addEventListener('change', function () {
       var f = cf.files && cf.files[0]; if (!f) return;
-      readDataUrl(f, function (dataUrl) { applyCover(dataUrl); try { cf.value = ''; } catch (e) {} });
+      readScaledImage(f, 1080, 0.82, function (dataUrl) { if (dataUrl) applyCover(dataUrl); try { cf.value = ''; } catch (e) {} });
     });
 
     // 가격 변경 시트
@@ -4362,6 +4500,13 @@ body.sheet-open #toast.is-on{transform:translate(-50%,0)}
       resume: resumePlayback,
       closePlayer: closePlayer,
       playerInfo: function () { return { trackId: player.trackId, playing: player.playing, mode: player.mode, pos: player.pos, dur: player.dur, fake: player.fake }; },
+      audioInfo: function () {
+        return {
+          hasCtx: !!audioCtx, ctxState: audioCtx && audioCtx.state ? audioCtx.state : '', latencyHint: audioLatencyHint,
+          hasSynth: !!player.synth, lookahead: LOOKAHEAD, synthTimer: !!synthTimer, progressRaf: !!progressRaf,
+          nextTime: player.synth ? +Number(player.synth.nextTime).toFixed(3) : 0, step: player.synth ? player.synth.step : -1
+        };
+      },
       advance: advancePlayer,
       toggleLike: toggleLike,
       openPurchase: openPurchase,
