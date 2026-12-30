@@ -882,6 +882,35 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
   #viewerView{max-width:860px}
   .vstage{max-height:720px}
 }
+/* ── v1.3.0: 실제 시청자 입장·퇴장 알림 · 아바타 명단 (방송 화면 · 명단 시트) ── */
+.stage-roster{flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}
+.stage-roster[hidden]{display:none!important}
+.stage-viewer{display:inline-flex;align-items:center;gap:4px;max-width:48%;padding:3px 9px 3px 3px;border-radius:99px;background:rgba(24,12,52,.66);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.stage-viewer .sv-ava{font-style:normal;flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:linear-gradient(135deg,hsl(var(--h,265) 85% 88%),hsl(var(--h,265) 78% 76%))}
+.stage-viewer.more{padding:3px 9px}
+button.stage-chip{cursor:pointer;font:inherit}
+button.stage-chip:active{transform:scale(.96)}
+.room-viewer .rv-ava{font-style:normal;font-size:13px;line-height:1}
+.room-viewer em{font-style:normal;font-size:9.5px;font-weight:800;opacity:.8;font-family:var(--font-num)}
+.room-viewer small{font-size:10px;font-weight:700;color:var(--ink-3);font-family:var(--font-num)}
+.v-roster-btn{cursor:pointer;font-family:var(--font-body);font-size:11.5px;font-weight:800;color:var(--accent-ink);line-height:1.3}
+.v-roster-btn:active{transform:scale(.96)}
+.vs-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.vs-head b{font-size:14px;font-weight:800;color:var(--ink)}
+.vs-head b span{color:var(--accent);font-family:var(--font-num)}
+.vs-note{font-size:11px;font-weight:700;color:var(--ink-3)}
+.vs-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto;min-width:0}
+.vs-list .empty{font-size:12.5px;color:var(--ink-3);text-align:center;padding:14px 8px;line-height:1.6}
+.vs-row{display:flex;align-items:center;gap:9px;background:var(--glass-2);border:1px solid var(--line-2);border-radius:14px;padding:8px 10px;min-width:0}
+.vs-row.is-me{border-color:var(--accent);background:var(--accent-soft)}
+.vs-ava{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,hsl(var(--h,265) 85% 88%),hsl(var(--h,265) 78% 76%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.vs-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.vs-body b{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-body b em{font-style:normal;font-size:11px;color:var(--pink-ink)}
+.vs-body small{font-size:11px;font-weight:700;color:var(--ink-2);overflow-wrap:anywhere}
+.vs-badge{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.vs-badge.p2p{color:#fff;background:linear-gradient(135deg,#12925f,#1fb377)}
+.vs-badge.local{color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--line)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
@@ -957,7 +986,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
       <span class="badge-live on" id="vBadgeLive"><i aria-hidden="true"></i><span>LIVE</span></span>
       <span class="sec-tag room" id="vStatus">연결 중…</span>
       <span class="v-code-chip">🎟️ 방 코드 <b class="mono" id="vCodeChip">------</b></span>
-      <span class="v-code-chip">👥 실제 시청자 <b class="mono" id="vViewers">0</b>명</span>
+      <button class="v-code-chip v-roster-btn" id="btnVViewers" type="button" title="접속 중인 실제 시청자 명단 보기">👥 실제 시청자 <b class="mono" id="vViewers">0</b>명</button>
       <span class="v-code-chip">⏱ <b class="mono" id="vTimer">00:00:00</b></span>
     </div>
     <div class="stage vstage" id="vStage">
@@ -972,6 +1001,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
           <span class="stage-chip">👥 실제 <b id="vStageViewers">0</b>명</span>
           <span class="stage-chip">❤️ <b id="vLikes">0</b></span>
         </div>
+        <div class="stage-roster" id="vRoster" hidden aria-label="지금 함께 보고 있는 시청자"></div>
       </div>
       <div class="fx-layer" id="vFxLayer" aria-hidden="true"></div>
       <div class="stage-bottom">
@@ -1153,10 +1183,11 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
           <span class="badge-rec" id="recBadge" hidden><i aria-hidden="true"></i>REC <b id="recTime">00:00</b></span>
         </div>
         <div class="stage-top-right">
-          <span class="stage-chip real" id="stageRealChip" hidden>👥 실제 <b id="stageRealViewers">0</b>명</span>
+          <button class="stage-chip real" id="stageRealChip" type="button" hidden title="접속 중인 실제 시청자 명단 보기">👥 실제 <b id="stageRealViewers">0</b>명</button>
           <span class="stage-chip">👁 <b id="stageViewers">0</b></span>
           <span class="stage-chip">❤️ <b id="stageLikes">0</b></span>
         </div>
+        <div class="stage-roster" id="stageRoster" hidden aria-label="지금 들어와 있는 실제 시청자"></div>
       </div>
       <div class="gift-banner" id="giftBanner" role="status" aria-live="polite" hidden></div>
       <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
@@ -1252,6 +1283,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     </div>
     <div class="room-viewers-head">
       <span class="field-label">👥 실제 접속 중인 시청자 <b id="roomViewerCount">0</b>명</span>
+      <button class="btn btn-soft btn-sm" id="btnRoomViewers" type="button">👥 명단 보기</button>
     </div>
     <div class="room-viewers" id="roomViewers" aria-live="polite"><div class="empty">아직 들어온 시청자가 없어요 · [🔗 초대 링크 복사·공유]로 초대해 보세요</div></div>
     <div class="room-row">
@@ -1553,6 +1585,23 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     <div class="bgm-tracks" id="bgmTrackList"></div>
     <div class="sheet-foot">
       <button class="btn btn-primary" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── v1.3.0: 실제 접속 시청자 명단 시트 ─────────────────────── -->
+<div class="scrim" id="sheetViewers" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetViewersTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetViewersTitle">👥 실제 접속 중인 시청자</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint" id="sheetViewersHint">지금 이 방에 실제로 들어와 있는 시청자예요. 아바타는 닉네임으로 만든 무늬이고, 연결 방식은 다른 기기 WebRTC(P2P) 또는 같은 기기 로컬 릴레이로 표시돼요.</p>
+    <div class="vs-head"><b>실제 시청자 <span id="sheetViewersCount">0</span>명</b><span class="vs-note">입장한 순서대로 · 입장 시각</span></div>
+    <div class="vs-list" id="sheetViewersList" aria-live="polite"></div>
+    <div class="sheet-foot">
+      <button class="btn btn-primary" type="button" data-close>확인</button>
     </div>
   </div>
 </div>
@@ -2093,7 +2142,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm', 'sheetJoin', 'sheetQr'];
+  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm', 'sheetJoin', 'sheetQr', 'sheetViewers'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
@@ -4685,6 +4734,30 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
   var ROOM_LOCAL_TIMEOUT_MS = 2500;
   var LS_NICK = 'sweetseonu.live.nick.v1';
   var ROOM_REACTIONS = { heart: '💜', star: '✨', clap: '👏' };
+  var ROOM_AVATARS = ['🐰', '🐱', '🐶', '🦊', '🐻', '🐼', '🐨', '🐯', '🦁', '🐸', '🐥', '🦄', '🐙', '🐳', '🦋', '🌸', '⭐', '🍀', '🍑', '🍓'];
+  var ROOM_AVATAR_HUES = [265, 320, 200, 150, 30, 345];
+  function roomHash(str) {
+    var h = 0; str = String(str || '');
+    for (var i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+  function roomAvatarOf(name, cid) {
+    var n = roomHash(String(cid || '') + '|' + String(name || ''));
+    return { emoji: ROOM_AVATARS[n % ROOM_AVATARS.length], hue: ROOM_AVATAR_HUES[n % ROOM_AVATAR_HUES.length] };
+  }
+  function roomViaLabel(via) { return via === 'p2p' ? '🌐 WebRTC (다른 기기 · P2P)' : '📱 같은 기기 (로컬 릴레이)'; }
+  function roomJoinTimeHM(ts) {
+    ts = Number(ts) || 0; if (!ts) return '';
+    var d = new Date(ts);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function roomJoinTimeLabel(ts) {
+    ts = Number(ts) || 0; if (!ts) return '';
+    var mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+    var hm = roomJoinTimeHM(ts) + ' 입장';
+    if (mins < 1) return hm + ' (방금)';
+    return hm + ' (' + mins + '분 전)';
+  }
   var ROOM_PEER_OPTS = {
     host: '0.peerjs.com', port: 443, secure: true, path: '/', key: 'peerjs', debug: 0,
     config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] }
@@ -4833,7 +4906,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     var out = [];
     for (var i = 0; i < room.clientOrder.length; i++) {
       var c = room.clients[room.clientOrder[i]];
-      if (c) out.push({ cid: c.cid, name: c.name, via: c.via });
+      if (c) out.push({ cid: c.cid, name: c.name, via: c.via, joinedAt: c.joinedAt || 0 });
     }
     return out;
   }
@@ -4947,6 +5020,25 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     if (room.hostCalls[cid]) { try { room.hostCalls[cid].close(); } catch (e) {} delete room.hostCalls[cid]; }
     if (cl.conn) { try { cl.conn.close(); } catch (e) {} }
     hostViewersChanged();
+    hostAnnounceLeave(cl);
+  }
+  function hostAnnounceJoin(cl) {
+    if (!cl) return;
+    var n = room.clientOrder.length;
+    var av = roomAvatarOf(cl.name, cl.cid);
+    showGiftBanner('🎉 ' + cl.name + '님이 입장했어요!');
+    addChatSys('🎉 ' + av.emoji + ' ' + cl.name + '님이 입장했어요 · 실제 시청자 ' + n + '명');
+    burstFx('mixed', 4);
+    sfx('chat');
+    vibrate(16);
+    hostBroadcast({ t: 'notice', kind: 'join', name: cl.name, cid: cl.cid });
+  }
+  function hostAnnounceLeave(cl) {
+    if (!cl) return;
+    var n = room.clientOrder.length;
+    showGiftBanner('👋 ' + cl.name + '님이 나갔어요');
+    addChatSys('👋 ' + cl.name + '님이 나갔어요 · 실제 시청자 ' + n + '명');
+    hostBroadcast({ t: 'notice', kind: 'leave', name: cl.name, cid: cl.cid });
   }
 
   function hostRegisterP2pClient(conn, cid, name) {
@@ -4954,7 +5046,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     if (prev && prev.conn && prev.conn !== conn) { try { prev.conn.close(); } catch (e) {} }
     if (!prev) {
       if (Object.keys(room.clients).length >= ROOM_MAX_CLIENTS) { try { conn.close(); } catch (e) {} return null; }
-      room.clients[cid] = { cid: cid, name: name, via: 'p2p', conn: conn, lastSeen: Date.now() };
+      room.clients[cid] = { cid: cid, name: name, via: 'p2p', conn: conn, lastSeen: Date.now(), joinedAt: Date.now() };
       room.clientOrder.push(cid);
     } else {
       prev.via = 'p2p'; prev.conn = conn; prev.name = name; prev.lastSeen = Date.now();
@@ -4971,6 +5063,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
       if (room.role !== 'host') { try { conn.close(); } catch (e) {} return; }
       if (!cid) cid = String(conn.peer || ('p-' + Date.now()));
       var name = roomSanitizeName(rawName);
+      var wasHere = !!room.clients[cid];
       var cl = hostRegisterP2pClient(conn, cid, name);
       if (!cl) return;
       conn.on('data', function (d) { hostOnP2pData(cid, d, conn); });
@@ -4980,6 +5073,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
       if (room.hostStream) hostCallViewer(cl, room.hostStream);
       hostViewersChanged();
       hostOnViewerJoined();
+      if (!wasHere) hostAnnounceJoin(cl);
     }
     if (conn.open) onOpen();
     else conn.on('open', onOpen);
@@ -5002,18 +5096,21 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     var cl = room.clients[cid];
     if (t === 'join') {
       var name = roomSanitizeName(m.name);
+      var fresh = false;
       if (cl) {
         cl.lastSeen = Date.now();
         if (cl.via !== 'local') return;   /* 이미 WebRTC(P2P)로 붙은 시청자 */
         cl.name = name;
       } else {
         if (Object.keys(room.clients).length >= ROOM_MAX_CLIENTS) return;
-        cl = room.clients[cid] = { cid: cid, name: name, via: 'local', conn: null, lastSeen: Date.now() };
+        cl = room.clients[cid] = { cid: cid, name: name, via: 'local', conn: null, lastSeen: Date.now(), joinedAt: Date.now() };
         room.clientOrder.push(cid);
+        fresh = true;
       }
       hostSendTo(cl, hostStateMessage());
       hostViewersChanged();
       hostOnViewerJoined();
+      if (fresh) hostAnnounceJoin(cl);
       return;
     }
     if (!cl) return;
@@ -5058,7 +5155,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
   }
   function hostRoomSweep() {
     if (room.role !== 'host' || !room.code) return;
-    var now = Date.now(), changed = false;
+    var now = Date.now(), changed = false, dropped = [];
     var ids = Object.keys(room.clients);
     for (var i = 0; i < ids.length; i++) {
       var cl = room.clients[ids[i]];
@@ -5069,9 +5166,10 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
         if (room.hostCalls[ids[i]]) { try { room.hostCalls[ids[i]].close(); } catch (e) {} delete room.hostCalls[ids[i]]; }
         if (cl.conn) { try { cl.conn.close(); } catch (e) {} }
         changed = true;
+        dropped.push(cl);
       }
     }
-    if (changed) hostViewersChanged();
+    if (changed) { hostViewersChanged(); for (var di = 0; di < dropped.length; di++) hostAnnounceLeave(dropped[di]); }
     hostBroadcast({ t: 'hb', ts: now });
   }
   function hostRoomTimers(on) {
@@ -5211,6 +5309,55 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
   }
 
   /* ── 호스트: 방 UI ───────────────────────────────────────── */
+  function renderStageRoster(list) {
+    var roster = $('#stageRoster');
+    if (!roster) return;
+    list = list || [];
+    if (!list.length) { roster.hidden = true; roster.innerHTML = ''; return; }
+    roster.hidden = false;
+    var recent = list.slice(-4).reverse();   /* 최근 들어온 사람부터 */
+    roster.innerHTML = recent.map(function (v) {
+      var av = roomAvatarOf(v.name, v.cid);
+      return '<span class="stage-viewer" data-cid="' + esc(v.cid) + '"><i class="sv-ava" style="--h:' + av.hue + '" aria-hidden="true">' + av.emoji + '</i>' + esc(v.name) + '</span>';
+    }).join('') + (list.length > 4 ? '<span class="stage-viewer more">+' + (list.length - 4) + '</span>' : '');
+  }
+  function currentRoster() {
+    if (room.role === 'host') return hostViewerList();
+    if (room.role === 'viewer') {
+      var out = [];
+      for (var i = 0; i < room.viewerList.length; i++) {
+        var v = room.viewerList[i];
+        out.push({ cid: v.cid, name: v.name, via: v.via === 'p2p' ? 'p2p' : 'local', joinedAt: v.joinedAt || 0 });
+      }
+      return out;
+    }
+    return [];
+  }
+  function renderViewerSheet() {
+    if (room.role !== 'host' && room.role !== 'viewer') return;
+    var list = currentRoster();
+    var cnt = $('#sheetViewersCount'); if (cnt) cnt.textContent = String(list.length);
+    var box = $('#sheetViewersList');
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">아직 들어온 실제 시청자가 없어요.<br>호스트라면 [🔗 초대 링크 복사·공유]로 초대해 보세요.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function (v) {
+      var av = roomAvatarOf(v.name, v.cid);
+      var self = room.role === 'viewer' && v.cid === room.cid;
+      return '<div class="vs-row' + (self ? ' is-me' : '') + '" data-cid="' + esc(v.cid) + '">' +
+        '<span class="vs-ava" style="--h:' + av.hue + '" aria-hidden="true">' + av.emoji + '</span>' +
+        '<span class="vs-body"><b>' + esc(v.name) + (self ? ' <em>(나)</em>' : '') + '</b>' +
+        '<small>' + esc(roomViaLabel(v.via)) + (v.joinedAt ? ' · ' + esc(roomJoinTimeLabel(v.joinedAt)) : '') + '</small></span>' +
+        '<span class="vs-badge ' + (v.via === 'p2p' ? 'p2p' : 'local') + '">' + (v.via === 'p2p' ? 'WebRTC' : '같은 기기') + '</span>' +
+      '</div>';
+    }).join('');
+  }
+  function openViewerSheet() {
+    renderViewerSheet();
+    openScrim('sheetViewers');
+  }
   function renderRoom() {
     var isHost = room.role === 'host';
     var badge = $('#roomBadge');
@@ -5239,9 +5386,12 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     if (box) {
       if (!list.length) box.innerHTML = '<div class="empty">아직 들어온 시청자가 없어요 · [🔗 초대 링크 복사·공유]로 초대해 보세요</div>';
       else box.innerHTML = list.map(function (v) {
-        return '<span class="room-viewer" data-cid="' + esc(v.cid) + '">👤 ' + esc(v.name) + ' <i>' + (v.via === 'p2p' ? 'P2P' : '로컬') + '</i></span>';
+        var av = roomAvatarOf(v.name, v.cid);
+        return '<span class="room-viewer" data-cid="' + esc(v.cid) + '"><i class="rv-ava" aria-hidden="true">' + av.emoji + '</i>' + esc(v.name) + ' <em>' + (v.via === 'p2p' ? 'P2P' : '로컬') + '</em> <small>' + esc(roomJoinTimeHM(v.joinedAt)) + '</small></span>';
       }).join('');
     }
+    renderStageRoster(isHost ? list : []);
+    renderViewerSheet();
     var bots = $('#btnBots');
     if (bots) {
       bots.classList.toggle('is-on', !!state.settings.bots);
@@ -5425,6 +5575,12 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
       return;
     }
     if (t === 'stage') { viewerOnStage(msg); return; }
+    if (t === 'notice') {
+      if (msg.cid && msg.cid === room.cid) return;
+      var nm = roomSanitizeName(msg.name, '시청자');
+      pushVChat({ sys: true, text: (msg.kind === 'leave' ? '👋 ' + nm + '님이 나갔어요' : '🎉 ' + nm + '님이 입장했어요') });
+      return;
+    }
     if (t === 'sys' || t === 'donate') {
       var line = roomSanitizeText(msg.text, 160);
       if (line) pushVChat({ sys: true, text: line });
@@ -5448,7 +5604,7 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     for (var i = 0; i < list.length && i < ROOM_MAX_CLIENTS; i++) {
       var v = list[i];
       if (!v || typeof v !== 'object') continue;
-      out.push({ cid: String(v.cid || '').slice(0, 48), name: roomSanitizeName(v.name) });
+      out.push({ cid: String(v.cid || '').slice(0, 48), name: roomSanitizeName(v.name), via: v.via === 'p2p' ? 'p2p' : 'local', joinedAt: Number(v.joinedAt) || 0 });
     }
     return out;
   }
@@ -5877,6 +6033,19 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
     var jbadge = $('#vJoinBadge');
     if (jbadge) jbadge.textContent = room.status === 'connecting' ? '연결 중…' : (room.status === 'reconnecting' ? '재연결 중…' : (room.status === 'lost' ? '다시 시도해 주세요' : '방 코드로 입장'));
     var ec = $('#vEndedCode'); if (ec && room.code) ec.textContent = room.code;
+    var vr = $('#vRoster');
+    if (vr) {
+      if (!room.viewerList.length) { vr.hidden = true; vr.innerHTML = ''; }
+      else {
+        vr.hidden = false;
+        var recent = room.viewerList.slice(-4).reverse();
+        vr.innerHTML = recent.map(function (v) {
+          var av = roomAvatarOf(v.name, v.cid);
+          return '<span class="stage-viewer" data-cid="' + esc(v.cid) + '"><i class="sv-ava" style="--h:' + av.hue + '" aria-hidden="true">' + av.emoji + '</i>' + esc(v.name) + (v.cid === room.cid ? ' (나)' : '') + '</span>';
+        }).join('') + (room.viewerList.length > 4 ? '<span class="stage-viewer more">+' + (room.viewerList.length - 4) + '</span>' : '');
+      }
+    }
+    renderViewerSheet();
   }
   function renderViewer() {
     if (room.role !== 'viewer') return;
@@ -6011,6 +6180,9 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
 
     /* 실시간 라이브 방 (v1.3.0) */
     on($('#btnRoomInvite'), 'click', shareInvite);
+    on($('#btnRoomViewers'), 'click', openViewerSheet);
+    on($('#stageRealChip'), 'click', openViewerSheet);
+    on($('#btnVViewers'), 'click', openViewerSheet);
     on($('#btnRoomQr'), 'click', openQrSheet);
     on($('#btnRoomRetry'), 'click', hostRoomRetry);
     on($('#btnHeroJoin'), 'click', openJoinSheet);
@@ -6324,7 +6496,8 @@ body.viewer-mode #shell,body.viewer-mode #quicknav,body.viewer-mode .ios-install
       viewerSendChat: viewerSendChat, viewerReact: viewerReact, viewerSendDonate: viewerSendDonate,
       viewerToggleAudio: viewerToggleAudio, exitViewerToHost: exitViewerToHost,
       shareInvite: shareInvite, openQrSheet: openQrSheet, drawQrCanvas: drawQrCanvas, qrMatrixFor: qrMatrixFor,
-      joinFromSheet: joinFromSheet, openJoinSheet: openJoinSheet, onBotsToggle: onBotsToggle, syncHostStream: syncHostStream
+      joinFromSheet: joinFromSheet, openJoinSheet: openJoinSheet, onBotsToggle: onBotsToggle, syncHostStream: syncHostStream,
+      openViewerSheet: openViewerSheet, renderViewerSheet: renderViewerSheet, roomAvatarOf: roomAvatarOf
     };
     window.__handleBack = handleBack;
   }
