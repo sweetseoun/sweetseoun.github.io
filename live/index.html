@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f6f0ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d22" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 앱. 실제 시청자 입장(6자리 방 코드·초대 링크·QR·무료 P2P WebRTC 영상 수신), 실시간 양방향 채팅·하트 리액션·방송 제목/BGM 동기화, BGM 변경 스튜디오(내장 프리셋 6종·내 음원 업로드·볼륨), 실제 카메라·화면 공유 방송 화면(전/후면 전환·거울 반전·마이크 ON/OFF), 로컬 방송 녹화(.webm/.mp4)·저장, 실시간 방송 제목 변경, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
+<meta name="description" content="스위트서누 라이브 — 라벤더 토끼 서누의 라이브 방송 스튜디오 앱. 실제 시청자 입장(6자리 방 코드·초대 링크·QR·무료 P2P WebRTC 영상 수신), 실시간 양방향 채팅·하트 리액션·방송 제목/BGM/카테고리 동기화, 라이브 카테고리 선택(기본 10종 칩·직접 입력·방송 중 변경), BGM 변경 스튜디오(내장 프리셋 6종·내 음원 업로드·볼륨), 실제 카메라·화면 공유 방송 화면(전/후면 전환·거울 반전·마이크 ON/OFF), 로컬 방송 녹화(.webm/.mp4)·저장, 실시간 방송 제목 변경, 선물 6종·목표 게이지, 카카오페이·토스 후원 링크, 수익 대시보드·정산 계좌·모의 정산·1080×1350 결산 카드">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='1' stop-color='%23ff6ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M18 22c0-8 5-12 8-12s6 4 6 12c2-1 4-1 6 0 0-8 2-12 5-12s8 4 8 12c0 4-2 7-5 9 3 3 4 7 4 11 0 10-8 16-16 16s-16-6-16-16c0-4 1-8 4-11-3-2-4-5-4-9z' fill='%23fff'/%3E%3Ccircle cx='25' cy='40' r='3' fill='%239b6bff'/%3E%3Ccircle cx='39' cy='40' r='3' fill='%239b6bff'/%3E%3C/svg%3E">
 <title>스위트서누 라이브</title>
 <style>
@@ -921,6 +921,23 @@ button.stage-chip:active{transform:scale(.96)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
+/* ── v1.3.3: 라이브 카테고리 (기본 10종 칩 · 직접 입력 · 무대 상단 배지 · 시청자 동기화 배너) ── */
+.cat-chips{gap:6px}
+.cat-chips .chip,.cat-sheet-chips .chip{min-height:36px;padding:0 11px;font-size:12.5px;white-space:nowrap}
+.cat-chips .cat-add,.cat-sheet-chips .cat-add{color:var(--accent-ink);border:1px dashed var(--accent);background:var(--accent-soft)}
+.cat-chips .cat-custom-on,.cat-sheet-chips .cat-custom-on{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cat-sheet-chips{display:flex;flex-wrap:wrap;gap:6px}
+.stage-chip.cat-badge{font-family:var(--font-body);font-weight:800;background:rgba(155,107,255,.86);border-color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage-chip.cat-badge:active{transform:scale(.96)}
+.stage-chip.cat-badge:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.stage-cat{cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:auto}
+.stage-cat:active{opacity:.82}
+.vstage .stage-cat{cursor:default;pointer-events:none}
+.hist-meta .hist-cat{font-weight:800;color:var(--accent-ink)}
+.cat-custom-box{display:flex;gap:7px;align-items:stretch;min-width:0}
+.cat-custom-box .inp{flex:1 1 auto;min-width:0}
+.cat-custom-box .btn{flex:0 0 auto}
+#vBanner{top:54px}
 </style>
 </head>
 <body>
@@ -1003,6 +1020,7 @@ button.stage-chip:active{transform:scale(.96)}
       <div class="stage-top">
         <div class="stage-top-left">
           <span class="badge-live on"><i aria-hidden="true"></i><span>LIVE</span></span>
+          <span class="stage-chip cat-badge" id="vCategoryBadge" aria-label="현재 방송 카테고리">🏷 <span id="vCategoryText">💬 소통·토크</span></span>
         </div>
         <div class="stage-top-right">
           <span class="stage-chip">👥 실제 <b id="vStageViewers">0</b>명</span>
@@ -1011,8 +1029,9 @@ button.stage-chip:active{transform:scale(.96)}
         <div class="stage-roster" id="vRoster" hidden aria-label="지금 함께 보고 있는 시청자"></div>
       </div>
       <div class="fx-layer" id="vFxLayer" aria-hidden="true"></div>
+      <div class="gift-banner" id="vBanner" role="status" aria-live="polite" hidden></div>
       <div class="stage-bottom">
-        <span class="stage-cat" id="vStageCat">💬 토크</span>
+        <span class="stage-cat" id="vStageCat">💬 소통·토크</span>
         <div class="stage-title" id="vStageTitle">스위트서누 라이브</div>
         <div class="stage-host" id="vStageHost">@sweetseoun · 스위트서누</div>
       </div>
@@ -1082,7 +1101,7 @@ button.stage-chip:active{transform:scale(.96)}
     </div>
     <div class="hero-top">
       <span class="hero-pill">🐰 SWEETSEONU LIVE</span>
-      <span class="hero-pill soft" id="heroVer">v1.3.2</span>
+      <span class="hero-pill soft" id="heroVer">v1.3.3</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -1134,14 +1153,24 @@ button.stage-chip:active{transform:scale(.96)}
       <button class="chip" type="button" data-title="별빛 같은 밤 라이브 ✨">별빛 같은 밤 라이브 ✨</button>
     </div>
     <p class="hint" id="titleStudioHint">방송 전·방송 중 언제든 제목을 바꿀 수 있어요 · 추천 칩을 누르면 한 번에 바뀌고, 무대 위 제목을 탭해도 편집창이 열려요.</p>
-    <div class="field-label">카테고리</div>
-    <div class="chips" id="catChips" role="group" aria-label="방송 카테고리">
-      <button class="chip is-on" type="button" data-cat="토크">💬 토크</button>
-      <button class="chip" type="button" data-cat="노래">🎤 노래</button>
-      <button class="chip" type="button" data-cat="게임">🎮 게임</button>
-      <button class="chip" type="button" data-cat="그림">🎨 그림</button>
-      <button class="chip" type="button" data-cat="일상">☕ 일상</button>
+    <div class="field-head">
+      <span class="field-label">카테고리</span>
+      <button class="btn btn-soft btn-sm" id="btnCatEdit" type="button">🏷️ 카테고리 선택</button>
     </div>
+    <div class="chips cat-chips" id="catChips" role="group" aria-label="방송 카테고리 10종">
+      <button class="chip cat-chip is-on" type="button" data-cat="소통·토크" aria-pressed="true">💬 소통·토크</button>
+      <button class="chip cat-chip" type="button" data-cat="게임" aria-pressed="false">🎮 게임</button>
+      <button class="chip cat-chip" type="button" data-cat="음악·노래" aria-pressed="false">🎵 음악·노래</button>
+      <button class="chip cat-chip" type="button" data-cat="그림·작업" aria-pressed="false">🎨 그림·작업</button>
+      <button class="chip cat-chip" type="button" data-cat="공부·집중" aria-pressed="false">📚 공부·집중</button>
+      <button class="chip cat-chip" type="button" data-cat="먹방·요리" aria-pressed="false">🍳 먹방·요리</button>
+      <button class="chip cat-chip" type="button" data-cat="뷰티·일상" aria-pressed="false">💄 뷰티·일상</button>
+      <button class="chip cat-chip" type="button" data-cat="운동·루틴" aria-pressed="false">💪 운동·루틴</button>
+      <button class="chip cat-chip" type="button" data-cat="굿즈·홍보" aria-pressed="false">🎁 굿즈·홍보</button>
+      <button class="chip cat-chip" type="button" data-cat="라디오" aria-pressed="false">📻 라디오</button>
+      <button class="chip cat-chip cat-add" type="button" data-cat-custom="1" aria-label="카테고리 직접 입력">＋ 직접 입력</button>
+    </div>
+    <p class="hint" id="catStudioHint">카테고리는 한 번 탭하면 바로 선택돼요 · 방송 중에도 바꿀 수 있고, 무대 위 🏷️ 카테고리 배지를 눌러도 바뀌어요.</p>
     <label class="field-label" for="goalInput">후원 목표 금액</label>
     <div class="goal-row">
       <div class="chips" id="goalChips" role="group" aria-label="후원 목표 금액 빠른 선택">
@@ -1189,6 +1218,7 @@ button.stage-chip:active{transform:scale(.96)}
         <div class="stage-top-left">
           <span class="badge-live" id="liveBadge"><i aria-hidden="true"></i><span id="liveBadgeText">OFFLINE</span></span>
           <span class="stage-chip" id="stageTimer">00:00:00</span>
+          <button class="stage-chip cat-badge" id="stageCategoryBadge" type="button" title="방송 카테고리 변경 — 눌러서 바꾸기" aria-label="방송 카테고리 변경 — 현재 💬 소통·토크">🏷 <span id="stageCategoryText">💬 소통·토크</span></button>
           <span class="badge-rec" id="recBadge" hidden><i aria-hidden="true"></i>REC <b id="recTime">00:00</b></span>
         </div>
         <div class="stage-top-right">
@@ -1202,7 +1232,7 @@ button.stage-chip:active{transform:scale(.96)}
       <div class="gift-banner" id="giftBanner" role="status" aria-live="polite" hidden></div>
       <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
       <div class="stage-bottom">
-        <span class="stage-cat" id="stageCat">💬 토크</span>
+        <span class="stage-cat" id="stageCat" role="button" tabindex="0" aria-label="방송 카테고리 변경 — 탭해서 바꾸기">💬 소통·토크</span>
         <div class="stage-title-row">
           <div class="stage-title" id="stageTitle" role="button" tabindex="0" aria-label="방송 제목 변경 — 탭해서 바꾸기">라벤더 토끼 서누의 첫 라이브 🐰💜</div>
           <button class="stage-title-edit" id="btnStageTitleEdit" type="button" aria-label="방송 제목 변경">✏️ 제목 변경</button>
@@ -1431,7 +1461,7 @@ button.stage-chip:active{transform:scale(.96)}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 라이브 v1.3.2 · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면(안드로이드 화면 공유 MediaProjection) · 로컬 녹화 · 모의 수익</div>
+    <div class="foot-ver">스위트서누 라이브 v1.3.3 · 라이브 카테고리 선택(기본 10종 칩·직접 입력·방송 중 실시간 변경·시청자 동기화) · 실시간 라이브 방(실제 시청자 입장·초대 링크/QR·실시간 채팅·제목/BGM/카테고리 동기화) · BGM 변경 스튜디오(프리셋 6종·내 음원) · 실시간 방송 제목 변경 · 내 기기 카메라·화면 방송 화면(안드로이드 화면 공유 MediaProjection) · 로컬 녹화 · 모의 수익</div>
   </footer>
 </main>
 
@@ -1571,6 +1601,30 @@ button.stage-chip:active{transform:scale(.96)}
   </div>
 </div>
 
+<!-- ── v1.3.3: 라이브 카테고리 선택 시트 (기본 10종 + 직접 입력 최대 16자) ── -->
+<div class="scrim" id="sheetCategory" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetCategoryTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetCategoryTitle">🏷️ 방송 카테고리 변경</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="hint" id="catSheetHint">카테고리를 누르면 방송 전·방송 중 바로 바뀌어요. 바뀌면 방송 화면·결산 카드·초대 문구에 바로 반영되고, 시청자 화면에도 실시간으로 알려요.</p>
+    <div class="field-label">기본 카테고리 10종</div>
+    <div class="chips cat-sheet-chips" id="catSheetChips" role="group" aria-label="방송 카테고리 10종"></div>
+    <div class="field-label">직접 입력 (최대 16자 · 이모지·한글 자유)</div>
+    <div class="cat-custom-box">
+      <input class="inp" id="catCustomInput" type="text" maxlength="16" placeholder="예: 🐰 토끼 수다 · 🎸 기타 연주" autocomplete="off" aria-label="카테고리 직접 입력">
+      <button class="btn btn-primary btn-sm" id="btnCatCustomSave" type="button">적용</button>
+    </div>
+    <p class="err" id="catErr" role="alert" hidden></p>
+    <p class="title-last" id="catEditLast" role="status" aria-live="polite"></p>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ── BGM 변경 스튜디오 시트 (v1.2.0) ──────────────────── -->
 <div class="scrim" id="sheetBgm" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetBgmTitle">
@@ -1655,6 +1709,7 @@ button.stage-chip:active{transform:scale(.96)}
       <div class="qr-meta">
         <b class="mono" id="qrCodeText">------</b>
         <span class="room-link mono" id="qrLinkText"></span>
+        <span class="room-link" id="qrCatText"></span>
       </div>
     </div>
     <p class="err" id="qrErr" role="alert" hidden>QR을 그리지 못했어요 · 초대 링크를 직접 보내 주세요.</p>
@@ -1698,7 +1753,7 @@ button.stage-chip:active{transform:scale(.96)}
 <script src="vendor/qrcode.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라이브 · app.js (v1.3.2 · 47번)
+   스위트서누 라이브 · app.js (v1.3.3 · 47번)
    📡 실시간 라이브 방(실제 시청자 입장 · 6자리 방 코드 · 초대 링크/QR 자체 Canvas ·
    PeerJS 무료 P2P(WebRTC) 영상·채팅 + BroadcastChannel 로컬 릴레이 폴백 ·
    실제 접속 시청자 수 · 양방향 실시간 채팅 · 하트/별/박수 리액션 · 제목/BGM 동기화 ·
@@ -1707,6 +1762,8 @@ button.stage-chip:active{transform:scale(.96)}
    🎵 BGM 선택 시트 · 볼륨 0~100% · 방송 중 변경 채팅 알림) ·
    ✏️ 실시간 방송 제목 변경(방송 전·방송 중 · 무대 제목 탭 · ✏️ 제목 변경 시트 ·
    추천 제목 칩 6종 · 빠른 지우기 ✕ · 지난 방송 기록 제목 수정) ·
+   🏷️ 라이브 카테고리 선택(기본 10종 칩 원탭 선택 + 직접 입력 최대 16자 · 방송 전·방송 중 실시간 변경 ·
+   무대 상단 카테고리 배지→변경 시트 · PeerJS/로컬 릴레이 시청자 실시간 동기화 · 기록·카드·초대 문구 반영 v1.3.3) ·
    🔴 LIVE 방송 스튜디오(제목·카테고리·목표·타이머) ·
    📺 방송 화면 — 일러스트 / 📷 실제 카메라(전·후면 전환·거울 반전·마이크 ON/OFF·끄기) /
    🖥️ 화면 공유(안드로이드 APK = MediaProjection 네이티브 브리지 → 무대 <canvas> · PC = getDisplayMedia ·
@@ -1731,7 +1788,7 @@ button.stage-chip:active{transform:scale(.96)}
   var APP_NAME = '스위트서누 라이브';
   var APP_URL = 'https://sweetseoun.github.io/live/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.3.2';
+  var VERSION = '1.3.3';
   var DEFAULT_TITLE = '라벤더 토끼 서누의 첫 라이브 🐰💜';
   var TITLE_MAX = 40;
   var TITLE_IDEAS = [
@@ -1760,8 +1817,16 @@ button.stage-chip:active{transform:scale(.96)}
   var ACC_KINDS = ['개인', '개인사업자', '법인'];
   var PAY_STATUS = ['요청됨', '검토중', '완료(모의)'];
 
-  var CATS = ['토크', '노래', '게임', '그림', '일상'];
-  var CAT_ICO = { '토크': '💬', '노래': '🎤', '게임': '🎮', '그림': '🎨', '일상': '☕' };
+  /* v1.3.3: 라이브 카테고리 — 기본 10종 + 직접 입력(최대 16자 · 이모지·한글 자유) */
+  var CATS = ['소통·토크', '게임', '음악·노래', '그림·작업', '공부·집중', '먹방·요리', '뷰티·일상', '운동·루틴', '굿즈·홍보', '라디오'];
+  var CAT_ICO = {
+    '소통·토크': '💬', '게임': '🎮', '음악·노래': '🎵', '그림·작업': '🎨', '공부·집중': '📚',
+    '먹방·요리': '🍳', '뷰티·일상': '💄', '운동·루틴': '💪', '굿즈·홍보': '🎁', '라디오': '📻'
+  };
+  var CAT_MAX = 16;
+  var CAT_DEFAULT = CATS[0];
+  /* v1.3.2 이하 저장분의 옛 카테고리 이름 → v1.3.3 기본 카테고리 */
+  var CAT_LEGACY = { '토크': '소통·토크', '노래': '음악·노래', '게임': '게임', '그림': '그림·작업', '일상': '뷰티·일상' };
   var GOAL_CHIPS = [10000, 30000, 50000, 100000];
 
   var GIFTS = [
@@ -1776,11 +1841,16 @@ button.stage-chip:active{transform:scale(.96)}
   var VIEWERS = ['달빛토끼', '라벤더향', '보라별', '토깽이', '봄이내음', '수채화', '하늘공주', '밤하늘', '구름빵', '솜사탕', '은하수', '복숭아'];
 
   var CHAT_TEMPLATES = {
-    '토크': ['서누님 오늘 라벤더 머리 진짜 예뻐요 💜', '첫 방송 축하해요!!', '오늘 무슨 얘기 해 주실 거예요?', '목소리 너무 좋아요 🥺', '라벤더 토끼 등장 🐰'],
-    '노래': ['한 곡 불러 주세요 🎤', '오늘 선곡 뭐예요?', '앵콜!! 앵콜!!', '이 목소리 반칙이에요 💜', '별빛 같은 목소리 ✨'],
+    '소통·토크': ['서누님 오늘 라벤더 머리 진짜 예뻐요 💜', '첫 방송 축하해요!!', '오늘 무슨 얘기 해 주실 거예요?', '목소리 너무 좋아요 🥺', '라벤더 토끼 등장 🐰'],
+    '음악·노래': ['한 곡 불러 주세요 🎵', '오늘 선곡 뭐예요?', '앵콜!! 앵콜!!', '이 목소리 반칙이에요 💜', '별빛 같은 목소리 ✨'],
     '게임': ['오늘 뭐 하실 거예요? 🎮', '이번 판 이기세요!', 'ㅋㅋㅋㅋ 방금 장면 최고', '같이 한 판 해요!', '치킨 기원 🙏'],
-    '그림': ['그림 주제 뭐예요? 🎨', '라벤더 색 진짜 예뻐요', '완성 기대돼요!', '그리는 거 구경하는 거 좋아요', '저도 그림 배우고 싶어요'],
-    '일상': ['오늘 하루 어땠어요?', '티타임 같이 해요 ☕', '편하게 얘기해 주세요', '오늘도 수고했어요 💜', '라벤더 향 나는 것 같아요']
+    '그림·작업': ['그림 주제 뭐예요? 🎨', '라벤더 색 진짜 예뻐요', '완성 기대돼요!', '그리는 거 구경하는 거 좋아요', '저도 그림 배우고 싶어요'],
+    '뷰티·일상': ['오늘 하루 어땠어요?', '티타임 같이 해요 ☕', '편하게 얘기해 주세요', '오늘도 수고했어요 💜', '라벤더 향 나는 것 같아요'],
+    '공부·집중': ['같이 공부해요 📚', '집중하는 모습 멋져요!', '오늘 목표가 뭐예요?', '조용히 같이 있어요 ✏️', '파이팅입니다!'],
+    '먹방·요리': ['오늘 뭐 드세요? 🍳', '배고파요 ㅋㅋ', '맛있어 보여요!!', '레시피 알려 주세요', '한 입만 주세요 🥺'],
+    '운동·루틴': ['오늘 운동 뭐 해요? 💪', '자세 좋아요!', '같이 땀 흘려요 🔥', '꾸준함이 최고예요', '한 세트 더!'],
+    '굿즈·홍보': ['굿즈 너무 귀여워요 🎁', '어디서 사요?', '입고되면 알려 주세요!', '디자인 최고예요 💜', '저도 하나 주문할게요'],
+    '라디오': ['라디오 감성 좋아요 📻', '신청곡 있습니다!', '오늘도 듣고 있어요', 'DJ 서누님 🎙️', '다음 곡 기대돼요']
   };
   var CHAT_COMMON = ['와아 서누님이다 💜', '안녕하세요!! 👋', '와서 자리 잡았어요', '오늘도 응원해요 💜', '방송 켜 주셔서 감사해요!', '토끼 귀 너무 귀여워요 🐰', '하트 보내요 💗', '별빛 보내요 ✨'];
   var CHAT_REPLIES = ['네네 좋아요! 💜', '그거 완전 공감해요 😆', '서누님 목소리 최고예요!', '와아 💜', '오늘 방송 레전드다…', '맞아요 맞아요 ㅋㅋ'];
@@ -1972,7 +2042,7 @@ button.stage-chip:active{transform:scale(.96)}
       v: 1,
       me: { name: '스위트서누', bio: '라벤더 토끼 서누의 라이브 스튜디오 🐰💜', avatar: '', streamImg: '' },
       settings: { theme: 'auto', sound: true, bgm: false, bgmId: 'lofi', bgmVolume: 60, bots: true },
-      studio: { title: '라벤더 토끼 서누의 첫 라이브 🐰💜', category: '토크', goal: 30000 },
+      studio: { title: '라벤더 토끼 서누의 첫 라이브 🐰💜', category: CAT_DEFAULT, goal: 30000 },
       session: null,
       gifts: [],
       broadcasts: [],
@@ -1987,13 +2057,13 @@ button.stage-chip:active{transform:scale(.96)}
     var s = baseState();
     var today = todayStr();
     var defs = [
-      { ago: 6, title: '첫 방송 · 라벤더 토끼 인사 🐰', category: '토크', mins: 28, peak: 142, likes: 980, items: { heart: 2, bunny: 1, star: 1 } },
-      { ago: 5, title: '노래 불러줘 🎤', category: '노래', mins: 41, peak: 216, likes: 1540, items: { heart: 1, bunny: 1, star: 2, mic: 1 } },
-      { ago: 4, title: '그림 그리기 라이브 🎨', category: '그림', mins: 35, peak: 178, likes: 1120, items: { heart: 1, bunny: 2, star: 1 } },
+      { ago: 6, title: '첫 방송 · 라벤더 토끼 인사 🐰', category: '소통·토크', mins: 28, peak: 142, likes: 980, items: { heart: 2, bunny: 1, star: 1 } },
+      { ago: 5, title: '노래 불러줘 🎤', category: '음악·노래', mins: 41, peak: 216, likes: 1540, items: { heart: 1, bunny: 1, star: 2, mic: 1 } },
+      { ago: 4, title: '그림 그리기 라이브 🎨', category: '그림·작업', mins: 35, peak: 178, likes: 1120, items: { heart: 1, bunny: 2, star: 1 } },
       { ago: 3, title: '게임 한 판 같이 해요 🎮', category: '게임', mins: 52, peak: 254, likes: 2310, items: { heart: 2, bunny: 1, star: 1, mic: 1, crown: 1 } },
-      { ago: 2, title: '퇴근길 수다 ☕', category: '일상', mins: 24, peak: 131, likes: 860, items: { heart: 1, bunny: 1, star: 1 } },
-      { ago: 1, title: '별빛 낭독회 ✨', category: '토크', mins: 38, peak: 199, likes: 1660, items: { heart: 1, bunny: 1, star: 2, mic: 2 } },
-      { ago: 0, title: '아침 라이브 · 라벤더 티타임 ☕', category: '일상', mins: 22, peak: 121, likes: 640, items: { heart: 1, bunny: 1, star: 1 } }
+      { ago: 2, title: '퇴근길 수다 ☕', category: '뷰티·일상', mins: 24, peak: 131, likes: 860, items: { heart: 1, bunny: 1, star: 1 } },
+      { ago: 1, title: '별빛 낭독회 ✨', category: '소통·토크', mins: 38, peak: 199, likes: 1660, items: { heart: 1, bunny: 1, star: 2, mic: 2 } },
+      { ago: 0, title: '아침 라이브 · 라벤더 티타임 ☕', category: '뷰티·일상', mins: 22, peak: 121, likes: 640, items: { heart: 1, bunny: 1, star: 1 } }
     ];
     defs.forEach(function (d, di) {
       var day = addDays(today, -d.ago);
@@ -2043,7 +2113,7 @@ button.stage-chip:active{transform:scale(.96)}
     if (s.settings.theme !== 'light' && s.settings.theme !== 'dark') s.settings.theme = 'auto';
     if (!s.studio || typeof s.studio !== 'object') s.studio = b.studio;
     if (typeof s.studio.title !== 'string' || !s.studio.title) s.studio.title = b.studio.title;
-    if (CATS.indexOf(s.studio.category) < 0) s.studio.category = '토크';
+    s.studio.category = catNormalize(s.studio.category);
     s.studio.goal = clampGoal(s.studio.goal || 30000);
     if (!s.links || typeof s.links !== 'object') s.links = b.links;
     if (typeof s.links.kakao !== 'string') s.links.kakao = '';
@@ -2062,6 +2132,11 @@ button.stage-chip:active{transform:scale(.96)}
       if (typeof s.session.viewers !== 'number') s.session.viewers = 1;
       if (typeof s.session.peak !== 'number') s.session.peak = s.session.viewers;
       if (!s.session.items || typeof s.session.items !== 'object') s.session.items = {};
+      s.session.category = catNormalize(s.session.category || s.studio.category);
+    }
+    /* v1.3.3: 옛 방송 기록의 카테고리도 새 기본 이름・직접 입력 규칙으로 정리 */
+    for (var bi = 0; bi < s.broadcasts.length; bi++) {
+      if (s.broadcasts[bi] && typeof s.broadcasts[bi] === 'object') s.broadcasts[bi].category = catNormalize(s.broadcasts[bi].category);
     }
     return s;
   }
@@ -2088,6 +2163,7 @@ button.stage-chip:active{transform:scale(.96)}
   var cardBgImg = null;
   var titleSheetTarget = null;   /* null = 현재 방송 제목 · 방송 id = 지난 방송 기록 수정 */
   var lastTitleChange = null;    /* { ts, title } 최근 제목 변경 한 줄 */
+  var lastCategoryChange = null; /* { ts, cat } v1.3.3 최근 카테고리 변경 한 줄 */
   var audio = { ctx: null, bgmTimer: null, bgmStep: 0, bgmGain: null, bgmMode: null, bgmEl: null, bgmUrl: null };
   var bgmTracks = [];            /* 내 음원 목록 (IndexedDB · v1.2.0) */
   var bgmDB = null;
@@ -2180,7 +2256,7 @@ button.stage-chip:active{transform:scale(.96)}
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetBgm', 'sheetJoin', 'sheetQr', 'sheetViewers', 'sheetScreenGuide'];
+  var SHEETS = ['sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetTitle', 'sheetCategory', 'sheetBgm', 'sheetJoin', 'sheetQr', 'sheetViewers', 'sheetScreenGuide'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
@@ -2442,6 +2518,8 @@ button.stage-chip:active{transform:scale(.96)}
   }
   function initBgmStore() {
     bgmStoreLoad().then(function (rows) {
+      /* 창이 닫힌 뒤(테스트·외부 종료) 콜백이 돌면 문서가 없어 멈춘다 */
+      if (typeof document === 'undefined' || !document) return;
       bgmTracks = (rows || []).map(function (r) {
         return { id: r.id, name: r.name || r.fileName || '내 음원', fileName: r.fileName || '', type: r.type || '', size: Number(r.size) || 0, addedAt: Number(r.addedAt) || 0, blob: r.blob || null };
       }).sort(function (a, b) { return a.addedAt - b.addedAt; });
@@ -2489,8 +2567,9 @@ button.stage-chip:active{transform:scale(.96)}
 
     $$('#catChips .chip').forEach(function (b) {
       b.classList.toggle('is-on', b.getAttribute('data-cat') === cat);
-      b.disabled = live;
     });
+    /* v1.3.3: 카테고리 칩은 방송 중에도 잠그지 않는다 — 방송 중 실시간 변경 가능 */
+    renderCatChips();
     $$('#goalChips .chip').forEach(function (b) {
       b.classList.toggle('is-on', Number(b.getAttribute('data-goal')) === Number(goal));
       b.disabled = live;
@@ -2561,7 +2640,7 @@ button.stage-chip:active{transform:scale(.96)}
     var title = live ? s.title : state.studio.title;
     var cat = live ? s.category : state.studio.category;
     var st = $('#stageTitle'); if (st) st.textContent = title;
-    var sc = $('#stageCat'); if (sc) sc.textContent = (CAT_ICO[cat] || '🎬') + ' ' + cat;
+    renderCatStage();
 
     var sfxBtn = $('#btnSfx');
     if (sfxBtn) {
@@ -3614,6 +3693,30 @@ button.stage-chip:active{transform:scale(.96)}
     bannerQueue.push(text);
     pumpBanner();
   }
+  /* v1.3.3: 시청자 화면 상단 안내 배너 (카테고리 변경 알림 등) */
+  var vBannerQueue = [], vBannerBusy = false;
+  function showViewerBanner(text) {
+    vBannerQueue.push(text);
+    pumpViewerBanner();
+  }
+  function pumpViewerBanner() {
+    var elB = $('#vBanner'); if (!elB) return;
+    if (vBannerBusy) return;
+    if (!vBannerQueue.length) { elB.hidden = true; elB.classList.remove('show'); return; }
+    vBannerBusy = true;
+    elB.textContent = vBannerQueue.shift();
+    elB.hidden = false;
+    elB.classList.remove('show');
+    elB.classList.add('show');
+    setTimeout(function () {
+      elB.classList.remove('show');
+      setTimeout(function () {
+        vBannerBusy = false;
+        if (!vBannerQueue.length) elB.hidden = true;
+        pumpViewerBanner();
+      }, 260);
+    }, 2400);
+  }
   function pumpBanner() {
     var elB = $('#giftBanner'); if (!elB) return;
     if (bannerBusy) return;
@@ -3752,6 +3855,133 @@ button.stage-chip:active{transform:scale(.96)}
     var btn = ev.target.closest ? ev.target.closest('[data-edit-broadcast]') : null;
     if (!btn) return;
     openTitleSheet(btn.getAttribute('data-edit-broadcast'));
+  }
+
+  /* ── 라이브 카테고리 (v1.3.3 · 기본 10종 칩 + 직접 입력 최대 16자) ── */
+  function catClean(v) {
+    var t = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (t.length > CAT_MAX) {
+      t = t.slice(0, CAT_MAX);
+      /* 잘린 마지막 코드 유닛이 이모지(상위 서로게이트)의 반쪽이면 버린다 */
+      if (/[\uD800-\uDBFF]$/.test(t)) t = t.slice(0, -1);
+    }
+    return t;
+  }
+  function catLeadEmoji(cat) {
+    var s = String(cat || ''), out = '', i = 0;
+    while (i < s.length) {
+      var cp = s.codePointAt ? s.codePointAt(i) : s.charCodeAt(i);
+      var ch = String.fromCodePoint ? String.fromCodePoint(cp) : s.charAt(i);
+      /* 기호·이모지 영역(☕✨🎮📻 등) — 한글·영문·숫자는 제외 */
+      var sym = (cp >= 0x2190 && cp <= 0x2BFF) || cp >= 0x1F000 || cp === 0xFE0F || cp === 0x200D || (cp >= 0x1F3FB && cp <= 0x1F3FF) || cp === 0x20E3;
+      if (!sym) break;
+      out += ch; i += ch.length;
+    }
+    return out;
+  }
+  function catNormalize(v) {
+    var raw = catClean(v);
+    if (!raw) return CAT_DEFAULT;
+    if (CAT_LEGACY[raw]) return CAT_LEGACY[raw];
+    return raw;
+  }
+  function catEmojiOf(cat) {
+    if (CAT_ICO[cat]) return CAT_ICO[cat];
+    return catLeadEmoji(cat) || '🏷️';
+  }
+  function catLabel(cat) {
+    var c = String(cat || CAT_DEFAULT);
+    if (CAT_ICO[c]) return CAT_ICO[c] + ' ' + c;
+    if (catLeadEmoji(c)) return c;
+    return '🏷️ ' + c;
+  }
+  function currentCategory() {
+    var s = state.session;
+    if (s && s.live && typeof s.category === 'string' && s.category) return catNormalize(s.category);
+    return catNormalize(state.studio.category);
+  }
+  function catButtonsHtml(cur, withAdd) {
+    var html = CATS.map(function (c) {
+      var on = c === cur;
+      return '<button class="chip cat-chip' + (on ? ' is-on' : '') + '" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(catLabel(c)) + '</button>';
+    }).join('');
+    if (CATS.indexOf(cur) < 0) {
+      html += '<button class="chip cat-chip is-on cat-custom-on" type="button" data-cat="' + esc(cur) + '" aria-pressed="true">' + esc(catLabel(cur)) + '</button>';
+    }
+    if (withAdd) html += '<button class="chip cat-chip cat-add" type="button" data-cat-custom="1" aria-label="카테고리 직접 입력">＋ 직접 입력</button>';
+    return html;
+  }
+  function renderCatChips() {
+    var cur = currentCategory();
+    var box = $('#catChips'); if (box) box.innerHTML = catButtonsHtml(cur, true);
+    var sbox = $('#catSheetChips'); if (sbox) sbox.innerHTML = catButtonsHtml(cur, false);
+    var addBtn = $('#btnCatCustomSave'); if (addBtn) addBtn.disabled = false;
+  }
+  function renderCatStage() {
+    var c = currentCategory();
+    var lab = catLabel(c);
+    var sc = $('#stageCat'); if (sc) sc.textContent = lab;
+    var sb = $('#stageCategoryText'); if (sb) sb.textContent = lab;
+    var badge = $('#stageCategoryBadge');
+    if (badge) badge.setAttribute('aria-label', '방송 카테고리 변경 — 현재 ' + lab);
+  }
+  function renderCatLast() {
+    var el = $('#catEditLast'); if (!el) return;
+    el.textContent = lastCategoryChange
+      ? ('최근 변경 · ' + fmtDateTime(lastCategoryChange.ts) + ' · ' + catLabel(lastCategoryChange.cat))
+      : '최근 변경 · 아직 없음 — 카테고리를 바꾸면 채팅에 알림 한 줄이 남아요.';
+  }
+  /* 방송 전·방송 중 언제든 호출 가능 (방송 중 편집 차단 금지 · v1.3.3) */
+  function applyCategory(raw, opts) {
+    opts = opts || {};
+    var c = catNormalize(raw);
+    var live = !!(state.session && state.session.live);
+    var prev = catNormalize(live ? state.session.category : state.studio.category);
+    var changed = prev !== c;
+    state.studio.category = c;
+    if (state.session) state.session.category = c;
+    renderCatChips();
+    renderCatStage();
+    saveState();
+    if (room.role === 'host' && room.code) hostBroadcast({ t: 'cat', cat: c });
+    if (changed) {
+      lastCategoryChange = { ts: Date.now(), cat: c };
+      if (opts.notify) addChatSys("🏷️ 카테고리가 '" + c + "'로 바뀌었어요");
+      renderCatLast();
+    }
+    if (opts.redraw !== false) drawCard();
+    return changed;
+  }
+  function openCategorySheet(focusCustom) {
+    renderCatChips();
+    renderCatLast();
+    var cur = currentCategory();
+    var inp = $('#catCustomInput');
+    if (inp) inp.value = CATS.indexOf(cur) >= 0 ? '' : cur;
+    var err = $('#catErr'); if (err) { err.textContent = ''; err.hidden = true; }
+    openScrim('sheetCategory');
+    if (focusCustom) { try { if (inp && inp.focus) inp.focus(); } catch (e) {} }
+  }
+  function saveCategorySheet() {
+    var inp = $('#catCustomInput');
+    var err = $('#catErr');
+    var c = catClean(inp ? inp.value : '');
+    if (!c) {
+      if (err) { err.textContent = '카테고리를 1~16자로 입력해 주세요 (예: 🐰 토끼 수다)'; err.hidden = false; }
+      return;
+    }
+    var changed = applyCategory(c, { notify: true });
+    closeSheets();
+    toast(changed ? ('🏷️ 카테고리를 "' + c + '"로 바꿨어요') : '이미 같은 카테고리예요');
+  }
+  function onCatChipPick(ev, closeAfter) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-cat]') : null;
+    if (!btn) return false;
+    var c = btn.getAttribute('data-cat');
+    var changed = applyCategory(c, { notify: true });
+    if (closeAfter) closeSheets();
+    toast(changed ? ('🏷️ 카테고리를 "' + c + '"로 바꿨어요') : '이미 같은 카테고리예요');
+    return true;
   }
 
   /* ── BGM 변경 스튜디오 UI (v1.2.0) ─────────────────────────── */
@@ -4031,8 +4261,7 @@ button.stage-chip:active{transform:scale(.96)}
     var inp = $('#liveTitle');
     var title = trim(inp ? inp.value : '') || '라벤더 토끼 서누의 라이브 🐰💜';
     if (title.length > 40) title = title.slice(0, 40);
-    var cat = state.studio.category || '토크';
-    if (CATS.indexOf(cat) < 0) cat = '토크';
+    var cat = catNormalize(state.studio.category || CAT_DEFAULT);
     var goal = clampGoal($('#goalInput') ? $('#goalInput').value : state.studio.goal);
     state.studio = { title: title, category: cat, goal: goal };
     var startViewers = 2 + Math.floor(Math.random() * 4);
@@ -4202,13 +4431,13 @@ button.stage-chip:active{transform:scale(.96)}
     var html = '';
     state.broadcasts.slice(0, 12).forEach(function (b) {
       html += '<div class="hist">' +
-        '<div class="hist-ico" aria-hidden="true">' + (CAT_ICO[b.category] || '🎬') + '</div>' +
+        '<div class="hist-ico" aria-hidden="true">' + esc(catEmojiOf(b.category)) + '</div>' +
         '<div class="hist-main">' +
           '<div class="hist-title-row">' +
             '<div class="hist-title">' + esc(b.title) + '</div>' +
             '<button class="hist-edit" type="button" data-edit-broadcast="' + esc(b.id) + '" aria-label="방송 제목 수정: ' + esc(b.title) + '" title="방송 제목 수정">✏️</button>' +
           '</div>' +
-          '<div class="hist-meta">' + fmtDateTime(b.startedAt) + ' · ' + fmtDur(b.seconds) + ' · 최고 ' + fmt(b.peak) + '명 · ❤️ ' + fmt(b.likes) + '</div>' +
+          '<div class="hist-meta"><span class="hist-cat">' + esc(catLabel(b.category)) + '</span> · ' + fmtDateTime(b.startedAt) + ' · ' + fmtDur(b.seconds) + ' · 최고 ' + fmt(b.peak) + '명 · ❤️ ' + fmt(b.likes) + '</div>' +
         '</div>' +
         '<div class="hist-rev"><b>' + won(b.revenue) + '</b><small>선물 ' + fmt(b.giftCount) + '개</small></div>' +
       '</div>';
@@ -4674,9 +4903,9 @@ button.stage-chip:active{transform:scale(.96)}
     var lines = wrapText(ctx, d.title, 566, 2);
     for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], 84, 190 + i * 72);
 
-    /* 카테고리 칩 */
+    /* 카테고리 칩 (v1.3.3: 기본 10종 아이콘 · 직접 입력 카테고리) */
     var chipY = 190 + lines.length * 72 - 14;
-    var chipText = d.category + ' · ' + (d.live ? 'LIVE 방송 중' : '라이브 결산');
+    var chipText = catLabel(d.category) + ' · ' + (d.live ? 'LIVE 방송 중' : '라이브 결산');
     ctx.font = cFont(24, 800);
     var cw = ctx.measureText(chipText).width + 40;
     rrPath(ctx, 84, chipY - 38, cw, 52, 26);
@@ -4838,6 +5067,18 @@ button.stage-chip:active{transform:scale(.96)}
     ctx.font = cFont(24, 600);
     ctx.fillText('신청 ' + fmtDateTime(p.ts) + ' · 입금 예정 ' + p.due + ' (D+7)', 84, 336);
 
+    /* v1.3.3: 정산 명세서 카드에도 현재 방송 카테고리 표시 */
+    var stCat = catLabel(currentCategory());
+    ctx.font = cFont(24, 800);
+    var stCw = Math.min(560, ctx.measureText(stCat).width + 44);
+    rrPath(ctx, 996 - stCw, 252, stCw, 48, 24);
+    ctx.fillStyle = '#ede2ff';
+    ctx.fill();
+    ctx.fillStyle = '#4a2a9e';
+    ctx.textAlign = 'right';
+    ctx.fillText(stCat, 996 - 22, 285, stCw - 36);
+    ctx.textAlign = 'left';
+
     /* 계산 박스 */
     rrPath(ctx, 84, 374, 912, 470, 36);
     ctx.fillStyle = 'rgba(255,255,255,.78)';
@@ -4928,9 +5169,11 @@ button.stage-chip:active{transform:scale(.96)}
   /* ── 카드 저장 · 공유 ─────────────────────────────────────── */
   function cardFileMeta() {
     var isStmt = cardMode === 'statement';
+    var metaText = '스위트서누 라이브 🐰💜 · ' + (isStmt ? '정산 명세서 (모의)' : '방송 결산 카드') +
+      ' · 🏷️ ' + catLabel(isStmt ? currentCategory() : (cardBroadcastData().category || currentCategory())) + ' · ' + APP_URL;
     return {
       name: isStmt ? 'SweetSeonu_Live_statement.png' : 'SweetSeonu_Live_broadcast_card.png',
-      text: '스위트서누 라이브 🐰💜 · ' + (isStmt ? '정산 명세서 (모의)' : '방송 결산 카드') + ' · ' + APP_URL
+      text: metaText
     };
   }
   function cardDataUrl() {
@@ -5275,10 +5518,11 @@ button.stage-chip:active{transform:scale(.96)}
     }
     return '';
   }
-  /* v1.3.2: 방 코드만 보내기(초대 링크 없이 코드만) — 카톡·문자로 코드만 알려 줄 때 */
+  /* v1.3.2: 방 코드만 보내기(초대 링크 없이 코드만) — 카톡·문자로 코드만 알려 줄 때 · v1.3.3: 현재 카테고리 표시 */
   function roomCodeText() {
     if (!room.code) return '';
-    return '🐰💜 스위트서누 라이브 방 코드: ' + room.code + '\n앱 [🎟️ 방 코드로 입장]에서 이 6자리를 넣으면 시청자로 들어와요.';
+    return '🐰💜 스위트서누 라이브 방 코드: ' + room.code + '\n🏷️ 카테고리: ' + catLabel(currentCategory()) +
+      '\n앱 [🎟️ 방 코드로 입장]에서 이 6자리를 넣으면 시청자로 들어와요.';
   }
   function shareRoomCode() {
     if (room.role !== 'host' || !room.code) { toast('방송을 시작하면 방 코드가 만들어져요'); return; }
@@ -5322,7 +5566,8 @@ button.stage-chip:active{transform:scale(.96)}
   }
   function roomInviteText() {
     if (!room.code) return '';
-    return '🐰💜 스위트서누 라이브에 초대해요!\n방 코드: ' + room.code + '\n' + roomInviteLink(room.code) +
+    return '🐰💜 스위트서누 라이브에 초대해요!\n🏷️ 카테고리: ' + catLabel(currentCategory()) +
+      '\n방 코드: ' + room.code + '\n' + roomInviteLink(room.code) +
       '\n링크를 누르거나 [🎟️ 방 코드로 입장]에 방 코드를 넣으면 시청자로 들어와요.';
   }
 
@@ -5387,7 +5632,7 @@ button.stage-chip:active{transform:scale(.96)}
     var s = state.session;
     return {
       t: 'state', code: room.code, live: !!(s && s.live),
-      title: currentTitle(), cat: s ? s.category : state.studio.category,
+      title: currentTitle(), cat: currentCategory(),
       hostName: state.me.name || '스위트서누',
       startedAt: s ? Number(s.startedAt) || 0 : 0,
       likes: s ? (s.likes || 0) : 0,
@@ -5952,6 +6197,7 @@ button.stage-chip:active{transform:scale(.96)}
     var link = roomInviteLink(room.code);
     var qct = $('#qrCodeText'); if (qct) qct.textContent = room.code;
     var qlt = $('#qrLinkText'); if (qlt) qlt.textContent = link;
+    var qct2 = $('#qrCatText'); if (qct2) qct2.textContent = '🏷️ 카테고리 · ' + catLabel(currentCategory());
     var err = $('#qrErr'); if (err) err.hidden = true;
     var okDraw = drawQrCanvas($('#qrCanvas'), link);
     if (!okDraw && err) err.hidden = false;
@@ -6033,6 +6279,22 @@ button.stage-chip:active{transform:scale(.96)}
       renderViewerInfo();
       return;
     }
+    if (t === 'cat') {
+      /* v1.3.3: 호스트가 카테고리를 바꾸면 시청자 화면에 즉시 반영 + 안내 */
+      if (!room.state) return;
+      var newCat = catClean(msg.cat);
+      if (!newCat) return;
+      var prevCat = room.state.cat;
+      room.state.cat = newCat;
+      renderViewerInfo();
+      if (prevCat !== newCat) {
+        var catLine = "🏷️ 카테고리가 '" + newCat + "'로 바뀌었어요";
+        pushVChat({ sys: true, text: catLine });
+        showViewerBanner(catLine);
+        toast(catLine);
+      }
+      return;
+    }
     if (t === 'bgm') {
       if (!room.state) return;
       room.state.bgm = normalizeRoomBgm(msg);
@@ -6083,7 +6345,7 @@ button.stage-chip:active{transform:scale(.96)}
     room.state = {
       code: roomNormalizeCode(msg.code) || room.code,
       title: cleanTitle(msg.title) || DEFAULT_TITLE,
-      cat: CATS.indexOf(msg.cat) >= 0 ? msg.cat : '토크',
+      cat: catNormalize(msg.cat),
       hostName: roomSanitizeName(msg.hostName, '스위트서누'),
       startedAt: Number(msg.startedAt) || 0,
       likes: Number(msg.likes) || 0,
@@ -6469,7 +6731,8 @@ button.stage-chip:active{transform:scale(.96)}
     var set = function (sel, txt) { var e = $(sel); if (e) e.textContent = txt; };
     if (s) {
       set('#vStageTitle', s.title);
-      set('#vStageCat', (CAT_ICO[s.cat] || '🎬') + ' ' + s.cat);
+      set('#vStageCat', catLabel(s.cat));
+      set('#vCategoryText', catLabel(s.cat));
       set('#vStageHost', '@sweetseoun · ' + s.hostName);
       set('#vLikes', fmt(s.likes || 0));
       var bgm = s.bgm || {};
@@ -6615,16 +6878,27 @@ button.stage-chip:active{transform:scale(.96)}
     });
     /* 지난 방송 기록 ✏️ → 그 방송의 제목 수정 */
     on($('#historyList'), 'click', editBroadcastTitle);
+    /* v1.3.3: 라이브 카테고리 — 방송 설정 화면 기본 10종 칩 원탭 선택 + 방송 중에도 바로 변경 */
     on($('#catChips'), 'click', function (ev) {
-      if (state.session) return;
-      var btn = ev.target.closest ? ev.target.closest('[data-cat]') : null;
-      if (!btn) return;
-      state.studio.category = btn.getAttribute('data-cat');
-      saveState();
-      renderStudio();
-      renderLive();
-      drawCard();
+      var add = ev.target && ev.target.closest ? ev.target.closest('[data-cat-custom]') : null;
+      if (add) { openCategorySheet(true); return; }
+      onCatChipPick(ev, false);
     });
+    on($('#catSheetChips'), 'click', function (ev) { onCatChipPick(ev, true); });
+    on($('#btnCatEdit'), 'click', function () { openCategorySheet(false); });
+    on($('#stageCategoryBadge'), 'click', function () { openCategorySheet(false); });
+    on($('#stageCat'), 'click', function () { openCategorySheet(false); });
+    on($('#stageCat'), 'keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        if (ev.preventDefault) ev.preventDefault();
+        openCategorySheet(false);
+      }
+    });
+    on($('#btnCatCustomSave'), 'click', saveCategorySheet);
+    on($('#catCustomInput'), 'keydown', function (ev) {
+      if (ev.key === 'Enter') { if (ev.preventDefault) ev.preventDefault(); saveCategorySheet(); }
+    });
+    on($('#catCustomInput'), 'input', function () { var err = $('#catErr'); if (err) err.hidden = true; });
     on($('#goalChips'), 'click', function (ev) {
       if (state.session) return;
       var btn = ev.target.closest ? ev.target.closest('[data-goal]') : null;
@@ -6959,6 +7233,12 @@ button.stage-chip:active{transform:scale(.96)}
       startLive: startLive, stopLive: stopLive, giftArrived: giftArrived,
       applyTitle: applyTitle, getTitle: currentTitle, openTitleSheet: openTitleSheet, saveTitleSheet: saveTitleSheet,
       DEFAULT_TITLE: DEFAULT_TITLE, TITLE_MAX: TITLE_MAX, TITLE_IDEAS: TITLE_IDEAS,
+      /* v1.3.3: 라이브 카테고리 */
+      CAT_MAX: CAT_MAX, CAT_DEFAULT: CAT_DEFAULT, CAT_LEGACY: CAT_LEGACY, CAT_ICO: CAT_ICO,
+      catClean: catClean, catNormalize: catNormalize, catEmojiOf: catEmojiOf, catLabel: catLabel,
+      applyCategory: applyCategory, getCategory: currentCategory,
+      openCategorySheet: openCategorySheet, saveCategorySheet: saveCategorySheet, renderCatChips: renderCatChips,
+      getLastCategoryChange: function () { return lastCategoryChange ? { ts: lastCategoryChange.ts, cat: lastCategoryChange.cat } : null; },
       BGM_PRESETS: BGM_PRESETS, BGM_MAX_TRACKS: BGM_MAX_TRACKS, BGM_MAX_BYTES: BGM_MAX_BYTES, BGM_TRACK_NAME_MAX: BGM_TRACK_NAME_MAX,
       selectBgm: selectBgm, openBgmSheet: openBgmSheet, addBgmFiles: onBgmFilesPicked, validateBgmFile: validateBgmFile,
       renderBgmSheet: renderBgmSheet, doDeleteBgmTrack: doDeleteBgmTrack, saveBgmRename: saveBgmRename,
