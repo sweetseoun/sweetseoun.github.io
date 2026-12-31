@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F7F4FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17161C" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 그림판 v1.0.2 — 파스텔 라벤더·크림 화이트·소프트 차콜·코랄 핑크 아틀리에 스케치북. 8종 그리기 도구(펜·연필·마커·에어브러시·형광펜·지우개·채우기·스포이드) · 팔레트 5세트 · 대칭·격자·밑그림 · Undo/Redo 30단계 · 레이어 5장 · 타임랩스 다시보기 · PNG/JPG 내보내기 · 갤러리(IndexedDB seonu-paint-media) · 1080×1350 액자 작품 카드 · 후원·정산(카카오페이·토스·계좌 14종·DRW-YYYYMMDD-NNN) · iOS/iPadOS PWA">
+<meta name="description" content="스위트서누 그림판 v1.0.3 — 파스텔 라벤더·크림 화이트·소프트 차콜·코랄 핑크 아틀리에 스케치북. 8종 그리기 도구(펜·연필·마커·에어브러시·형광펜·지우개·채우기·스포이드) · 팔레트 5세트 · 대칭·격자·밑그림 · Undo/Redo 30단계 · 레이어 5장 · 타임랩스 다시보기 · PNG/JPG 내보내기 · 갤러리(IndexedDB seonu-paint-media) · 1080×1350 액자 작품 카드 · 후원·정산(카카오페이·토스·계좌 14종·DRW-YYYYMMDD-NNN) · iOS/iPadOS PWA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23B9A4E8'/%3E%3Crect x='10' y='10' width='44' height='44' rx='12' fill='%23FFFDF8'/%3E%3Cpath d='M20 40c6-12 18-16 24-18' stroke='%232B2830' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='19' r='5' fill='%23F58A94'/%3E%3C/svg%3E">
 <title>스위트서누 그림판</title>
 <style>
 /* ─────────────────────────────────────────────────────────────
-   스위트서누 그림판 · SWEET SEONU PAINT STUDIO (64번 · v1.0.2)
+   스위트서누 그림판 · SWEET SEONU PAINT STUDIO (64번 · v1.0.3)
    재료: 파스텔 라벤더 · 크림 화이트 · 소프트 차콜 · 코랄 핑크 (라이트/다크/자동)
    성능: 유리 블러 0건 · CSS filter 0건 · blur 0건 · transform/opacity 모션만
    ───────────────────────────────────────────────────────────── */
@@ -223,6 +223,19 @@ html[data-theme="dark"] .btn.primary{color:#17161C}
 .btn.danger{color:var(--coral-2);border-color:var(--coral);background:var(--coral-soft)}
 .btn.danger.is-armed{background:var(--coral-2);color:#fff;border-color:var(--coral-2)}
 .btn[disabled]{opacity:.45}
+/* ── v1.0.3 퀵 지우개 바 (캔버스 바로 위 · 스크롤 없이 항상 보임) ── */
+.quick-bar{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:6px;margin-top:2px}
+.quick-bar .btn{min-height:44px;padding:0 8px;font-size:12px;font-weight:800}
+.quick-eraser{position:relative;background:var(--panel-2);border:1.5px solid var(--line);gap:5px}
+.quick-eraser .qe-ico{font-size:16px;line-height:1}
+.quick-eraser .qe-on{display:inline-flex;align-items:center;justify-content:center;min-height:18px;padding:0 6px;border-radius:999px;background:#fff;color:#5B3FB8;font-family:var(--font-num);font-size:10.5px;font-weight:900;letter-spacing:.02em}
+.quick-eraser.is-on{background:linear-gradient(135deg,#8E74D6 0%,#6544B8 100%);border-color:#6544B8;color:#fff;box-shadow:0 3px 10px -4px rgba(101,68,184,.65)}
+.quick-eraser.is-on:active{background:#5B3FB8}
+.quick-eraser.is-on::after{content:"";position:absolute;inset:-3px;border-radius:15px;border:2px solid rgba(142,116,214,.45);pointer-events:none}
+.quick-bar .quick-clear{grid-column:1 / -1}
+.quick-hint{margin:0;text-align:center}
+.panel-notes{display:inline-flex;align-items:center;gap:6px}
+.eraser-tag{display:inline-flex;align-items:center;min-height:20px;padding:0 8px;border-radius:999px;background:#6544B8;color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}
 .linkbtn{font-size:11.5px;font-weight:700;color:var(--lav-2);padding:4px 2px;text-decoration:underline;text-underline-offset:2px}
 .linkbtn.rose{color:var(--coral-2)}
 .linkbtn.danger{color:var(--coral-2)}
@@ -288,6 +301,15 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   background-image:linear-gradient(to right,rgba(142,116,214,.28) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,116,214,.28) 1px,transparent 1px);
   background-size:calc(100% / 12) calc(100% / 12);
 }
+#eraser-cursor{
+  position:absolute;left:0;top:0;z-index:6;pointer-events:none;border-radius:50%;display:none;
+  border:2px solid #7C5CD6;background:rgba(255,255,255,.30);
+  box-shadow:0 0 0 1px rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.8);
+  transform:translate(-50%,-50%);
+}
+#eraser-cursor.is-on{display:block}
+#eraser-cursor.is-soft{border-style:dashed;background:rgba(198,179,240,.22)}
+#eraser-cursor::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#7C5CD6;transform:translate(-50%,-50%)}
 .zoom-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 
 /* ── tools ─────────────────────────────────────────── */
@@ -302,6 +324,13 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 .tool.is-on{background:var(--lav-soft);border-color:var(--lav-2);box-shadow:inset 0 0 0 1px var(--lav-2)}
 .tool.is-on small{color:var(--lav-2)}
 .tool:active{transform:scale(.95)}
+.tool[data-tool="eraser"]{border-color:var(--line);background:var(--panel-2)}
+.tool[data-tool="eraser"].is-on{background:#6544B8;border-color:#6544B8;color:#fff;box-shadow:inset 0 0 0 1px #6544B8, 0 3px 10px -4px rgba(101,68,184,.65)}
+.tool[data-tool="eraser"].is-on small{color:#fff}
+.soft-eraser-row{margin-top:2px}
+.soft-eraser-row.is-active{color:var(--ink-2);font-weight:800}
+.soft-eraser-row .switch-row{min-height:44px;cursor:pointer}
+.soft-eraser-row .switch{display:inline-flex;align-items:center;min-height:44px}
 .now-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line-2)}
 .now-sw{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:0 0 24px;background:#2B2830}
 .now-row b{font-family:var(--font-num);font-size:12.5px}
@@ -509,6 +538,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   .tool small{font-size:9px}
   .brand-name{font-size:14.5px}
   .rev-three{grid-template-columns:repeat(3,1fr)}
+  .quick-bar .btn{padding:0 5px;font-size:11px}
 }
 </style>
 </head>
@@ -522,7 +552,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">🖌️</span>
       <div>
-        <div class="brand-title"><p class="brand-name">스위트서누 그림판</p><span class="ver-badge" id="ver-badge" title="앱 버전">v1.0.2</span></div>
+        <div class="brand-title"><p class="brand-name">스위트서누 그림판</p><span class="ver-badge" id="ver-badge" title="앱 버전">v1.0.3</span></div>
         <p class="brand-sub">SWEET SEONU · PAINT STUDIO</p>
       </div>
     </div>
@@ -542,7 +572,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
           <button class="ava-btn" id="ava-btn" type="button" aria-label="프사 바꾸기"><img id="my-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="내 프사"></button>
           <div class="hero-copy">
             <p class="hero-name" id="my-name">스위트서누</p>
-            <p class="hero-handle" id="my-handle">@sweetseoun · v1.0.2</p>
+            <p class="hero-handle" id="my-handle">@sweetseoun · v1.0.3</p>
             <p class="hero-bio" id="hero-bio">파스텔 라벤더 스케치북에 하루의 마음을 그리는 그림판</p>
           </div>
         </div>
@@ -556,15 +586,23 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <p class="mode-note" id="draw-notice">※ 기기 안 그림판 체험 · 모의 수익 · 외부 송금 링크 모드예요(실제 결제·자동 입금은 PG/서버 연동이 필요해요).</p>
 
       <!-- 캔버스 -->
-      <div class="panel canvas-panel">
+      <div class="panel canvas-panel" id="canvas-panel">
         <div class="panel-head">
           <h3 class="panel-title">🖼️ 캔버스 <small id="canvas-size-note">정사각 1:1 · 1080×1080</small></h3>
-          <span class="panel-note" id="zoom-note">1.0×</span>
+          <span class="panel-notes"><span class="eraser-tag" id="eraser-tag" hidden>🧽 지우개 ON</span><span class="panel-note" id="zoom-note">1.0×</span></span>
         </div>
+        <div class="quick-bar" id="quick-bar" role="toolbar" aria-label="빠른 도구">
+          <button class="btn tiny quick-eraser" id="btn-quick-eraser" type="button" aria-pressed="false" aria-label="지우개 켜기·끄기"><span class="qe-ico" aria-hidden="true">🧽</span><span id="quick-eraser-label">지우개</span><span class="qe-on" id="quick-eraser-on" hidden>ON</span></button>
+          <button class="btn tiny" id="btn-undo" type="button">↩️ Undo</button>
+          <button class="btn tiny" id="btn-redo" type="button">↪️ Redo</button>
+          <button class="btn tiny danger quick-clear" id="btn-clear" type="button">🧹 전체 지우기</button>
+        </div>
+        <p class="mini-hint quick-hint" id="history-note">Undo 0 / 30 · Redo 0</p>
         <div class="stage-scroll" id="stage-scroll">
           <div class="stage-inner" id="stage-inner">
             <canvas id="paint-canvas" width="1080" height="1080" aria-label="그림 그리는 캔버스"></canvas>
             <div id="grid-layer" hidden aria-hidden="true"></div>
+            <div id="eraser-cursor" hidden aria-hidden="true"></div>
           </div>
         </div>
         <div class="zoom-row">
@@ -582,21 +620,24 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
         <div class="panel-head"><h3 class="panel-title">🎨 도구 <small>8종</small></h3><span class="panel-note" id="tool-note">펜</span></div>
         <div class="tool-grid" id="tool-grid">
           <button class="tool is-on" data-tool="pen" type="button"><span>🖊️</span><small>펜</small></button>
+          <button class="tool" data-tool="eraser" type="button"><span>🧽</span><small>지우개</small></button>
           <button class="tool" data-tool="pencil" type="button"><span>✏️</span><small>연필</small></button>
           <button class="tool" data-tool="marker" type="button"><span>🖍️</span><small>마커</small></button>
           <button class="tool" data-tool="airbrush" type="button"><span>💨</span><small>에어브러시</small></button>
           <button class="tool" data-tool="highlighter" type="button"><span>🖌️</span><small>형광펜</small></button>
-          <button class="tool" data-tool="eraser" type="button"><span>🧽</span><small>지우개</small></button>
           <button class="tool" data-tool="fill" type="button"><span>🪣</span><small>채우기</small></button>
           <button class="tool" data-tool="eyedropper" type="button"><span>💧</span><small>스포이드</small></button>
         </div>
         <div class="slider-row">
-          <label for="size-range"><span>굵기</span><b id="size-val">12px</b></label>
+          <label for="size-range"><span id="size-label-text">굵기</span><b id="size-val">12px</b></label>
           <input type="range" id="size-range" min="1" max="60" value="12">
         </div>
         <div class="slider-row">
-          <label for="opacity-range"><span>투명도</span><b id="opacity-val">100%</b></label>
+          <label for="opacity-range"><span id="opacity-label-text">투명도</span><b id="opacity-val">100%</b></label>
           <input type="range" id="opacity-range" min="10" max="100" value="100">
+        </div>
+        <div class="row-toggles soft-eraser-row" id="soft-eraser-row">
+          <div class="switch-row"><span>🧽 부드러운 지우개 <small class="mini-hint">은은하게 문질러 지우기</small></span><label class="switch"><input type="checkbox" id="soft-eraser-chk" aria-label="부드러운 지우개"><span></span></label></div>
         </div>
         <div class="now-row">
           <span class="now-sw" id="now-swatch"></span>
@@ -666,12 +707,6 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
           <label for="ref-opacity"><span>밑그림 투명도</span><b id="ref-opacity-val">50%</b></label>
           <input type="range" id="ref-opacity" min="5" max="100" value="50">
         </div>
-        <div class="row-btns">
-          <button class="btn tiny" id="btn-undo" type="button">↩️ Undo</button>
-          <button class="btn tiny" id="btn-redo" type="button">↪️ Redo</button>
-          <button class="btn tiny danger" id="btn-clear" type="button">🗑 전체 지우기</button>
-        </div>
-        <p class="mini-hint" id="history-note">Undo 0 / 30 · Redo 0</p>
       </div>
 
       <!-- 레이어 -->
@@ -729,7 +764,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <div class="view-head">
         <div class="view-head-row">
           <h2 class="view-title">💝 후원·정산</h2>
-          <span class="ver-badge big" id="support-ver">v1.0.2</span>
+          <span class="ver-badge big" id="support-ver">v1.0.3</span>
         </div>
         <p class="view-sub">작품 후원·커미션 수익 대시보드 · 송금 링크 · 수수료/세금 · 모의 정산 · 1080×1350 명세서 카드</p>
       </div>
@@ -835,7 +870,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
             <div class="vault-ava"><img id="vault-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="내 프사"></div>
             <div class="vault-copy">
               <p class="vault-name" id="v-name">스위트서누</p>
-              <p class="vault-handle" id="v-handle">@sweetseoun · v1.0.2</p>
+              <p class="vault-handle" id="v-handle">@sweetseoun · v1.0.3</p>
               <p class="vault-bio" id="v-bio">파스텔 라벤더 스케치북에 하루의 마음을 그리는 그림판</p>
             </div>
           </div>
@@ -871,8 +906,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <div class="panel">
         <h3 class="panel-title">앱 정보</h3>
         <ul class="about-list">
-          <li><span>버전</span><b>1.0.2 (64번)</b></li>
+          <li><span>버전</span><b>1.0.3 (64번)</b></li>
           <li><span>도구</span><b>펜 · 연필 · 마커 · 에어브러시 · 형광펜 · 지우개 · 채우기 · 스포이드</b></li>
+          <li><span>지우개</span><b>캔버스 위 퀵 🧽 지우개 토글 · 전용 굵기/강도 기억 · 부드러운 지우개 · 원형 커서 미리보기</b></li>
           <li><span>캔버스</span><b>정사각 · 세로 4:5 · 가로 16:9 · 카드 1080×1350</b></li>
           <li><span>기록</span><b>Undo/Redo 30단계 · 레이어 5장 · 타임랩스 1×/2×/4×</b></li>
           <li><span>저장</span><b>기기 안에만 · localStorage · IndexedDB(seonu-paint-media)</b></li>
@@ -885,7 +921,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 
     <footer class="company-band">
       <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
-      <p id="foot-line">@sweetseoun · sweetseoun.github.io/paint/ · 스위트서누 그림판 v1.0.2</p>
+      <p id="foot-line">@sweetseoun · sweetseoun.github.io/paint/ · 스위트서누 그림판 v1.0.3</p>
     </footer>
   </main>
 
@@ -957,7 +993,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
         <button class="btn rose" id="fc-share" type="button">📤 공유</button>
         <button class="btn primary" id="fc-save" type="button">⬇ PNG 저장</button>
       </div>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.2</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.3</p>
     </div>
   </div>
 </div>
@@ -1099,7 +1135,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <div class="canvas-wrap"><canvas id="stmt-canvas" width="1080" height="1350" aria-label="정산 명세서 카드 미리보기"></canvas></div>
       <ul class="stmt-list" id="stmt-meta"></ul>
       <ul class="stmt-list" id="stmt-amt"></ul>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.2</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.3</p>
       <div class="sheet-btns">
         <button class="btn rose" id="stmt-share" type="button">📤 공유</button>
         <button class="btn primary" id="stmt-save" type="button">⬇ 명세서 PNG 저장</button>
@@ -1129,7 +1165,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 그림판 · SWEET SEONU PAINT STUDIO v1.0.2 (64번)
+   스위트서누 그림판 · SWEET SEONU PAINT STUDIO v1.0.3 (64번)
    · 🖌️ 그리기: 고성능 HTML5 2D 캔버스(터치·펜·마우스, touch-action:none) + 비율 4종
      · 도구 8종(펜·연필·마커·에어브러시·형광펜·지우개·채우기(플러드 필)·스포이드)
      · 팔레트 기본 16색 + 감성 4세트(스위트 파스텔/로즈·피치/나이트·네온/모노·잉크) + 컬러 피커 + 최근 8칸
@@ -1155,7 +1191,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   var APP_NAME = '스위트서누 그림판';
   var APP_URL = 'https://sweetseoun.github.io/paint/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.2';
+  var VERSION = '1.0.3';
   var LS = 'paint.data.v1';
   var LS_SUP = 'paint.support.v1';
   var LS_LINKS = 'paint.links.v1';
@@ -1337,6 +1373,8 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     return {
       theme: 'auto', me: defaultMe(),
       tool: 'pen', size: 12, opacity: 100, color: '#2B2830', recent: [],
+      lastTool: 'pen', lastBrushSize: 12, lastBrushOpacity: 100,
+      lastEraserSize: 28, lastEraserOpacity: 100, softEraser: false,
       palette: 'basic', ratio: 'square', bg: '#FFFFFF', sym: 'none', grid: false,
       artworks: [], stats: { strokes: 0 }
     };
@@ -1373,6 +1411,18 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     if (TOOL_IDS.indexOf(raw.tool) >= 0) s.tool = raw.tool;
     if (isFinite(Number(raw.size))) s.size = clamp(Math.round(Number(raw.size)), 1, 60);
     if (isFinite(Number(raw.opacity))) s.opacity = clamp(Math.round(Number(raw.opacity)), 10, 100);
+    /* v1.0.3: 펜 굵기·투명도와 지우개 굵기·강도를 따로 기억 (구버전 저장값은 현재 값에서 자연 이전) */
+    if (TOOL_IDS.indexOf(raw.lastTool) >= 0 && raw.lastTool !== 'eraser') s.lastTool = raw.lastTool;
+    else if (s.tool !== 'eraser') s.lastTool = s.tool;
+    if (isFinite(Number(raw.lastBrushSize))) s.lastBrushSize = clamp(Math.round(Number(raw.lastBrushSize)), 1, 60);
+    else if (s.tool !== 'eraser') s.lastBrushSize = s.size;
+    if (isFinite(Number(raw.lastBrushOpacity))) s.lastBrushOpacity = clamp(Math.round(Number(raw.lastBrushOpacity)), 10, 100);
+    else if (s.tool !== 'eraser') s.lastBrushOpacity = s.opacity;
+    if (isFinite(Number(raw.lastEraserSize))) s.lastEraserSize = clamp(Math.round(Number(raw.lastEraserSize)), 1, 60);
+    else if (s.tool === 'eraser') s.lastEraserSize = s.size;
+    if (isFinite(Number(raw.lastEraserOpacity))) s.lastEraserOpacity = clamp(Math.round(Number(raw.lastEraserOpacity)), 10, 100);
+    else if (s.tool === 'eraser') s.lastEraserOpacity = s.opacity;
+    s.softEraser = !!raw.softEraser;
     if (isHexColor(raw.color)) s.color = String(raw.color).toUpperCase();
     if (Array.isArray(raw.recent)) s.recent = raw.recent.filter(isHexColor).map(function (c) { return c.toUpperCase(); }).slice(0, 8);
     if (PALETTE_IDS.indexOf(raw.palette) >= 0) s.palette = raw.palette;
@@ -1930,7 +1980,8 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     } else if (st.tool === 'eraser') {
       ctx.lineWidth = Math.max(2, size * 1.4); ctx.lineCap = 'round';
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.strokeStyle = 'rgba(0,0,0,' + alpha + ')'; ctx.fillStyle = 'rgba(0,0,0,' + alpha + ')';
+      var ea = alpha * (st.soft ? 0.42 : 1);
+      ctx.strokeStyle = 'rgba(0,0,0,' + ea + ')'; ctx.fillStyle = 'rgba(0,0,0,' + ea + ')';
     }
   }
   /* 스트로크 오버레이에 그릴 때는 지우개·형광펜도 source-over 로 오버레이에 쌓고,
@@ -1963,6 +2014,32 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       airbrushDab(ctx, st, a.x + dx * t, a.y + dy * t);
     }
   }
+  /* v1.0.3 부드러운 지우개: 가장자리가 은은하게 퍼지는 방사형 지우개 닷 */
+  function softEraserDab(ctx, st, x, y) {
+    var size = Math.max(2, Number(st.size) || 28);
+    var r = Math.max(2, size * 0.85);
+    var alpha = clamp(Number(st.opacity) || 100, 10, 100) / 100;
+    var a = alpha * 0.42;
+    try {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(0,0,0,' + a + ')');
+      g.addColorStop(0.55, 'rgba(0,0,0,' + (a * 0.55) + ')');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+    } catch (e) { ctx.fillStyle = 'rgba(0,0,0,' + (a * 0.6) + ')'; }
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  function softEraserSegment(ctx, st, a, b) {
+    var size = Math.max(2, Number(st.size) || 28);
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var step = Math.max(1.5, size * 0.22);
+    var n = Math.min(80, Math.max(1, Math.round(dist / step)));
+    for (var i = 1; i <= n; i++) {
+      var t = i / n;
+      softEraserDab(ctx, st, a.x + dx * t, a.y + dy * t);
+    }
+  }
   function pencilSegment(ctx, st, a, b) {
     /* 연필 질감: 가는 본선 + 흔들리는 가는 선 3줄 + 거친 점 */
     var size = Math.max(1, Number(st.size) || 12);
@@ -1993,6 +2070,8 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var size = Math.max(1, Number(st.size) || 12);
     if (st.tool === 'airbrush') {
       airbrushDab(ctx, st, x, y);
+    } else if (st.tool === 'eraser' && st.soft) {
+      softEraserDab(ctx, st, x, y);
     } else if (st.tool === 'pencil') {
       var alpha = clamp(Number(st.opacity) || 100, 10, 100) / 100;
       for (var k = 0; k < 5; k++) {
@@ -2011,7 +2090,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var last = st._last;
     if (!last) { drawStrokeBegin(ctx, st, p.x, p.y); return; }
     setupForStroke(ctx, st);
-    if (st.tool === 'pen' || st.tool === 'eraser') {
+    if (st.tool === 'eraser' && st.soft) {
+      softEraserSegment(ctx, st, last, p);
+    } else if (st.tool === 'pen' || st.tool === 'eraser') {
       var mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
       ctx.beginPath();
       ctx.moveTo(st._mid.x, st._mid.y);
@@ -2031,11 +2112,13 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var last = st._last;
     if (!last) return;
     setupForStroke(ctx, st);
-    if (st.tool === 'pen' || st.tool === 'eraser') {
+    if (st.tool === 'eraser' && st.soft) {
+      /* 부드러운 지우개는 세그먼트 닷이 끝점까지 이미 칠한다 */
+    } else if (st.tool === 'pen' || st.tool === 'eraser') {
       ctx.beginPath(); ctx.moveTo(st._mid.x, st._mid.y); ctx.lineTo(last.x, last.y); ctx.stroke();
     }
   }
-  function strokeProps(rec) { return { tool: rec.tool, color: rec.color, size: rec.size, opacity: rec.opacity, sym: rec.sym, _last: null, _mid: null }; }
+  function strokeProps(rec) { return { tool: rec.tool, color: rec.color, size: rec.size, opacity: rec.opacity, sym: rec.sym, soft: !!rec.soft, _last: null, _mid: null }; }
 
   /* 점 하나를 활성 레이어에 반영 (대칭 포함) — 타임랩스/시뮬레이션에서 사용 */
   function applyPointTo(ctx, st, p, isFirst) {
@@ -2291,6 +2374,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     zoom = z;
     var inner = $('#stage-inner'); if (inner) inner.style.setProperty('--zoom', String(zoom));
     setTxt('zoom-note', zoom.toFixed(1) + '×');
+    updateEraserCursor();
     return zoom;
   }
 
@@ -2416,7 +2500,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   function disarmClear() {
     clearArmed = false;
     if (clearArmTimer) { clearTimeout(clearArmTimer); clearArmTimer = null; }
-    var b = $('#btn-clear'); if (b) { b.classList.remove('is-armed'); b.textContent = '🗑 전체 지우기'; }
+    var b = $('#btn-clear'); if (b) { b.classList.remove('is-armed'); b.textContent = '🧹 전체 지우기'; }
   }
   function clearAllNow() {
     var patches = [];
@@ -2433,7 +2517,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     disarmClear();
     invalidateCaches();
     composite(); pushHistoryStep(patches);
-    toast('캔버스를 비웠어요');
+    toast('캔버스를 비웠어요 · Undo로 되돌릴 수 있어요');
     return true;
   }
   function clearAll() {
@@ -2443,6 +2527,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       var b = $('#btn-clear'); if (b) { b.classList.add('is-armed'); b.textContent = '⚠️ 한 번 더 누르면 지워요'; }
       if (clearArmTimer) clearTimeout(clearArmTimer);
       clearArmTimer = setTimeout(disarmClear, 3500);
+      toast('한 번 더 누르면 캔버스를 다 비워요 · Undo로 되돌릴 수 있어요');
       return false;
     }
     return clearAllNow();
@@ -2472,11 +2557,47 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   }
   function setTool(tool) {
     if (TOOL_IDS.indexOf(tool) < 0) return false;
+    var wasEraser = state.tool === 'eraser';
+    if (tool === 'eraser' && !wasEraser) {
+      /* v1.0.3: 그리기 도구의 굵기·투명도를 저장하고 지우개 전용 굵기·강도를 불러온다 */
+      state.lastBrushSize = state.size; state.lastBrushOpacity = state.opacity;
+      if (state.tool && state.tool !== 'eraser') state.lastTool = state.tool;
+      state.size = state.lastEraserSize; state.opacity = state.lastEraserOpacity;
+    } else if (tool !== 'eraser' && wasEraser) {
+      state.lastEraserSize = state.size; state.lastEraserOpacity = state.opacity;
+      state.size = state.lastBrushSize; state.opacity = state.lastBrushOpacity;
+    }
+    if (tool !== 'eraser') { state.lastTool = tool; state.lastBrushSize = state.size; state.lastBrushOpacity = state.opacity; }
+    else { state.lastEraserSize = state.size; state.lastEraserOpacity = state.opacity; }
     state.tool = tool; persist();
     renderToolUI();
+    if (tool === 'eraser') toast('🧽 지우개 ON — 다시 누르면 ' + (TOOL_NAMES[state.lastTool] || '펜') + '으로 돌아와요');
     if (tool === 'eyedropper') toast('스포이드 — 캔버스의 색을 눌러 추출해요');
     if (tool === 'fill') toast('채우기 — 같은 색 영역을 눌러 채워요');
     return tool;
+  }
+  /* v1.0.3: 퀵 지우개 토글 — 켜면 지우개, 다시 누르면 직전 그리기 도구로 바로 복귀 */
+  function toggleEraser(forceOn) {
+    if (!state) return null;
+    var isEr = state.tool === 'eraser';
+    if (forceOn === true) { if (isEr) return 'eraser'; setTool('eraser'); return 'eraser'; }
+    if (forceOn === false) { if (!isEr) return state.tool; return toggleEraser(); }
+    if (isEr) {
+      var back = (state.lastTool && state.lastTool !== 'eraser' && TOOL_IDS.indexOf(state.lastTool) >= 0) ? state.lastTool : 'pen';
+      setTool(back);
+      toast('↩️ ' + (TOOL_NAMES[back] || '펜') + '으로 돌아왔어요');
+      return back;
+    }
+    setTool('eraser');
+    return 'eraser';
+  }
+  function setSoftEraser(on) {
+    state.softEraser = on == null ? !state.softEraser : !!on;
+    var chk = $('#soft-eraser-chk'); if (chk) chk.checked = !!state.softEraser;
+    persist();
+    renderToolUI();
+    if (state.tool === 'eraser') toast(state.softEraser ? '부드러운 지우개 ON — 은은하게 문질러 지워요' : '부드러운 지우개 OFF — 또렷하게 지워요');
+    return state.softEraser;
   }
   function setPalette(pal) {
     if (PALETTE_IDS.indexOf(pal) < 0) return false;
@@ -2490,13 +2611,16 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   }
   function setSize(v) {
     state.size = clamp(Math.round(Number(v) || 1), 1, 60);
+    if (state.tool === 'eraser') state.lastEraserSize = state.size; else state.lastBrushSize = state.size;
     var sr = $('#size-range'); if (sr && Number(sr.value) !== state.size) sr.value = String(state.size);
     setTxt('size-val', state.size + 'px');
     sizeOpacityUi();
+    updateEraserCursor();
     return state.size;
   }
   function setOpacity(v) {
     state.opacity = clamp(Math.round(Number(v) || 10), 10, 100);
+    if (state.tool === 'eraser') state.lastEraserOpacity = state.opacity; else state.lastBrushOpacity = state.opacity;
     var or = $('#opacity-range'); if (or && Number(or.value) !== state.opacity) or.value = String(state.opacity);
     setTxt('opacity-val', state.opacity + '%');
     sizeOpacityUi();
@@ -2604,7 +2728,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   }
   function startStroke(toolName, p, pointerId, rect) {
     var L = activeLayer(); if (!L) return null;
-    var rec = { tool: toolName, color: state.color, size: state.size, opacity: state.opacity, sym: state.sym, W: artW, H: artH, layerIdx: layers.indexOf(L), layerId: L.id, points: [], t: 0 };
+    var rec = { tool: toolName, color: state.color, size: state.size, opacity: state.opacity, sym: state.sym, soft: toolName === 'eraser' ? !!state.softEraser : false, W: artW, H: artH, layerIdx: layers.indexOf(L), layerId: L.id, points: [], t: 0 };
     var st = strokeProps(rec);
     st.overlay = true;
     clearStrokeOverlay();
@@ -2725,7 +2849,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     if (toolName === 'eyedropper') { pickAt(points[0].x, points[0].y); return null; }
     var L = activeLayer(); if (!L) return null;
     var t0 = Date.now();
-    var rec = { tool: toolName, color: state.color, size: state.size, opacity: state.opacity, sym: state.sym, W: artW, H: artH, layerIdx: layers.indexOf(L), layerId: L.id, points: [], t: 0 };
+    var rec = { tool: toolName, color: state.color, size: state.size, opacity: state.opacity, sym: state.sym, soft: toolName === 'eraser' ? !!state.softEraser : false, W: artW, H: artH, layerIdx: layers.indexOf(L), layerId: L.id, points: [], t: 0 };
     var st = strokeProps(rec); st.overlay = true;
     clearStrokeOverlay();
     var r = strokeRadius(st), sym = st.sym || 'none', rect = null, drawX = 0, drawY = 0;
@@ -2795,15 +2919,75 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var sel = $('#ratio-select'); if (sel && sel.value !== ratioId) sel.value = ratioId;
   }
   function renderToolUI() {
+    var isEr = state.tool === 'eraser';
     $$('#tool-grid [data-tool]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-tool') === state.tool); });
-    var nm = TOOL_NAMES[state.tool] || '펜';
+    var nm = isEr ? '지우개 ON' : (TOOL_NAMES[state.tool] || '펜');
+    var qb = $('#btn-quick-eraser');
+    if (qb) {
+      qb.classList.toggle('is-on', isEr);
+      qb.setAttribute('aria-pressed', isEr ? 'true' : 'false');
+      qb.setAttribute('aria-label', isEr ? '지우개 끄기 (지우개 ON)' : '지우개 켜기');
+    }
+    var qon = $('#quick-eraser-on'); if (qon) qon.hidden = !isEr;
+    var etag = $('#eraser-tag'); if (etag) etag.hidden = !isEr;
+    var srow = $('#soft-eraser-row'); if (srow) srow.classList.toggle('is-active', isEr);
+    var chk = $('#soft-eraser-chk'); if (chk) chk.checked = !!state.softEraser;
     setTxt('tool-note', nm);
-    setTxt('now-tool', nm + ' · ' + state.size + 'px · ' + state.opacity + '%');
+    setTxt('now-tool', (TOOL_NAMES[state.tool] || '펜') + ' · ' + state.size + 'px · ' + state.opacity + '%');
     setTxt('size-val', state.size + 'px');
     setTxt('opacity-val', state.opacity + '%');
+    setTxt('size-label-text', isEr ? '지우개 굵기' : '굵기');
+    setTxt('opacity-label-text', isEr ? '지우개 강도' : '투명도');
     var sr = $('#size-range'); if (sr && Number(sr.value) !== state.size) sr.value = String(state.size);
     var or = $('#opacity-range'); if (or && Number(or.value) !== state.opacity) or.value = String(state.opacity);
+    var cp = $('#canvas-panel'); if (cp) cp.classList.toggle('eraser-on', isEr);
+    var cvEl = getCv(); if (cvEl) cvEl.classList.toggle('is-eraser', isEr);
+    updateEraserCursor();
+    if (!isEr) hideEraserCursor();
     renderNowSwatch();
+  }
+  /* ── v1.0.3 지우개 원형 커서 미리보기 ─────────────────────── */
+  function eraserRingDiameter() {
+    var size = Math.max(1, Number(state && state.size) || 28);
+    if (state && state.softEraser) return Math.max(4, size * 1.7);
+    return Math.max(2, size * 1.4);
+  }
+  function updateEraserCursor() {
+    var el = $('#eraser-cursor'); if (!el) return;
+    if (!state || state.tool !== 'eraser') { el.hidden = true; el.classList.remove('is-on'); return; }
+    var c = getCv(); if (!c) return;
+    var cr = c.getBoundingClientRect();
+    var scale = (cr.width || artW) / artW;
+    var d = Math.max(8, eraserRingDiameter() * scale);
+    el.style.width = d.toFixed(1) + 'px';
+    el.style.height = d.toFixed(1) + 'px';
+    el.classList.toggle('is-soft', !!state.softEraser);
+  }
+  function showEraserCursor(clientX, clientY) {
+    if (!state || state.tool !== 'eraser') return;
+    var el = $('#eraser-cursor'); var c = getCv(); if (!el || !c) return;
+    var host = $('#stage-inner'); if (!host) return;
+    var cr = c.getBoundingClientRect(), hr = host.getBoundingClientRect();
+    var cw = cr.width || artW, ch = cr.height || artH;
+    var rx = clientX - cr.left, ry = clientY - cr.top;
+    if (rx < 0 || ry < 0 || rx > cw || ry > ch) { hideEraserCursor(); return; }
+    var scale = cw / artW;
+    var d = Math.max(8, eraserRingDiameter() * scale);
+    el.style.width = d.toFixed(1) + 'px';
+    el.style.height = d.toFixed(1) + 'px';
+    el.style.left = (clientX - hr.left).toFixed(1) + 'px';
+    el.style.top = (clientY - hr.top).toFixed(1) + 'px';
+    el.classList.toggle('is-soft', !!state.softEraser);
+    el.hidden = false; el.classList.add('is-on');
+  }
+  function hideEraserCursor() {
+    var el = $('#eraser-cursor'); if (!el) return;
+    el.hidden = true; el.classList.remove('is-on');
+  }
+  function onEraserCursorEvent(e) {
+    if (!state || state.tool !== 'eraser') return;
+    if (e.clientX == null || e.clientY == null) return;
+    showEraserCursor(e.clientX, e.clientY);
   }
   function renderNowSwatch() {
     var sw = $('#now-swatch'); if (sw) sw.style.background = state.color;
@@ -2946,6 +3130,13 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     c.addEventListener('pointercancel', onPointerUp);
     c.addEventListener('pointerleave', function (e) { if (cur && cur.pointerId === e.pointerId) onPointerUp(e); });
     c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    /* v1.0.3: 지우개 원형 커서 — 손가락·펜이 캔버스에 닿으면 크기 링을 보여 주고 떼면 숨김 */
+    c.addEventListener('pointerdown', onEraserCursorEvent, { passive: true });
+    c.addEventListener('pointermove', onEraserCursorEvent, { passive: true });
+    c.addEventListener('pointerenter', onEraserCursorEvent, { passive: true });
+    c.addEventListener('pointerup', function (e) { if (!e || e.pointerType !== 'mouse') hideEraserCursor(); });
+    c.addEventListener('pointercancel', hideEraserCursor);
+    c.addEventListener('pointerleave', hideEraserCursor);
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -4453,6 +4644,9 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 
     /* 도구 */
     bindTap('#tool-grid', '[data-tool]', function (b) { setTool(b.getAttribute('data-tool')); });
+    /* v1.0.3 퀵 지우개 토글 · 부드러운 지우개 스위치 */
+    var qe = $('#btn-quick-eraser'); if (qe) qe.addEventListener('click', function () { toggleEraser(); });
+    var se = $('#soft-eraser-chk'); if (se) se.addEventListener('change', function () { setSoftEraser(se.checked); });
     /* 슬라이더: input 중에는 라벨만 갱신 + 저장은 280ms 디바운스, change(손 뗌)에서 즉시 저장 */
     var sr = $('#size-range');
     if (sr) {
@@ -4684,7 +4878,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     get frameCardId() { return frameCardId; },
     get fcInfo() { return fcInfo; },
     get tl() { return tl; },
-    setTool: setTool, setColor: setColor, setHex: setHex, setSize: setSize, setOpacity: setOpacity,
+    setTool: setTool, toggleEraser: toggleEraser, setSoftEraser: setSoftEraser, setColor: setColor, setHex: setHex, setSize: setSize, setOpacity: setOpacity,
     setPalette: setPalette, setRatio: setRatio, setBg: setBg, setSym: setSym, toggleGrid: toggleGrid, setZoom: setZoom,
     addLayer: addLayer, selectLayer: selectLayer, toggleLayer: toggleLayer, moveLayer: moveLayer, deleteLayer: deleteLayer,
     setLayerOpacity: setLayerOpacity, setRefOpacity: setRefOpacity,
