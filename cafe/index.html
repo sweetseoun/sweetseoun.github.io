@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#130e24" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 카페 — 라벤더 라떼·토끼 서누의 카페 감성 커뮤니티 체험 앱. 🎵 카페 노래(내장 Web Audio BGM 6종·+ 내 노래 추가 MP3/WAV/M4A/OGG IndexedDB·미니 플레이어·글에 노래 첨부)·게시판 직접 추가·관리(최대 20개·칩 끝 + 카테고리 추가)·태그 클릭 필터·📌 상단 고정·💾 임시저장·새 글 쓰기·사진 업로드·좋아요·북마크·댓글·유료/멤버십 글 모의 잠금 해제·작성자 후원·카카오페이·토스 후원 링크·수익 대시보드·정산 계좌·모의 정산·1080×1350 카페 회원증/정산 명세서 카드">
+<meta name="description" content="스위트서누 카페 — 라벤더 라떼·토끼 서누의 카페 감성 커뮤니티 체험 앱. 🎨 그림·사진 다중 업로드(최대 6장·IndexedDB·그리드·갤러리·라이트박스)·🖌 미니 그림판(직접 그려 글에 첨부)·자유 글쓰기(제목만·그림만 OK)·🎵 카페 노래(내장 Web Audio BGM 6종·+ 내 노래 추가 MP3/WAV/M4A/OGG IndexedDB·미니 플레이어·글에 노래 첨부)·게시판 직접 추가·관리(최대 20개·칩 끝 + 카테고리 추가)·태그 클릭 필터·📌 상단 고정·💾 임시저장·좋아요·북마크·댓글·유료/멤버십 글 모의 잠금 해제·작성자 후원·카카오페이·토스 후원 링크·수익 대시보드·정산 계좌·모의 정산·1080×1350 카페 회원증/정산 명세서 카드">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239b6bff'/%3E%3Cstop offset='1' stop-color='%23ff7eb6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M16 26h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z' fill='%23fff'/%3E%3Cpath d='M42 29h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M24 20c-2-3 2-5 0-8M33 20c-2-3 2-5 0-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>스위트서누 카페</title>
 <style>
@@ -891,6 +891,83 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   .board-tools-btns{flex:1 1 100%}
   .board-tools-btns .btn{flex:1 1 auto}
 }
+
+/* ── v1.3.0 그림·사진 다중 업로드 · 미니 그림판 · 라이트박스 ── */
+.hero-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.hero-quick .btn{min-height:40px;padding:0 12px;font-size:13px;border-radius:12px;flex:1 1 auto}
+.quick-write-row{display:flex;gap:6px;flex-wrap:wrap;flex-wrap:wrap;min-width:0}
+.quick-write-row .btn{flex:1 1 auto;white-space:nowrap}
+.post-badge-photo{font-size:11px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.post-gallery{display:grid;gap:4px;border-radius:14px;overflow:hidden;min-width:0;background:var(--accent-soft)}
+.post-gallery.g1{grid-template-columns:minmax(0,1fr)}
+.post-gallery.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.post-gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.post-gallery.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-cell{position:relative;display:block;min-width:0;overflow:hidden;border-radius:12px;border:1px solid var(--line-2);background:var(--accent-soft)}
+.post-gallery.g1 .pg-cell{height:150px}
+.post-gallery.g2 .pg-cell{height:132px}
+.post-gallery.g3 .pg-cell{height:104px}
+.post-gallery.g4 .pg-cell{height:104px}
+.post-gallery .post-thumb{display:block;width:100%;height:100%;border-radius:0;border:0;object-fit:cover}
+.pg-more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(24,12,52,.55);color:#fff;font-family:var(--font-num);font-size:21px;font-weight:800;pointer-events:none}
+.pd-gallery{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);background:var(--accent-soft);min-width:0}
+.pd-gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0}
+.pd-gal-track::-webkit-scrollbar{display:none}
+.pd-gal-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:0;border:0;background:transparent;display:block;cursor:zoom-in;position:relative}
+.pd-gal-slide .pd-img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border:0;border-radius:0;background:var(--accent-soft);pointer-events:none}
+.pd-gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:48px;border-radius:12px;background:rgba(24,12,52,.5);color:#fff;font-size:22px;font-weight:800;display:grid;place-items:center;border:0;z-index:2;padding:0}
+.pd-gal-nav.prev{left:6px}
+.pd-gal-nav.next{right:6px}
+.pd-gal-nav[disabled]{opacity:.32}
+.pd-gal-count{position:absolute;right:8px;bottom:8px;background:rgba(24,12,52,.62);color:#fff;font-family:var(--font-num);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;pointer-events:none}
+.pd-gal-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none}
+.pd-gal-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.pd-gal-dot.is-on{background:#fff;width:14px;border-radius:99px}
+.pd-gallery.single .pd-gal-nav,.pd-gallery.single .pd-gal-dots,.pd-gallery.single .pd-gal-count{display:none}
+.lightbox{position:fixed;inset:0;z-index:112;display:flex;flex-direction:column;background:rgba(14,7,30,.94);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));gap:8px;touch-action:none;min-width:0}
+.lightbox[hidden]{display:none!important}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.lb-count{font-family:var(--font-num);font-size:13px;font-weight:800;opacity:.9}
+.lb-close{min-height:38px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:800;border:1px solid rgba(255,255,255,.24)}
+.lb-stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;min-width:0}
+.lb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;display:block;min-width:0}
+.lb-img[hidden]{display:none!important}
+.lb-nav{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:800;border:1px solid rgba(255,255,255,.24);white-space:nowrap}
+.lb-nav[disabled]{opacity:.3}
+.lb-foot{text-align:center;font-size:12px;opacity:.82;word-break:keep-all;line-height:1.45}
+.comp-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:2px}
+.cp-item{position:relative;display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:13px;background:var(--glass-2);border:1px solid var(--glass-brd);min-width:0}
+.cp-item.is-rep{border-color:var(--accent);box-shadow:0 0 0 2px rgba(155,107,255,.18)}
+.cp-thumb{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:9px;display:block;background:var(--accent-soft)}
+.cp-rep{position:absolute;left:8px;top:8px;font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#9b6bff,#ff6ea8);border-radius:99px;padding:2px 6px;pointer-events:none;z-index:1}
+.cp-acts{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.cp-btn{min-width:26px;height:26px;padding:0 5px;border-radius:8px;font-size:11px;font-weight:800;color:var(--ink-2);background:var(--glass-3);border:1px solid var(--line);display:grid;place-items:center}
+.cp-btn[disabled]{opacity:.3;pointer-events:none}
+.cp-btn.cp-x{color:var(--pink-ink)}
+.sheet-draw{max-height:92vh;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+.draw-wrap{position:relative;width:100%;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);background:#fff;touch-action:none;min-width:0}
+#drawCanvas{display:block;width:100%;height:auto;aspect-ratio:1/1;cursor:crosshair;touch-action:none}
+.draw-tools{display:flex;flex-direction:column;gap:7px;min-width:0}
+.draw-colors{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.draw-color{width:100%;aspect-ratio:1/1;border-radius:50%;border:2px solid var(--glass-brd);padding:0;min-height:0}
+.draw-color.is-on{box-shadow:0 0 0 2px var(--accent);border-color:#fff}
+.draw-sizes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.draw-btn{min-height:38px;padding:0 11px;border-radius:11px;font-size:12px;font-weight:800;color:var(--ink-2);background:var(--glass-2);border:1px solid var(--glass-brd);white-space:nowrap}
+.draw-btn.is-on{color:#fff;background:linear-gradient(135deg,#9b6bff,#ff6ea8);border-color:transparent}
+.draw-btn[disabled]{opacity:.4;pointer-events:none}
+.draw-bgs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.draw-bg{width:30px;height:30px;border-radius:9px;border:2px solid var(--glass-brd);padding:0}
+.draw-bg.is-on{box-shadow:0 0 0 2px var(--accent);border-color:#fff}
+.draw-dot{display:inline-block;border-radius:50%;background:var(--ink-2);vertical-align:middle;margin-right:4px}
+.sheet-draw>*{flex-shrink:0}
+@media (max-width:374px){
+  .lb-nav{padding:0 7px;font-size:12px;min-height:40px}
+  .lb-close{padding:0 10px;font-size:12px}
+  .draw-colors{gap:4px}
+  .cp-acts{gap:2px}
+  .cp-btn{min-width:22px;height:24px;padding:0 3px;font-size:10px}
+  .comp-photo-grid{gap:5px}
+}
 </style>
 </head>
 <body>
@@ -899,7 +976,7 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   <div class="topbar-in">
     <div class="brand">
       <div class="brand-ico" aria-hidden="true">☕</div>
-      <div class="brand-name">스위트서누 카페<small><span class="bl-dot"></span>SWEETSEONU CAFE · v1.2.0</small></div>
+      <div class="brand-name">스위트서누 카페<small><span class="bl-dot"></span>SWEETSEONU CAFE · v1.3.0</small></div>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="btnTheme" type="button" aria-label="테마 변경" title="테마: 자동">🌗</button>
@@ -930,7 +1007,7 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     </div>
     <div class="hero-top">
       <span class="hero-pill">☕ SWEETSEONU CAFE</span>
-      <span class="hero-pill soft" id="heroVer">v1.2.0</span>
+      <span class="hero-pill soft" id="heroVer">v1.3.0</span>
     </div>
     <div class="hero-body">
       <div class="hero-ava-wrap">
@@ -946,6 +1023,10 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
         <div class="hero-actions">
           <button class="btn btn-white" id="btnAva" type="button">📷 프사 변경</button>
           <button class="btn btn-white soft" id="btnProfileEdit" type="button">✏️ 편집</button>
+        </div>
+        <div class="hero-quick" id="heroQuick">
+          <button class="btn btn-primary" id="btnHeroPhoto" type="button">🎨 그림 올리기</button>
+          <button class="btn btn-white soft" id="btnHeroWrite" type="button">✍️ 글쓰기</button>
         </div>
       </div>
     </div>
@@ -976,6 +1057,12 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     <div class="search-row">
       <input class="inp" id="postSearch" type="search" maxlength="30" placeholder="제목·내용·작성자·태그 검색" aria-label="글 검색" autocomplete="off">
       <button class="btn btn-primary" id="btnCompose" type="button">+ 새 글 쓰기</button>
+    </div>
+
+    <div class="quick-write-row" id="quickWriteRow">
+      <button class="btn btn-pink btn-sm" id="btnQuickPhoto" type="button">🎨 그림 올리기</button>
+      <button class="btn btn-soft btn-sm" id="btnQuickWrite" type="button">✍️ 글쓰기</button>
+      <button class="btn btn-soft btn-sm" id="btnArtFilter" type="button" aria-pressed="false">🎨 그림만 보기</button>
     </div>
 
     <div class="board-tools">
@@ -1143,7 +1230,7 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   <footer class="footer">
     <div class="foot-handle">@sweetseoun</div>
     <div>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458</div>
-    <div class="foot-ver">스위트서누 카페 v1.2.0 · 기기 안 카페 체험 · 모의 수익 · 외부 송금 링크</div>
+    <div class="foot-ver">스위트서누 카페 v1.3.0 · 기기 안 카페 체험 · 모의 수익 · 외부 송금 링크</div>
   </footer>
 </main>
 
@@ -1188,13 +1275,15 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     <div class="chips comp-tags" id="compTags"></div>
     <label class="field-label" for="compBody">본문</label>
     <textarea class="inp-area" id="compBody" maxlength="2000" placeholder="카페 이웃에게 전할 이야기를 적어 주세요"></textarea>
-    <div class="field-label">사진 첨부 (선택 · 이 기기 IndexedDB에 저장)</div>
+    <div class="field-label">그림·사진 첨부 (선택 · 최대 6장 · 이 기기 IndexedDB에 저장)</div>
     <div class="comp-photo-row">
       <button class="btn btn-soft btn-sm" id="btnCompPhoto" type="button">🖼 사진 고르기</button>
-      <button class="btn btn-soft btn-sm" id="btnCompPhotoClear" type="button" hidden>✕ 사진 빼기</button>
-      <span class="member-card-note" id="compPhotoNote">사진은 1장, 900px로 줄여 저장해요</span>
+      <button class="btn btn-pink btn-sm" id="btnCompDraw" type="button">🖌️ 직접 그리기</button>
+      <button class="btn btn-soft btn-sm" id="btnCompPhotoClear" type="button" hidden>✕ 모두 빼기</button>
+      <span class="member-card-note" id="compPhotoNote">긴 변 900px JPEG로 줄여 최대 6장 · 순서 변경·대표 그림 가능</span>
     </div>
-    <img class="comp-prev" id="compPhotoPrev" alt="첨부 사진 미리보기" hidden>
+    <img class="comp-prev" id="compPhotoPrev" alt="대표 그림 미리보기" hidden>
+    <div class="comp-photo-grid" id="compPhotoGrid" aria-live="polite"></div>
     <div class="field-label">🎵 이 글에 노래 첨부 (선택 · 글에서 바로 듣기)</div>
     <div class="comp-song-row">
       <select class="inp" id="compSong" aria-label="글에 첨부할 노래"></select>
@@ -1438,6 +1527,48 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<!-- ── 미니 그림판 시트 (v1.3.0 · 글쓰기 위에 겹쳐 열림) ────── -->
+<div class="scrim" id="sheetDraw" hidden>
+  <div class="sheet sheet-draw" role="dialog" aria-modal="true" aria-labelledby="sheetDrawTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetDrawTitle">🖌️ 미니 그림판</h3>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="draw-wrap"><canvas id="drawCanvas" width="600" height="600" aria-label="그림 그리기 캔버스"></canvas></div>
+    <div class="draw-tools">
+      <div class="field-label">펜 색상 <b>10종</b></div>
+      <div class="draw-colors" id="drawColors" role="group" aria-label="펜 색상 선택"></div>
+      <div class="draw-sizes" id="drawSizes" role="group" aria-label="펜 굵기 선택"></div>
+      <div class="draw-bgs" id="drawBgs" role="group" aria-label="배경색 선택"></div>
+      <div class="draw-acts">
+        <button class="draw-btn" id="btnDrawUndo" type="button">↩ 되돌리기</button>
+        <button class="draw-btn" id="btnDrawEraser" type="button" aria-pressed="false">🧽 지우개</button>
+        <button class="draw-btn" id="btnDrawClear" type="button">🗑 전체 지우기</button>
+      </div>
+    </div>
+    <p class="member-card-note" id="drawNote">펜 색 10종 · 굵기 3단계 · 지우개 · 전체 지우기 · 되돌리기(Undo) · 배경색 6종 — 다 그렸으면 [글에 그림 붙이기]로 글에 바로 첨부해요.</p>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>닫기</button>
+      <button class="btn btn-primary" id="btnDrawAttach" type="button">글에 그림 붙이기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 그림 라이트박스 (v1.3.0 · 풀스크린) ──────────────────── -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="그림 크게 보기">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">0 / 0</span>
+    <button class="lb-close" id="lbClose" type="button">✕ 닫기</button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 그림">‹ 이전</button>
+    <img class="lb-img" id="lbImg" alt="그림 크게 보기" hidden>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 그림">다음 ›</button>
+  </div>
+  <div class="lb-foot" id="lbCaption">탭하거나 양옆으로 밀어 넘겨요</div>
+</div>
+
 <!-- ── 카페 미니 플레이어 (고정 하단 · v1.2.0) ─────────────── -->
 <div class="mini-player" id="miniPlayer" role="region" aria-label="카페 미니 플레이어">
   <div class="mp-row">
@@ -1465,14 +1596,17 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <input type="file" id="fileAva" accept="image/*" hidden>
-<input type="file" id="fileCompPhoto" accept="image/*" hidden>
+<input type="file" id="fileCompPhoto" accept="image/*" multiple hidden>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 카페 · app.js (v1.2.0 · 48번)
-   ☕ 카페 감성 커뮤니티 — 게시판 직접 추가·관리(최대 20개·커스텀 15개·칩 끝 [+ 카테고리 추가]) ·
+   스위트서누 카페 · app.js (v1.3.0 · 48번)
+   ☕ 카페 감성 커뮤니티 — 🎨 그림·사진 다중 업로드(최대 6장·긴 변 900px JPEG·IndexedDB · 썸네일 순서/삭제/대표 ·
+   글 카드 그리드 1/2/3/4+ +N · 상세 스와이프 갤러리 · 풀스크린 라이트박스) · 🖌 미니 그림판(펜 10색·굵기 3단계·지우개·
+   전체 지우기·되돌리기·배경색 → [글에 그림 붙이기]) · [🎨 그림 올리기]/[✍️ 글쓰기] 원탭 · 제목만·그림만 글 허용 ·
+   🎨 그림 필터 · 게시판 직접 추가·관리(최대 20개·커스텀 15개·칩 끝 [+ 카테고리 추가]) ·
    태그(최대 4개·클릭 필터)·📌 상단 고정·💾 임시저장 불러오기 ·
-   검색 · + 새 글 쓰기(제목·게시판·본문·사진 IndexedDB·무료/유료 가격·수정·2단계 삭제) ·
+   검색 · + 새 글 쓰기(제목·게시판·본문·그림 IndexedDB·무료/유료 가격·수정·2단계 삭제) ·
    🎵 카페 노래(내장 Web Audio BGM 6종 · + 내 노래 추가 MP3/WAV/M4A/OGG IndexedDB 최대 20곡·20MB ·
    미니 플레이어 재생/일시정지·이전/다음·진행 바·볼륨·반복·셔플 · 곡 제목/아티스트/분위기 수정·2단계 삭제 ·
    게시글에 노래 첨부 → [▶️ 이 글 노래 듣기]) ·
@@ -1494,7 +1628,8 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   var APP_NAME = '스위트서누 카페';
   var APP_URL = 'https://sweetseoun.github.io/cafe/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
+  var MAX_PHOTOS = 6, PHOTO_MAX_SIDE = 900;
   var COMPANY = '주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458';
   var LS = 'sweetseonu.cafe.v1';
   var CARD_W = 1080, CARD_H = 1350;
@@ -2129,7 +2264,18 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
       if (typeof p.price !== 'number' || p.price < 0) p.price = 0;
       p.memberOnly = !!p.memberOnly || !!memberMap[p.board];
       if (typeof p.img !== 'string') p.img = '';
-      if (typeof p.photoId !== 'string') p.photoId = '';
+      /* v1.3.0: 단일 photoId → photoIds[] (최대 6장) 자동 마이그레이션 · 첫 장이 대표(photoId 동기화) */
+      if (!Array.isArray(p.photoIds)) p.photoIds = (typeof p.photoId === 'string' && p.photoId) ? [p.photoId] : [];
+      else {
+        var cleanIds = [];
+        for (var pj = 0; pj < p.photoIds.length && cleanIds.length < MAX_PHOTOS; pj++) {
+          var pid = p.photoIds[pj];
+          if (typeof pid === 'string' && pid && cleanIds.indexOf(pid) < 0) cleanIds.push(pid);
+        }
+        p.photoIds = cleanIds;
+      }
+      if (!p.photoIds.length && typeof p.photoId === 'string' && p.photoId) p.photoIds = [p.photoId];
+      p.photoId = p.photoIds[0] || '';
       p.tags = sanitizeTags(p.tags);
       p.pinned = !!p.pinned;
       p.mine = !!p.mine;
@@ -2263,6 +2409,30 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
       });
     });
   }
+  function photoDel(id) {
+    if (!id) return;
+    delete photoDB.mem[id];
+    photoOpen().then(function (db) {
+      if (!db) return;
+      try { db.transaction('photos', 'readwrite').objectStore('photos').delete(id); } catch (e) {}
+    });
+  }
+  function photoIdsOf(p) {
+    if (!p) return [];
+    if (Array.isArray(p.photoIds) && p.photoIds.length) return p.photoIds;
+    return p.photoId ? [p.photoId] : [];
+  }
+  function postPhotoCount(p) {
+    var ids = photoIdsOf(p);
+    if (ids.length) return ids.length;
+    return p && p.img ? 1 : 0;
+  }
+  function postImages(p) {
+    var ids = photoIdsOf(p);
+    if (ids.length) return ids.map(function (id) { return { photo: id }; });
+    if (p && p.img) return [{ src: p.img }];
+    return [];
+  }
   function hydratePhotos(root) {
     $$('img[data-photo]', root || document).forEach(function (img) {
       var id = img.getAttribute('data-photo');
@@ -2292,9 +2462,12 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   var statementPayoutId = null;
   var compEditId = null;
   var compPaid = 'free';
-  var compPhotoData = '';
-  var compPhotoId = '';
+  var compPhotos = [];   /* [{ id: '기존 ID 또는 빈 문자열', data: 'dataURL' }] 최대 6장 · 첫 장이 대표 */
+  var compSampleImg = '';
   var compRemovePhoto = false;
+  var detailGalIdx = 0;
+  var lightbox = { postId: '', idx: 0, items: [] };
+  var lbSwipe = null;
   var compTags = [];
   var compSkipStash = false;
   var boardEditId = null;
@@ -2878,7 +3051,7 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  var SHEETS = ['sheetPost', 'sheetCompose', 'sheetBoard', 'sheetBoardManage', 'sheetDonate', 'sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetSong'];
+  var SHEETS = ['sheetPost', 'sheetCompose', 'sheetBoard', 'sheetBoardManage', 'sheetDonate', 'sheetLink', 'sheetAcct', 'sheetCopy', 'sheetShare', 'sheetProfile', 'sheetSong', 'sheetDraw'];
   function openScrim(id) { var s = $('#' + id); if (s) s.hidden = false; }
   function closeSheets() {
     /* 새 글 작성 중 실수로 닫아도 날아가지 않게 자동 임시저장 */
@@ -2888,6 +3061,8 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     }
     boardFromCompose = false;
     boardEditId = null;
+    draw.drawing = false;
+    if ($('#lightbox') && !$('#lightbox').hidden) closeLightbox();
     for (var i = 0; i < SHEETS.length; i++) { var s = $('#' + SHEETS[i]); if (s) s.hidden = true; }
   }
   function anySheetOpen() {
@@ -2989,11 +3164,29 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     toast(tagFilter ? ('🏷 #' + tagFilter + ' 태그 글만 모아 봐요') : '태그 필터를 해제했어요');
   }
 
+  function postGalleryHtml(p) {
+    var imgs = postImages(p);
+    if (!imgs.length) return '';
+    var n = imgs.length;
+    var cls = n === 1 ? 'g1' : (n === 2 ? 'g2' : (n === 3 ? 'g3' : 'g4'));
+    var show = n >= 5 ? 4 : n;
+    var out = '<div class="post-gallery ' + cls + '" data-photo-count="' + n + '">';
+    for (var i = 0; i < show; i++) {
+      var im = imgs[i];
+      var attr = im.photo ? ('data-photo="' + esc(im.photo) + '"') : ('src="' + esc(im.src) + '"');
+      var more = (i === 3 && n > 4) ? '<span class="pg-more">+' + (n - 4) + '</span>' : '';
+      out += '<span class="pg-cell"><img class="post-thumb" ' + attr + ' alt="' + esc(p.title) + ' 그림 ' + (i + 1) + '" loading="lazy">' + more + '</span>';
+    }
+    out += '</div>';
+    return out;
+  }
+
   function postCardHtml(p) {
     var locked = isLocked(p);
     var liked = !!state.likes[p.id];
     var bm = !!state.bookmarks[p.id];
     var cls = p.memberOnly ? ' b-member' : (p.board === '공지' ? ' b-notice' : '');
+    var picN = postPhotoCount(p);
     var html = '<button class="post' + (p.pinned ? ' is-pinned' : '') + '" type="button" data-post="' + esc(p.id) + '">' +
       '<div class="post-top">' +
         '<span class="post-board' + cls + '">' + esc(boardIco(p.board)) + ' ' + esc(p.board) + '</span>' +
@@ -3001,6 +3194,7 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
         (p.memberOnly ? '<span class="post-badge-paid">💎 멤버십</span>' : '') +
         (!p.memberOnly && p.price > 0 ? '<span class="post-badge-paid">🔒 유료 ' + won(p.price) + '</span>' : '') +
         (p.mine ? '<span class="post-badge-mine">내 글</span>' : '') +
+        (picN > 0 && !locked ? '<span class="post-badge-photo">🖼 그림 ' + picN + '장</span>' : '') +
         ((p.memberOnly || p.price > 0) && !locked ? '<span class="post-badge-unlocked">열림</span>' : '') +
       '</div>' +
       '<div class="post-title">' + esc(p.title) + '</div>';
@@ -3009,10 +3203,8 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
         ? '💎 멤버십 전용 글 · 멤버십 가입(월 ' + won(MEMBERSHIP_PRICE) + ')으로 볼 수 있어요 (모의)'
         : '🔒 유료 글 · 잠금 해제 후 본문을 볼 수 있어요 (' + won(p.price) + ' · 모의)') + '</div>';
     } else {
-      html += '<div class="post-excerpt">' + esc(p.body) + '</div>';
-      if (p.img || p.photoId) {
-        html += '<img class="post-thumb" ' + (p.photoId ? ('data-photo="' + esc(p.photoId) + '" ') : ('src="' + esc(p.img) + '" ')) + 'alt="' + esc(p.title) + ' 사진" loading="lazy">';
-      }
+      if (p.body) html += '<div class="post-excerpt">' + esc(p.body) + '</div>';
+      html += postGalleryHtml(p);
     }
     if ((p.songId && !locked) && trackById(p.songId)) {
       var st = trackById(p.songId);
@@ -3063,6 +3255,13 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     if (tfb) {
       tfb.hidden = !tagFilter;
       var tn = $('#tagFilterName'); if (tn) tn.textContent = '#' + tagFilter;
+    }
+    var af = $('#btnArtFilter');
+    if (af) {
+      var onArt = boardFilter === '그림';
+      af.classList.toggle('is-on', onArt);
+      af.setAttribute('aria-pressed', onArt ? 'true' : 'false');
+      af.textContent = onArt ? '🎨 그림만 보기 ✓' : '🎨 그림만 보기';
     }
     var mb = $('#memberBanner');
     if (mb) {
@@ -3324,6 +3523,126 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
       .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
   }
 
+  /* ── 다중 그림 갤러리(상세) · 풀스크린 라이트박스 (v1.3.0) ── */
+  function postDetailGalleryHtml(p) {
+    var imgs = postImages(p);
+    if (!imgs.length) return '';
+    var n = imgs.length;
+    var html = '<div class="pd-gallery' + (n === 1 ? ' single' : '') + '" id="pdGallery" data-count="' + n + '" data-idx="' + detailGalIdx + '">';
+    html += '<div class="pd-gal-track" id="pdGalTrack">';
+    for (var i = 0; i < n; i++) {
+      var im = imgs[i];
+      var attr = im.photo ? ('data-photo="' + esc(im.photo) + '"') : ('src="' + esc(im.src) + '"');
+      html += '<button class="pd-gal-slide" type="button" data-act="lightbox" data-idx="' + i + '" aria-label="그림 ' + (i + 1) + ' 크게 보기">' +
+        '<img class="pd-img" ' + attr + ' alt="' + esc(p.title) + ' 그림 ' + (i + 1) + '"></button>';
+    }
+    html += '</div>';
+    if (n > 1) {
+      html += '<button class="pd-gal-nav prev" type="button" data-act="gal-prev" aria-label="이전 그림">‹</button>' +
+        '<button class="pd-gal-nav next" type="button" data-act="gal-next" aria-label="다음 그림">›</button>' +
+        '<span class="pd-gal-count" id="pdGalCount">' + (detailGalIdx + 1) + ' / ' + n + '</span>' +
+        '<div class="pd-gal-dots" id="pdGalDots">' + imgs.map(function (_, idx) {
+          return '<span class="pd-gal-dot' + (idx === detailGalIdx ? ' is-on' : '') + '"></span>';
+        }).join('') + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function detailGalleryCount() {
+    var g = $('#pdGallery');
+    return g ? (Number(g.getAttribute('data-count')) || 0) : 0;
+  }
+  function updateDetailGalUi() {
+    var g = $('#pdGallery'); if (!g) return;
+    var n = Number(g.getAttribute('data-count')) || 0;
+    if (!n) return;
+    if (detailGalIdx >= n) detailGalIdx = n - 1;
+    if (detailGalIdx < 0) detailGalIdx = 0;
+    g.setAttribute('data-idx', String(detailGalIdx));
+    var c = $('#pdGalCount'); if (c) c.textContent = (detailGalIdx + 1) + ' / ' + n;
+    $$('#pdGalDots .pd-gal-dot').forEach(function (d, i) { d.classList.toggle('is-on', i === detailGalIdx); });
+    var prev = $('#pdGallery .pd-gal-nav.prev'), next = $('#pdGallery .pd-gal-nav.next');
+    if (prev) prev.disabled = detailGalIdx <= 0;
+    if (next) next.disabled = detailGalIdx >= n - 1;
+  }
+  function detailGalleryGo(idx, animate) {
+    var n = detailGalleryCount(); if (!n) return;
+    detailGalIdx = Math.max(0, Math.min(n - 1, Number(idx) || 0));
+    var tr = $('#pdGalTrack');
+    if (tr) {
+      var w = tr.clientWidth || 0;
+      try {
+        if (animate && tr.scrollTo) tr.scrollTo({ left: w * detailGalIdx, behavior: 'smooth' });
+        else tr.scrollLeft = w * detailGalIdx;
+      } catch (e) { try { tr.scrollLeft = w * detailGalIdx; } catch (e2) {} }
+    }
+    updateDetailGalUi();
+    vibrate(6);
+  }
+  function detailGalleryStep(dir, animate) { detailGalleryGo(detailGalIdx + dir, animate); }
+  function detailGalScrollTimer() {}
+  var detailGalTimer = null;
+  function onDetailGalScroll() {
+    if (detailGalTimer) clearTimeout(detailGalTimer);
+    detailGalTimer = setTimeout(function () {
+      var tr = $('#pdGalTrack'); if (!tr) return;
+      var w = tr.clientWidth || 0; if (!w) return;
+      var idx = Math.round(tr.scrollLeft / w);
+      if (idx !== detailGalIdx) { detailGalIdx = Math.max(0, Math.min(detailGalleryCount() - 1, idx)); updateDetailGalUi(); }
+    }, 40);
+  }
+
+  function openLightbox(postId, idx) {
+    var p = findPost(postId); if (!p) return;
+    var imgs = postImages(p);
+    if (!imgs.length) return;
+    lightbox.postId = p.id;
+    lightbox.items = imgs;
+    lightbox.idx = Math.max(0, Math.min(imgs.length - 1, Number(idx) || 0));
+    var lb = $('#lightbox'); if (!lb) return;
+    lb.hidden = false;
+    renderLightbox();
+    vibrate(8);
+  }
+  function renderLightbox() {
+    var lb = $('#lightbox'); if (!lb) return;
+    var n = lightbox.items.length;
+    if (!n) { closeLightbox(); return; }
+    lightbox.idx = Math.max(0, Math.min(n - 1, lightbox.idx));
+    var p = findPost(lightbox.postId);
+    var cnt = $('#lbCount'); if (cnt) cnt.textContent = (lightbox.idx + 1) + ' / ' + n;
+    var prev = $('#lbPrev'), next = $('#lbNext');
+    if (prev) prev.disabled = lightbox.idx <= 0;
+    if (next) next.disabled = lightbox.idx >= n - 1;
+    var cap = $('#lbCaption');
+    if (cap) cap.textContent = (p && p.title ? p.title + ' · ' : '') + '그림 ' + (lightbox.idx + 1) + ' / ' + n + (n > 1 ? ' · 양옆으로 밀거나 버튼으로 넘겨요' : ' · 원본 비율 그대로');
+    var img = $('#lbImg'); if (!img) return;
+    var it = lightbox.items[lightbox.idx];
+    img.hidden = false;
+    if (it && it.photo) {
+      img.removeAttribute('src');
+      var wantIdx = lightbox.idx, wantPost = lightbox.postId;
+      photoGet(it.photo).then(function (url) {
+        if (lightbox.idx !== wantIdx || lightbox.postId !== wantPost) return;
+        if (url) img.src = url;
+      });
+    } else if (it && it.src) {
+      img.src = it.src;
+    }
+  }
+  function lightboxStep(dir) {
+    var n = lightbox.items.length; if (!n) return;
+    var ni = Math.max(0, Math.min(n - 1, lightbox.idx + dir));
+    if (ni === lightbox.idx) return;
+    lightbox.idx = ni;
+    renderLightbox();
+  }
+  function closeLightbox() {
+    var lb = $('#lightbox'); if (lb) lb.hidden = true;
+    var img = $('#lbImg'); if (img) { img.removeAttribute('src'); img.hidden = true; }
+    lightbox.postId = ''; lightbox.idx = 0; lightbox.items = [];
+  }
+
   function renderPostDetail() {
     var wrap = $('#postDetail'); if (!wrap) return;
     var p = findPost(currentPostId);
@@ -3359,10 +3678,8 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
         '<button class="btn btn-pink" type="button" data-act="unlock">' + (p.memberOnly ? '💎 멤버십 가입하고 보기 (모의)' : '🔓 잠금 해제 (모의) · ' + won(p.price)) + '</button>' +
       '</div>';
     } else {
-      if (p.img || p.photoId) {
-        html += '<img class="pd-img" ' + (p.photoId ? ('data-photo="' + esc(p.photoId) + '" ') : ('src="' + esc(p.img) + '" ')) + 'alt="' + esc(p.title) + ' 사진">';
-      }
-      html += '<div class="pd-body">' + esc(p.body) + '</div>';
+      html += postDetailGalleryHtml(p);
+      if (p.body) html += '<div class="pd-body">' + esc(p.body) + '</div>';
     }
 
     if (!locked && p.songId && trackById(p.songId)) {
@@ -3405,11 +3722,20 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     '</form>';
     wrap.innerHTML = html;
     hydratePhotos(wrap);
+    if (!locked && detailGalleryCount() > 1) {
+      var tr = $('#pdGalTrack');
+      if (tr) {
+        on(tr, 'scroll', onDetailGalScroll);
+        try { tr.scrollLeft = (tr.clientWidth || 0) * detailGalIdx; } catch (e) {}
+      }
+      updateDetailGalUi();
+    }
   }
 
   function openPost(id) {
     var p = findPost(id); if (!p) return;
     currentPostId = id;
+    detailGalIdx = 0;
     p.views = (p.views || 0) + 1;
     pendingPostDelete = false;
     if (postDeleteTimer) { clearTimeout(postDeleteTimer); postDeleteTimer = null; }
@@ -3510,12 +3836,139 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     var e = $('#compErr'); if (!e) return;
     if (msg) { e.textContent = msg; e.hidden = false; } else { e.textContent = ''; e.hidden = true; }
   }
-  function setCompPreview(src) {
-    var img = $('#compPhotoPrev'), clr = $('#btnCompPhotoClear');
-    if (!img) return;
-    if (src) { img.src = src; img.hidden = false; if (clr) clr.hidden = false; }
-    else { img.removeAttribute('src'); img.hidden = true; if (clr) clr.hidden = true; }
+  /* ── 글쓰기 그림·사진 다중 첨부 (v1.3.0 · 최대 6장 · 긴 변 900px JPEG) ── */
+  function renderCompPhotos() {
+    var prev = $('#compPhotoPrev'), clr = $('#btnCompPhotoClear'), note = $('#compPhotoNote');
+    var grid = $('#compPhotoGrid');
+    var n = compPhotos.length;
+    var shown = false;
+    if (prev) {
+      if (n > 0) {
+        var first = compPhotos[0];
+        var src = first.data || photoDB.mem[first.id] || '';
+        if (src) { prev.src = src; prev.hidden = false; shown = true; }
+        else if (first.id) {
+          prev.hidden = false; shown = true; prev.removeAttribute('src');
+          (function (ph, id) {
+            photoGet(id).then(function (url) {
+              if (!url) return;
+              ph.data = url;
+              var pv = $('#compPhotoPrev');
+              if (pv && compPhotos[0] === ph) { pv.src = url; pv.hidden = false; }
+              var im = grid ? grid.querySelector('[data-cp-thumb="0"]') : null;
+              if (im && im !== pv && !im.getAttribute('src')) im.src = url;
+            });
+          })(first, first.id);
+        }
+      } else if (compSampleImg) {
+        prev.src = compSampleImg; prev.hidden = false; shown = true;
+      }
+      if (!shown) { prev.removeAttribute('src'); prev.hidden = true; }
+    }
+    if (clr) clr.hidden = !(n > 0 || compSampleImg);
+    if (note) {
+      if (n > 0) note.textContent = '그림 ' + n + ' / ' + MAX_PHOTOS + '장 · 첫 장이 대표 · [◀]/[▶] 순서, [✕] 삭제 · 저장하면 이 기기(IndexedDB)에 보관';
+      else if (compSampleImg) note.textContent = '기본 샘플 사진 · 새 그림을 고르거나 [✕ 모두 빼기]로 바꿀 수 있어요';
+      else note.textContent = '긴 변 900px JPEG로 줄여 최대 6장 · 순서 변경·대표 그림 가능';
+    }
+    if (!grid) return;
+    if (!n) { grid.innerHTML = ''; return; }
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var ph = compPhotos[i];
+      var thumb = ph.data || photoDB.mem[ph.id] || '';
+      html += '<div class="cp-item' + (i === 0 ? ' is-rep' : '') + '" data-cp-idx="' + i + '">' +
+        (i === 0 ? '<span class="cp-rep">대표</span>' : '') +
+        '<img class="cp-thumb" data-cp-thumb="' + i + '"' + (thumb ? (' src="' + esc(thumb) + '"') : '') + ' alt="첨부 그림 ' + (i + 1) + '">' +
+        '<div class="cp-acts">' +
+          '<button class="cp-btn" type="button" data-cp="left" data-i="' + i + '" aria-label="그림 ' + (i + 1) + ' 왼쪽으로"' + (i === 0 ? ' disabled' : '') + '>◀</button>' +
+          '<button class="cp-btn cp-x" type="button" data-cp="del" data-i="' + i + '" aria-label="그림 ' + (i + 1) + ' 삭제">✕</button>' +
+          '<button class="cp-btn" type="button" data-cp="right" data-i="' + i + '" aria-label="그림 ' + (i + 1) + ' 오른쪽으로"' + (i === n - 1 ? ' disabled' : '') + '>▶</button>' +
+        '</div>' +
+      '</div>';
+    }
+    grid.innerHTML = html;
+    for (var j = 0; j < n; j++) {
+      (function (idx) {
+        var item = compPhotos[idx];
+        if (!item || item.data || !item.id) return;
+        var im = grid.querySelector('[data-cp-thumb="' + idx + '"]');
+        if (!im || im.getAttribute('src')) return;
+        photoGet(item.id).then(function (url) {
+          if (!url || compPhotos[idx] !== item) return;
+          item.data = url;
+          var el = $('#compPhotoGrid [data-cp-thumb="' + idx + '"]');
+          if (el) el.src = url;
+          if (idx === 0) { var pv = $('#compPhotoPrev'); if (pv && compPhotos[0] === item) pv.src = url; }
+        });
+      })(j);
+    }
   }
+  function compressImageFile(file) {
+    return new Promise(function (resolve) {
+      if (!file) return resolve('');
+      if (!/^image\//.test(file.type || '')) { toast('이미지 파일을 선택해 주세요'); return resolve(''); }
+      if (typeof FileReader === 'undefined') { toast('그림을 읽지 못했어요'); return resolve(''); }
+      var reader;
+      try { reader = new FileReader(); } catch (e) { toast('그림을 읽지 못했어요'); return resolve(''); }
+      reader.onload = function () {
+        var dataUrl = String(reader.result || '');
+        var img = new Image();
+        img.onload = function () {
+          var out = dataUrl;
+          try {
+            if (img.width && img.height) {
+              var w = img.width, h = img.height;
+              var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(w, h));
+              var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+              var canvas = document.createElement('canvas');
+              canvas.width = tw; canvas.height = th;
+              var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+              if (ctx) {
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, tw, th);
+                ctx.drawImage(img, 0, 0, tw, th);
+                out = canvas.toDataURL('image/jpeg', 0.85);
+              }
+            }
+          } catch (e) { out = dataUrl; }
+          resolve(out);
+        };
+        img.onerror = function () { toast('그림을 읽지 못했어요'); resolve(''); };
+        img.src = dataUrl;
+      };
+      reader.onerror = function () { toast('그림을 읽지 못했어요'); resolve(''); };
+      try { reader.readAsDataURL(file); } catch (e) { toast('그림을 읽지 못했어요'); resolve(''); }
+    });
+  }
+  function handleComposePhotos(files) {
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return Promise.resolve(0);
+    var remain = MAX_PHOTOS - compPhotos.length;
+    if (remain <= 0) { toast('그림은 최대 ' + MAX_PHOTOS + '장까지 첨부할 수 있어요'); return Promise.resolve(0); }
+    var skipped = 0;
+    if (list.length > remain) { skipped = list.length - remain; list = list.slice(0, remain); }
+    var added = 0;
+    var chain = Promise.resolve();
+    list.forEach(function (file) {
+      chain = chain.then(function () {
+        return compressImageFile(file).then(function (url) {
+          if (!url || compPhotos.length >= MAX_PHOTOS) return;
+          compPhotos.push({ id: '', data: url });
+          compSampleImg = '';
+          added++;
+          renderCompPhotos();
+        });
+      });
+    });
+    return chain.then(function () {
+      if (added) {
+        toast(skipped ? ('🖼 그림 ' + added + '장을 첨부했어요 · 최대 ' + MAX_PHOTOS + '장까지만 담을 수 있어요') : ('🖼 그림 ' + added + '장을 첨부했어요'));
+        vibrate(8);
+      } else if (skipped) toast('그림은 최대 ' + MAX_PHOTOS + '장까지 첨부할 수 있어요');
+      return added;
+    });
+  }
+  function handleComposePhoto(file) { return handleComposePhotos(file ? [file] : []); }
   function updateComposePaidUi() {
     var board = $('#compBoard') ? $('#compBoard').value : '자유';
     var isMember = boardIsMember(board);
@@ -3610,7 +4063,8 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     showCompErr('');
     toast('📂 임시저장한 글을 불러왔어요');
   }
-  function openCompose(id) {
+  function openCompose(id, opts) {
+    opts = opts || {};
     compEditId = id || null;
     var p = id ? findPost(id) : null;
     renderComposeBoardOptions();
@@ -3620,7 +4074,7 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     if ($('#compTitle')) $('#compTitle').value = p ? p.title : '';
     var sel = $('#compBoard');
     if (sel) {
-      var want = p ? p.board : (boardFilter !== 'all' && boardFilter !== '공지' ? boardFilter : '자유');
+      var want = p ? p.board : (opts.board || (boardFilter !== 'all' && boardFilter !== '공지' ? boardFilter : '자유'));
       sel.value = want;
       if (sel.value !== want) sel.value = '자유';
     }
@@ -3631,75 +4085,26 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     renderComposeSongOptions(p ? (p.songId || '') : '');
     renderCompTags();
     updateDraftUi();
-    compPhotoData = '';
-    compPhotoId = p ? (p.photoId || '') : '';
+    compPhotos = p ? photoIdsOf(p).map(function (pid) { return { id: pid, data: '' }; }) : [];
+    compSampleImg = (p && !compPhotos.length && p.img) ? p.img : '';
     compRemovePhoto = false;
+    renderCompPhotos();
     compPaid = p && !p.memberOnly && p.price > 0 ? 'paid' : 'free';
-    if (p && (p.img || p.photoId)) {
-      if (p.photoId) {
-        var eid = p.id;
-        setCompPreview('');
-        photoGet(p.photoId).then(function (url) { if (compEditId === eid && !compPhotoData && !compRemovePhoto && url) setCompPreview(url); });
-        var clr0 = $('#btnCompPhotoClear'); if (clr0) clr0.hidden = false;
-        var note = $('#compPhotoNote'); if (note) note.textContent = '사진이 첨부되어 있어요 · [✕ 사진 빼기]로 뺄 수 있어요';
-      } else {
-        setCompPreview(p.img);
-        var note2 = $('#compPhotoNote'); if (note2) note2.textContent = '기본 샘플 사진 · [✕ 사진 빼기]로 뺄 수 있어요';
-      }
-    } else {
-      setCompPreview('');
-      var note3 = $('#compPhotoNote'); if (note3) note3.textContent = '사진은 1장, 900px로 줄여 저장해요 · 사진은 임시저장에 포함되지 않아요';
-    }
     showCompErr('');
     updateComposePaidUi();
     openScrim('sheetCompose');
-  }
-
-  function handleComposePhoto(file) {
-    if (!file) return;
-    if (!/^image\//.test(file.type || '')) { toast('이미지 파일을 선택해 주세요'); return; }
-    if (typeof FileReader === 'undefined') { toast('사진을 읽지 못했어요'); return; }
-    var reader = new FileReader();
-    reader.onload = function () {
-      var dataUrl = String(reader.result || '');
-      var img = new Image();
-      img.onload = function () {
-        var out = dataUrl;
-        try {
-          var canvas = document.createElement('canvas');
-          var ctx = canvas.getContext ? canvas.getContext('2d') : null;
-          if (ctx && img.width && img.height) {
-            var tw = 900, th = 900;
-            canvas.width = tw; canvas.height = th;
-            var s = Math.max(tw / img.width, th / img.height);
-            var sw = tw / s, sh = th / s;
-            ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, tw, th);
-            out = canvas.toDataURL('image/jpeg', 0.84);
-          }
-        } catch (e) { out = dataUrl; }
-        compPhotoData = out;
-        compPhotoId = '';
-        compRemovePhoto = false;
-        setCompPreview(out);
-        var note = $('#compPhotoNote'); if (note) note.textContent = '새 사진이 첨부됐어요 · 글을 저장하면 이 기기(IndexedDB)에 보관해요';
-        toast('사진을 첨부했어요');
-      };
-      img.onerror = function () { toast('사진을 읽지 못했어요'); };
-      img.src = dataUrl;
-    };
-    reader.onerror = function () { toast('사진을 읽지 못했어요'); };
-    try { reader.readAsDataURL(file); } catch (e) { toast('사진을 읽지 못했어요'); }
+    try { var sh = $('#sheetCompose .sheet'); if (sh) sh.scrollTop = 0; } catch (e) {}
   }
 
   function saveCompose() {
     var title = trim($('#compTitle') ? $('#compTitle').value : '');
     var board = $('#compBoard') ? $('#compBoard').value : '자유';
     var body = trim($('#compBody') ? $('#compBody').value : '');
-    if (!title) return showCompErr('제목을 입력해 주세요.');
     if (title.length > 60) return showCompErr('제목은 60자 이내로 입력해 주세요.');
     if (!boardByName(board)) board = '자유';
-    if (!body) return showCompErr('본문을 입력해 주세요.');
     if (body.length > 2000) return showCompErr('본문은 2000자 이내로 입력해 주세요.');
+    if (!title && !body && !compPhotos.length) return showCompErr('제목이나 그림·본문을 하나 이상 넣어 주세요.');
+    if (!title) title = compPhotos.length ? '🖼 그림' : '(제목 없음)';
     var memberOnly = boardIsMember(board);
     var tags = sanitizeTags(compTags);
     var songId = $('#compSong') ? $('#compSong').value : '';
@@ -3709,48 +4114,224 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
       price = Math.floor(Number($('#compPrice') ? $('#compPrice').value : 0) || 0);
       if (!price || price < 100 || price > 100000) return showCompErr('유료 가격은 100~100,000원 사이로 입력해 주세요.');
     }
-    var photoId = compPhotoId;
-    if (compPhotoData) {
-      photoId = compEditId ? ('ph-' + compEditId) : uid('ph');
-      photoPut(photoId, compPhotoData);
+    /* 그림 저장: 새 그림은 IndexedDB에 넣고, 기존 그림은 ID를 그대로 유지 */
+    var photoIds = [];
+    for (var pi = 0; pi < compPhotos.length && photoIds.length < MAX_PHOTOS; pi++) {
+      var ph = compPhotos[pi];
+      if (ph.id) { photoIds.push(ph.id); }
+      else if (ph.data) { var nid = uid('ph'); photoPut(nid, ph.data); ph.id = nid; photoIds.push(nid); }
     }
-    if (compRemovePhoto && !compPhotoData) photoId = '';
+    var photoId = photoIds[0] || '';
     if (compEditId) {
       var p = findPost(compEditId);
       if (!p) return showCompErr('수정할 글을 찾을 수 없어요.');
+      var oldIds = photoIdsOf(p).slice();
       p.title = title; p.board = board; p.body = body;
       p.price = price; p.memberOnly = memberOnly; p.updatedAt = Date.now();
       p.tags = tags;
       p.songId = songId;
-      p.photoId = photoId || '';
-      if (compRemovePhoto && !compPhotoData) p.img = '';
+      p.photoIds = photoIds;
+      p.photoId = photoId;
+      if (compRemovePhoto || photoIds.length) p.img = '';
+      for (var di = 0; di < oldIds.length; di++) if (photoIds.indexOf(oldIds[di]) < 0) photoDel(oldIds[di]);
       // 잠금 상태 초기화: 내용이 바뀌면 다시 잠글 수 있게
       if (memberOnly) { if (!state.member.active) delete state.unlocked[p.id]; }
       else if (price > 0 && !state.unlocked[p.id]) { /* 새 유료 글은 잠김 유지 */ }
       saveState();
+      compPhotos = []; compSampleImg = ''; compRemovePhoto = false;
+      compSkipStash = true;
       closeSheets();
+      compSkipStash = false;
       renderBoard(); renderEarn(); renderSettle(); drawCard();
       if (currentPostId === p.id) renderPostDetail();
-      toast('글을 수정했어요');
+      toast('✏️ 글을 수정했어요' + (photoIds.length ? ' · 그림 ' + photoIds.length + '장' : ''));
       return;
     }
     var np = {
       id: uid('post'), board: board, title: title, body: body,
-      author: state.me.name, mine: true, ts: Date.now(), img: '', photoId: photoId || '',
+      author: state.me.name, mine: true, ts: Date.now(), img: '', photoId: photoId, photoIds: photoIds,
       likes: 0, views: 0, price: price, memberOnly: memberOnly,
       tags: tags, pinned: false, songId: songId
     };
     state.posts.unshift(np);
     state.draft = null;
     compTags = [];
+    compPhotos = []; compSampleImg = ''; compRemovePhoto = false;
     saveState();
     compSkipStash = true;
     closeSheets();
     compSkipStash = false;
     renderBoard(); renderEarn(); renderSettle(); drawCard();
-    toast('새 글을 게시했어요 ☕');
+    toast('새 글을 게시했어요 ☕' + (photoIds.length ? ' · 그림 ' + photoIds.length + '장' : ''));
     vibrate(14);
   }
+
+  /* ── 🖌 미니 그림판 (v1.3.0) — 직접 그려서 글에 바로 첨부 ── */
+  var DRAW_W = 600, DRAW_H = 600, DRAW_MAX_UNDO = 24;
+  var DRAW_COLORS = ['#2c1b4d', '#ff5c9f', '#ff7eb6', '#ffb347', '#ffe066', '#6bd968', '#39b8ff', '#9b6bff', '#8a5a44', '#ffffff'];
+  var DRAW_SIZES = [{ label: '억게', v: 4 }, { label: '보통', v: 10 }, { label: '굵게', v: 20 }];
+  var DRAW_BGS = ['#ffffff', '#fff8e7', '#f3e8ff', '#ffe3f0', '#e6fff4', '#2c1b4d'];
+  var draw = { ctx: null, color: '#2c1b4d', size: 10, bg: '#ffffff', eraser: false, drawing: false, lastX: 0, lastY: 0, undo: [], inited: false };
+  function drawCanvasEl() { return $('#drawCanvas'); }
+  function drawCtx() {
+    var cv = drawCanvasEl();
+    if (!cv) return null;
+    if (draw.ctx) return draw.ctx;
+    try {
+      if (!cv.getContext) return null;
+      draw.ctx = cv.getContext('2d');
+      return draw.ctx;
+    } catch (e) { return null; }
+  }
+  function drawFillBg(ctx) {
+    if (!ctx) return;
+    try {
+      ctx.save();
+      ctx.fillStyle = draw.bg;
+      ctx.fillRect(0, 0, DRAW_W, DRAW_H);
+      ctx.restore();
+    } catch (e) {}
+  }
+  function drawInit() {
+    var cv = drawCanvasEl();
+    var ctx = drawCtx();
+    draw.drawing = false;
+    draw.undo = [];
+    if (cv) {
+      try { cv.width = DRAW_W; cv.height = DRAW_H; } catch (e) {}
+      draw.ctx = null; draw.inited = false;
+    }
+    ctx = drawCtx();
+    if (ctx) {
+      try { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; } catch (e) {}
+      drawFillBg(ctx);
+    }
+    draw.inited = true;
+  }
+  function drawPushUndo() {
+    var ctx = drawCtx(); if (!ctx || !ctx.getImageData) return;
+    try {
+      var snap = ctx.getImageData(0, 0, DRAW_W, DRAW_H);
+      if (!snap) return;
+      draw.undo.push(snap);
+      if (draw.undo.length > DRAW_MAX_UNDO) draw.undo.shift();
+    } catch (e) {}
+  }
+  function drawUndo() {
+    var ctx = drawCtx(); if (!ctx) return;
+    if (!draw.undo.length) { toast('되돌릴 그림이 없어요'); return; }
+    var snap = draw.undo.pop();
+    try { ctx.putImageData(snap, 0, 0); } catch (e) {}
+    toast('↩ 한 단계 되돌렸어요');
+  }
+  function drawClear() {
+    var ctx = drawCtx(); if (!ctx) return;
+    drawPushUndo();
+    drawFillBg(ctx);
+    toast('🗑 캔버스를 모두 지웠어요');
+  }
+  function drawPos(ev) {
+    var cv = drawCanvasEl();
+    var src = (ev && ev.touches && ev.touches[0]) ? ev.touches[0] : (ev && ev.changedTouches && ev.changedTouches[0]) ? ev.changedTouches[0] : ev;
+    var cx = src && src.clientX != null ? Number(src.clientX) : 0;
+    var cy = src && src.clientY != null ? Number(src.clientY) : 0;
+    var rect = { left: 0, top: 0, width: DRAW_W, height: DRAW_H };
+    try { if (cv && cv.getBoundingClientRect) { var r = cv.getBoundingClientRect(); if (r && r.width > 0) rect = r; } } catch (e) {}
+    return {
+      x: (cx - (rect.left || 0)) * (DRAW_W / (rect.width || DRAW_W)),
+      y: (cy - (rect.top || 0)) * (DRAW_H / (rect.height || DRAW_H))
+    };
+  }
+  function drawStroke(ctx, x0, y0, x1, y1) {
+    try {
+      ctx.strokeStyle = draw.eraser ? draw.bg : draw.color;
+      ctx.lineWidth = draw.eraser ? Math.round(draw.size * 2.4) : draw.size;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    } catch (e) {}
+  }
+  function drawStart(ev) {
+    var sheet = $('#sheetDraw');
+    if (!sheet || sheet.hidden) return;
+    var ctx = drawCtx(); if (!ctx) return;
+    if (ev && ev.cancelable && ev.preventDefault) ev.preventDefault();
+    drawPushUndo();
+    var p = drawPos(ev);
+    draw.drawing = true;
+    draw.lastX = p.x; draw.lastY = p.y;
+    /* 탭 한 번으로도 점을 찍는다 */
+    drawStroke(ctx, p.x, p.y, p.x + 0.01, p.y + 0.01);
+  }
+  function drawMove(ev) {
+    if (!draw.drawing) return;
+    var sheet = $('#sheetDraw');
+    if (!sheet || sheet.hidden) { draw.drawing = false; return; }
+    var ctx = drawCtx(); if (!ctx) return;
+    if (ev && ev.cancelable && ev.preventDefault) ev.preventDefault();
+    var p = drawPos(ev);
+    drawStroke(ctx, draw.lastX, draw.lastY, p.x, p.y);
+    draw.lastX = p.x; draw.lastY = p.y;
+  }
+  function drawEnd() { draw.drawing = false; }
+  function renderDrawTools() {
+    var cw = $('#drawColors');
+    if (cw) {
+      cw.innerHTML = DRAW_COLORS.map(function (c) {
+        var on = !draw.eraser && c === draw.color;
+        return '<button class="draw-color' + (on ? ' is-on' : '') + '" type="button" data-pen-color="' + esc(c) + '" style="background:' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="펜 색 ' + esc(c) + '"></button>';
+      }).join('');
+    }
+    var sw = $('#drawSizes');
+    if (sw) {
+      sw.innerHTML = DRAW_SIZES.map(function (s) {
+        var on = Number(draw.size) === s.v;
+        return '<button class="draw-btn' + (on ? ' is-on' : '') + '" type="button" data-pen-size="' + s.v + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="draw-dot" style="width:' + Math.max(6, Math.min(18, s.v * 0.8)) + 'px;height:' + Math.max(6, Math.min(18, s.v * 0.8)) + 'px"></span>' + esc(s.label) + '</button>';
+      }).join('');
+    }
+    var bw = $('#drawBgs');
+    if (bw) {
+      bw.innerHTML = '<span class="member-card-note">배경</span>' + DRAW_BGS.map(function (c) {
+        var on = c === draw.bg;
+        return '<button class="draw-bg' + (on ? ' is-on' : '') + '" type="button" data-bg-color="' + esc(c) + '" style="background:' + esc(c) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="배경색 ' + esc(c) + '"></button>';
+      }).join('');
+    }
+    var er = $('#btnDrawEraser');
+    if (er) {
+      er.classList.toggle('is-on', !!draw.eraser);
+      er.setAttribute('aria-pressed', draw.eraser ? 'true' : 'false');
+      er.textContent = draw.eraser ? '🧽 지우개 ON' : '🧽 지우개';
+    }
+  }
+  function openDrawSheet() {
+    drawInit();
+    renderDrawTools();
+    openScrim('sheetDraw');
+    try { var sh = $('#sheetDraw .sheet'); if (sh) sh.scrollTop = 0; } catch (e) {}
+  }
+  function closeDrawSheet() {
+    var s = $('#sheetDraw'); if (s) s.hidden = true;
+    draw.drawing = false;
+  }
+  function attachDrawing() {
+    if (compPhotos.length >= MAX_PHOTOS) { toast('그림은 최대 ' + MAX_PHOTOS + '장까지 첨부할 수 있어요'); return; }
+    var cv = drawCanvasEl();
+    if (!cv || !cv.toDataURL) { toast('그림을 만들지 못했어요'); return; }
+    var url = '';
+    try { url = cv.toDataURL('image/jpeg', 0.9); } catch (e) { url = ''; }
+    if (!url || url.indexOf('data:image') !== 0) {
+      try { url = cv.toDataURL('image/png'); } catch (e) { url = ''; }
+    }
+    if (!url || url.indexOf('data:image') !== 0) { toast('그림을 만들지 못했어요'); return; }
+    compPhotos.push({ id: '', data: url });
+    compSampleImg = '';
+    closeDrawSheet();
+    renderCompPhotos();
+    try { var pg = $('#compPhotoGrid'); if (pg && pg.scrollIntoView) pg.scrollIntoView({ block: 'center' }); } catch (e) {}
+    toast('🖌 그림을 글에 붙였어요 · ' + compPhotos.length + ' / ' + MAX_PHOTOS + '장');
+    vibrate(10);
+  }
+
 
   /* ── 후원 ─────────────────────────────────────────────────── */
   function renderDonate() {
@@ -4806,6 +5387,21 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     on($('#btnBoardSave'), 'click', saveBoard);
     on($('#boardManageList'), 'click', onBoardManageClick);
     on($('#btnCompose'), 'click', function () { openCompose(null); });
+    var startPhotoPost = function () {
+      openCompose(null, { board: '그림' });
+      var f = $('#fileCompPhoto');
+      if (f) { try { f.click(); } catch (e) {} }
+    };
+    on($('#btnHeroPhoto'), 'click', startPhotoPost);
+    on($('#btnQuickPhoto'), 'click', startPhotoPost);
+    on($('#btnHeroWrite'), 'click', function () { openCompose(null); });
+    on($('#btnQuickWrite'), 'click', function () { openCompose(null); });
+    on($('#btnArtFilter'), 'click', function () {
+      if (boardFilter === '그림') { boardFilter = 'all'; toast('🎨 그림 필터를 껈어요'); }
+      else { boardFilter = '그림'; tagFilter = ''; toast('🎨 그림 게시판 글만 모아 봐요'); }
+      renderBoard();
+      try { var sb = $('#secBoard'); if (sb && sb.scrollIntoView) sb.scrollIntoView({ block: 'start' }); } catch (e) {}
+    });
     on($('#btnMembership'), 'click', joinMembership);
     on($('#postList'), 'click', function (ev) {
       var sp = ev.target.closest ? ev.target.closest('[data-song-play]') : null;
@@ -4847,6 +5443,9 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
       else if (act === 'donate') openDonate(p.id);
       else if (act === 'playsong') playPostSong(p);
       else if (act === 'unlock') unlockPost(p);
+      else if (act === 'gal-prev') { detailGalleryStep(-1, true); }
+      else if (act === 'gal-next') { detailGalleryStep(1, true); }
+      else if (act === 'lightbox') { openLightbox(p.id, Number(btn.getAttribute('data-idx')) || 0); }
       else if (act === 'edit') { closeSheets(); openCompose(p.id); }
       else if (act === 'delete') {
         if (pendingPostDelete) { deletePost(p); return; }
@@ -4864,16 +5463,101 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     /* 글쓰기 */
     on($('#btnCompPhoto'), 'click', function () { var f = $('#fileCompPhoto'); if (f) f.click(); });
     on($('#fileCompPhoto'), 'change', function (ev) {
-      var f = ev.target.files && ev.target.files[0];
-      handleComposePhoto(f);
+      var files = Array.prototype.slice.call((ev.target && ev.target.files) || []);
       try { ev.target.value = ''; } catch (e) {}
+      handleComposePhotos(files);
     });
     on($('#btnCompPhotoClear'), 'click', function () {
-      compPhotoData = '';
-      compPhotoId = '';
+      compPhotos = [];
+      compSampleImg = '';
       compRemovePhoto = true;
-      setCompPreview('');
-      var note = $('#compPhotoNote'); if (note) note.textContent = '사진을 뺐어요 · 새로 고를 수 있어요';
+      renderCompPhotos();
+      var note = $('#compPhotoNote'); if (note) note.textContent = '첨부 그림을 모두 뺐어요 · 새로 고를 수 있어요';
+      toast('첨부 그림을 모두 뺐어요');
+    });
+    on($('#compPhotoGrid'), 'click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-cp]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-cp');
+      var i = Number(b.getAttribute('data-i'));
+      if (!(i >= 0 && i < compPhotos.length)) return;
+      if (act === 'del') {
+        compPhotos.splice(i, 1);
+        renderCompPhotos();
+        toast(compPhotos.length ? ('그림을 뺐어요 · ' + compPhotos.length + ' / ' + MAX_PHOTOS + '장') : '첨부 그림을 모두 뺐어요');
+      } else if (act === 'left' && i > 0) {
+        var tl = compPhotos[i - 1]; compPhotos[i - 1] = compPhotos[i]; compPhotos[i] = tl;
+        renderCompPhotos();
+      } else if (act === 'right' && i < compPhotos.length - 1) {
+        var tr = compPhotos[i + 1]; compPhotos[i + 1] = compPhotos[i]; compPhotos[i] = tr;
+        renderCompPhotos();
+      }
+    });
+    on($('#btnCompDraw'), 'click', openDrawSheet);
+    on($('#drawColors'), 'click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-pen-color]') : null; if (!b) return;
+      draw.color = b.getAttribute('data-pen-color') || '#2c1b4d';
+      draw.eraser = false;
+      renderDrawTools();
+    });
+    on($('#drawSizes'), 'click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-pen-size]') : null; if (!b) return;
+      draw.size = Number(b.getAttribute('data-pen-size')) || 10;
+      renderDrawTools();
+    });
+    on($('#drawBgs'), 'click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-bg-color]') : null; if (!b) return;
+      var c = b.getAttribute('data-bg-color') || '#ffffff';
+      if (c === draw.bg) return;
+      draw.eraser = false;
+      drawPushUndo();
+      draw.bg = c;
+      drawFillBg(drawCtx());
+      renderDrawTools();
+    });
+    on($('#btnDrawUndo'), 'click', drawUndo);
+    on($('#btnDrawEraser'), 'click', function () {
+      draw.eraser = !draw.eraser;
+      renderDrawTools();
+      toast(draw.eraser ? '🧽 지우개 모드 · 배경색으로 지워요' : '🖌 펜으로 돌아왔어요');
+    });
+    on($('#btnDrawClear'), 'click', drawClear);
+    on($('#btnDrawAttach'), 'click', attachDrawing);
+    var dcv = $('#drawCanvas');
+    if (dcv) {
+      on(dcv, 'mousedown', drawStart);
+      on(document, 'mousemove', drawMove);
+      on(document, 'mouseup', drawEnd);
+      try { dcv.addEventListener('touchstart', drawStart, { passive: false }); } catch (e) { on(dcv, 'touchstart', drawStart); }
+      try { dcv.addEventListener('touchmove', drawMove, { passive: false }); } catch (e) { on(dcv, 'touchmove', drawMove); }
+      on(dcv, 'touchend', drawEnd);
+      on(dcv, 'touchcancel', drawEnd);
+    }
+    /* 라이트박스 (풀스크린) */
+    on($('#lbClose'), 'click', closeLightbox);
+    on($('#lbPrev'), 'click', function () { lightboxStep(-1); });
+    on($('#lbNext'), 'click', function () { lightboxStep(1); });
+    on($('#lbStage'), 'click', function (ev) { if (ev.target === $('#lbStage')) closeLightbox(); });
+    on($('#lbStage'), 'touchstart', function (ev) {
+      var t = ev.touches && ev.touches[0]; if (!t) return;
+      lbSwipe = { x: t.clientX, y: t.clientY };
+    });
+    on($('#lbStage'), 'touchend', function (ev) {
+      if (!lbSwipe) return;
+      var t = (ev.changedTouches && ev.changedTouches[0]) || null;
+      var dx = t ? t.clientX - lbSwipe.x : 0;
+      var dy = t ? t.clientY - lbSwipe.y : 0;
+      lbSwipe = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) lightboxStep(1); else lightboxStep(-1);
+      }
+    });
+    on(document, 'keydown', function (ev) {
+      var lb = $('#lightbox');
+      if (!lb || lb.hidden) return;
+      if (ev.key === 'Escape') { closeLightbox(); }
+      else if (ev.key === 'ArrowLeft') { lightboxStep(-1); }
+      else if (ev.key === 'ArrowRight') { lightboxStep(1); }
     });
     on($('#compPaidSeg'), 'click', function (ev) {
       var btn = ev.target.closest ? ev.target.closest('[data-paid]') : null;
@@ -5016,17 +5700,19 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
     on($('#btnSaveCard'), 'click', saveCard);
     on($('#btnShareCard'), 'click', shareCard);
 
-    /* 시트 닫기 (게시판 시트는 새 글 위에 겹쳐 열 수 있어 따로 닫는다) */
+    /* 시트 닫기 (게시판·그림판 시트는 새 글 위에 겹쳐 열 수 있어 따로 닫는다) */
     SHEETS.forEach(function (id) {
       var sc = $('#' + id);
       if (!sc) return;
-      var closer = id === 'sheetBoard' ? closeBoardSheet : closeSheets;
+      var closer = id === 'sheetBoard' ? closeBoardSheet : (id === 'sheetDraw' ? closeDrawSheet : closeSheets);
       on(sc, 'click', function (ev) { if (ev.target === sc) closer(); });
       $$('[data-close]', sc).forEach(function (b) { on(b, 'click', closer); });
     });
   }
 
   function handleBack() {
+    var lb = $('#lightbox'); if (lb && !lb.hidden) { closeLightbox(); return true; }
+    var ds = $('#sheetDraw'); if (ds && !ds.hidden) { closeDrawSheet(); return true; }
     if (anySheetOpen()) { closeSheets(); return true; }
     return false;
   }
@@ -5093,7 +5779,16 @@ body.has-player #toast{bottom:calc(108px + env(safe-area-inset-bottom))}
       drawMemberCard: drawMemberCard, drawStatementCard: drawStatementCard,
       findPost: findPost, isLocked: isLocked, openPost: openPost, openCompose: openCompose,
       getCurrentPost: function () { return currentPostId; },
-      photoGet: photoGet,
+      photoGet: photoGet, photoDel: photoDel, photoIdsOf: photoIdsOf, postImages: postImages, postPhotoCount: postPhotoCount,
+      MAX_PHOTOS: MAX_PHOTOS, PHOTO_MAX_SIDE: PHOTO_MAX_SIDE,
+      compressImageFile: compressImageFile, handleComposePhotos: handleComposePhotos, renderCompPhotos: renderCompPhotos,
+      getCompPhotos: function () { return compPhotos.map(function (p) { return { id: p.id, hasData: !!p.data, len: p.data ? p.data.length : 0 }; }); },
+      openLightbox: openLightbox, closeLightbox: closeLightbox, lightboxStep: lightboxStep,
+      getLightbox: function () { return { postId: lightbox.postId, idx: lightbox.idx, n: lightbox.items.length }; },
+      detailGalleryGo: detailGalleryGo, detailGalleryStep: detailGalleryStep, getDetailGalIdx: function () { return detailGalIdx; },
+      openDrawSheet: openDrawSheet, closeDrawSheet: closeDrawSheet, attachDrawing: attachDrawing, drawUndo: drawUndo, drawClear: drawClear,
+      DRAW_COLORS: DRAW_COLORS, DRAW_SIZES: DRAW_SIZES, DRAW_BGS: DRAW_BGS,
+      getDraw: function () { return { color: draw.color, size: draw.size, bg: draw.bg, eraser: draw.eraser, undo: draw.undo.length, drawing: draw.drawing }; },
       allBoards: allBoards, boardByName: boardByName, boardIsMember: boardIsMember, boardIco: boardIco,
       applyTagFilter: applyTagFilter, togglePin: togglePin,
       openBoardSheet: openBoardSheet, saveBoard: saveBoard, deleteBoard: deleteBoard, renderBoardManage: renderBoardManage,
