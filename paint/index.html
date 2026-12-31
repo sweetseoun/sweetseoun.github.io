@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F7F4FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17161C" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 그림판 v1.0.1 — 파스텔 라벤더·크림 화이트·소프트 차콜·코랄 핑크 아틀리에 스케치북. 8종 그리기 도구(펜·연필·마커·에어브러시·형광펜·지우개·채우기·스포이드) · 팔레트 5세트 · 대칭·격자·밑그림 · Undo/Redo 30단계 · 레이어 5장 · 타임랩스 다시보기 · PNG/JPG 내보내기 · 갤러리(IndexedDB seonu-paint-media) · 1080×1350 액자 작품 카드 · 후원·정산(카카오페이·토스·계좌 14종·DRW-YYYYMMDD-NNN) · iOS/iPadOS PWA">
+<meta name="description" content="스위트서누 그림판 v1.0.2 — 파스텔 라벤더·크림 화이트·소프트 차콜·코랄 핑크 아틀리에 스케치북. 8종 그리기 도구(펜·연필·마커·에어브러시·형광펜·지우개·채우기·스포이드) · 팔레트 5세트 · 대칭·격자·밑그림 · Undo/Redo 30단계 · 레이어 5장 · 타임랩스 다시보기 · PNG/JPG 내보내기 · 갤러리(IndexedDB seonu-paint-media) · 1080×1350 액자 작품 카드 · 후원·정산(카카오페이·토스·계좌 14종·DRW-YYYYMMDD-NNN) · iOS/iPadOS PWA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23B9A4E8'/%3E%3Crect x='10' y='10' width='44' height='44' rx='12' fill='%23FFFDF8'/%3E%3Cpath d='M20 40c6-12 18-16 24-18' stroke='%232B2830' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='19' r='5' fill='%23F58A94'/%3E%3C/svg%3E">
 <title>스위트서누 그림판</title>
 <style>
 /* ─────────────────────────────────────────────────────────────
-   스위트서누 그림판 · SWEET SEONU PAINT STUDIO (64번 · v1.0.1)
+   스위트서누 그림판 · SWEET SEONU PAINT STUDIO (64번 · v1.0.2)
    재료: 파스텔 라벤더 · 크림 화이트 · 소프트 차콜 · 코랄 핑크 (라이트/다크/자동)
    성능: 유리 블러 0건 · CSS filter 0건 · blur 0건 · transform/opacity 모션만
    ───────────────────────────────────────────────────────────── */
@@ -95,6 +95,7 @@ html[data-theme="dark"]{
   --shadow-lg:0 4px 10px rgba(0,0,0,.45), 0 18px 40px -24px rgba(0,0,0,.78);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,.btn,.fitchip,.tab,.linkbtn,[data-close],a{-webkit-tap-highlight-color:rgba(142,116,214,.22)}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -133,6 +134,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   background:var(--bg);border-bottom:1px solid var(--line-2);
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand>div{min-width:0}
+.brand-title{display:flex;align-items:center;gap:5px;min-width:0}
+.brand-title .ver-badge{flex:0 0 auto;min-height:20px;padding:0 7px;font-size:10.5px}
 .brand-mark{
   width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;font-size:19px;
   background:var(--lav-soft);border:1px solid var(--lav);box-shadow:var(--shadow-sm);
@@ -140,6 +144,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .brand-name{font-family:var(--font-display);font-weight:800;font-size:16px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-sub{font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-3);line-height:1.3}
 .top-actions{display:flex;align-items:center;gap:7px}
+.ver-badge{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:0 8px;border-radius:999px;background:var(--lav-2);color:#fff;font-family:var(--font-num);font-size:11px;font-weight:800;letter-spacing:0;white-space:nowrap;box-shadow:var(--shadow-sm)}
+html[data-theme="dark"] .ver-badge{color:#17161C}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .ver-badge{color:#17161C}}
+.ver-badge.big{min-height:26px;padding:0 11px;font-size:12.5px}
+.view-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .icon-btn{
   width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:16px;
   background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);
@@ -169,11 +178,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   font-size:11px;font-weight:600;color:var(--ink-2);line-height:1.45;background:var(--lav-soft);
   border:1px dashed var(--lav);border-radius:14px;padding:8px 11px;
 }
-.empty{padding:18px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.empty{padding:18px 10px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.6;display:flex;flex-direction:column;align-items:center;gap:10px}
+.empty p{margin:0}
 .err-box{
-  font-size:12px;font-weight:700;color:var(--coral-2);background:var(--coral-soft);
-  border-radius:12px;padding:8px 11px;line-height:1.45;
+  font-size:12.5px;font-weight:800;color:var(--coral-2);background:var(--coral-soft);
+  border:1.5px solid var(--coral-2);border-radius:12px;padding:10px 12px;line-height:1.45;
+  box-shadow:0 0 0 3px var(--coral-soft);
 }
+#acc-err{position:sticky;bottom:-2px;z-index:3}
+.field.is-err input,.field.is-err select{border-color:var(--coral-2);box-shadow:0 0 0 3px var(--coral-soft);background:#FFF4F5}
+html[data-theme="dark"] .field.is-err input,html[data-theme="dark"] .field.is-err select{background:#3B2A2F}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .field.is-err input,html[data-theme="auto"] .field.is-err select{background:#3B2A2F}}
 
 /* ── hero (draw/home) ──────────────────────────────── */
 .hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);height:196px;background:var(--bg-3);box-shadow:var(--shadow)}
@@ -191,12 +206,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 /* ── buttons ────────────────────────────────────────── */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 14px;
-  border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:12.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 15px;
+  border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:13px;
   color:var(--ink);box-shadow:var(--shadow-sm);transition:transform .12s ease, background .15s ease;white-space:nowrap;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer;
 }
-.btn:active{transform:scale(.97)}
-.btn.tiny{min-height:32px;padding:0 10px;font-size:11.5px;border-radius:11px;box-shadow:none}
+.btn:active{transform:scale(.96)}
+.btn.tiny{min-height:40px;padding:0 12px;font-size:12px;border-radius:12px;box-shadow:none}
+.btn.acc-add-btn{min-height:46px;padding:0 16px;font-size:13.5px;font-weight:800;border-radius:15px}
+.btn.acc-add-btn:active{background:#7A61C4;border-color:#7A61C4}
 .btn.primary{background:var(--lav-2);border-color:var(--lav-2);color:#fff}
 html[data-theme="dark"] .btn.primary{color:#17161C}
 @media (prefers-color-scheme: dark){html[data-theme="auto"] .btn.primary{color:#17161C}}
@@ -224,8 +242,8 @@ html[data-theme="dark"] .btn.primary{color:#17161C}
 .fg-label{font-size:11px;font-weight:700;color:var(--ink-3)}
 .chip-row{display:flex;gap:6px;flex-wrap:wrap}
 .fitchip{
-  min-height:31px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel-2);
-  font-size:11.5px;font-weight:700;color:var(--ink-2);transition:background .15s ease,color .15s ease,border-color .15s ease;
+  min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel-2);
+  font-size:12px;font-weight:700;color:var(--ink-2);transition:background .15s ease,color .15s ease,border-color .15s ease;touch-action:manipulation;
 }
 .fitchip.is-on{background:var(--lav-2);border-color:var(--lav-2);color:#fff}
 html[data-theme="dark"] .fitchip.is-on{color:#17161C}
@@ -419,7 +437,12 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 .badge-soft{font-size:9.5px;font-weight:800;background:var(--panel);border:1px solid var(--line);color:var(--ink-2);border-radius:8px;padding:1px 7px}
 .acc-num{margin:0;font-family:var(--font-num);font-weight:800;font-size:16px;letter-spacing:.02em}
 .acc-sub{margin:0;font-size:10.5px;color:var(--ink-3);font-weight:600}
-.acc-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.acc-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.acc-acts .linkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 11px;border-radius:11px;background:var(--panel);border:1.5px solid var(--line);font-size:12px;font-weight:800;text-decoration:none;color:var(--lav-2);touch-action:manipulation}
+.acc-acts .linkbtn.rose{color:var(--coral-2);border-color:var(--coral)}
+.acc-acts .linkbtn.danger{color:var(--coral-2);border-color:var(--coral)}
+.acc-acts .linkbtn.is-armed{background:var(--coral-2);color:#fff;border-color:var(--coral-2)}
+.payout-acct.is-empty{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 
 /* ── company footer ────────────────────────────────── */
 .company-band{padding:18px 8px 22px;text-align:center;font-size:10.5px;color:var(--ink-3);line-height:1.6;font-weight:600}
@@ -440,22 +463,23 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 .tab:active{transform:scale(.96)}
 
 /* ── sheets (모달) ─────────────────────────────────── */
-.scrim{position:fixed;inset:0;z-index:80;background:rgba(23,17,38,.56);display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.scrim{position:fixed;left:0;right:0;top:var(--vv-top,0px);height:var(--vv-h,100%);z-index:80;background:rgba(23,17,38,.56);display:flex;align-items:flex-end;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity .18s ease}
 .scrim.is-on,.scrim.is-open{opacity:1;pointer-events:auto}
 .sheet{
-  width:100%;max-width:520px;max-height:92vh;background:var(--panel);border-radius:26px 26px 0 0;
+  width:100%;max-width:520px;max-height:92vh;max-height:min(92vh, calc(100% - 6px));background:var(--panel);border-radius:26px 26px 0 0;
   display:flex;flex-direction:column;overflow:hidden;transform:translateY(14px);transition:transform .2s ease;
   border:1px solid var(--line);border-bottom:0;
 }
 .scrim.is-on .sheet,.scrim.is-open .sheet{transform:none}
-.sheet-tall{height:92vh}
-.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px 16px 11px;border-bottom:1px solid var(--line-2)}
+.sheet-tall{height:92vh;height:min(92vh, calc(100% - 6px))}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px 16px 11px;border-bottom:1px solid var(--line-2);flex:0 0 auto}
 .sheet-head h2{font-family:var(--font-display);font-weight:800;font-size:16px;line-height:1.3}
 .sheet-head .sub{font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.4}
-.sheet-close{width:34px;height:34px;flex:0 0 34px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);font-size:14px;display:grid;place-items:center}
-.sheet-body{padding:13px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
-.sheet-foot{display:flex;gap:8px;padding:11px 16px calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:var(--panel)}
-.sheet-foot .btn{flex:1}
+.sheet-close{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line);font-size:15px;display:grid;place-items:center;touch-action:manipulation}
+.sheet-body{padding:13px 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.sheet-foot{display:flex;gap:8px;padding:11px 16px calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--line-2);background:var(--panel);flex:0 0 auto}
+.sheet-foot .btn{flex:1;min-height:48px;font-size:14px;font-weight:800}
+.sheet .field input[type="text"],.sheet .field select{font-size:16px;min-height:46px}
 .sheet-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .canvas-wrap{background:var(--bg-2);border-radius:16px;padding:8px;border:1px solid var(--line)}
 .canvas-wrap canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:var(--shadow)}
@@ -474,7 +498,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 }
 .pwa-banner .btn.tiny{background:var(--lav);border-color:var(--lav);color:#17161C}
 #toast{
-  position:fixed;left:50%;bottom:96px;transform:translate(-50%,8px);z-index:120;max-width:88vw;
+  position:fixed;left:50%;bottom:calc(96px + var(--kb,0px));transform:translate(-50%,8px);z-index:120;max-width:88vw;
   background:var(--char);color:var(--char-ink);font-size:12px;font-weight:700;padding:10px 15px;border-radius:14px;
   box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;text-align:center;line-height:1.4;
 }
@@ -498,7 +522,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">🖌️</span>
       <div>
-        <p class="brand-name">스위트서누 그림판</p>
+        <div class="brand-title"><p class="brand-name">스위트서누 그림판</p><span class="ver-badge" id="ver-badge" title="앱 버전">v1.0.2</span></div>
         <p class="brand-sub">SWEET SEONU · PAINT STUDIO</p>
       </div>
     </div>
@@ -518,7 +542,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
           <button class="ava-btn" id="ava-btn" type="button" aria-label="프사 바꾸기"><img id="my-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="내 프사"></button>
           <div class="hero-copy">
             <p class="hero-name" id="my-name">스위트서누</p>
-            <p class="hero-handle" id="my-handle">@sweetseoun · v1.0.1</p>
+            <p class="hero-handle" id="my-handle">@sweetseoun · v1.0.2</p>
             <p class="hero-bio" id="hero-bio">파스텔 라벤더 스케치북에 하루의 마음을 그리는 그림판</p>
           </div>
         </div>
@@ -703,7 +727,10 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     <!-- ══ 탭 3 · 💝 후원·정산 ═════════════════════════ -->
     <section class="view" id="view-support" data-view="support" hidden>
       <div class="view-head">
-        <h2 class="view-title">💝 후원·정산</h2>
+        <div class="view-head-row">
+          <h2 class="view-title">💝 후원·정산</h2>
+          <span class="ver-badge big" id="support-ver">v1.0.2</span>
+        </div>
         <p class="view-sub">작품 후원·커미션 수익 대시보드 · 송금 링크 · 수수료/세금 · 모의 정산 · 1080×1350 명세서 카드</p>
       </div>
 
@@ -785,11 +812,11 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <div class="panel">
         <div class="panel-head">
           <h3 class="panel-title">🏦 정산 계좌 관리 <small id="acc-count">0/5</small></h3>
-          <button class="btn tiny primary" id="btn-acc-add" type="button">＋ 계좌 등록</button>
+          <button class="btn primary acc-add-btn" id="btn-acc-add" type="button">＋ 계좌 등록</button>
         </div>
         <p class="mini-hint" id="acc-privacy">입력한 계좌 정보는 이 기기(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 실제 자동 입금·정산은 추후 결제/PG 연동이 필요합니다.</p>
         <ul class="acclist" id="acc-list"></ul>
-        <div class="empty" id="acc-empty">등록된 정산 계좌가 없어요.<br>최대 5개까지 이 기기에만 저장돼요.</div>
+        <div class="empty" id="acc-empty"><p>등록된 정산 계좌가 없어요.<br>최대 5개까지 이 기기에만 저장돼요.</p><button class="btn primary acc-add-btn" id="btn-acc-empty" type="button">＋ 정산 계좌 등록하기</button></div>
       </div>
     </section>
 
@@ -808,7 +835,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
             <div class="vault-ava"><img id="vault-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="내 프사"></div>
             <div class="vault-copy">
               <p class="vault-name" id="v-name">스위트서누</p>
-              <p class="vault-handle" id="v-handle">@sweetseoun · v1.0.1</p>
+              <p class="vault-handle" id="v-handle">@sweetseoun · v1.0.2</p>
               <p class="vault-bio" id="v-bio">파스텔 라벤더 스케치북에 하루의 마음을 그리는 그림판</p>
             </div>
           </div>
@@ -844,7 +871,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <div class="panel">
         <h3 class="panel-title">앱 정보</h3>
         <ul class="about-list">
-          <li><span>버전</span><b>1.0.1 (64번)</b></li>
+          <li><span>버전</span><b>1.0.2 (64번)</b></li>
           <li><span>도구</span><b>펜 · 연필 · 마커 · 에어브러시 · 형광펜 · 지우개 · 채우기 · 스포이드</b></li>
           <li><span>캔버스</span><b>정사각 · 세로 4:5 · 가로 16:9 · 카드 1080×1350</b></li>
           <li><span>기록</span><b>Undo/Redo 30단계 · 레이어 5장 · 타임랩스 1×/2×/4×</b></li>
@@ -858,7 +885,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 
     <footer class="company-band">
       <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
-      <p id="foot-line">@sweetseoun · sweetseoun.github.io/paint/ · 스위트서누 그림판 v1.0.1</p>
+      <p id="foot-line">@sweetseoun · sweetseoun.github.io/paint/ · 스위트서누 그림판 v1.0.2</p>
     </footer>
   </main>
 
@@ -930,7 +957,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
         <button class="btn rose" id="fc-share" type="button">📤 공유</button>
         <button class="btn primary" id="fc-save" type="button">⬇ PNG 저장</button>
       </div>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.1</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.2</p>
     </div>
   </div>
 </div>
@@ -1072,7 +1099,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       <div class="canvas-wrap"><canvas id="stmt-canvas" width="1080" height="1350" aria-label="정산 명세서 카드 미리보기"></canvas></div>
       <ul class="stmt-list" id="stmt-meta"></ul>
       <ul class="stmt-list" id="stmt-amt"></ul>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.1</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 그림판 v1.0.2</p>
       <div class="sheet-btns">
         <button class="btn rose" id="stmt-share" type="button">📤 공유</button>
         <button class="btn primary" id="stmt-save" type="button">⬇ 명세서 PNG 저장</button>
@@ -1102,7 +1129,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 그림판 · SWEET SEONU PAINT STUDIO v1.0.1 (64번)
+   스위트서누 그림판 · SWEET SEONU PAINT STUDIO v1.0.2 (64번)
    · 🖌️ 그리기: 고성능 HTML5 2D 캔버스(터치·펜·마우스, touch-action:none) + 비율 4종
      · 도구 8종(펜·연필·마커·에어브러시·형광펜·지우개·채우기(플러드 필)·스포이드)
      · 팔레트 기본 16색 + 감성 4세트(스위트 파스텔/로즈·피치/나이트·네온/모노·잉크) + 컬러 피커 + 최근 8칸
@@ -1128,7 +1155,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
   var APP_NAME = '스위트서누 그림판';
   var APP_URL = 'https://sweetseoun.github.io/paint/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.0.1';
+  var VERSION = '1.0.2';
   var LS = 'paint.data.v1';
   var LS_SUP = 'paint.support.v1';
   var LS_LINKS = 'paint.links.v1';
@@ -1171,6 +1198,63 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     el.classList.add('is-on');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastTimer = null; var t = $('#toast'); if (t) t.classList.remove('is-on'); }, 2200);
+  }
+  /* 짧은 진동 피드백 — AndroidBridge.vibrate() 또는 navigator.vibrate() (없으면 조용히 무시) */
+  function haptic(ms) {
+    try {
+      var d = Math.max(1, Math.min(60, Number(ms) || 12));
+      var b = bridge();
+      if (b && b.vibrate) { b.vibrate(d); return true; }
+      if (navigator.vibrate) { navigator.vibrate(d); return true; }
+    } catch (e) {}
+    return false;
+  }
+  /* ── 모바일 키보드(비주얼 뷰포트) 동기화 ────────────────────
+     모달(.scrim)은 position:fixed 로 화면에 붙는데, 소프트 키보드가 올라오면
+     브라우저마다 레이아웃 뷰포트가 줄지 않고 비주얼 뷰포트만 줄어드는 경우가 있다(Chrome Android 108+ · Safari).
+     그때 키보드에 가려진 [계좌 저장] 버튼을 누를 수 없던 문제를 막기 위해,
+     비주얼 뷰포트의 높이와 위치를 CSS 변수(--vv-h · --vv-top · --kb)로 항상 반영한다. */
+  var vvRaf = 0;
+  function syncViewport() {
+    try {
+      var root = document.documentElement; if (!root) return null;
+      var vv = window.visualViewport;
+      var ih = window.innerHeight || root.clientHeight || 0;
+      var h = vv && vv.height ? vv.height : ih;
+      var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
+      if (!h || h < 100) h = ih || 100;
+      if (top < 0) top = 0;
+      var kb = Math.max(0, Math.round(ih - h - top));
+      if (kb < 40) kb = 0;
+      var hh = Math.round(h), tt = Math.round(top);
+      if (root.style.getPropertyValue('--vv-h') !== hh + 'px') root.style.setProperty('--vv-h', hh + 'px');
+      if (root.style.getPropertyValue('--vv-top') !== tt + 'px') root.style.setProperty('--vv-top', tt + 'px');
+      if (root.style.getPropertyValue('--kb') !== kb + 'px') root.style.setProperty('--kb', kb + 'px');
+      /* 키보드가 올라온 뒤 포커스된 입력칸이 시트 스크롤 밖으로 밀리지 않게 */
+      var ae = document.activeElement;
+      if (ae && ae.tagName && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName) && ae.closest && ae.closest('.scrim.is-open .sheet-body')) {
+        try { ae.scrollIntoView({ block: 'nearest' }); } catch (e1) {}
+      }
+      return { h: hh, top: tt, kb: kb };
+    } catch (e) { return null; }
+  }
+  function scheduleViewportSync() {
+    try {
+      if (vvRaf) return;
+      if (typeof requestAnimationFrame === 'function') { vvRaf = requestAnimationFrame(function () { vvRaf = 0; syncViewport(); }); }
+      else { vvRaf = setTimeout(function () { vvRaf = 0; syncViewport(); }, 50); }
+    } catch (e) { syncViewport(); }
+  }
+  function bindViewportEvents() {
+    try { window.addEventListener('resize', scheduleViewportSync); } catch (e) {}
+    try { window.addEventListener('orientationchange', scheduleViewportSync); } catch (e2) {}
+    try {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', scheduleViewportSync);
+        window.visualViewport.addEventListener('scroll', scheduleViewportSync);
+      }
+    } catch (e3) {}
+    syncViewport();
   }
   function prefersDark() { try { return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
   function storageGet(key) { try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
@@ -1408,6 +1492,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var el = document.getElementById(id); if (!el) return;
     /* is-on(테스트·상태) + is-open(실제 표시 CSS: opacity 1 · pointer-events auto) 둘 다 붙인다.
        v1.0.0 은 is-on 만 붙어 CSS(.scrim.is-open)와 어긋나 시트가 실제 폰에서 열리지 않았다. */
+    syncViewport();
     el.classList.add('is-on');
     el.classList.add('is-open');
     document.body.classList.add('modal-open');
@@ -1424,6 +1509,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       var o = $('#acc-owner'); if (o) o.value = '';
       var m = $('#acc-memo'); if (m) m.value = '';
       accEditId = null; showAccErr('');
+      $$('#sheet-account .field.is-err').forEach(function (f) { f.classList.remove('is-err'); });
     }
     if (id === 'sheet-links') showLinkErr('');
     if (id === 'sheet-save') { var e = $('#save-err'); if (e) { e.hidden = true; e.textContent = ''; } }
@@ -3870,11 +3956,23 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       '</li>';
     }).join(''));
   }
-  function showAccErr(msg) {
+  function showAccErr(msg, fieldId) {
     var el = $('#acc-err'); if (!el) return false;
+    $$('#sheet-account .field.is-err').forEach(function (f) { f.classList.remove('is-err'); });
     if (!msg) { el.hidden = true; el.textContent = ''; return false; }
-    el.hidden = false; el.textContent = msg;
-    try { if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    el.hidden = false; el.textContent = '⚠️ ' + msg;
+    var tt = $('#toast'); if (tt) tt.classList.remove('is-on');
+    var inp = fieldId ? document.getElementById(fieldId) : null;
+    if (inp) {
+      var fld = inp.closest ? inp.closest('.field') : null;
+      if (fld) fld.classList.add('is-err');
+      try { inp.focus({ preventScroll: false }); } catch (e1) { try { inp.focus(); } catch (e0) {} }
+      try { if (inp.scrollIntoView) inp.scrollIntoView({ block: 'nearest' }); } catch (e2) {}
+    } else {
+      try { if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); } catch (e3) {}
+    }
+    /* #acc-err 는 시트 본문에 sticky(bottom) 로 붙어 있어 스크롤 위치와 관계없이 항상 보인다 */
+    haptic(30);
     return false;
   }
   /* 계좌번호 입력 도우미: 숫자 자리수 실시간 안내 */
@@ -3932,28 +4030,35 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     showAccErr('');
     updateAccNumHelp();
     openScrim('sheet-account');
+    var body = $('#sheet-account .sheet-body'); if (body) { try { body.scrollTop = 0; } catch (e) {} }
+    haptic(12);
+    toast(a ? '계좌 정보를 고친 뒤 [계좌 저장]을 눌러 주세요' : '은행·계좌번호를 입력하고 [계좌 저장]을 눌러 주세요');
     return a;
   }
   function saveAccount() {
+    try { return saveAccountInner(); }
+    catch (err) { return showAccErr('저장 중 문제가 생겼어요: ' + String(err && err.message ? err.message : err)); }
+  }
+  function saveAccountInner() {
     if (!sup) loadSup();
     var bank = ($('#acc-bank') || {}).value || '토스뱅크';
     if (BANKS.indexOf(bank) < 0) bank = '토스뱅크';
     var bankName = trimStr(($('#acc-bank-custom') || {}).value || '').slice(0, 20);
-    if (bank === '기타' && !bankName) return showAccErr('기타 은행은 은행 이름을 직접 입력해 주세요.');
+    if (bank === '기타' && !bankName) return showAccErr('기타 은행은 은행 이름을 직접 입력해 주세요.', 'acc-bank-custom');
     var owner = trimStr(($('#acc-owner') || {}).value || '').slice(0, 20);
     /* 공백·전각숫자·긴 줄표를 정리 — "110 4821 9932", 전각 숫자도 그대로 등록된다 */
     var numberRaw = cleanAccountNumber(($('#acc-number') || {}).value || '');
     var inpNum = $('#acc-number'); if (inpNum && inpNum.value !== numberRaw) inpNum.value = numberRaw;
-    if (!numberRaw) return showAccErr('계좌번호를 입력해 주세요. (예: 1234-5678, 숫자만 적어도 돼요)');
-    if (/[^0-9\-]/.test(numberRaw)) return showAccErr('계좌번호는 숫자와 하이픈(-)만 입력할 수 있어요. 공백은 자동으로 지워져요.');
+    if (!numberRaw) return showAccErr('계좌번호를 입력해 주세요. (예: 1234-5678, 숫자만 적어도 돼요)', 'acc-number');
+    if (/[^0-9\-]/.test(numberRaw)) return showAccErr('계좌번호는 숫자와 하이픈(-)만 입력할 수 있어요. 공백은 자동으로 지워져요.', 'acc-number');
     var digits = digitsOf(numberRaw);
-    if (digits.length < 8) return showAccErr('계좌번호가 짧아요 — 숫자 ' + digits.length + '자리예요. 숫자 8~20자리로 입력해 주세요. (예: 1234-5678)');
-    if (digits.length > 20) return showAccErr('계좌번호가 길어요 — 숫자 ' + digits.length + '자리예요. 숫자 20자리 이하로 입력해 주세요.');
+    if (digits.length < 8) return showAccErr('계좌번호가 짧아요 — 숫자 ' + digits.length + '자리예요. 숫자 8~20자리로 입력해 주세요. (예: 1234-5678)', 'acc-number');
+    if (digits.length > 20) return showAccErr('계좌번호가 길어요 — 숫자 ' + digits.length + '자리예요. 숫자 20자리 이하로 입력해 주세요.', 'acc-number');
     var kind = ACCOUNT_KINDS.indexOf(accKind) >= 0 ? accKind : '개인';
     var memo = trimStr(($('#acc-memo') || {}).value || '').slice(0, 40);
     for (var i = 0; i < sup.accounts.length; i++) {
       var x = sup.accounts[i];
-      if (x.id !== accEditId && digitsOf(x.number) === digits) return showAccErr('이미 등록된 계좌번호예요.');
+      if (x.id !== accEditId && digitsOf(x.number) === digits) return showAccErr('이미 등록된 계좌번호예요.', 'acc-number');
     }
     if (accEditId) {
       var target = findAccount(accEditId);
@@ -3966,6 +4071,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
       var eid = accEditId; accEditId = null;
       closeScrim('sheet-account');
       renderSupport();
+      haptic(24);
       toast('정산 계좌를 수정했어요');
       return target;
     }
@@ -3978,6 +4084,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     saveSup();
     closeScrim('sheet-account');
     renderSupport();
+    haptic(24);
     toast('정산 계좌를 등록했어요 · ' + bankLabel(acc) + ' ' + maskAccount(acc.number));
     return acc;
   }
@@ -3987,6 +4094,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     sup.defaultAccountId = id;
     syncSettleWithAccount(a);
     saveSup(); renderSupport();
+    haptic(16);
     toast('기본 정산 계좌로 지정했어요 · ' + bankLabel(a) + ' ' + maskAccount(a.number));
     return true;
   }
@@ -4000,6 +4108,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     }
     if (armedAccId === id) armedAccId = null;
     saveSup(); renderSupport();
+    haptic(16);
     toast('정산 계좌를 삭제했어요');
     return true;
   }
@@ -4468,6 +4577,8 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var pb = $('#btn-payout'); if (pb) pb.addEventListener('click', requestPayout);
     var sl = $('#btn-statement-last'); if (sl) sl.addEventListener('click', function () { openStatement(); });
     var aa = $('#btn-acc-add'); if (aa) aa.addEventListener('click', function () { openAccountSheet(); });
+    var ae = $('#btn-acc-empty'); if (ae) ae.addEventListener('click', function () { openAccountSheet(); });
+    var pa = $('#payout-acct'); if (pa) pa.addEventListener('click', function () { if (!defaultAccount()) openAccountSheet(); });
     bindTap('#acc-list', '[data-aact]', function (b) {
       var card = b.closest('[data-acc-id]'); if (!card) return;
       var id = card.getAttribute('data-acc-id');
@@ -4481,7 +4592,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     bindTap('#acc-kind', '[data-acc-kind]', function (b) { selectAccKind(b.getAttribute('data-acc-kind')); });
     var ab = $('#acc-bank'); if (ab) ab.addEventListener('change', syncBankCustom);
     var acs = $('#acc-save'); if (acs) acs.addEventListener('click', saveAccount);
-    var accNum = $('#acc-number'); if (accNum) accNum.addEventListener('input', function () { updateAccNumHelp(); });
+    var accNum = $('#acc-number'); if (accNum) accNum.addEventListener('input', function () { updateAccNumHelp(); var e = $('#acc-err'); if (e && !e.hidden) showAccErr(''); var f = accNum.closest ? accNum.closest('.field') : null; if (f) f.classList.remove('is-err'); });
     var accNum2 = $('#acc-number'); if (accNum2) accNum2.addEventListener('keydown', function (e) { if (e.key === 'Enter') { try { e.preventDefault(); } catch (err) {} saveAccount(); } });
     bindTap('#payout-list', '[data-pact]', function (b) {
       var item = b.closest('[data-pay-id]'); if (!item) return;
@@ -4494,6 +4605,14 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     var stsh = $('#stmt-share'); if (stsh) stsh.addEventListener('click', shareStatementPng);
     /* PWA 배너 */
     var pcl = $('#pwa-close'); if (pcl) pcl.addEventListener('click', function () { setHidden($('#pwa-banner'), true); try { localStorage.setItem('paint.pwa.dismissed', '1'); } catch (e) {} });
+    /* 모달 시트 안 입력칸 포커스(키보드 등장) 후 해당 칸과 [저장] 버튼이 보이도록 보정 */
+    try {
+      document.addEventListener('focusin', function (e) {
+        var t = e.target;
+        if (!t || !t.closest || !t.closest('.scrim.is-open .sheet-body')) return;
+        setTimeout(function () { syncViewport(); try { t.scrollIntoView({ block: 'nearest' }); } catch (err) {} }, 280);
+      });
+    } catch (e) {}
     /* 안드로이드 뒤로 가기 */
     window.__handleBack = function () {
       if (closeTopScrim()) return true;
@@ -4530,6 +4649,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     renderMe(); resolveAvatar();
     renderSampleGrid(); renderGallery(); renderSupport(); renderStatsUI();
     bindCanvasEvents();
+    bindViewportEvents();
     bindEvents();
     setTab('draw');
     renderHistoryUI();
@@ -4583,7 +4703,7 @@ input[type="range"]::-moz-range-thumb{width:16px;height:16px;border:3px solid va
     openAccountSheet: openAccountSheet, saveLinksFromSheet: saveLinksFromSheet, openLinksSheet: openLinksSheet, openDonateLink: openDonateLink,
     settleCalc: settleCalc, availableRevenue: availableRevenue, totalRevenue: totalRevenue,
     statementDataUrl: statementDataUrl, saveStatementPng: saveStatementPng, shareStatementPng: shareStatementPng,
-    toast: toast, esc: esc, won: won
+    toast: toast, esc: esc, won: won, syncViewport: syncViewport, haptic: haptic
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
