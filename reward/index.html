@@ -436,7 +436,7 @@ html[data-theme="dark"] .realpay-panel{background:linear-gradient(165deg,#3B3316
         <input type="file" id="ava-input" accept="image/*" hidden>
       </div>
 
-      <p class="mode-note honest-note" id="earn-notice">🎁 <b>포인트 적립·기프티콘 교환은 기기 내 모의 체험용이에요(실제 매장 바코드 자동 발급 안 됨).</b> 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송되며, 진짜 선물은 <button class="inline-link" type="button" data-open-gift>[🎁 카카오톡 선물하기]</button>로 바로 열려요!</p>
+      <p class="mode-note honest-note" id="earn-notice">🎁 <b>포인트 적립·기프티콘 교환은 기기 내 모의 체험용이에요(실제 매장 바코드 자동 발급 안 됨).</b> 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송되며, 진짜 선물은 <a class="inline-link" href="https://gift.kakao.com/" target="_blank" rel="noopener">[🎁 카카오톡 선물하기]</a>로 바로 열려요!</p>
 
       <div class="panel bal-panel">
         <div class="bal-top"><span class="bal-label">🏠 내 모의 포인트</span><span class="bal-when" id="bal-when">—</span></div>
@@ -482,7 +482,7 @@ html[data-theme="dark"] .realpay-panel{background:linear-gradient(165deg,#3B3316
         <h2 class="view-title">🎁 기프티콘 교환소</h2>
         <p class="view-sub">모의 포인트로 샘플 기프티콘 12종 교환 체험 · 실제 매장 사용 불가 · 진짜 선물은 카카오톡 선물하기</p>
       </div>
-      <p class="mode-note honest-note" id="exchange-notice">🎁 <b>포인트 적립·기프티콘 교환은 기기 내 모의 체험용이에요(실제 매장 바코드 자동 발급 안 됨).</b> 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송되며, 진짜 선물은 <button class="inline-link" type="button" data-open-gift>[🎁 카카오톡 선물하기]</button>로 바로 열려요!</p>
+      <p class="mode-note honest-note" id="exchange-notice">🎁 <b>포인트 적립·기프티콘 교환은 기기 내 모의 체험용이에요(실제 매장 바코드 자동 발급 안 됨).</b> 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송되며, 진짜 선물은 <a class="inline-link" href="https://gift.kakao.com/" target="_blank" rel="noopener">[🎁 카카오톡 선물하기]</a>로 바로 열려요!</p>
 
       <div class="panel exchange-top">
         <div class="ex-bal"><span>🎁 교환 가능한 모의 포인트</span><b id="ex-points">0P</b></div>
@@ -532,8 +532,8 @@ html[data-theme="dark"] .realpay-panel{background:linear-gradient(165deg,#3B3316
         <div class="realpay-body">
           <div class="realpay-qr"><canvas id="realpay-qr" width="520" height="520" role="img" aria-label="카카오페이 송금 QR 코드 — https://qr.kakaopay.com/Ej7mYPCqg"></canvas></div>
           <div class="realpay-side">
-            <button class="btn-donate btn-donate--kakao realpay-send" id="realpay-send-btn" type="button">💛 카카오페이로 송금하기</button>
-            <button class="btn realpay-btn" id="realpay-gift-btn" type="button">🎁 카카오톡 선물하기</button>
+            <a class="btn-donate btn-donate--kakao realpay-send" id="realpay-send-btn" href="https://qr.kakaopay.com/Ej7mYPCqg" target="_blank" rel="noopener">💛 카카오페이로 송금하기</a>
+            <a class="btn realpay-btn" id="realpay-gift-btn" href="https://gift.kakao.com/" target="_blank" rel="noopener">🎁 카카오톡 선물하기</a>
             <button class="btn realpay-btn" id="realpay-copy-btn" type="button">🔗 송금 링크 공유/복사</button>
           </div>
         </div>
@@ -553,7 +553,7 @@ html[data-theme="dark"] .realpay-panel{background:linear-gradient(165deg,#3B3316
       <div class="panel">
         <div class="panel-head"><h3 class="panel-title">🎁 진짜 선물 보내기 <small>카카오톡 선물하기</small></h3></div>
         <p class="mini-hint">지금 바로 진짜 기프티콘을 보내고 싶다면 카카오톡 선물하기에서 고르면 돼요. 이 앱은 진짜 선물의 결제·발송을 대신하지 않아요.</p>
-        <button class="btn kakao wide big" id="gift-link" type="button" data-open-gift>🎁 카카오톡 선물하기 열기</button>
+        <a class="btn kakao wide big" id="gift-link" href="https://gift.kakao.com/" target="_blank" rel="noopener">🎁 카카오톡 선물하기 열기</a>
       </div>
     </section>
 
@@ -3469,7 +3469,7 @@ var qrcode = function() {
       html += '<span class="mock-flag sm">모의 교환 · 실제 매장 사용 불가</span>';
       html += '<div class="gift-acts">';
       html += '<button class="btn primary" type="button" data-ex-open="' + g.id + '">' + (lack > 0 ? '🎁 포인트 ' + fmtNum(lack) + 'P 부족' : '🎁 ' + fmtNum(g.price) + 'P로 교환하기') + '</button>';
-      html += '<button class="btn tiny" type="button" data-ex-gift="' + g.id + '">🎁 카카오톡 선물하기에서 진짜 보기</button>';
+      html += '<a class="btn tiny" href="https://gift.kakao.com/" target="_blank" rel="noopener" data-ex-gift="' + g.id + '">🎁 카카오톡 선물하기에서 진짜 보기</a>';
       html += '</div></article>';
     });
     setHTML(grid, html);
@@ -3761,7 +3761,14 @@ var qrcode = function() {
     lastExternal = String(url);
     var b = bridge();
     if (b && b.openUrl) { try { b.openUrl(url); return true; } catch (e) {} }
-    try { window.open(url, '_blank', 'noopener'); return true; } catch (e2) { return false; }
+    /* 미니앱에서는 <a href> 만 바깥 링크를 연다 — 페이지 안의 <a href> 를 대신 눌러 준다 */
+    try {
+      var a = document.createElement('a');
+      a.href = String(url); a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e2) {} }, 150);
+      return true;
+    } catch (e3) { return false; }
   }
   function openDonateLink(which) { return openExternal(which === 'gift' ? GIFT_URL : KAKAO_URL); }
 
@@ -4044,7 +4051,6 @@ var qrcode = function() {
     /* 교환 */
     bindTap('#cat-chips', '[data-cat]', function (t) { setCat(t.getAttribute('data-cat')); });
     bindTap('#gift-grid', '[data-ex-open]', function (t) { openExchangeSheet(t.getAttribute('data-ex-open')); });
-    bindTap('#gift-grid', '[data-ex-gift]', function () { completeMission('browse', true); renderEarn(); openGiftKakao(); });
     var exOk = $('#ex-confirm'); if (exOk) exOk.addEventListener('click', confirmExchange);
 
     /* 내 쿠폰 */
@@ -4067,9 +4073,16 @@ var qrcode = function() {
     var ccShare = $('#cc-share'); if (ccShare) ccShare.addEventListener('click', shareCouponPng);
 
     /* 후원·연동 */
-    $$('[data-open-gift]').forEach(function (b) { b.addEventListener('click', openGiftKakao); });
-    var rpSend = $('#realpay-send-btn'); if (rpSend) rpSend.addEventListener('click', function () { openDonateLink('kakao'); });
-    var rpGift = $('#realpay-gift-btn'); if (rpGift) rpGift.addEventListener('click', openGiftKakao);
+    /* 바깥 링크 <a href> — Pickle 미니앱은 <a href> 만 열 수 있어서 실제 링크를 앵커로 둔다.
+       Android 앱은 bridge.openUrl 로 외부 브라우저를 열고, 웹은 앵커 기본 동작으로 새 창이 열린다. */
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="https://"]') : null;
+      if (!a) return;
+      var url = a.getAttribute('href');
+      lastExternal = String(url);
+      var b = bridge();
+      if (b && b.openUrl) { ev.preventDefault(); try { b.openUrl(url); } catch (e) {} }
+    }, true);
     var rpCopy = $('#realpay-copy-btn'); if (rpCopy) rpCopy.addEventListener('click', shareRealpayLink);
     bindTap('#check-list', '[data-check-toggle]', function (t) { toggleCheck(t.getAttribute('data-check-toggle')); });
 
