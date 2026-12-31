@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F6F2FC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16121F" media="(prefers-color-scheme: dark)">
-<meta name="description" content="스위트서누 라디오 v1.2.0 — 라벤더 크림·소프트 화이트·차콜 블랙·로즈 퍼플 감성의 24시간 감성 라디오 &amp; DJ·성우 스튜디오. 자체 Web Audio 라디오 채널 6종(로파이 밤산책·라벤더 팝·새벽 피아노·카페 보사노바·레트로 신스·힐링 앰비언트) · 실시간 이퀄라이저 · 수면 타이머 · 음성 사연 녹음(MediaRecorder)·내 음원 가져오기 · 청취자 사연·신청곡 보드 · 실시간 라이브 방(6자리 방 코드·초대 링크 ?room=XXXXXX·Canvas QR·무료 P2P WebRTC로 다른 폰·컴퓨터에서 입장·실제 청취자 명단·채팅·사연·하트·선물 모의 알림 동기화) · 🎭 성우·보이스 연기 스튜디오(연기 대본 프리셋 8종+내 대본·큰 글씨 텔레프롬프터·보이스 프리셋 7종+피치/톤/에코/볼륨·보이스 녹음·IndexedDB 보이스 클립·성우 프로필·보이스 팩 4종 의뢰·성우 프로필 카드 PNG·방송 유형 📻 라디오 DJ / 🎭 성우 연기 실시간 동기화) · 유료 사연 후원·스폰서 배너·VIP 패스·선물 4종 · 계좌 14종·RAD-YYYYMMDD-NNN 모의 정산·1080×1350 정산 명세서 &amp; 방송 인증 카드 PNG · iOS/iPadOS PWA">
+<meta name="description" content="스위트서누 라디오 v1.2.1 — 라벤더 크림·소프트 화이트·차콜 블랙·로즈 퍼플 감성의 24시간 감성 라디오 &amp; DJ·성우 스튜디오. 자체 Web Audio 라디오 채널 6종(로파이 밤산책·라벤더 팝·새벽 피아노·카페 보사노바·레트로 신스·힐링 앰비언트) · 실시간 이퀄라이저 · 수면 타이머 · 음성 사연 녹음(MediaRecorder)·내 음원 가져오기 · 청취자 사연·신청곡 보드 · 실시간 라이브 방(6자리 방 코드·초대 링크 ?room=XXXXXX·Canvas QR·무료 P2P WebRTC로 다른 폰·컴퓨터에서 입장·실제 청취자 명단·채팅·사연·하트·선물 모의 알림 동기화) · 🎭 성우·보이스 연기 스튜디오(연기 대본 프리셋 8종+내 대본·큰 글씨 텔레프롬프터·보이스 프리셋 7종+피치/톤/에코/볼륨·보이스 녹음·IndexedDB 보이스 클립·성우 프로필·보이스 팩 4종 의뢰·성우 프로필 카드 PNG·방송 유형 📻 라디오 DJ / 🎭 성우 연기 실시간 동기화) · 유료 사연 후원·스폰서 배너·VIP 패스·선물 4종 · 계좌 14종·RAD-YYYYMMDD-NNN 모의 정산·1080×1350 정산 명세서 &amp; 방송 인증 카드 PNG · iOS/iPadOS PWA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239B6FD8'/%3E%3Cstop offset='1' stop-color='%23D98BB5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='12' y='22' width='28' height='22' rx='6' fill='%23FFFDFB'/%3E%3Ccircle cx='22' cy='33' r='5' fill='%239B6FD8'/%3E%3Cpath d='M35 26l10-5v14l-10-5z' fill='%23FFFDFB'/%3E%3C/svg%3E">
 <title>스위트서누 라디오</title>
 <style>
 /* ─────────────────────────────────────────────────────────────
-   스위트서누 라디오 · SWEET SEONU RADIO (61번 · v1.2.0)
+   스위트서누 라디오 · SWEET SEONU RADIO (61번 · v1.2.1)
    재료: 라벤더 크림 · 소프트 화이트 · 차콜 블랙 · 로즈 퍼플 (라이트/다크)
    성능: 유리 블러 0건 · CSS filter 0건 · blur 0건 · transform/opacity 모션 · 경량 Canvas 이퀄라이저
    ───────────────────────────────────────────────────────────── */
@@ -285,6 +285,36 @@ input[type=range]{accent-color:var(--lav);height:28px;cursor:pointer}
 .mini-hint{font-size:11px;line-height:1.5;color:var(--ink-3);word-break:keep-all}
 .notice{background:var(--lav-soft);border:1px solid var(--line);border-radius:14px;padding:9px 11px;font-size:11.5px;font-weight:600;color:var(--ink-2);line-height:1.5;word-break:keep-all}
 .notice.rose{background:var(--rose-soft)}
+
+/* ── v1.2.1: 💛 실제 입금되는 카카오페이 송금받기 카드 (후원·정산 탭 맨 위) ── */
+.realpay-panel{--rp-gift-ink:#6E5400;--rp-gift-bg:#FFF2B8;--rp-url-bg:#FBF5E3;--rp-mock:#C22662;--rp-mock-bg:rgba(194,38,98,.10);border:2px solid var(--kakao);background:linear-gradient(165deg,#FFF7CC 0%,var(--panel) 64%);box-shadow:var(--shadow-sm)}
+html[data-theme="dark"] .realpay-panel{--rp-gift-ink:#FFE08A;--rp-gift-bg:#3A3214;--rp-url-bg:#2A2339;--rp-mock:#FF9BC0;--rp-mock-bg:rgba(255,110,154,.16);background:linear-gradient(165deg,#3A3214 0%,var(--panel) 64%)}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .realpay-panel{--rp-gift-ink:#FFE08A;--rp-gift-bg:#3A3214;--rp-url-bg:#2A2339;--rp-mock:#FF9BC0;--rp-mock-bg:rgba(255,110,154,.16);background:linear-gradient(165deg,#3A3214 0%,var(--panel) 64%)}}
+.realpay-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.realpay-title{font-family:var(--font-display);font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+.realpay-live{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--kakao);color:var(--kakao-ink);font-size:11px;font-weight:800;white-space:nowrap}
+.realpay-lead{margin:0;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.5;word-break:keep-all}
+.realpay-body{display:flex;gap:11px;align-items:stretch}
+.realpay-qr{flex:0 0 124px;width:124px;height:124px;background:#fff;border-radius:16px;border:1.5px solid var(--line);padding:5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;align-self:center}
+.realpay-qr canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.realpay-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.realpay-send{min-height:52px;font-size:13px;font-weight:900;width:100%;border-radius:16px;background:var(--kakao);color:var(--kakao-ink);border:1px solid transparent;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 14px rgba(185,138,46,.25);padding:0 6px;white-space:nowrap;letter-spacing:-.02em}
+.realpay-send:active{transform:scale(.97)}
+.btn.realpay-btn{min-height:44px;font-size:12px;font-weight:800;width:100%;padding:0 6px;white-space:nowrap;letter-spacing:-.02em;line-height:1.25;text-decoration:none}
+.realpay-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn.realpay-gift{background:var(--rp-gift-bg);border-color:var(--kakao);color:var(--rp-gift-ink)}
+.realpay-url{margin:0;font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-2);word-break:break-all;line-height:1.4;background:var(--rp-url-bg);border:1px dashed var(--line);border-radius:10px;padding:5px 8px;text-align:center;-webkit-user-select:text;user-select:text}
+.realpay-giftnote{margin:0;font-size:11.5px;font-weight:700;color:var(--rp-gift-ink);line-height:1.45;word-break:keep-all}
+.realpay-foot{margin:0;font-size:11px;color:var(--ink-3);line-height:1.45;word-break:keep-all}
+.realpay-mocknote{margin:0;font-size:11.5px;font-weight:800;color:var(--rp-mock);line-height:1.45;word-break:keep-all}
+.mock-flag{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:0 8px;border-radius:999px;background:rgba(194,38,98,.10);color:#C22662;border:1px dashed #C22662;font-size:10.5px;font-weight:800;white-space:nowrap;vertical-align:middle;line-height:1.2}
+html[data-theme="dark"] .mock-flag{background:rgba(255,110,154,.16);color:#FF9BC0;border-color:#FF9BC0}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .mock-flag{background:rgba(255,110,154,.16);color:#FF9BC0;border-color:#FF9BC0}}
+.mock-flag.sm{min-height:19px;font-size:10px;padding:0 6px}
+.realpay-inline-mock{font-weight:800;color:#C22662;font-size:10.5px}
+html[data-theme="dark"] .realpay-inline-mock{color:#FF9BC0}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .realpay-inline-mock{color:#FF9BC0}}
+@media (max-width:380px){.realpay-qr{flex-basis:110px;width:110px;height:110px}}
 .empty{padding:18px 12px;text-align:center;font-size:12px;color:var(--ink-3);border:1px dashed var(--line);border-radius:16px;line-height:1.6;word-break:keep-all}
 
 .ch-list{display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -956,11 +986,35 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <h1 class="view-title">💝 수익 · 스폰서 · 후원 · 정산</h1>
         <p class="view-sub">유료 사연 후원 · 스폰서 배너 · VIP 청취자 패스 · 선물 4종으로 라디오가 수익이 됩니다.</p>
       </div>
-      <p class="notice">※ 기기 내 모의 체험 · 외부 송금 링크 모드예요(실제 자동 입금·결제는 PG/서버 연동이 필요해요).</p>
+      <!-- v1.2.1 · 💛 실제 입금되는 카카오페이 송금받기 — 후원·정산 탭 맨 위 · QR + 큰 송금 버튼 + 카카오톡 선물하기 -->
+      <section class="panel realpay-panel" id="realpay-card" role="region" aria-labelledby="realpay-title">
+        <div class="realpay-head">
+          <h2 class="realpay-title" id="realpay-title">💛 실제 입금되는 카카오페이 송금받기</h2>
+          <span class="realpay-live" id="realpay-live">진짜 입금</span>
+        </div>
+        <p class="realpay-lead" id="realpay-lead">이 버튼·QR로 보내시면 대표님 카카오페이/연결 계좌로 진짜 입금돼요!</p>
+        <div class="realpay-body">
+          <div class="realpay-qr"><canvas id="realpay-qr" width="520" height="520" role="img" aria-label="카카오페이 송금 QR 코드 — https://qr.kakaopay.com/Ej7mYPCqg"></canvas></div>
+          <div class="realpay-side">
+            <a class="realpay-send" id="realpay-send-btn" href="#" target="_blank" rel="noopener noreferrer">💛 카카오페이로 송금하기</a>
+            <button class="btn realpay-btn" id="realpay-share-btn" type="button">🔗 송금 링크 공유/복사</button>
+          </div>
+        </div>
+        <div class="realpay-row">
+          <a class="btn realpay-btn realpay-gift" id="realpay-gift-btn" href="#" target="_blank" rel="noopener noreferrer">🎁 카카오톡 선물하기</a>
+          <button class="btn realpay-btn" id="realpay-toss-btn" type="button">💙 토스 송금 링크 추가</button>
+        </div>
+        <p class="realpay-giftnote" id="realpay-giftnote">실제 기프티콘·선물은 카카오톡 선물하기에서 주고받을 수 있어요!</p>
+        <p class="realpay-url" id="realpay-url">https://qr.kakaopay.com/Ej7mYPCqg</p>
+        <p class="realpay-foot" id="realpay-foot">66개 앱 전체 제작자 스위트서누(박선우)에게 실제 입금되는 링크예요 · QR을 스캔하거나 [💛 카카오페이로 송금하기]를 누르면 카카오페이 송금 화면이 열려요.</p>
+      </section>
+      <p class="realpay-mocknote" id="realpay-mocknote">※ 위 💛 실제 입금되는 카카오페이 송금받기 버튼·QR은 진짜 입금돼요! · 아래 수익·스폰서·후원·정산은 모두 모의(모의 · 실제 입금 안 됨)예요.</p>
+
+      <p class="notice" id="sup-notice">※ 기기 내 모의 체험 · 외부 송금 링크 모드예요(실제 자동 입금·결제는 PG/서버 연동이 필요해요).</p>
 
       <section class="panel" id="panel-rev">
         <div class="panel-head">
-          <h2 class="panel-title">📊 수익 대시보드 <small>모의 집계</small></h2>
+          <h2 class="panel-title">📊 수익 대시보드 <small>모의 집계</small> <span class="mock-flag sm" id="rev-mock-flag">모의 · 실제 입금 안 됨</span></h2>
           <span class="panel-note" id="rev-note">최근 0건</span>
         </div>
         <div class="rev-hero">
@@ -1048,7 +1102,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
 
       <section class="panel" id="panel-settle">
         <div class="panel-head">
-          <h2 class="panel-title">🧾 정산 · 계좌 관리 <small>RAD-YYYYMMDD-NNN</small></h2>
+          <h2 class="panel-title">🧾 정산 · 계좌 관리 <small>RAD-YYYYMMDD-NNN</small> <span class="mock-flag sm" id="settle-mock-flag">모의 · 실제 입금 안 됨</span></h2>
           <span class="panel-note">D+7 · 모의 정산</span>
         </div>
         <div class="srow">
@@ -1150,7 +1204,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       <footer class="company-band">
         <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
         <p id="foot-line">@sweetseoun · sweetseoun.github.io/radio/</p>
-        <p>스위트서누 라디오 v1.2.0 · 이 기기와 무료 P2P(WebRTC) 라이브 방에서 동작해요</p>
+        <p>스위트서누 라디오 v1.2.1 · 이 기기와 무료 P2P(WebRTC) 라이브 방에서 동작해요</p>
       </footer>
     </section>
   </main>
@@ -1264,7 +1318,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <button class="btn" id="cert-vault" type="button">🗂 보관함 저장</button>
       </div>
       <button class="btn primary wide" id="cert-save" type="button">⬇ PNG 저장 (1080×1350)</button>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.1</p>
     </div>
   </div>
 </div>
@@ -1284,7 +1338,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <button class="btn" id="stmt-vault" type="button">🗂 보관함 저장</button>
       </div>
       <button class="btn primary wide" id="stmt-save" type="button">⬇ PNG 저장 (1080×1350)</button>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.1</p>
     </div>
   </div>
 </div>
@@ -1550,7 +1604,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
         <button class="btn" id="vacard-vault" type="button">🗂 보관함 저장</button>
       </div>
       <button class="btn primary wide" id="vacard-save" type="button">⬇ PNG 저장 (1080×1350)</button>
-      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.0</p>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 라디오 v1.2.1</p>
     </div>
   </div>
 </div>
@@ -1564,7 +1618,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
 <script src="vendor/qrcode.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════
-   스위트서누 라디오 · SWEET SEONU RADIO v1.2.0 (61번)
+   스위트서누 라디오 · SWEET SEONU RADIO v1.2.1 (61번)
    · 📻 방송: 자체 Web Audio 24시간 감성 라디오 채널 6종(로파이 밤산책 · 라벤더 팝 · 새벽 피아노 ·
      카페 보사노바 · 레트로 신스 · 힐링 앰비언트) · 실시간 이퀄라이저 Canvas · 수면 타이머(15/30/60분) · 볼륨
    · 🎙️ 스튜디오: 음성 사연·미니 라디오 녹음(MediaRecorder, 거부 시 텍스트 사연/오디오 파일 폴백) · 내 음원(audio/*) 가져오기
@@ -1591,7 +1645,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   var APP_NAME = '스위트서누 라디오';
   var APP_URL = 'https://sweetseoun.github.io/radio/';
   var HANDLE = '@sweetseoun';
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var LS = 'seonu-radio-v1';
   var LS_SUP = 'seonu-radio-sup-v1';
   var LS_LINKS = 'seonu-radio-links-v1';
@@ -1601,6 +1655,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   var DB_NAME = 'seonu-radio-media';
   var DB_VER = 1;
   var DEFAULT_KAKAOPAY_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
+  var KAKAO_GIFT_URL = 'https://gift.kakao.com/';
   var DEFAULT_TOSS_URL = '';
   var LINK_MAX = 300;
   var BANKS = ['토스뱅크', '카카오페이증권', 'KB국민은행', '신한은행', '우리은행', '하나은행', 'NH농협', 'IBK기업', '카카오뱅크', '케이뱅크', 'SC제일', '부산은행', '대구은행', '기타'];
@@ -4162,6 +4217,94 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
   function renderLinksUI() {
     var t = donateUrlOf('toss'), k = donateUrlOf('kakao');
     setTxt('sup-links-state', '💛 카카오페이 ' + (k ? '연결됨' : '미등록') + ' · 💙 토스 ' + (t ? '연결됨' : '미등록'));
+    /* v1.2.1: 맨 위 실제 입금 카드 — QR·링크·토스·선물하기 버튼을 함께 갱신 */
+    renderRealpayUI();
+  }
+
+  /* ── v1.2.1: 💛 실제 입금되는 카카오페이 송금받기 카드 ── */
+  var lastRealpayQr = { ok: false, url: '', modules: 0 };
+  function drawRealpayQr() {
+    var canvas = $('#realpay-qr');
+    var url = donateUrlOf('kakao');
+    if (!canvas) { lastRealpayQr = { ok: false, url: url, modules: 0 }; return false; }
+    try {
+      if (canvas.getAttribute('data-qr') === '1' && canvas.getAttribute('data-qr-text') === url && lastRealpayQr.ok && lastRealpayQr.url === url) return true;
+    } catch (eSkip) {}
+    var m = realpayQrMatrix(url);
+    lastRealpayQr = { ok: false, url: url, modules: m ? m.length : 0 };
+    if (!m) { try { canvas.setAttribute('data-qr', '0'); } catch (e) {} return false; }
+    var ctx = null;
+    try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e) { ctx = null; }
+    if (!ctx) { try { canvas.setAttribute('data-qr', '0'); } catch (e2) {} return false; }
+    var n = m.length, quiet = 4, total = n + quiet * 2;
+    var size = canvas.width || 520;
+    try { canvas.height = size; } catch (e) {}
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, size, size);
+    var cell = size / total;
+    ctx.fillStyle = '#14121C';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (m[r][c]) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    try {
+      canvas.setAttribute('data-qr', '1');
+      canvas.setAttribute('data-qr-modules', String(n));
+      canvas.setAttribute('data-qr-text', url);
+      canvas.setAttribute('aria-label', '카카오페이 송금 QR 코드 — ' + url);
+    } catch (e3) {}
+    lastRealpayQr.ok = true; lastRealpayQr.modules = n;
+    return true;
+  }
+  function realpayQrMatrix(text) {
+    var fn = null;
+    try { fn = (typeof window.qrcode === 'function') ? window.qrcode : null; } catch (e) { fn = null; }
+    if (!fn || !text) return null;
+    try {
+      var qr = fn(0, 'M');
+      qr.addData(String(text));
+      qr.make();
+      var n = qr.getModuleCount();
+      if (!n || n > 177) return null;
+      var rows = [];
+      for (var r = 0; r < n; r++) { var row = []; for (var c = 0; c < n; c++) row.push(!!qr.isDark(r, c)); rows.push(row); }
+      return rows;
+    } catch (e) { return null; }
+  }
+  function renderRealpayUI() {
+    var k = donateUrlOf('kakao'), t = donateUrlOf('toss');
+    var urlEl = $('#realpay-url');
+    if (urlEl) { var ut = k || '카카오페이 송금 링크가 설정되지 않았어요'; if (urlEl.textContent !== ut) urlEl.textContent = ut; }
+    var sb = $('#realpay-send-btn'); if (sb) sb.setAttribute('href', k || '#');
+    var tb = $('#realpay-toss-btn'); if (tb) { var tl = t ? '💙 토스로 송금하기' : '💙 토스 송금 링크 추가'; if (tb.textContent !== tl) tb.textContent = tl; }
+    var gb = $('#realpay-gift-btn'); if (gb) gb.setAttribute('href', KAKAO_GIFT_URL);
+    drawRealpayQr();
+  }
+  function realpayShareText() {
+    var url = donateUrlOf('kakao');
+    return '💛 ' + APP_NAME + ' · 카카오페이 송금 링크\n' + url + '\n카카오페이로 보내시면 스위트서누(박선우)에게 실제 입금돼요!';
+  }
+  function shareRealpayLink() {
+    var url = donateUrlOf('kakao');
+    if (!url) { toast('카카오페이 송금 링크를 먼저 설정해 주세요'); openLinksSheet('kakao'); return false; }
+    var text = realpayShareText();
+    var b = bridge();
+    if (b && b.share) { try { b.share(APP_NAME + ' 카카오페이 송금 링크', text); lastShare = { via: 'bridge', text: text }; toast('송금 링크를 공유했어요'); return true; } catch (e) {} }
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        var p = navigator.share({ title: APP_NAME + ' 카카오페이 송금 링크', text: text, url: url });
+        if (p && p.catch) p.catch(function () { openShareText('💛 카카오페이 송금 링크', '아래 송금 링크를 선택해 길게 눌러 복사해 보내 보세요', text); });
+        return true;
+      } catch (e) {}
+    }
+    return openShareText('💛 카카오페이 송금 링크', '아래 송금 링크를 선택해 길게 눌러 복사해 보내 보세요', text);
+  }
+  function realpayTossAction() {
+    var t = donateUrlOf('toss');
+    if (t) return openDonateLink('toss');
+    toast('토스 송금 링크를 추가해 주세요 · https://toss.me/...');
+    openLinksSheet('toss');
+    return false;
   }
   function openDonateLink(kind) {
     kind = kind === 'kakao' ? 'kakao' : 'toss';
@@ -4573,7 +4716,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       return '<div class="pay-card" data-pay-row="' + esc(p.id) + '">' +
         '<div class="acc-top"><span class="pay-no">' + esc(p.no) + '</span><span class="status-pill st-' + stIdx + '">' + esc(p.status) + (p.status === '완료' ? ' (모의)' : '') + '</span></div>' +
         '<div class="acc-top"><span class="pay-amt">' + won(p.amount) + '</span><span class="item-sub">실수령 <b style="color:var(--lav-2)">' + won(p.net) + '</b></span></div>' +
-        '<div class="pay-grid"><span>신청일 <b>' + esc(p.date) + '</b></span><span>지급 예정 <b>' + esc(p.dueDate) + ' (D+7)</b></span>' +
+        '<div class="pay-grid"><span>신청일 <b>' + esc(p.date) + '</b></span><span>지급 예정 <b>' + esc(p.dueDate) + ' (D+7)</b> <span class="realpay-inline-mock">(모의 · 실제 입금 안 됨)</span></span>' +
         '<span>수수료 <b>' + fmtRate(p.feeRate) + '% · ' + won(p.fee) + '</b></span><span>부가세 <b>' + won(p.vat) + '</b></span>' +
         '<span>원천징수 <b>' + esc(p.whKind) + ' ' + fmtRate(p.whRate) + '% · ' + won(p.wh) + '</b></span><span>계좌 <b>' + esc(p.bank) + ' ' + esc(p.numberMasked) + '</b></span></div>' +
         '<div class="item-actions">' +
@@ -4908,6 +5051,8 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       x.restore();
       cText(x, 'SWEET SEONU RADIO · 스위트서누 라디오', 100, 122, cfont(700, 26), 'rgba(251,248,255,.82)');
       cText(x, '정산 명세서', 100, 208, cfont(800, 72), '#FBF8FF');
+      /* v1.2.1: 명세서 카드에도 (모의 · 실제 입금 안 됨) 을 또렷하게 */
+      cText(x, '모의 · 실제 입금 안 됨', 496, 204, cfont(800, 28), '#FFE08A');
       cText(x, 'SETTLEMENT STATEMENT', 100, 258, cfont(700, 24), 'rgba(251,248,255,.62)');
       /* DJ 원형 사진 */
       drawCircleImage(x, avatarSrc(), 896, 178, 74);
@@ -4923,7 +5068,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
       /* 일자 */
       var rows = [
         ['신청일', p.date],
-        ['지급 예정일 (D+7)', p.dueDate],
+        ['지급 예정일 (D+7)', p.dueDate + ' (모의 · 실제 입금 안 됨)'],
         ['정산 계좌', p.bank + ' ' + p.numberMasked + (p.owner ? ' · ' + p.owner : '')],
         ['계좌 구분', p.accountKind + ' · 원천징수 ' + (p.whKind === '개인' ? '3.3%' : '0%')],
         ['방송', channelOf(state.ch).name + ' · DJ ' + state.me.name]
@@ -4967,7 +5112,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     } catch (e) { return null; }
     return {
       type: 'stmt', title: '라디오 정산 명세서', sub: p.no + ' · ' + p.status + ' · 실수령 ' + won(p.net),
-      meta: [['정산 번호', p.no], ['신청일', p.date], ['지급 예정일 (D+7)', p.dueDate], ['상태', p.status], ['정산 총액', won(p.amount)], ['실수령액', won(p.net)]]
+      meta: [['정산 번호', p.no], ['신청일', p.date], ['지급 예정일 (D+7)', p.dueDate + ' (모의 · 실제 입금 안 됨)'], ['상태', p.status], ['정산 총액', won(p.amount)], ['실수령액', won(p.net)]]
     };
   }
 
@@ -5044,8 +5189,8 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     if (!p) { toast('정산 내역을 찾지 못했어요'); return null; }
     stmtCurrentId = p.id;
     var m = drawStatement(p);
-    setTxt('stmt-sub', p.no + ' · ' + p.status + ' · 모의 정산 명세서');
-    fillStmtList('stmt-meta', m ? m.meta : [['정산 번호', p.no], ['상태', p.status], ['실수령액', won(p.net)]]);
+    setTxt('stmt-sub', p.no + ' · ' + p.status + ' · 모의 정산 명세서 (모의 · 실제 입금 안 됨)');
+    fillStmtList('stmt-meta', m ? m.meta : [['정산 번호', p.no], ['지급 예정일 (D+7)', p.dueDate + ' (모의 · 실제 입금 안 됨)'], ['상태', p.status], ['실수령액', won(p.net)]]);
     openScrim('sheet-stmt');
     return p;
   }
@@ -5081,7 +5226,7 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     return '📻 스위트서누 라디오 방송 인증 카드\n[' + ch.name + '] · DJ ' + state.me.name + ' (' + state.me.tagline + ')\n' + todayStr() + ' · ' + APP_URL;
   }
   function statementShareText(p) {
-    return '🧾 스위트서누 라디오 정산 명세서 (모의)\n' + p.no + ' · ' + p.date + ' · 실수령 ' + won(p.net) + '\n' + APP_URL;
+    return '🧾 스위트서누 라디오 정산 명세서 (모의 · 실제 입금 안 됨)\n' + p.no + ' · ' + p.date + ' · 실수령 ' + won(p.net) + '\n' + APP_URL;
   }
 
   /* ── 보관함(cards) ─────────────────────────────────────── */
@@ -6287,6 +6432,15 @@ body.viewer-mode .app,body.viewer-mode .dock{display:none!important}
     if ((el = t.closest('#va-order-btn'))) { submitVaOrder(); return; }
 
     /* 수익·정산 */
+    /* v1.2.1: 실제 입금 카드 */
+    if ((el = t.closest('#realpay-send-btn'))) { if (e.preventDefault) e.preventDefault(); openDonateLink('kakao'); return; }
+    if ((el = t.closest('#realpay-share-btn'))) { shareRealpayLink(); return; }
+    if ((el = t.closest('#realpay-toss-btn'))) { realpayTossAction(); return; }
+    if ((el = t.closest('#realpay-gift-btn'))) {
+      var bGift = bridge();
+      if (bGift && bGift.openUrl) { if (e.preventDefault) e.preventDefault(); try { bGift.openUrl(KAKAO_GIFT_URL); toast('카카오톡 선물하기를 열었어요'); } catch (eg) {} }
+      return;
+    }
     if ((el = t.closest('#btn-links-set'))) { openLinksSheet(); return; }
     if ((el = t.closest('#link-save'))) { saveLinksFromSheet(); return; }
     if ((el = t.closest('#btn-kakao-donate'))) { openDonateLink('kakao'); return; }
