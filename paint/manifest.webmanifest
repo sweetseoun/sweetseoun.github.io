@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 그림판",
+  "short_name": "그림판",
+  "description": "파스텔 라벤더·크림 화이트·소프트 차콜·코랄 핑크 아틀리에 스케치북 — 도구 8종(펜·연필·마커·에어브러시·형광펜·지우개·채우기·스포이드) · 팔레트 5세트 · 대칭·격자·밑그림 · Undo/Redo 30단계 · 레이어 5장 · 타임랩스 1×/2×/4× · PNG(투명)/JPG · 갤러리(IndexedDB seonu-paint-media) · 1080×1350 액자 작품 카드 · 후원·정산(카카오페이·토스·계좌 14종·DRW-YYYYMMDD-NNN) · iOS/iPadOS PWA",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/paint/",
+  "start_url": "/paint/",
+  "scope": "/paint/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#F7F4FB",
+  "background_color": "#F7F4FB",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
