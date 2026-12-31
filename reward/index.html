@@ -1,0 +1,4158 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="포인트">
+<meta name="application-name" content="스위트서누 포인트">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFF8EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="스위트서누 포인트 v1.0.0 — 크림 화이트·소프트 피치 골드·카카오 옐로·딥 차콜 포인트 적립·기프티콘 교환소. 포인트 적립·기프티콘 교환은 기기 내 모의 체험용(실제 매장 바코드 자동 발급 안 됨) · 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송 · 진짜 선물은 카카오톡 선물하기 · 출석 스트릭 · 데일리 미션 6종 · 행운 룰렛 · 샘플 기프티콘 12종 · 모의 체험 쿠폰 · 1080×1350 체험 카드 PNG · 💛 실제 입금되는 카카오페이 송금받기(QR) · 연동 준비 체크리스트 · iOS/iPadOS PWA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2326221C'/%3E%3Crect x='14' y='26' width='36' height='24' rx='4' fill='%23FEE500'/%3E%3Cpath d='M32 26v24M12 26h40v-6a4 4 0 0 0-4-4H16a4 4 0 0 0-4 4v6z' fill='none' stroke='%23F2B37C' stroke-width='4'/%3E%3Cpath d='M32 16c-6-8-14-2-8 4M32 16c6-8 14-2 8 4' fill='none' stroke='%23F2B37C' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>스위트서누 포인트</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   스위트서누 포인트 · SWEET SEONU POINT (67번 · v1.0.0)
+   재료: 크림 화이트 · 소프트 피치 골드 · 카카오 옐로 · 딥 차콜 (라이트/다크/자동)
+   성능: 유리 흐림 0건 · CSS filter 0건 · transform/opacity 모션만
+   ───────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --bg:#FFF8EE;--bg-2:#FCEEDD;--bg-3:#F3DDC4;
+  --panel:#FFFDF9;--panel-2:#FDF4E8;
+  --ink:#26221C;--ink-2:#5B5247;--ink-3:#8E8273;
+  --line:#EFDFCB;--line-2:#F7EBDC;
+  --peach:#E08A45;--peach-2:#B5652A;--peach-soft:#FBE4CC;
+  --gold:#C9A24B;--gold-soft:#FAF0D2;
+  --kakao:#FEE500;--kakao-ink:#26221C;--toss:#2B6BE4;
+  --charcoal:#26221C;--charcoal-2:#1A1712;
+  --primary-bg:#2B2520;--primary-ink:#FFF8EE;
+  --shadow-sm:0 1px 2px rgba(60,38,14,.08);
+  --shadow:0 1px 3px rgba(60,38,14,.08), 0 12px 24px -20px rgba(60,38,14,.5);
+  --shadow-lg:0 4px 10px rgba(60,38,14,.12), 0 20px 44px -26px rgba(60,38,14,.55);
+  --r:22px;
+  --font-display:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-num:"Pretendard","Barlow Condensed",-apple-system,"Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    color-scheme:dark;
+    --bg:#17140F;--bg-2:#1E1A13;--bg-3:#2B2419;
+    --panel:#211D16;--panel-2:#292317;
+    --ink:#F8F1E3;--ink-2:#D3C8B4;--ink-3:#958B78;
+    --line:#3A3222;--line-2:#2F2819;
+    --peach:#F0A968;--peach-2:#F7C492;--peach-soft:#3B2C1A;
+    --gold:#E3C27A;--gold-soft:#3A3119;
+    --kakao:#FEE500;--kakao-ink:#26221C;--toss:#5C8DF6;
+    --primary-bg:#F0B26E;--primary-ink:#22190D;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 1px 3px rgba(0,0,0,.4), 0 12px 24px -20px rgba(0,0,0,.7);
+    --shadow-lg:0 4px 10px rgba(0,0,0,.45), 0 20px 44px -26px rgba(0,0,0,.8);
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17140F;--bg-2:#1E1A13;--bg-3:#2B2419;
+  --panel:#211D16;--panel-2:#292317;
+  --ink:#F8F1E3;--ink-2:#D3C8B4;--ink-3:#958B78;
+  --line:#3A3222;--line-2:#2F2819;
+  --peach:#F0A968;--peach-2:#F7C492;--peach-soft:#3B2C1A;
+  --gold:#E3C27A;--gold-soft:#3A3119;
+  --kakao:#FEE500;--kakao-ink:#26221C;--toss:#5C8DF6;
+  --primary-bg:#F0B26E;--primary-ink:#22190D;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 1px 3px rgba(0,0,0,.4), 0 12px 24px -20px rgba(0,0,0,.7);
+  --shadow-lg:0 4px 10px rgba(0,0,0,.45), 0 20px 44px -26px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;font-family:var(--font-body);font-size:14px;line-height:1.5;color:var(--ink);
+  background:var(--bg);overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2.5px solid var(--peach);outline-offset:2px}
+[hidden]{display:none !important}
+.nowrap{white-space:nowrap}
+
+/* ── app frame ───────────────────────────────────────── */
+.app{
+  position:relative;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  background:var(--bg);overflow:clip;
+}
+@media (min-width:760px){
+  body{padding:24px 0;background:linear-gradient(160deg,#F6E3C8 0%,#FFF8EE 45%,#FDF0DC 100%)}
+  html[data-theme="dark"] body{background:linear-gradient(160deg,#2B2419 0%,#17140F 55%,#211D16 100%)}
+  @media (prefers-color-scheme: dark){html[data-theme="auto"] body{background:linear-gradient(160deg,#2B2419 0%,#17140F 55%,#211D16 100%)}}
+  .app{min-height:calc(100vh - 48px);border-radius:36px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+}
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line-2);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;
+  background:linear-gradient(135deg,#2B2520,#1A1712);color:var(--kakao);font-size:18px;border:1px solid #4A3F2E;
+}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+.brand-sub{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:700;white-space:nowrap}
+.top-actions{display:flex;gap:6px}
+.icon-btn{
+  width:40px;height:40px;display:grid;place-items:center;border-radius:14px;background:var(--panel-2);
+  border:1px solid var(--line);font-size:17px;transition:transform .12s ease;
+}
+.icon-btn:active{transform:scale(.94)}
+
+.page{flex:1;padding:0 14px 138px;min-width:0}
+.view{display:flex;flex-direction:column;gap:14px;padding-top:14px;min-width:0}
+.view-head{padding:2px 4px 0}
+.view-title{font-family:var(--font-display);font-size:21px;font-weight:800;letter-spacing:-.02em}
+.view-sub{font-size:12px;color:var(--ink-3);margin-top:3px}
+.mode-note{
+  font-size:11.5px;line-height:1.55;color:var(--ink-2);background:var(--peach-soft);border:1px solid var(--line);
+  border-radius:16px;padding:10px 12px;
+}
+.mode-note b{color:var(--ink)}
+.honest-note{border-color:var(--peach);background:linear-gradient(165deg,#FFF3DF 0%,var(--peach-soft) 100%)}
+html[data-theme="dark"] .honest-note{background:linear-gradient(165deg,#33271A 0%,var(--peach-soft) 100%)}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .honest-note{background:linear-gradient(165deg,#33271A 0%,var(--peach-soft) 100%)}}
+.inline-link{color:var(--peach-2);font-weight:800;text-decoration:underline;text-underline-offset:2px;display:inline;min-height:0;padding:0;line-height:inherit}
+.mini-hint{font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:10px;min-width:0;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.panel-title{font-family:var(--font-display);font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:baseline;gap:5px;min-width:0;flex-wrap:wrap}
+.panel-title small{font-size:11px;font-weight:600;color:var(--ink-3)}
+.panel-note{font-size:11.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+
+/* ── hero ─────────────────────────────────────────────── */
+.hero{position:relative;border-radius:calc(var(--r) + 4px);overflow:hidden;min-height:200px;background:var(--charcoal);border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,23,18,.04) 0%,rgba(26,23,18,.42) 50%,rgba(20,17,12,.94) 100%)}
+.hero-id{position:absolute;left:14px;right:14px;bottom:13px;display:flex;align-items:flex-end;gap:11px}
+.ava-btn{width:62px;height:62px;flex:none;border-radius:22px;overflow:hidden;border:2.5px solid #F2B37C;background:#2B2520;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.ava-btn img{width:100%;height:100%;object-fit:cover}
+.hero-copy{min-width:0;color:#FFF6E6}
+.hero-name{font-family:var(--font-display);font-size:17px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.hero-handle{font-size:11px;color:#F2B37C;font-weight:700;margin-top:1px}
+.hero-bio{font-size:11.5px;color:#F3E4CE;margin-top:4px;line-height:1.45;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hero-acts{display:flex;flex-wrap:wrap;gap:7px}
+
+/* ── buttons / chips / fields ─────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:14px;
+  background:var(--panel-2);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--ink);
+  transition:transform .12s ease;text-decoration:none;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--primary-bg);color:var(--primary-ink);border-color:transparent}
+.btn.peach{background:var(--peach-soft);color:var(--peach-2);border-color:var(--line)}
+.btn.kakao{background:var(--kakao);color:var(--kakao-ink);border-color:#E6CF00;font-weight:800}
+.btn.tiny{min-height:36px;padding:0 11px;font-size:12px;border-radius:12px}
+.btn.wide{width:100%}
+.btn.big{min-height:50px;font-size:15px;border-radius:17px;font-weight:800;letter-spacing:-.01em}
+.btn:disabled{opacity:.5}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.fitchip{
+  min-height:38px;padding:0 12px;border-radius:999px;background:var(--panel-2);border:1.5px solid var(--line);
+  font-size:12.5px;font-weight:700;color:var(--ink-2);transition:transform .1s ease;
+}
+.fitchip:active{transform:scale(.96)}
+.fitchip.is-on{background:var(--peach-soft);border-color:var(--peach);color:var(--peach-2)}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--ink-2);min-width:0}
+.field input,.field textarea,.field select{
+  width:100%;min-height:46px;padding:10px 12px;border-radius:14px;background:var(--panel-2);border:1.5px solid var(--line);
+  font-size:14px;font-weight:500;color:var(--ink);outline:none;
+}
+.field textarea{resize:vertical;line-height:1.6;min-height:96px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--peach)}
+.err-box{font-size:12px;font-weight:700;color:#B42318;background:#FDE8E8;border:1px solid #F7BCBC;border-radius:12px;padding:8px 11px}
+html[data-theme="dark"] .err-box{background:#3A1F1C;border-color:#6A2E26;color:#FFB4A8}
+.warn-box{font-size:12px;font-weight:700;color:#8A4B12;background:#FDF0D6;border:1.5px dashed #D99B4E;border-radius:14px;padding:9px 11px;line-height:1.5}
+html[data-theme="dark"] .warn-box{background:#3A2C16;border-color:#B8803E;color:#F7C492}
+.empty{font-size:12.5px;color:var(--ink-3);text-align:center;padding:18px 10px;line-height:1.7;border:1.5px dashed var(--line);border-radius:16px}
+.mock-flag{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:0 8px;border-radius:999px;background:#FDE8E8;color:#B42318;border:1px dashed #B42318;font-size:10.5px;font-weight:800;white-space:nowrap;vertical-align:middle;line-height:1.2}
+html[data-theme="dark"] .mock-flag{background:#3A1F22;color:#FF9C93;border-color:#FF9C93}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .mock-flag{background:#3A1F22;color:#FF9C93;border-color:#FF9C93}}
+.mock-flag.sm{min-height:19px;font-size:10px;padding:0 6px}
+.mock-flag.lg{min-height:28px;font-size:12px;padding:0 12px}
+.linkbtn{min-height:40px;padding:0 6px;font-size:12px;font-weight:800;color:var(--peach-2);display:inline-flex;align-items:center}
+.linkbtn.danger{color:#B42318}
+.linkbtn.is-armed{color:#fff;background:#B42318;border-radius:9px;padding:0 9px}
+html[data-theme="dark"] .linkbtn.danger{color:#FF9C93}
+
+/* ── earn: balance ───────────────────────────────────── */
+.bal-panel{background:linear-gradient(160deg,#2B2520 0%,#1A1712 62%,#2A1F14 100%);border-color:#4A3F2E;color:#FFF6E6;box-shadow:var(--shadow)}
+.bal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bal-label{font-size:12px;font-weight:800;color:#F2B37C;letter-spacing:.02em}
+.bal-when{font-family:var(--font-num);font-size:11px;font-weight:700;color:#BDAE96}
+.bal-num{display:flex;align-items:baseline;gap:5px;line-height:1.05}
+.bal-num b{font-family:var(--font-num);font-size:40px;font-weight:800;letter-spacing:-.02em;color:var(--kakao);word-break:break-all}
+.bal-num span{font-family:var(--font-num);font-size:18px;font-weight:800;color:var(--kakao)}
+.bal-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bal-sub span{background:rgba(255,255,255,.07);border:1px solid #4A3F2E;border-radius:13px;padding:7px 8px;font-size:10.5px;font-weight:700;color:#C9BCA6;display:flex;flex-direction:column;gap:1px;min-width:0}
+.bal-sub b{font-family:var(--font-num);font-size:13px;font-weight:800;color:#FFF6E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bal-panel .mock-flag{background:rgba(255,255,255,.08);color:#FFC9A0;border-color:#FFC9A0}
+
+/* ── earn: attendance ────────────────────────────────── */
+.attend-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.attend-day{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border-radius:13px;
+  background:var(--panel-2);border:1.5px solid var(--line);font-size:10px;font-weight:800;color:var(--ink-3);padding:2px;
+}
+.attend-day b{font-family:var(--font-num);font-size:11px;font-weight:800;color:var(--ink-2)}
+.attend-day.is-done{background:var(--peach-soft);border-color:var(--peach);color:var(--peach-2)}
+.attend-day.is-done b{color:var(--peach-2)}
+.attend-day.is-today{border-color:var(--peach);box-shadow:0 0 0 2px var(--peach-soft)}
+.attend-day.is-future{opacity:.55}
+
+/* ── earn: missions ──────────────────────────────────── */
+.mission-list{display:flex;flex-direction:column;gap:8px}
+.mission{display:flex;flex-direction:column;gap:7px;background:var(--panel-2);border:1.5px solid var(--line);border-radius:16px;padding:10px 11px}
+.mission.is-done{border-color:var(--peach);background:var(--peach-soft)}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;min-width:0}
+.m-title .m-ic{font-size:17px;flex:none}
+.m-title small{display:block;font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.4}
+.m-reward{font-family:var(--font-num);font-size:12.5px;font-weight:800;color:var(--peach-2);white-space:nowrap;flex:none}
+.m-body{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.m-body .btn.tiny{min-height:40px;border-radius:12px}
+.m-quiz{display:grid;grid-template-columns:1fr;gap:5px;width:100%}
+.m-quiz button{min-height:42px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);font-size:12.5px;font-weight:700;text-align:left;padding:6px 11px}
+.m-quiz button.is-right{background:#E7F6E7;border-color:#4C9A4C;color:#1F5E1F}
+.m-quiz button.is-wrong{background:#FDE8E8;border-color:#B42318;color:#B42318}
+.m-goal-in{flex:1;min-width:140px;min-height:42px;padding:8px 11px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);font-size:13px;color:var(--ink);outline:none}
+.m-goal-in:focus{border-color:var(--peach)}
+.m-msg{font-size:11.5px;font-weight:700;color:var(--peach-2);line-height:1.45}
+
+/* ── earn: roulette ──────────────────────────────────── */
+.roulette-wrap{position:relative;width:232px;max-width:100%;margin:2px auto 0;aspect-ratio:1/1}
+#roulette-canvas{display:block;width:100%;height:100%}
+.roulette-pin{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:20px;color:var(--peach);line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.roulette-result{text-align:center;font-size:13px;font-weight:800;color:var(--ink-2);min-height:20px}
+.roulette-result.is-win{color:var(--peach-2);font-size:15px}
+
+/* ── earn: history ───────────────────────────────────── */
+.hist-list{display:flex;flex-direction:column;gap:6px}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:8px 10px;flex-wrap:wrap}
+.hist-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.hist-main b{font-size:12.5px;font-weight:800;word-break:break-word}
+.hist-main span{font-size:11px;color:var(--ink-3);line-height:1.45}
+.hist-amt{font-family:var(--font-num);font-size:13.5px;font-weight:800;white-space:nowrap}
+.hist-amt.is-plus{color:#1F7A3D}
+.hist-amt.is-minus{color:#B42318}
+html[data-theme="dark"] .hist-amt.is-plus{color:#7FE0A0}
+html[data-theme="dark"] .hist-amt.is-minus{color:#FF9C93}
+
+/* ── exchange: catalog ───────────────────────────────── */
+.exchange-top{gap:10px}
+.ex-bal{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--gold-soft);border:1.5px solid var(--line);border-radius:14px;padding:9px 12px}
+.ex-bal span{font-size:12px;font-weight:800;color:var(--ink-2)}
+.ex-bal b{font-family:var(--font-num);font-size:18px;font-weight:800;color:var(--peach-2)}
+.gift-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media (max-width:340px){.gift-grid{grid-template-columns:1fr}}
+.gift-card{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:11px;min-width:0;box-shadow:var(--shadow-sm)}
+.gift-card.is-locked{opacity:.94}
+.gift-top{display:flex;align-items:flex-start;justify-content:space-between;gap:5px}
+.gift-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:var(--peach-soft);border:1px solid var(--line);flex:none}
+.gift-cat{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gold-soft);color:var(--peach-2);white-space:nowrap}
+.gift-name{font-family:var(--font-display);font-size:13.5px;font-weight:800;line-height:1.32;word-break:keep-all;min-height:36px}
+.gift-brand{font-size:11px;color:var(--ink-3);font-weight:600}
+.gift-price{font-family:var(--font-num);font-size:16px;font-weight:800;color:var(--peach-2);line-height:1.2}
+.gift-lack{font-size:14px;font-weight:800;color:var(--ink-3)}
+.gift-acts{display:flex;flex-direction:column;gap:5px;margin-top:auto}
+.gift-acts .btn{width:100%;min-height:44px;font-size:12.5px;padding:0 8px;white-space:normal;line-height:1.25}
+.gift-acts .btn.tiny{min-height:42px;font-size:11.5px;color:var(--peach-2);background:var(--panel-2)}
+.gift-card .mock-flag{align-self:flex-start;white-space:normal;text-align:center;line-height:1.25;min-height:24px;padding:2px 6px}
+
+/* ── coupons ─────────────────────────────────────────── */
+.coupon-list{display:flex;flex-direction:column;gap:11px}
+.coupon{position:relative;border-radius:20px;border:1.5px solid var(--line);background:var(--panel-2);overflow:hidden;min-width:0}
+.coupon.is-used{opacity:.72}
+.coupon-head{display:flex;align-items:center;gap:9px;padding:11px 12px 9px}
+.coupon-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:var(--peach-soft);border:1px solid var(--line);flex:none}
+.coupon-info{min-width:0;flex:1}
+.coupon-name{font-family:var(--font-display);font-size:14px;font-weight:800;line-height:1.3;word-break:keep-all}
+.coupon-meta{font-size:11px;color:var(--ink-3);font-weight:600;line-height:1.45}
+.coupon-badge-row{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 8px}
+.coupon-ticket{position:relative;margin:0 12px 10px;border-radius:14px;background:var(--panel);border:1.5px dashed var(--line);padding:10px 10px 8px;overflow:hidden}
+.coupon-barcode{height:46px;border-radius:6px;background:#fff}
+html[data-theme="dark"] .coupon-barcode{background:#F4EEE2}
+.coupon-code{font-family:var(--font-num);font-size:11px;font-weight:800;letter-spacing:.08em;text-align:center;color:var(--ink-2);margin-top:5px;word-break:break-all}
+.coupon-watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:repeating-linear-gradient(-24deg,rgba(180,35,24,.07) 0 12px,transparent 12px 28px)}
+.coupon-watermark span{font-size:12.5px;font-weight:900;color:#B42318;border:1.5px solid #B42318;border-radius:8px;padding:2px 8px;background:rgba(255,255,255,.72);transform:rotate(-6deg);white-space:nowrap;letter-spacing:-.02em}
+html[data-theme="dark"] .coupon-watermark span{background:rgba(33,29,22,.82)}
+.coupon-acts{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px;align-items:center}
+.coupon-acts .btn.tiny{min-height:40px;font-size:11.5px;padding:0 10px}
+.coupon-acts .linkbtn{min-height:40px}
+
+/* ── support / realpay ───────────────────────────────── */
+.realpay-panel{border:2px solid var(--kakao);background:linear-gradient(165deg,#FFF7CC 0%,var(--panel) 62%);box-shadow:0 12px 26px -16px rgba(169,130,58,.5)}
+html[data-theme="dark"] .realpay-panel{background:linear-gradient(165deg,#3B3316 0%,var(--panel) 62%);box-shadow:0 12px 26px -16px rgba(0,0,0,.7)}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .realpay-panel{background:linear-gradient(165deg,#3B3316 0%,var(--panel) 62%);box-shadow:0 12px 26px -16px rgba(0,0,0,.7)}}
+.realpay-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.realpay-title{font-family:var(--font-display);font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.3}
+.realpay-live{display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:0 10px;border-radius:999px;background:var(--kakao);color:var(--kakao-ink);font-size:11px;font-weight:800;white-space:nowrap;border:1px solid #E6CF00}
+.realpay-lead{margin:0;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.realpay-body{display:flex;gap:11px;align-items:stretch}
+.realpay-qr{flex:0 0 128px;width:128px;height:128px;background:#fff;border-radius:18px;border:1.5px solid var(--line);padding:5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;align-self:center}
+.realpay-qr canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.realpay-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.btn-donate{min-height:46px;border-radius:14px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;transition:transform .12s ease}
+.btn-donate:active{transform:scale(.97)}
+.btn-donate--kakao{background:var(--kakao);color:var(--kakao-ink);border:1px solid #E6CF00}
+.btn-donate.realpay-send{min-height:52px;font-size:14.5px;font-weight:800;width:100%;border-radius:16px;box-shadow:0 4px 12px rgba(169,130,58,.28)}
+.btn.realpay-btn{min-height:44px;font-size:12.5px;font-weight:800;width:100%;padding:0 8px;white-space:normal;line-height:1.25}
+.realpay-url{margin:0;font-family:var(--font-num);font-size:11px;font-weight:700;color:var(--ink-2);word-break:break-all;line-height:1.4;background:var(--panel-2);border:1px dashed var(--line);border-radius:10px;padding:5px 8px;text-align:center;-webkit-user-select:text;user-select:text}
+.realpay-foot{margin:0;font-size:11px;color:var(--ink-3);line-height:1.45}
+@media (max-width:380px){.realpay-qr{flex-basis:112px;width:112px;height:112px}}
+
+/* ── support: checklist ──────────────────────────────── */
+.check-progress{height:10px;border-radius:999px;background:var(--bg-3);overflow:hidden}
+.check-progress span{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--peach),var(--kakao));transition:width .25s ease}
+.check-list{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:flex-start;gap:10px;background:var(--panel-2);border:1.5px solid var(--line);border-radius:16px;padding:10px 11px}
+.check-item.is-on{border-color:var(--peach);background:var(--peach-soft)}
+.check-box{width:30px;height:30px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--ink-3)}
+.check-item.is-on .check-box{background:var(--kakao);border-color:#E6CF00;color:var(--kakao-ink)}
+.check-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.check-body b{font-size:13px;font-weight:800;line-height:1.35}
+.check-body span{font-size:11.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+.check-item .btn.tiny{min-height:40px;flex:none;font-size:11.5px}
+
+/* ── sheet preview / dock ────────────────────────────── */
+.item-preview{display:flex;align-items:center;gap:10px;background:var(--panel-2);border:1.5px solid var(--line);border-radius:16px;padding:10px 11px}
+.item-preview .ip-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:var(--peach-soft);flex:none}
+.item-preview b{display:block;font-family:var(--font-display);font-size:14.5px;font-weight:800;line-height:1.3}
+.item-preview span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
+.stmt-list{display:flex;flex-direction:column;gap:5px}
+.stmt-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:5px 2px;border-bottom:1px dashed var(--line)}
+.stmt-list li span{color:var(--ink-2);font-weight:600}
+.stmt-list li b{font-family:var(--font-num);font-weight:800;white-space:nowrap}
+.stmt-list li.is-net{border-bottom:0;background:var(--peach-soft);border-radius:12px;padding:8px 10px}
+.stmt-list li.is-net b{color:var(--peach-2);font-size:14.5px}
+.canvas-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--charcoal)}
+.canvas-wrap canvas{display:block;width:100%;height:auto}
+.sheet-btns{display:flex;gap:8px}
+.sheet-btns .btn{flex:1}
+.share-text{width:100%;min-height:120px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel-2);padding:10px 12px;font-size:13px;line-height:1.6;resize:none}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.seg button{min-height:44px;border-radius:12px;background:var(--panel-2);border:1.5px solid var(--line);font-weight:800;font-size:12.5px;color:var(--ink-2)}
+.seg button.is-on{background:var(--peach-soft);border-color:var(--peach);color:var(--peach-2)}
+
+.dock{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:40;
+  padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none;
+}
+.dock > *{pointer-events:auto}
+@media (min-width:760px){.dock{bottom:24px}}
+.tabbar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);
+  border-radius:22px;padding:6px;box-shadow:var(--shadow-lg);
+}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:16px;font-size:10.5px;font-weight:800;color:var(--ink-3);transition:background-color .12s ease,color .12s ease}
+.tab .ic{font-size:18px;line-height:1.1}
+.tab.is-on{background:var(--peach-soft);color:var(--peach-2)}
+.company-band{padding:6px 4px 10px;text-align:center;font-size:10.5px;color:var(--ink-3);line-height:1.7;display:flex;flex-direction:column;gap:2px}
+
+/* ── scrim / sheet / toast ───────────────────────────── */
+.scrim{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,15,8,.62);padding:0}
+@media (min-width:760px){.scrim{align-items:center}}
+.sheet{
+  width:100%;max-width:480px;max-height:90vh;display:flex;flex-direction:column;background:var(--panel);
+  border-radius:26px 26px 0 0;border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@media (min-width:760px){.sheet{border-radius:26px}}
+.sheet-tall{max-height:94vh}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:15px 15px 9px;border-bottom:1px solid var(--line-2)}
+.sheet-head h2{font-family:var(--font-display);font-size:16px;font-weight:800;letter-spacing:-.01em}
+.sheet-head .sub{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.45}
+.sheet-close{width:40px;height:40px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:14px}
+.sheet-body{padding:12px 15px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0}
+.sheet-foot{display:flex;gap:8px;padding:10px 15px 14px;border-top:1px solid var(--line-2)}
+.sheet-foot .btn{flex:1}
+.hidden-canvas{position:absolute;width:1px;height:1px;left:-9999px;top:0;opacity:0;pointer-events:none}
+
+#toast{
+  position:fixed;left:50%;bottom:calc(126px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:90;
+  background:rgba(26,23,18,.95);color:#FFF6E6;font-size:12.5px;font-weight:700;padding:10px 15px;border-radius:999px;
+  max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;border:1px solid #4A3F2E;
+}
+#toast.is-on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎁</span>
+      <div>
+        <p class="brand-name">스위트서누 포인트</p>
+        <p class="brand-sub">SWEET SEONU · POINT</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn share-btn" id="btn-share" type="button" aria-label="공유" title="공유">🔗</button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ══ 탭 1 · 🏠 적립 ═══════════════════════════════ -->
+    <section class="view" id="view-earn" data-view="earn">
+      <div class="hero">
+        <img class="hero-cover" id="hero-cover" src="cover.jpg" width="640" height="640" decoding="async" alt="스위트서누 포인트 대표 일러스트">
+        <div class="hero-shade"></div>
+        <div class="hero-id">
+          <button class="ava-btn" id="ava-btn" type="button" aria-label="프사 바꾸기"><img id="my-ava" src="chars/me.jpg" width="360" height="360" decoding="async" alt="내 프사"></button>
+          <div class="hero-copy">
+            <p class="hero-name" id="my-name">포인트 요정</p>
+            <p class="hero-handle" id="my-handle">@sweetseoun · v1.0.0</p>
+            <p class="hero-bio" id="hero-bio">매일 출석하고 모은 포인트로 기프티콘을 골라요</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-acts">
+        <button class="btn tiny primary" id="ava-change-btn" type="button">📷 프사 변경</button>
+        <button class="btn tiny" id="btn-me-edit" type="button">✏️ 닉네임·소개 변경</button>
+        <input type="file" id="ava-input" accept="image/*" hidden>
+      </div>
+
+      <p class="mode-note honest-note" id="earn-notice">🎁 <b>포인트 적립·기프티콘 교환은 기기 내 모의 체험용이에요(실제 매장 바코드 자동 발급 안 됨).</b> 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송되며, 진짜 선물은 <button class="inline-link" type="button" data-open-gift>[🎁 카카오톡 선물하기]</button>로 바로 열려요!</p>
+
+      <div class="panel bal-panel">
+        <div class="bal-top"><span class="bal-label">🏠 내 모의 포인트</span><span class="bal-when" id="bal-when">—</span></div>
+        <p class="bal-num"><b id="my-points">0</b><span>P</span></p>
+        <div class="bal-sub">
+          <span>누적 적립 <b id="total-earned">0P</b></span>
+          <span>사용 <b id="total-spent">0P</b></span>
+          <span>교환 쿠폰 <b id="coupon-count">0장</b></span>
+        </div>
+        <span class="mock-flag" id="bal-mock">모의 포인트 · 실제 현금 아님</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">📅 출석 체크 <small>연속 출석 스트릭</small></h3><span class="panel-note" id="streak-note">🔥 0일차</span></div>
+        <div class="attend-row" id="attend-days"></div>
+        <button class="btn primary wide big" id="btn-attend" type="button">📅 오늘 출석하기 (+50P)</button>
+        <p class="mini-hint" id="attend-hint">하루 1번 · 연속 출석할수록 보상이 커져요(+50 → +70 → +100 → +130 → +160 → +200P).</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🎯 데일리 미션 <small>6종 · 매일 초기화</small></h3><span class="panel-note" id="mission-note">0/6 완료</span></div>
+        <ul class="mission-list" id="mission-list"></ul>
+        <p class="mini-hint">미션 보상도 모의 포인트예요 — 실제 현금·포인트로 바뀌지 않아요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🎡 행운 룰렛 <small>하루 1회</small></h3><span class="panel-note" id="roulette-note">+10P ~ +500P</span></div>
+        <div class="roulette-wrap"><canvas id="roulette-canvas" width="560" height="560" aria-label="행운 룰렛"></canvas><div class="roulette-pin" aria-hidden="true">▼</div></div>
+        <p class="roulette-result" id="roulette-result">아직 오늘 룰렛을 돌리지 않았어요</p>
+        <button class="btn primary wide big" id="btn-roulette" type="button">🎡 룰렛 돌리기 (하루 1회)</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🧾 포인트 내역 <small>적립·사용</small></h3><span class="panel-note" id="hist-count">0건</span></div>
+        <ul class="hist-list" id="hist-list"></ul>
+        <div class="empty" id="hist-empty">아직 포인트 내역이 없어요.</div>
+      </div>
+    </section>
+
+    <!-- ══ 탭 2 · 🎁 교환 ═══════════════════════════════ -->
+    <section class="view" id="view-exchange" data-view="exchange" hidden>
+      <div class="view-head">
+        <h2 class="view-title">🎁 기프티콘 교환소</h2>
+        <p class="view-sub">모의 포인트로 샘플 기프티콘 12종 교환 체험 · 실제 매장 사용 불가 · 진짜 선물은 카카오톡 선물하기</p>
+      </div>
+      <p class="mode-note honest-note" id="exchange-notice">🎁 <b>포인트 적립·기프티콘 교환은 기기 내 모의 체험용이에요(실제 매장 바코드 자동 발급 안 됨).</b> 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 시 발송되며, 진짜 선물은 <button class="inline-link" type="button" data-open-gift>[🎁 카카오톡 선물하기]</button>로 바로 열려요!</p>
+
+      <div class="panel exchange-top">
+        <div class="ex-bal"><span>🎁 교환 가능한 모의 포인트</span><b id="ex-points">0P</b></div>
+        <div class="chip-row" id="cat-chips">
+          <button class="fitchip is-on" data-cat="all" type="button">전체</button>
+          <button class="fitchip" data-cat="cafe" type="button">☕ 카페</button>
+          <button class="fitchip" data-cat="conv" type="button">🏪 편의점</button>
+          <button class="fitchip" data-cat="bakery" type="button">🥐 베이커리</button>
+          <button class="fitchip" data-cat="chicken" type="button">🍗 치킨/버거</button>
+          <button class="fitchip" data-cat="gift" type="button">💳 상품권</button>
+        </div>
+      </div>
+
+      <div class="gift-grid" id="gift-grid"></div>
+      <p class="mini-hint" id="gift-empty" hidden>이 카테고리의 상품이 없어요.</p>
+      <p class="mini-hint" id="gift-foot">※ 샘플 기프티콘 12종은 모의 체험용(가상의 상품명)이에요 — 실제 브랜드·매장과 무관하고, 실제 매장 바코드가 발급되지 않아요.</p>
+    </section>
+
+    <!-- ══ 탭 3 · 🎟️ 내 쿠폰 ════════════════════════════ -->
+    <section class="view" id="view-coupons" data-view="coupons" hidden>
+      <div class="view-head">
+        <h2 class="view-title">🎟️ 내 쿠폰</h2>
+        <p class="view-sub">교환한 모의 체험 쿠폰 · 사용 완료 토글 · 1080×1350 체험 카드 PNG · 실제 매장 사용 불가</p>
+      </div>
+      <p class="mode-note honest-note" id="coupon-notice">⚠️ 여기 쿠폰은 <b>모의 체험 쿠폰</b>이에요 — 바코드·번호는 실제 매장에서 <b>절대 사용할 수 없어요</b>. 실제 기프티콘은 기프티쇼 비즈(사업자 충전·API 연동) 연결 후 발송돼요.</p>
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🎟️ 교환한 쿠폰 <small>모의 체험</small></h3><span class="panel-note" id="coupon-note">0장 · 사용 0</span></div>
+        <div class="coupon-list" id="coupon-list"></div>
+        <div class="empty" id="coupon-empty">아직 교환한 쿠폰이 없어요.<br>🎁 교환 탭에서 포인트로 기프티콘을 교환해 보세요.</div>
+      </div>
+    </section>
+
+    <!-- ══ 탭 4 · 💛 후원·연동 ══════════════════════════ -->
+    <section class="view" id="view-support" data-view="support" hidden>
+      <div class="view-head">
+        <h2 class="view-title">💛 후원·연동</h2>
+        <p class="view-sub">실제 입금되는 카카오페이 송금받기 · 카카오톡 선물하기 · 실제 기프티콘 발송 연동 준비 체크리스트</p>
+      </div>
+
+      <!-- 💛 실제 입금되는 카카오페이 송금받기 — 맨 위 · QR + 큰 송금 버튼 -->
+      <div class="panel realpay-panel" id="realpay-card">
+        <div class="realpay-head">
+          <h3 class="realpay-title" id="realpay-title">💛 실제 입금되는 카카오페이 송금받기</h3>
+          <span class="realpay-live" id="realpay-live">진짜 입금</span>
+        </div>
+        <p class="realpay-lead" id="realpay-lead">이 버튼·QR로 보내시면 스위트서누(박선우) 카카오페이로 진짜 입금돼요!</p>
+        <div class="realpay-body">
+          <div class="realpay-qr"><canvas id="realpay-qr" width="520" height="520" role="img" aria-label="카카오페이 송금 QR 코드 — https://qr.kakaopay.com/Ej7mYPCqg"></canvas></div>
+          <div class="realpay-side">
+            <button class="btn-donate btn-donate--kakao realpay-send" id="realpay-send-btn" type="button">💛 카카오페이로 송금하기</button>
+            <button class="btn realpay-btn" id="realpay-gift-btn" type="button">🎁 카카오톡 선물하기</button>
+            <button class="btn realpay-btn" id="realpay-copy-btn" type="button">🔗 송금 링크 공유/복사</button>
+          </div>
+        </div>
+        <p class="realpay-url" id="realpay-url">https://qr.kakaopay.com/Ej7mYPCqg</p>
+        <p class="realpay-foot" id="realpay-foot">QR을 스캔하거나 [💛 카카오페이로 송금하기]를 누르면 카카오페이 송금 화면이 열려요 · [🎁 카카오톡 선물하기]는 gift.kakao.com 으로 열려요.</p>
+      </div>
+
+      <p class="mode-note" id="sup-notice">※ 위 💛 카카오페이 송금받기 QR·버튼은 실제로 입금돼요! · 포인트·쿠폰은 기기 안 모의 체험(실제 매장 사용 불가)이고, 아래 연동 준비는 체크리스트 메모예요.</p>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🛠️ 실제 기프티콘 발송 연동 준비 <small>체크리스트</small></h3><span class="panel-note" id="check-note">0/3 준비</span></div>
+        <div class="check-progress"><span id="check-bar"></span></div>
+        <ul class="check-list" id="check-list"></ul>
+        <p class="mini-hint" id="check-hint">실제 매장 바코드 자동 발급은 무료가 아니에요 — ① 구글 플레이 콘솔 개발자 계정($25) ② 구글 애드몹 광고 수익 ③ 기프티쇼 비즈 사업자(350-34-00458) 충전 &amp; 서버 API 연결이 되어야 실제 기프티콘이 발송돼요. 이 체크리스트는 준비 상태를 적어 두는 기기 저장 메모이며, API 키 입력·저장이나 실제 결제·서버 호출은 하지 않아요.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3 class="panel-title">🎁 진짜 선물 보내기 <small>카카오톡 선물하기</small></h3></div>
+        <p class="mini-hint">지금 바로 진짜 기프티콘을 보내고 싶다면 카카오톡 선물하기에서 고르면 돼요. 이 앱은 진짜 선물의 결제·발송을 대신하지 않아요.</p>
+        <button class="btn kakao wide big" id="gift-link" type="button" data-open-gift>🎁 카카오톡 선물하기 열기</button>
+      </div>
+    </section>
+
+    <footer class="company-band">
+      <p>주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 <span class="nowrap">350-34-00458</span></p>
+      <p id="foot-line">@sweetseoun · sweetseoun.github.io/reward/</p>
+    </footer>
+  </main>
+
+  <div class="dock" id="dock">
+    <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+      <button class="tab is-on" data-tab="earn" type="button"><span class="ic">🏠</span><span>적립</span></button>
+      <button class="tab" data-tab="exchange" type="button"><span class="ic">🎁</span><span>교환</span></button>
+      <button class="tab" data-tab="coupons" type="button"><span class="ic">🎟️</span><span>내 쿠폰</span></button>
+      <button class="tab" data-tab="support" type="button"><span class="ic">💛</span><span>후원·연동</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- ══ 🎁 기프티콘 교환 확인 ═══════════════════════════ -->
+<div class="scrim" id="sheet-exchange" role="dialog" aria-modal="true" aria-labelledby="ex-title" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="ex-title">🎁 기프티콘 교환 확인</h2><p class="sub">모의 체험 교환 — 실제 매장에서 사용할 수 없어요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="item-preview"><div class="ip-ic" id="ex-ic">🎁</div><div style="min-width:0"><b id="ex-name">—</b><span id="ex-meta">—</span></div></div>
+      <ul class="stmt-list" id="ex-rows"></ul>
+      <p class="warn-box" id="ex-warn">⚠️ 교환하면 <b>모의 체험 쿠폰</b>이 발급돼요 — 실제 매장 바코드가 아니고 결제·사용이 되지 않아요. 실제 기프티콘은 기프티쇼 비즈 연동 후 발송돼요.</p>
+      <p class="err-box" id="ex-err" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="ex-confirm" type="button">교환하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ✏️ 닉네임·소개 변경 ═════════════════════════════ -->
+<div class="scrim" id="sheet-me" role="dialog" aria-modal="true" aria-labelledby="me-title" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="me-title">✏️ 닉네임·소개 변경</h2><p class="sub">적립 탭 히어로에 바로 반영돼요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">닉네임 (1~16자)<input id="f-nick" type="text" maxlength="16" autocomplete="off" placeholder="예: 포인트 요정"></label>
+      <label class="field">한마디 소개 (0~40자)<input id="f-bio" type="text" maxlength="40" autocomplete="off" placeholder="예: 매일 출석하고 기프티콘 모아요"></label>
+      <p class="err-box" id="me-err" hidden></p>
+      <p class="mini-hint">닉네임·소개·프사는 이 기기에만 저장돼요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" type="button" data-close>취소</button>
+      <button class="btn primary" id="me-save" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 🎟️ 모의 체험 쿠폰 카드 (1080×1350) ═══════════════ -->
+<div class="scrim" id="sheet-coupon" role="dialog" aria-modal="true" aria-labelledby="cc-title" hidden>
+  <div class="sheet sheet-tall">
+    <div class="sheet-head">
+      <div><h2 id="cc-title">🎟️ 모의 체험 쿠폰 카드</h2><p class="sub" id="cc-sub">1080×1350 · 모의 체험용 · 실제 매장 사용 불가</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="canvas-wrap"><canvas id="coupon-canvas" width="1080" height="1350" aria-label="모의 체험 쿠폰 카드 미리보기"></canvas></div>
+      <ul class="stmt-list" id="cc-meta"></ul>
+      <div class="sheet-btns">
+        <button class="btn peach" id="cc-share" type="button">📤 공유</button>
+        <button class="btn primary" id="cc-save" type="button">⬇ PNG 저장</button>
+      </div>
+      <p class="mini-hint" style="text-align:center">@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 사업자등록번호 350-34-00458 · 스위트서누 포인트 v1.0.0</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 🔗 공유/복사 문구 (클립보드 API 미사용) ══════════ -->
+<div class="scrim" id="sheet-share" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="sh-title">🔗 공유하기</h2><p class="sub" id="sh-sub">아래 문구를 길게 눌러 복사해 보내 보세요</p></div>
+      <button class="sheet-close" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <textarea class="share-text" id="share-text" readonly aria-label="공유 문구"></textarea>
+      <p class="mini-hint" id="share-hint">클립보드 API를 쓰지 않아요 — 문구를 선택해 길게 눌러 복사하거나 [📤 공유] 버튼으로 보내 보세요.</p>
+      <button class="btn primary wide" id="share-native" type="button">📤 공유 시트 열기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+/* ═══════════════════════════════════════════════════════════════════
+   스위트서누 포인트 · SWEET SEONU POINT v1.0.0 (67번)
+   · 🏠 적립: 출석 스트릭(+50P~+200P) · 데일리 미션 6종 · 하루 1회 행운 룰렛(+10P~+500P) · 포인트 내역
+   · 🎁 교환: 카테고리 6 · 샘플 기프티콘 12종(1,000P~25,000P) · 교환 확인 시트 · 모의 체험 쿠폰 발급 · 카카오톡 선물하기
+   · 🎟️ 내 쿠폰: 모의 체험 쿠폰(모의 체험 쿠폰 · 실제 매장 사용 불가) · 사용 완료 토글 · 1080×1350 체험 카드 PNG
+   · 💛 후원·연동: 맨 위 💛 실제 입금되는 카카오페이 송금받기 QR(https://qr.kakaopay.com/Ej7mYPCqg) · 카카오톡 선물하기
+     · 실제 기프티콘 발송 연동 준비 체크리스트(구글 플레이 $25 → 애드몹 → 기프티쇼 비즈 350-34-00458 충전 & 서버 API)
+   포인트 적립·기프티콘 교환은 기기 안 모의 체험용이다(실제 매장 바코드 자동 발급 안 됨 · 실제 결제/서버 호출 없음).
+   실제 계좌번호는 코드에 절대 넣지 않는다. 외부 자원·fetch·클립보드 API·유리 흐림 0건.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var APP_NAME = '스위트서누 포인트';
+  var APP_URL = 'https://sweetseoun.github.io/reward/';
+  var HANDLE = '@sweetseoun';
+  var VERSION = '1.0.0';
+  var LS = 'reward.data.v1';
+  var KAKAO_URL = 'https://qr.kakaopay.com/Ej7mYPCqg';
+  var GIFT_URL = 'https://gift.kakao.com/';
+  var WELCOME_POINTS = 3000;
+  var ATTEND_REWARDS = [50, 70, 100, 130, 160, 200, 200];
+  var ROULETTE_PRIZES = [10, 20, 50, 100, 150, 200, 300, 500];
+  var CARD_W = 1080, CARD_H = 1350;
+  var FONT_KO = '"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+
+  /* ── 작은 도구 ─────────────────────────────────────────────── */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function uid(prefix) { return (prefix || 'id') + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad3(n) { return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n); }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function yesterdayStr() { var d = new Date(); d.setDate(d.getDate() - 1); return dateStr(d); }
+  function fmtNum(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtP(n) { var v = Math.round(Number(n) || 0); return (v > 0 ? '+' : '') + fmtNum(v) + 'P'; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function trimStr(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function bridge() { try { return window.AndroidBridge || null; } catch (e) { return null; } }
+  function setTxt(id, v) { var el = document.getElementById(id); if (el) { var t = String(v); if (el.textContent !== t) el.textContent = t; } }
+  function setHTML(el, html) {
+    if (!el) return false;
+    if (el.__html === html) return false;
+    el.__html = html; el.innerHTML = html; return true;
+  }
+  function setHidden(el, hidden) { if (!el) return; if (el.hidden !== !!hidden) el.hidden = !!hidden; }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = String(msg == null ? '' : msg);
+    el.classList.add('is-on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 2200);
+  }
+  function vibrate(ms) { var b = bridge(); if (b && b.vibrate) { try { b.vibrate(ms || 12); } catch (e) {} } }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  /* ── 상태 (localStorage 전용 · 기기 안) ─────────────────────── */
+  function defaultState() {
+    return {
+      nick: '포인트 요정', bio: '매일 출석하고 모은 포인트로 기프티콘을 골라요',
+      points: 0, totalEarned: 0, totalSpent: 0, welcome: false,
+      attendance: { count: 0, lastDate: '' },
+      days: {},
+      history: [],
+      coupons: [],
+      checks: { play: false, admob: false, biz: false },
+      issued: 0,
+      ava: '',
+      tab: 'earn'
+    };
+  }
+  function normalizeDay(d) {
+    if (!d || typeof d !== 'object') d = {};
+    var m = (d.missions && typeof d.missions === 'object') ? d.missions : {};
+    var out = { attend: !!d.attend, missions: {}, goal: trimStr(d.goal).slice(0, 40), roulette: null };
+    ['quiz', 'goal', 'roulette', 'browse', 'profile', 'share'].forEach(function (k) { if (m[k]) out.missions[k] = true; });
+    if (d.roulette && typeof d.roulette === 'object' && isFinite(Number(d.roulette.prize))) {
+      out.roulette = { prize: Math.round(Number(d.roulette.prize)), idx: Number(d.roulette.idx) || 0 };
+    }
+    return out;
+  }
+  function normalizeState(raw) {
+    var base = defaultState();
+    if (!raw || typeof raw !== 'object') return base;
+    var s = base;
+    s.nick = trimStr(raw.nick).slice(0, 16) || base.nick;
+    s.bio = trimStr(raw.bio).slice(0, 40);
+    s.points = Math.max(0, Math.round(Number(raw.points) || 0));
+    s.totalEarned = Math.max(0, Math.round(Number(raw.totalEarned) || 0));
+    s.totalSpent = Math.max(0, Math.round(Number(raw.totalSpent) || 0));
+    s.welcome = !!raw.welcome;
+    var a = raw.attendance && typeof raw.attendance === 'object' ? raw.attendance : {};
+    s.attendance = { count: Math.max(0, Math.round(Number(a.count) || 0)), lastDate: /^\d{4}-\d{2}-\d{2}$/.test(String(a.lastDate)) ? String(a.lastDate) : '' };
+    if (raw.days && typeof raw.days === 'object') {
+      Object.keys(raw.days).forEach(function (k) { if (/^\d{4}-\d{2}-\d{2}$/.test(k)) s.days[k] = normalizeDay(raw.days[k]); });
+    }
+    if (Array.isArray(raw.history)) {
+      raw.history.slice(0, 80).forEach(function (h) {
+        if (!h || typeof h !== 'object') return;
+        var dv = Math.round(Number(h.delta) || 0);
+        if (!dv) return;
+        s.history.push({ id: String(h.id || uid('h')), date: /^\d{4}-\d{2}-\d{2}$/.test(String(h.date)) ? String(h.date) : todayStr(), title: trimStr(h.title).slice(0, 60) || '포인트', delta: dv, ts: Number(h.ts) || Date.now() });
+      });
+    }
+    if (Array.isArray(raw.coupons)) {
+      raw.coupons.slice(0, 60).forEach(function (c) {
+        if (!c || typeof c !== 'object') return;
+        var pr = Math.round(Number(c.price) || 0);
+        if (pr <= 0) return;
+        s.coupons.push({
+          id: String(c.id || uid('c')), code: String(c.code || '').slice(0, 32), itemId: String(c.itemId || '').slice(0, 24),
+          name: trimStr(c.name).slice(0, 40) || '모의 체험 쿠폰', ic: String(c.ic || '🎁').slice(0, 4), catLabel: trimStr(c.catLabel).slice(0, 12) || '기프티콘',
+          price: pr, date: /^\d{4}-\d{2}-\d{2}$/.test(String(c.date)) ? String(c.date) : todayStr(), ts: Number(c.ts) || Date.now(), used: !!c.used
+        });
+      });
+    }
+    var ck = raw.checks && typeof raw.checks === 'object' ? raw.checks : {};
+    s.checks = { play: !!ck.play, admob: !!ck.admob, biz: !!ck.biz };
+    s.issued = Math.max(0, Math.round(Number(raw.issued) || 0), s.coupons.length);
+    s.ava = (typeof raw.ava === 'string' && /^data:image\//.test(raw.ava)) ? raw.ava : '';
+    s.tab = ['earn', 'exchange', 'coupons', 'support'].indexOf(raw.tab) >= 0 ? raw.tab : 'earn';
+    return s;
+  }
+  var state = defaultState();
+  function loadState() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { raw = null; }
+    state = normalizeState(raw);
+  }
+  var saveTimer = null;
+  function saveState() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {}
+  }
+  function saveStateSoon() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveTimer = null; saveState(); }, 160);
+  }
+
+  /* ── 하루 기록(출석·미션·룰렛) ─────────────────────────────── */
+  function dayRec(date) {
+    var key = date || todayStr();
+    if (!state.days[key]) state.days[key] = normalizeDay(null);
+    return state.days[key];
+  }
+  function pruneDays() {
+    var keys = Object.keys(state.days).sort();
+    while (keys.length > 21) { var k = keys.shift(); delete state.days[k]; }
+  }
+
+  /* ── 포인트 증감 ──────────────────────────────────────────── */
+  function addPoints(delta, title) {
+    var dv = Math.round(Number(delta) || 0);
+    if (!dv) return 0;
+    if (dv < 0 && state.points + dv < 0) return 0;
+    state.points = Math.max(0, state.points + dv);
+    if (dv > 0) state.totalEarned += dv; else state.totalSpent += -dv;
+    state.history.unshift({ id: uid('h'), date: todayStr(), title: trimStr(title).slice(0, 60) || '포인트', delta: dv, ts: Date.now() });
+    if (state.history.length > 80) state.history.length = 80;
+    saveState();
+    return dv;
+  }
+  function grantWelcome() {
+    if (state.welcome) return false;
+    state.welcome = true;
+    addPoints(WELCOME_POINTS, '웰컴 보너스 (첫 방문)');
+    return true;
+  }
+
+  /* ── 출석 스트릭 ──────────────────────────────────────────── */
+  function attendedToday() { return state.attendance.lastDate === todayStr(); }
+  function streakCount() {
+    var a = state.attendance;
+    if (a.lastDate === todayStr() || a.lastDate === yesterdayStr()) return a.count || 0;
+    return 0;
+  }
+  function nextDayNo() { return attendedToday() ? state.attendance.count : streakCount() + 1; }
+  function nextAttendReward() { return ATTEND_REWARDS[(Math.max(1, nextDayNo()) - 1) % 7]; }
+  function cyclePos(n) { return ((Math.max(1, n) - 1) % 7) + 1; }
+  function attendToday() {
+    if (attendedToday()) { toast('오늘은 이미 출석했어요 · 내일 또 만나요!'); return 0; }
+    var prev = streakCount();
+    var cont = state.attendance.lastDate === yesterdayStr();
+    var n = cont ? prev + 1 : 1;
+    var reward = ATTEND_REWARDS[cyclePos(n) - 1];
+    state.attendance = { count: n, lastDate: todayStr() };
+    dayRec().attend = true;
+    pruneDays();
+    addPoints(reward, '출석 체크 ' + n + '일차');
+    vibrate(18);
+    saveState();
+    toast('🔥 ' + n + '일차 출석! +' + reward + 'P 적립');
+    renderEarn();
+    return reward;
+  }
+
+  /* ── 데일리 미션 6종 ──────────────────────────────────────── */
+  var MISSIONS = [
+    { id: 'quiz', ic: '🧠', title: '오늘의 퀴즈 맞히기', desc: '간식 퀴즈에 정답을 고르면 +30P', reward: 30 },
+    { id: 'goal', ic: '🎯', title: '오늘의 목표 적기', desc: '오늘 모을 포인트 목표를 한 줄로 적어요', reward: 20 },
+    { id: 'roulette', ic: '🎡', title: '행운 룰렛 돌리기', desc: '하루 1회 룰렛을 돌리면 보너스 +10P', reward: 10 },
+    { id: 'browse', ic: '🎁', title: '교환소 구경하기', desc: '교환 탭에서 기프티콘을 한 번 열어 보기', reward: 10 },
+    { id: 'profile', ic: '✏️', title: '닉네임·소개 정하기', desc: '닉네임이나 소개를 저장하면 +15P', reward: 15 },
+    { id: 'share', ic: '📣', title: '친구에게 공유하기', desc: '공유 버튼을 눌러 앱을 알려 주기', reward: 15 }
+  ];
+  var QUIZ_BANK = [
+    { q: '기프티콘·상품권을 교환할 때 쓰는 포인트 단위는?', opts: ['kg', 'P', '℃'], ans: 1 },
+    { q: '1일 1회 출석 체크 첫날 받는 모의 포인트는?', opts: ['+50P', '+5P', '+500P'], ans: 0 },
+    { q: '연속 출석 6일째 받는 모의 포인트는?', opts: ['+20P', '+2,000P', '+200P'], ans: 2 },
+    { q: '행운 룰렛에서 가장 큰 모의 포인트는?', opts: ['+50P', '+500P', '+5,000P'], ans: 1 },
+    { q: '이 앱에서 교환한 쿠폰을 실제 매장에서 쓸 수 있을까요?', opts: ['네, 바로 쓸 수 있어요', '아니요 — 모의 체험용이에요', '돈을 더 내면 써요'], ans: 1 }
+  ];
+  function quizOfToday() {
+    var t = todayStr().replace(/-/g, '');
+    var n = parseInt(t, 10) || 0;
+    return QUIZ_BANK[n % QUIZ_BANK.length];
+  }
+  function missionById(id) { for (var i = 0; i < MISSIONS.length; i++) if (MISSIONS[i].id === id) return MISSIONS[i]; return null; }
+  function missionDone(id) { return !!dayRec().missions[id]; }
+  function completeMission(id, quiet) {
+    var m = missionById(id);
+    if (!m) return false;
+    if (missionDone(id)) return false;
+    dayRec().missions[id] = true;
+    addPoints(m.reward, '데일리 미션 · ' + m.title);
+    saveState();
+    if (!quiet) { vibrate(14); toast('🎯 미션 완료! +' + m.reward + 'P'); }
+    renderEarn();
+    return true;
+  }
+  function saveGoal() {
+    var inp = $('#mission-goal');
+    var v = trimStr(inp ? inp.value : dayRec().goal).slice(0, 40);
+    if (!v) { toast('오늘의 목표를 한 줄 적어 주세요'); return false; }
+    dayRec().goal = v;
+    var ok = completeMission('goal');
+    if (!ok) { saveState(); toast('오늘의 목표를 저장했어요'); }
+    renderEarn();
+    return true;
+  }
+
+  /* ── 행운 룰렛 ────────────────────────────────────────────── */
+  var wheelRot = 0, wheelAnim = null;
+  var lastRoulette = { done: false, prize: 0, idx: -1, date: '' };
+  function wheelColors() {
+    return ['#FEE500', '#FBE4CC', '#F2B37C', '#FFF3DF', '#FEE500', '#F7D9B4', '#E8A25E', '#FFF3DF'];
+  }
+  function drawWheel(rot) {
+    var canvas = $('#roulette-canvas'); if (!canvas) return false;
+    var ctx = null; try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e) { ctx = null; }
+    if (!ctx) return false;
+    var W = canvas.width || 560, cx = W / 2, cy = W / 2, R = W / 2 - 14;
+    ctx.clearRect(0, 0, W, W);
+    var n = ROULETTE_PRIZES.length, seg = Math.PI * 2 / n;
+    var cols = wheelColors();
+    for (var i = 0; i < n; i++) {
+      var a0 = -Math.PI / 2 + i * seg + rot, a1 = a0 + seg;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, a0, a1); ctx.closePath();
+      ctx.fillStyle = cols[i % cols.length]; ctx.fill();
+      ctx.strokeStyle = '#FFF8EE'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.save();
+      ctx.translate(cx, cy); ctx.rotate(a0 + seg / 2 + Math.PI / 2);
+      ctx.fillStyle = '#26221C'; ctx.font = '800 40px ' + FONT_KO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('+' + ROULETTE_PRIZES[i] + 'P', 0, -R * 0.62);
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = '#E08A45'; ctx.lineWidth = 10; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, W * 0.115, 0, Math.PI * 2); ctx.fillStyle = '#26221C'; ctx.fill();
+    ctx.strokeStyle = '#FEE500'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = '#FEE500'; ctx.font = '800 ' + Math.round(W * 0.09) + 'px ' + FONT_KO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('P', cx, cy + 2);
+    return true;
+  }
+  function spinRoulette(forceIdx) {
+    if (dayRec().roulette) { toast('오늘은 이미 룰렛을 돌렸어요 · 내일 또 돌아요!'); return null; }
+    var idx;
+    if (typeof forceIdx === 'number') idx = clamp(Math.floor(forceIdx), 0, ROULETTE_PRIZES.length - 1);
+    else idx = Math.floor(Math.random() * ROULETTE_PRIZES.length) % ROULETTE_PRIZES.length;
+    var prize = ROULETTE_PRIZES[idx];
+    dayRec().roulette = { prize: prize, idx: idx };
+    addPoints(prize, '행운 룰렛');
+    completeMission('roulette', true);
+    vibrate(20);
+    saveState();
+    lastRoulette = { done: true, prize: prize, idx: idx, date: todayStr() };
+    /* 목표 각도: idx 조각 중앙이 위(-90°)를 향하도록 */
+    var seg = Math.PI * 2 / ROULETTE_PRIZES.length;
+    var target = Math.PI * 2 * 4 - (idx + 0.5) * seg;
+    var start = wheelRot % (Math.PI * 2), t0 = 0;
+    if (typeof requestAnimationFrame !== 'function') {
+      wheelRot = target % (Math.PI * 2) || target;
+      drawWheel(wheelRot % (Math.PI * 2));
+      renderEarn();
+      toast('🎡 행운 룰렛 +' + prize + 'P!');
+      return prize;
+    }
+    if (wheelAnim && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(wheelAnim);
+    var dur = 2400;
+    var step = function (ts) {
+      if (!t0) t0 = ts;
+      var p = clamp((ts - t0) / dur, 0, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      wheelRot = start + (target - start) * e;
+      drawWheel(wheelRot % (Math.PI * 2));
+      if (p < 1) wheelAnim = requestAnimationFrame(step);
+      else { wheelAnim = null; wheelRot = target % (Math.PI * 2); drawWheel(wheelRot); renderEarn(); toast('🎡 행운 룰렛 +' + prize + 'P!'); }
+    };
+    wheelAnim = requestAnimationFrame(step);
+    renderEarn();
+    return prize;
+  }
+  function restoreRouletteView() {
+    var r = dayRec().roulette;
+    if (r) {
+      lastRoulette = { done: true, prize: r.prize, idx: r.idx, date: todayStr() };
+      return r.prize;
+    }
+    lastRoulette = { done: false, prize: 0, idx: -1, date: todayStr() };
+    return 0;
+  }
+
+  /* ── 렌더: 적립 탭 ────────────────────────────────────────── */
+  function renderAttend() {
+    var box = $('#attend-days');
+    if (box) {
+      var today = attendedToday();
+      var cur = streakCount();
+      var donePos = cur > 0 ? cyclePos(cur) : 0;
+      var todayPos = today ? 0 : cyclePos(cur + 1);
+      var html = '';
+      for (var i = 1; i <= 7; i++) {
+        var cls = 'attend-day';
+        if (i <= donePos) cls += ' is-done';
+        if (!today && i === todayPos) cls += ' is-today';
+        if (i > (today ? donePos : todayPos)) cls += ' is-future';
+        html += '<div class="' + cls + '" data-day="' + i + '"><span>' + i + '일차</span><b>+' + ATTEND_REWARDS[i - 1] + 'P</b></div>';
+      }
+      setHTML(box, html);
+    }
+    var cur2 = streakCount();
+    setTxt('streak-note', cur2 > 0 ? '🔥 연속 ' + cur2 + '일' : '🔥 아직 0일');
+    var btn = $('#btn-attend');
+    if (btn) {
+      if (attendedToday()) { btn.textContent = '✅ 오늘 출석 완료 · 내일 또 +' + ATTEND_REWARDS[cyclePos(state.attendance.count + 1) - 1] + 'P'; btn.disabled = true; }
+      else { btn.textContent = '📅 오늘 출석하기 (+' + nextAttendReward() + 'P)'; btn.disabled = false; }
+    }
+    setTxt('attend-hint', attendedToday()
+      ? '오늘 출석 완료! 내일 출석하면 +' + ATTEND_REWARDS[cyclePos(state.attendance.count + 1) - 1] + 'P · 연속 출석할수록 보상이 커져요(+50 → +200P, 7일 주기).'
+      : '하루 1번 · 연속 출석할수록 보상이 커져요(+50 → +70 → +100 → +130 → +160 → +200P).');
+  }
+
+  function renderMissions() {
+    var box = $('#mission-list'); if (!box) return;
+    var d = dayRec();
+    var doneN = 0;
+    var html = '';
+    MISSIONS.forEach(function (m) {
+      var done = !!d.missions[m.id]; if (done) doneN++;
+      html += '<li class="mission' + (done ? ' is-done' : '') + '" data-mission="' + m.id + '">';
+      html += '<div class="m-top"><div class="m-title"><span class="m-ic" aria-hidden="true">' + m.ic + '</span><span>' + esc(m.title) + '<small>' + esc(m.desc) + '</small></span></div><span class="m-reward">' + (done ? '✅ +' + m.reward + 'P' : '+' + m.reward + 'P') + '</span></div>';
+      if (m.id === 'quiz') {
+        var q = quizOfToday();
+        html += '<div class="m-quiz" data-quiz-box>' + q.opts.map(function (o, i) {
+          return '<button type="button" data-quiz-opt="' + i + '"' + (done ? ' disabled' : '') + '>' + esc(o) + '</button>';
+        }).join('') + '<p class="m-msg" data-quiz-msg>' + esc(q.q) + (done ? ' · 오늘 퀴즈 완료!' : '') + '</p></div>';
+      } else if (m.id === 'goal') {
+        html += '<div class="m-body"><input class="m-goal-in" id="mission-goal" type="text" maxlength="40" placeholder="예: 오늘 500P 모으기" value="' + esc(d.goal || '') + '"' + (done ? ' disabled' : '') + '><button class="btn tiny primary" type="button" data-m-act="goal"' + (done ? ' disabled' : '') + '>' + (done ? '✅ 저장됨' : '저장 +20P') + '</button></div>';
+      } else if (m.id === 'roulette') {
+        html += '<div class="m-body"><button class="btn tiny" type="button" data-m-act="roulette"' + (done ? ' disabled' : '') + '>' + (done ? '✅ 오늘 룰렛 완료' : '🎡 룰렛 돌리러 가기') + '</button></div>';
+      } else if (m.id === 'browse') {
+        html += '<div class="m-body"><button class="btn tiny" type="button" data-m-act="browse"' + (done ? ' disabled' : '') + '>' + (done ? '✅ 구경 완료' : '🎁 교환소 열기') + '</button></div>';
+      } else if (m.id === 'profile') {
+        html += '<div class="m-body"><button class="btn tiny" type="button" data-m-act="profile"' + (done ? ' disabled' : '') + '>' + (done ? '✅ 저장 완료' : '✏️ 닉네임·소개 변경') + '</button></div>';
+      } else if (m.id === 'share') {
+        html += '<div class="m-body"><button class="btn tiny" type="button" data-m-act="share"' + (done ? ' disabled' : '') + '>' + (done ? '✅ 공유 완료' : '📣 공유하기') + '</button></div>';
+      }
+      html += '</li>';
+    });
+    setHTML(box, html);
+    setTxt('mission-note', doneN + '/6 완료');
+  }
+
+  function renderRoulette() {
+    var prize = restoreRouletteView();
+    var resEl = $('#roulette-result'), btn = $('#btn-roulette');
+    if (resEl) {
+      if (prize > 0) { resEl.textContent = '🎉 오늘의 룰렛 결과: +' + prize + 'P 적립! 내일 또 돌아요'; resEl.classList.add('is-win'); }
+      else { resEl.textContent = '아직 오늘 룰렛을 돌리지 않았어요 · +10P ~ +500P'; resEl.classList.remove('is-win'); }
+    }
+    if (btn) { btn.disabled = prize > 0; btn.textContent = prize > 0 ? '✅ 오늘 룰렛 완료 · 내일 1회 더' : '🎡 룰렛 돌리기 (하루 1회)'; }
+    if (!wheelAnim) {
+      if (prize > 0 && lastRoulette.idx >= 0) {
+        var seg = Math.PI * 2 / ROULETTE_PRIZES.length;
+        wheelRot = (Math.PI * 2 * 4 - (lastRoulette.idx + 0.5) * seg) % (Math.PI * 2);
+      }
+      drawWheel(wheelRot);
+    }
+  }
+
+  function renderHistory() {
+    var ul = $('#hist-list'); if (!ul) return;
+    var html = '';
+    state.history.slice(0, 30).forEach(function (h) {
+      var plus = h.delta > 0;
+      html += '<li class="hist"><div class="hist-main"><b>' + esc(h.title) + '</b><span>' + esc(h.date) + '</span></div><span class="hist-amt ' + (plus ? 'is-plus' : 'is-minus') + '">' + (plus ? '+' : '-') + fmtNum(Math.abs(h.delta)) + 'P</span></li>';
+    });
+    setHTML(ul, html);
+    var has = state.history.length > 0;
+    setHidden($('#hist-empty'), has);
+    if (!has) ul.innerHTML = '';
+    setTxt('hist-count', state.history.length + '건');
+  }
+
+  function renderBalance() {
+    setTxt('my-points', fmtNum(state.points));
+    setTxt('total-earned', fmtNum(state.totalEarned) + 'P');
+    setTxt('total-spent', fmtNum(state.totalSpent) + 'P');
+    setTxt('coupon-count', state.coupons.length + '장');
+    setTxt('bal-when', todayStr());
+    setTxt('ex-points', fmtNum(state.points) + 'P');
+  }
+
+  function renderProfile() {
+    setTxt('my-name', state.nick);
+    setTxt('my-handle', HANDLE + ' · v' + VERSION);
+    setTxt('hero-bio', state.bio || '매일 출석하고 모은 포인트로 기프티콘을 골라요');
+  }
+  function applyAvatar() {
+    var im = $('#my-ava'); if (!im) return;
+    var src = state.ava || 'chars/me.jpg';
+    if (im.getAttribute('src') !== src) im.setAttribute('src', src);
+  }
+  function handleAvatarFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type || '')) { toast('이미지 파일을 골라 주세요'); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      loadImage(String(fr.result || ''), function (im) {
+        if (!im) { toast('사진을 읽지 못했어요'); return; }
+        var S = 360, c = makeCanvas(S, S), cx = c.getContext ? c.getContext('2d') : null;
+        if (!cx) { toast('사진을 저장하지 못했어요'); return; }
+        var s = Math.max(S / im.width, S / im.height), sw = S / s, sh = S / s;
+        cx.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 0, 0, S, S);
+        try { state.ava = c.toDataURL('image/jpeg', 0.86); } catch (e) { state.ava = ''; }
+        saveState(); applyAvatar(); toast('📷 프사를 바꿨어요');
+      });
+    };
+    fr.readAsDataURL(file);
+  }
+  function makeCanvas(w, h) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h; return c;
+  }
+  var imgCache = {};
+  function loadImage(src, cb) {
+    if (!src) { cb(null); return; }
+    if (imgCache[src] && imgCache[src].complete) { cb(imgCache[src]); return; }
+    var im = new Image();
+    im.onload = function () { imgCache[src] = im; cb(im); };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
+/* ═══════════════════════════════════════════════════════════════════
+   app2.js — 🎁 교환(카탈로그 12종 · 교환 확인 시트) · 🎟️ 내 쿠폰(모의 체험 쿠폰 · 체험 카드 PNG)
+   ═══════════════════════════════════════════════════════════════════ */
+
+  /* ── 샘플 기프티콘 카탈로그 12종 (1,000P ~ 25,000P · 가상의 상품명) ── */
+  var CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'cafe', label: '☕ 카페' },
+    { id: 'conv', label: '🏪 편의점' },
+    { id: 'bakery', label: '🥐 베이커리' },
+    { id: 'chicken', label: '🍗 치킨/버거' },
+    { id: 'gift', label: '💳 상품권' }
+  ];
+  var CATALOG = [
+    { id: 'conv-snack', cat: 'conv', catLabel: '편의점', ic: '🍬', name: '1,000원 간식 쿠폰', desc: '과자·음료 1,000원권', price: 1000 },
+    { id: 'conv-gimbap', cat: 'conv', catLabel: '편의점', ic: '🍙', name: '삼각김밥+음료 세트', desc: '삼각김밥 1개 + 생수 1병', price: 3500 },
+    { id: 'cafe-americano', cat: 'cafe', catLabel: '카페', ic: '☕', name: '아메리카노 1잔', desc: '따뜻한/아이스 선택', price: 4500 },
+    { id: 'conv-lunch', cat: 'conv', catLabel: '편의점', ic: '🍱', name: '도시락 1개', desc: '오늘의 도시락 한 상', price: 5000 },
+    { id: 'gift-5000', cat: 'gift', catLabel: '상품권', ic: '💳', name: '모바일 상품권 5,000원', desc: '온라인몰에서 쓰는 5,000원권', price: 5000 },
+    { id: 'cafe-latte', cat: 'cafe', catLabel: '카페', ic: '🥤', name: '카페 라떼 1잔', desc: '부드러운 라떼 한 잔', price: 5500 },
+    { id: 'cafe-cake', cat: 'cafe', catLabel: '카페', ic: '🍰', name: '조각 케이크', desc: '달콤한 조각 케이크 1개', price: 6500 },
+    { id: 'bakery-croissant', cat: 'bakery', catLabel: '베이커리', ic: '🥐', name: '크루아상 3개', desc: '갓 구운 크루아상 3개', price: 6900 },
+    { id: 'chicken-burger', cat: 'chicken', catLabel: '치킨/버거', ic: '🍔', name: '햄버거 세트', desc: '버거 + 감자 + 콜라', price: 9500 },
+    { id: 'bakery-cake', cat: 'bakery', catLabel: '베이커리', ic: '🎂', name: '미니 케이크', desc: '1~2인용 미니 케이크', price: 15000 },
+    { id: 'chicken-fried', cat: 'chicken', catLabel: '치킨/버거', ic: '🍗', name: '후라이드 치킨 1마리', desc: '바삭한 후라이드 한 마리', price: 20000 },
+    { id: 'gift-25000', cat: 'gift', catLabel: '상품권', ic: '💳', name: '모바일 상품권 25,000원', desc: '온라인몰에서 쓰는 25,000원권', price: 25000 }
+  ];
+  function itemById(id) { for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i]; return null; }
+
+  var curCat = 'all';
+  var pendingItem = null;
+  var sheetCouponId = null;
+  var armedCouponId = null, armedCouponTimer = null;
+
+  /* ── 🎁 교환 탭 ───────────────────────────────────────────── */
+  function renderExchange() {
+    var grid = $('#gift-grid'); if (!grid) return;
+    var list = CATALOG.filter(function (g) { return curCat === 'all' || g.cat === curCat; });
+    var html = '';
+    list.forEach(function (g) {
+      var lack = Math.max(0, g.price - state.points);
+      html += '<article class="gift-card' + (lack > 0 ? ' is-locked' : '') + '" data-item="' + g.id + '">';
+      html += '<div class="gift-top"><div class="gift-ic" aria-hidden="true">' + g.ic + '</div><span class="gift-cat">' + esc(g.catLabel) + '</span></div>';
+      html += '<p class="gift-name">' + esc(g.name) + '</p>';
+      html += '<p class="gift-brand">' + esc(g.desc) + '</p>';
+      html += '<p class="gift-price">' + fmtNum(g.price) + 'P</p>';
+      if (lack > 0) html += '<p class="gift-lack">' + fmtNum(lack) + 'P 더 필요해요</p>';
+      html += '<span class="mock-flag sm">모의 교환 · 실제 매장 사용 불가</span>';
+      html += '<div class="gift-acts">';
+      html += '<button class="btn primary" type="button" data-ex-open="' + g.id + '">' + (lack > 0 ? '🎁 포인트 ' + fmtNum(lack) + 'P 부족' : '🎁 ' + fmtNum(g.price) + 'P로 교환하기') + '</button>';
+      html += '<button class="btn tiny" type="button" data-ex-gift="' + g.id + '">🎁 카카오톡 선물하기에서 진짜 보기</button>';
+      html += '</div></article>';
+    });
+    setHTML(grid, html);
+    setHidden($('#gift-empty'), list.length > 0);
+    setTxt('ex-points', fmtNum(state.points) + 'P');
+    $$('#cat-chips [data-cat]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-cat') === curCat); });
+  }
+  function setCat(cat) {
+    if (!CATS.some(function (c) { return c.id === cat; })) cat = 'all';
+    curCat = cat; renderExchange();
+  }
+  function openExchangeSheet(id) {
+    var g = itemById(id);
+    if (!g) return false;
+    pendingItem = g;
+    completeMission('browse', true);
+    var after = state.points - g.price;
+    var lack = Math.max(0, g.price - state.points);
+    setTxt('ex-ic', g.ic);
+    setTxt('ex-name', g.name);
+    setTxt('ex-meta', g.catLabel + ' · 샘플 기프티콘(가상 상품명) · ' + g.desc);
+    var rows = '';
+    rows += '<li><span>상품가격</span><b>' + fmtNum(g.price) + 'P</b></li>';
+    rows += '<li><span>보유 포인트</span><b>' + fmtNum(state.points) + 'P</b></li>';
+    rows += '<li class="is-net"><span>교환 후 잔액</span><b>' + (after >= 0 ? fmtNum(after) + 'P' : '부족 ' + fmtNum(lack) + 'P') + '</b></li>';
+    setHTML($('#ex-rows'), rows);
+    var err = $('#ex-err');
+    if (lack > 0) { if (err) { err.textContent = '포인트가 ' + fmtNum(lack) + 'P 부족해요 — 🏠 적립 탭에서 출석·미션·룰렛으로 모아 보세요.'; err.hidden = false; } }
+    else if (err) { err.hidden = true; err.textContent = ''; }
+    var btn = $('#ex-confirm');
+    if (btn) {
+      btn.disabled = lack > 0;
+      btn.textContent = lack > 0 ? '포인트 부족' : '🎁 ' + fmtNum(g.price) + 'P로 교환하기';
+    }
+    openScrim('sheet-exchange');
+    return true;
+  }
+  function exchangeCode() {
+    var d = todayStr().replace(/-/g, '');
+    state.issued = (state.issued || 0) + 1;
+    return 'RWD-' + d + '-' + pad3(state.issued);
+  }
+  function confirmExchange() {
+    var g = pendingItem;
+    if (!g) return null;
+    if (state.points < g.price) {
+      var err = $('#ex-err'); if (err) { err.textContent = '포인트가 ' + fmtNum(g.price - state.points) + 'P 부족해요 — 🏠 적립 탭에서 모아 보세요.'; err.hidden = false; }
+      toast('포인트가 부족해요');
+      return null;
+    }
+    var c = {
+      id: uid('cp'), code: exchangeCode(), itemId: g.id, name: g.name, ic: g.ic, catLabel: g.catLabel,
+      price: g.price, date: todayStr(), ts: Date.now(), used: false
+    };
+    addPoints(-g.price, '기프티콘 교환 · ' + g.name);
+    state.coupons.unshift(c);
+    saveState();
+    vibrate(24);
+    closeScrim('sheet-exchange');
+    pendingItem = null;
+    renderAll();
+    setTab('coupons');
+    toast('🎟️ 모의 체험 쿠폰 발급 · 실제 매장 사용 불가');
+    return c;
+  }
+  function openGiftKakao() {
+    return openExternal(GIFT_URL);
+  }
+
+  /* ── 🎟️ 내 쿠폰 ───────────────────────────────────────────── */
+  function barcodeStyle(code) {
+    var h = hashStr(String(code || 'RWD')) % 4;
+    var pats = [
+      'repeating-linear-gradient(90deg,#26221C 0 2px,transparent 2px 5px,#26221C 5px 8px,transparent 8px 10px,#26221C 10px 11px,transparent 11px 15px)',
+      'repeating-linear-gradient(90deg,#26221C 0 3px,transparent 3px 5px,#26221C 5px 6px,transparent 6px 10px,#26221C 10px 12px,transparent 12px 16px)',
+      'repeating-linear-gradient(90deg,#26221C 0 1px,transparent 1px 4px,#26221C 4px 7px,transparent 7px 9px,#26221C 9px 12px,transparent 12px 14px)',
+      'repeating-linear-gradient(90deg,#26221C 0 2px,transparent 2px 4px,#26221C 4px 6px,transparent 6px 9px,#26221C 9px 11px,transparent 11px 16px)'
+    ];
+    return 'background-color:#FBF6EC;background-image:' + pats[h] + ';';
+  }
+  function renderCoupons() {
+    var box = $('#coupon-list'); if (!box) return;
+    var html = '';
+    state.coupons.forEach(function (c) {
+      html += '<article class="coupon' + (c.used ? ' is-used' : '') + '" data-coupon="' + esc(c.id) + '">';
+      html += '<div class="coupon-head"><div class="coupon-ic" aria-hidden="true">' + esc(c.ic) + '</div><div class="coupon-info">';
+      html += '<p class="coupon-name">' + esc(c.name) + '</p>';
+      html += '<p class="coupon-meta">' + esc(c.catLabel) + ' · ' + fmtNum(c.price) + 'P 교환 · ' + esc(c.date) + '</p></div></div>';
+      html += '<div class="coupon-badge-row"><span class="mock-flag">모의 체험 쿠폰 · 실제 매장 사용 불가</span>' + (c.used ? '<span class="mock-flag sm">사용 완료</span>' : '') + '</div>';
+      html += '<div class="coupon-ticket"><div class="coupon-barcode" style="' + barcodeStyle(c.code) + '" aria-hidden="true"></div>';
+      html += '<p class="coupon-code">' + esc(c.code) + ' · 체험용 번호(스캔 불가)</p>';
+      html += '<div class="coupon-watermark" aria-hidden="true"><span>모의 체험 쿠폰 · 실제 매장 사용 불가</span></div></div>';
+      html += '<div class="coupon-acts">';
+      html += '<button class="btn tiny primary" type="button" data-c-act="card">🃏 체험 카드 PNG</button>';
+      html += '<button class="btn tiny" type="button" data-c-act="use">' + (c.used ? '↩️ 사용 안 함으로' : '✅ 사용 완료로') + '</button>';
+      html += '<button class="linkbtn danger' + (armedCouponId === c.id ? ' is-armed' : '') + '" type="button" data-c-act="del">' + (armedCouponId === c.id ? '정말 삭제?' : '🗑 삭제') + '</button>';
+      html += '</div></article>';
+    });
+    setHTML(box, html);
+    var has = state.coupons.length > 0;
+    setHidden($('#coupon-empty'), has);
+    if (!has) box.innerHTML = '';
+    var used = state.coupons.filter(function (c) { return c.used; }).length;
+    setTxt('coupon-note', state.coupons.length + '장 · 사용 ' + used);
+  }
+  function toggleCouponUsed(id) {
+    for (var i = 0; i < state.coupons.length; i++) {
+      if (state.coupons[i].id === id) {
+        state.coupons[i].used = !state.coupons[i].used;
+        saveState(); renderCoupons(); renderBalance();
+        toast(state.coupons[i].used ? '✅ 사용 완료로 표시했어요 (모의 체험)' : '↩️ 사용 안 함으로 되돌렸어요');
+        return state.coupons[i].used;
+      }
+    }
+    return null;
+  }
+  function deleteCoupon(id) {
+    var before = state.coupons.length;
+    state.coupons = state.coupons.filter(function (c) { return c.id !== id; });
+    if (state.coupons.length === before) return false;
+    saveState(); renderCoupons(); renderBalance();
+    toast('🗑 모의 체험 쿠폰을 삭제했어요');
+    return true;
+  }
+  function couponById(id) { for (var i = 0; i < state.coupons.length; i++) if (state.coupons[i].id === id) return state.coupons[i]; return null; }
+
+  /* ── 🃏 모의 체험 쿠폰 카드 PNG (1080×1350) ─────────────────── */
+  function paintCouponCard(canvas, c) {
+    if (!canvas || !c) return false;
+    var ctx = null; try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e) { ctx = null; }
+    if (!ctx) return false;
+    var W = CARD_W, H = CARD_H;
+    canvas.width = W; canvas.height = H;
+    /* 배경: cardbg.jpg → 없으면 딥 차콜 → 피치 그라데이션 */
+    var bg = imgCache['cardbg.jpg'];
+    if (bg && bg.complete && bg.width > 0) {
+      var s = Math.max(W / bg.width, H / bg.height), sw = W / s, sh = H / s;
+      ctx.drawImage(bg, (bg.width - sw) / 2, (bg.height - sh) / 2, sw, sh, 0, 0, W, H);
+    } else {
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#2B2520'); g.addColorStop(0.55, '#1A1712'); g.addColorStop(1, '#5A3A1E');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    var shade = ctx.createLinearGradient(0, 0, 0, H);
+    shade.addColorStop(0, 'rgba(26,23,18,.42)'); shade.addColorStop(0.45, 'rgba(26,23,18,.72)'); shade.addColorStop(1, 'rgba(20,17,12,.95)');
+    ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
+
+    /* 상단 라벨 */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    fitFont(ctx, 'SWEET SEONU POINT · 모의 체험 쿠폰', '800', 40, W - 160);
+    ctx.fillStyle = '#FEE500'; ctx.fillText('SWEET SEONU POINT · 모의 체험 쿠폰', W / 2, 94);
+    var headTxt = '🎁 ' + String(c.catLabel) + ' 기프티콘';
+    fitFont(ctx, headTxt, '800', 72, W - 140);
+    ctx.fillStyle = '#FFF6E6'; ctx.fillText(headTxt, W / 2, 186);
+
+    /* 카드 패널 */
+    rr(ctx, 80, 262, W - 160, 650, 44); ctx.fillStyle = 'rgba(255,253,249,.94)'; ctx.fill();
+    rr(ctx, 80, 262, W - 160, 650, 44); ctx.strokeStyle = '#E08A45'; ctx.lineWidth = 6; ctx.stroke();
+    fitFont(ctx, c.name, '800', 80, W - 280);
+    ctx.fillStyle = '#26221C'; ctx.fillText(c.name, W / 2, 368);
+    fitFont(ctx, fmtNum(c.price) + 'P 교환', '800', 58, W - 340);
+    ctx.fillStyle = '#B5652A'; ctx.fillText(fmtNum(c.price) + 'P 교환', W / 2, 512);
+    fitFont(ctx, '교환일 ' + c.date + ' · ' + (c.used ? '사용 완료(모의)' : '사용 전(모의)'), '700', 42, W - 300);
+    ctx.fillStyle = '#5B5247'; ctx.fillText('교환일 ' + c.date + ' · ' + (c.used ? '사용 완료(모의)' : '사용 전(모의)'), W / 2, 612);
+    /* 가짜 바코드(장식) */
+    var bx = 170, by = 672, bw = W - 340, bh = 104;
+    ctx.fillStyle = '#FBF6EC'; ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = '#26221C';
+    var hh = hashStr(c.code), x = bx + 8;
+    while (x < bx + bw - 8) {
+      var wBar = 4 + ((hh >> (x % 17)) & 7);
+      ctx.fillRect(x, by + 6, Math.min(wBar, bx + bw - 8 - x), bh - 12);
+      x += wBar + 4 + ((hh >> (x % 11)) & 3);
+    }
+    var codeTxt = c.code + ' · 체험용 번호(스캔 불가)';
+    fitFont(ctx, codeTxt, '800', 40, W - 260);
+    ctx.fillStyle = '#5B5247'; ctx.fillText(codeTxt, W / 2, 826);
+
+    /* 붉은 워터마크 — 대각선 반복 */
+    ctx.save();
+    ctx.translate(W / 2, H / 2); ctx.rotate(-Math.PI / 7);
+    ctx.fillStyle = 'rgba(180,35,24,.55)'; ctx.font = '900 62px ' + FONT_KO;
+    for (var yy = -760; yy <= 760; yy += 190) ctx.fillText('모의 체험용 · 실제 매장 사용 불가', 0, yy);
+    ctx.restore();
+
+    /* 하단 안내 */
+    var l1 = '⚠️ 이 쿠폰은 실제 매장에서 사용할 수 없어요';
+    fitFont(ctx, l1, '800', 40, W - 100);
+    ctx.fillStyle = '#FFF6E6'; ctx.fillText(l1, W / 2, H - 252);
+    var l2 = '실제 기프티콘은 기프티쇼 비즈(충전 · API 연동) 연결 후 발송';
+    fitFont(ctx, l2, '700', 32, W - 110);
+    ctx.fillStyle = '#F2B37C'; ctx.fillText(l2, W / 2, H - 186);
+    var l3 = '진짜 선물은 카카오톡 선물하기(gift.kakao.com)';
+    fitFont(ctx, l3, '700', 32, W - 110);
+    ctx.fillStyle = '#F2B37C'; ctx.fillText(l3, W / 2, H - 133);
+    var l4 = '@sweetseoun · 주식회사 스위트서누 · 대표 박선우 · 350-34-00458';
+    fitFont(ctx, l4, '600', 28, W - 100);
+    ctx.fillStyle = '#BDAE96'; ctx.fillText(l4, W / 2, H - 62);
+    try {
+      canvas.setAttribute('data-card', '1');
+      canvas.setAttribute('data-card-code', c.code);
+    } catch (e2) {}
+    return true;
+  }
+  function fitFont(ctx, text, weight, size, maxW) {
+    var sz = size;
+    while (sz > 12) { ctx.font = weight + ' ' + sz + 'px ' + FONT_KO; if (ctx.measureText(text).width <= maxW) break; sz -= 2; }
+    return sz;
+  }
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function wrapText(ctx, text, cx, y, maxW, lh) {
+    var line = '', lines = [];
+    for (var i = 0; i < text.length; i++) {
+      var test = line + text[i];
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = text[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    if (lines.length > 2) { lines = [lines[0], lines.slice(1).join('').slice(0, 14) + '…']; }
+    for (var k = 0; k < lines.length; k++) ctx.fillText(lines[k], cx, y + k * lh);
+    return lines.length;
+  }
+  function openCouponSheet(id) {
+    var c = couponById(id);
+    if (!c) return false;
+    sheetCouponId = id;
+    var cv = $('#coupon-canvas');
+    paintCouponCard(cv, c);
+    setTxt('cc-sub', '1080×1350 · ' + c.name + ' · 모의 체험용 · 실제 매장 사용 불가');
+    var rows = '';
+    rows += '<li><span>상품</span><b>' + esc(c.name) + '</b></li>';
+    rows += '<li><span>쿠폰 번호(체험용)</span><b>' + esc(c.code) + '</b></li>';
+    rows += '<li><span>교환일</span><b>' + esc(c.date) + '</b></li>';
+    rows += '<li><span>교환 포인트</span><b>' + fmtNum(c.price) + 'P</b></li>';
+    rows += '<li class="is-net"><span>사용 상태</span><b>' + (c.used ? '사용 완료(모의)' : '사용 전(모의)') + '</b></li>';
+    setHTML($('#cc-meta'), rows);
+    openScrim('sheet-coupon');
+    loadImage('cardbg.jpg', function () {
+      if (sheetCouponId !== id) return;
+      paintCouponCard($('#coupon-canvas'), couponById(id) || c);
+    });
+    return true;
+  }
+  function couponFileBase(c) { return 'SweetSeonu_Reward_Coupon_' + String(c.code || 'RWD').replace(/[^A-Za-z0-9]/g, '') + '.png'; }
+  function couponDataUrl(id) {
+    var c = couponById(id); if (!c) return '';
+    var cv = document.createElement('canvas');
+    if (!paintCouponCard(cv, c)) return '';
+    try { return cv.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  function saveCouponPng() {
+    var c = couponById(sheetCouponId); if (!c) return false;
+    var url = couponDataUrl(c.id);
+    if (!url) { toast('카드를 만들지 못했어요'); return false; }
+    var b = bridge(), name = couponFileBase(c);
+    if (b && b.saveFile) { try { b.saveFile(url, name, 'image/png'); toast('🖼️ 갤러리에 저장했어요 · Pictures/스위트서누'); return true; } catch (e) {} }
+    try {
+      var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e2) {} }, 200);
+      toast('🖼️ 체험 카드 PNG를 저장했어요');
+      return true;
+    } catch (e3) { toast('저장하지 못했어요'); return false; }
+  }
+  function shareCouponPng() {
+    var c = couponById(sheetCouponId); if (!c) return false;
+    var url = couponDataUrl(c.id);
+    if (!url) { toast('카드를 만들지 못했어요'); return false; }
+    var b = bridge(), name = couponFileBase(c);
+    var text = '🎟️ ' + APP_NAME + ' 모의 체험 쿠폰 · ' + c.name + ' (' + c.code + ') — 모의 체험용 · 실제 매장 사용 불가';
+    if (b && b.shareFile) { try { b.shareFile(url, name, 'image/png', text); toast('📤 공유 시트를 열었어요'); return true; } catch (e) {} }
+    openShareSheet('모의 체험 쿠폰 카드 공유', text + '\n' + APP_URL);
+    return true;
+  }
+/* ═══════════════════════════════════════════════════════════════════
+   app3.js — 💛 후원·연동(실제 입금되는 카카오페이 송금받기 QR · 연동 준비 체크리스트)
+   · 공유/테마/시트/이벤트/부트/__mini
+   ═══════════════════════════════════════════════════════════════════ */
+
+  /* ── 바깥 링크 열기 ───────────────────────────────────────── */
+  var lastExternal = '';
+  function openExternal(url) {
+    if (!url) return false;
+    lastExternal = String(url);
+    var b = bridge();
+    if (b && b.openUrl) { try { b.openUrl(url); return true; } catch (e) {} }
+    try { window.open(url, '_blank', 'noopener'); return true; } catch (e2) { return false; }
+  }
+  function openDonateLink(which) { return openExternal(which === 'gift' ? GIFT_URL : KAKAO_URL); }
+
+  /* ── 💛 실제 입금되는 카카오페이 송금받기 (QR · 큰 송금 버튼 · 링크 공유/복사 · 카카오톡 선물하기) ──
+     QR은 외부 서비스 없이 이 파일에 인라인된 qrcode-generator(1.4.4 · MIT · 오프라인)로 만든다. */
+  var lastRealpayQr = { ok: false, url: '', modules: 0 };
+  function realpayQrMatrix(text) {
+    var fn = null;
+    try { fn = (typeof window !== 'undefined' && typeof window.qrcode === 'function') ? window.qrcode : null; } catch (e) { fn = null; }
+    if (!fn || !text) return null;
+    try {
+      var qr = fn(0, 'M');
+      qr.addData(String(text));
+      qr.make();
+      var n = qr.getModuleCount();
+      if (!n || n > 177) return null;
+      var rows = [];
+      for (var r = 0; r < n; r++) { var row = []; for (var c = 0; c < n; c++) row.push(!!qr.isDark(r, c)); rows.push(row); }
+      return rows;
+    } catch (e2) { return null; }
+  }
+  function drawRealpayQr() {
+    var canvas = $('#realpay-qr');
+    var url = KAKAO_URL;
+    var m = realpayQrMatrix(url);
+    lastRealpayQr = { ok: false, url: url, modules: m ? m.length : 0 };
+    if (!canvas) return false;
+    if (!m) { try { canvas.setAttribute('data-qr', '0'); } catch (e) {} return false; }
+    var ctx = null;
+    try { ctx = canvas.getContext ? canvas.getContext('2d') : null; } catch (e2) { ctx = null; }
+    if (!ctx) { try { canvas.setAttribute('data-qr', '0'); } catch (e3) {} return false; }
+    var n = m.length, quiet = 4, total = n + quiet * 2;
+    var size = canvas.width || 520;
+    try { canvas.height = size; } catch (e4) {}
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, size, size);
+    var cell = size / total;
+    ctx.fillStyle = '#1A1712';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (m[r][c]) ctx.fillRect(Math.floor((c + quiet) * cell), Math.floor((r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    try {
+      canvas.setAttribute('data-qr', '1');
+      canvas.setAttribute('data-qr-modules', String(n));
+      canvas.setAttribute('data-qr-text', url);
+      canvas.setAttribute('aria-label', '카카오페이 송금 QR 코드 — ' + url);
+    } catch (e5) {}
+    lastRealpayQr.ok = true; lastRealpayQr.modules = n;
+    return true;
+  }
+  function realpayShareText() {
+    return '💛 스위트서누에게 카카오페이로 송금하기\n' + KAKAO_URL + '\n카카오페이로 보내시면 스위트서누(박선우)에게 실제 입금돼요!';
+  }
+  function shareRealpayLink() {
+    openShareSheet('카카오페이 송금 링크 공유/복사', realpayShareText());
+    toast('🔗 아래 송금 링크를 길게 눌러 복사해 보내 보세요');
+    return true;
+  }
+
+  /* ── 🛠️ 실제 기프티콘 발송 연동 준비 체크리스트 (기기 저장 메모) ── */
+  var CHECKS = [
+    { id: 'play', ic: '①', title: '구글 플레이 콘솔 개발자 계정 ($25)', desc: '구글 플레이 콘솔에서 개발자 계정을 만들고 1회 $25 등록을 마쳐요.' },
+    { id: 'admob', ic: '②', title: '구글 애드몹 광고 수익 모으기', desc: '앱에 구글 애드몹 광고를 붙여 광고 수익이 쌓이면, 그 수익으로 기프티콘 충전금을 마련해요.' },
+    { id: 'biz', ic: '③', title: '기프티쇼 비즈 충전 & 서버 API 연결', desc: '사업자 350-34-00458로 기프티쇼 비즈에 충전하고 발송용 서버 API를 연결하면 실제 매장 바코드가 발급돼요.' }
+  ];
+  function checkCount() { var n = 0; CHECKS.forEach(function (c) { if (state.checks[c.id]) n++; }); return n; }
+  function renderChecklist() {
+    var ul = $('#check-list'); if (!ul) return;
+    var html = '';
+    CHECKS.forEach(function (c) {
+      var on = !!state.checks[c.id];
+      html += '<li class="check-item' + (on ? ' is-on' : '') + '" data-check="' + c.id + '">';
+      html += '<span class="check-box" aria-hidden="true">' + (on ? '✓' : c.ic) + '</span>';
+      html += '<div class="check-body"><b>' + esc(c.title) + '</b><span>' + esc(c.desc) + '</span></div>';
+      html += '<button class="btn tiny' + (on ? ' peach' : '') + '" type="button" data-check-toggle="' + c.id + '">' + (on ? '준비 완료 ✓' : '준비 완료로') + '</button>';
+      html += '</li>';
+    });
+    setHTML(ul, html);
+    var n = checkCount();
+    setTxt('check-note', n + '/3 준비');
+    var bar = $('#check-bar'); if (bar) bar.style.width = Math.round(n / 3 * 100) + '%';
+  }
+  function toggleCheck(id) {
+    if (!CHECKS.some(function (c) { return c.id === id; })) return null;
+    state.checks[id] = !state.checks[id];
+    saveState(); renderChecklist(); vibrate(12);
+    var n = checkCount();
+    if (state.checks[id]) toast(n >= 3 ? '🎉 3단계 모두 준비 완료! 이제 실제 연동만 남았어요 (기기 저장 메모)' : '✅ ' + n + '/3 준비 완료로 표시했어요');
+    else toast('↩️ 준비 상태를 되돌렸어요');
+    return state.checks[id];
+  }
+
+  /* ── 🔗 공유 (클립보드 API 미사용 · 문구 시트 + 공유 시트) ─────── */
+  var sharePayload = { title: APP_NAME, text: '' };
+  function appShareText() {
+    return '🎁 ' + APP_NAME + ' v' + VERSION + '\n출석·미션·룰렛으로 모의 포인트를 모아 기프티콘 교환 체험!\n' + APP_URL + '\n※ 포인트·쿠폰은 기기 안 모의 체험용(실제 매장 사용 불가), 진짜 선물은 카카오톡 선물하기!';
+  }
+  function openShareSheet(subtitle, text, title) {
+    sharePayload = { title: title || APP_NAME, text: String(text == null ? '' : text) };
+    var ta = $('#share-text'); if (ta) ta.value = sharePayload.text;
+    setTxt('sh-sub', subtitle || '아래 문구를 길게 눌러 복사해 보내 보세요');
+    openScrim('sheet-share');
+    return true;
+  }
+  function nativeShare() {
+    var b = bridge();
+    if (b && b.share) { try { b.share(sharePayload.title, sharePayload.text); toast('📤 공유 시트를 열었어요'); return true; } catch (e) {} }
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        var p = navigator.share({ title: sharePayload.title, text: sharePayload.text, url: APP_URL });
+        if (p && p.catch) p.catch(function () { toast('위 문구를 길게 눌러 복사해 보내 보세요'); });
+        return true;
+      } catch (e2) {}
+    }
+    toast('공유 시트가 없어요 — 위 문구를 길게 눌러 복사해 보내 보세요');
+    return false;
+  }
+  function shareApp() {
+    completeMission('share', true);
+    openShareSheet('친구에게 스위트서누 포인트 알려 주기', appShareText());
+    renderEarn();
+    return true;
+  }
+
+  /* ── 🌙 테마 ──────────────────────────────────────────────── */
+  var LS_THEME = 'reward.theme.v1';
+  var theme = 'auto';
+  function loadTheme() { try { var t = localStorage.getItem(LS_THEME); if (t === 'auto' || t === 'light' || t === 'dark') theme = t; } catch (e) {} }
+  function isDarkNow(t) {
+    if (t === 'dark') return true;
+    if (t === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+  }
+  function applyTheme() {
+    try { document.documentElement.setAttribute('data-theme', theme); } catch (e) {}
+    var b = bridge();
+    if (b && b.setTheme) { try { b.setTheme(isDarkNow(theme)); } catch (e2) {} }
+    var btn = $('#theme-btn'); if (btn) btn.textContent = theme === 'dark' ? '☀️' : (theme === 'light' ? '🌙' : '🌗');
+  }
+  function setTheme(t) {
+    if (['auto', 'light', 'dark'].indexOf(t) < 0) t = 'auto';
+    theme = t;
+    try { localStorage.setItem(LS_THEME, t); } catch (e) {}
+    applyTheme();
+    return theme;
+  }
+  function cycleTheme() {
+    var next = theme === 'auto' ? 'light' : (theme === 'light' ? 'dark' : 'auto');
+    setTheme(next);
+    toast(next === 'auto' ? '🌗 테마: 기기 설정 따라가기' : (next === 'light' ? '☀️ 테마: 라이트 (크림·피치)' : '🌙 테마: 다크 (딥 차콜)'));
+    return next;
+  }
+
+  /* ── 시트(scrim) ──────────────────────────────────────────── */
+  function openScrim(id) {
+    var el = document.getElementById(id);
+    if (!el) return false;
+    el.hidden = false;
+    try { document.body.classList.add('modal-open'); } catch (e) {}
+    return true;
+  }
+  function closeScrim(id) {
+    var el = typeof id === 'string' ? document.getElementById(id) : id;
+    if (!el) return false;
+    el.hidden = true;
+    var any = $$('.scrim').some(function (s) { return !s.hidden; });
+    if (!any) { try { document.body.classList.remove('modal-open'); } catch (e) {} }
+    return true;
+  }
+  function closeTopScrim() {
+    var vis = $$('.scrim').filter(function (s) { return !s.hidden; });
+    if (!vis.length) return false;
+    closeScrim(vis[vis.length - 1]);
+    return true;
+  }
+
+  /* ── 탭 ───────────────────────────────────────────────────── */
+  var TABS = ['earn', 'exchange', 'coupons', 'support'];
+  function setTab(tab) {
+    if (TABS.indexOf(tab) < 0) tab = 'earn';
+    state.tab = tab; saveStateSoon();
+    TABS.forEach(function (t) {
+      var v = document.getElementById('view-' + t);
+      if (v) v.hidden = (t !== tab);
+    });
+    $$('#tabbar [data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('is-on', on);
+      try { b.setAttribute('aria-current', on ? 'page' : 'false'); } catch (e) {}
+    });
+    if (tab === 'exchange') renderExchange();
+    else if (tab === 'coupons') renderCoupons();
+    else if (tab === 'support') drawRealpayQr();
+    else renderEarn();
+    try { if (typeof window.scrollTo === 'function') window.scrollTo(0, 0); } catch (e2) {}
+    return tab;
+  }
+
+  /* ── 렌더 통합 ────────────────────────────────────────────── */
+  function renderAll() {
+    renderProfile(); applyAvatar();
+    renderBalance(); renderAttend(); renderMissions(); renderRoulette(); renderHistory();
+    renderExchange(); renderCoupons(); renderChecklist(); drawRealpayQr();
+  }
+  function renderEarn() {
+    renderProfile(); applyAvatar(); renderBalance(); renderAttend(); renderMissions(); renderRoulette(); renderHistory();
+    var ex = $('#ex-points'); if (ex) setTxt('ex-points', fmtNum(state.points) + 'P');
+  }
+
+  /* ── 프로필 저장 ──────────────────────────────────────────── */
+  function openMeSheet() {
+    var n = $('#f-nick'), b = $('#f-bio'), e = $('#me-err');
+    if (n) n.value = state.nick;
+    if (b) b.value = state.bio;
+    if (e) { e.hidden = true; e.textContent = ''; }
+    openScrim('sheet-me');
+    return true;
+  }
+  function saveMe() {
+    var n = $('#f-nick'), b = $('#f-bio'), e = $('#me-err');
+    var nick = trimStr(n ? n.value : '').slice(0, 16);
+    var bio = trimStr(b ? b.value : '').slice(0, 40);
+    if (!nick) { if (e) { e.textContent = '닉네임을 1~16자로 적어 주세요.'; e.hidden = false; } return false; }
+    state.nick = nick; state.bio = bio;
+    saveState();
+    closeScrim('sheet-me');
+    completeMission('profile', true);
+    renderEarn(); renderAll();
+    toast('✏️ 닉네임·소개를 저장했어요');
+    return true;
+  }
+
+  /* ── 퀴즈 답 고르기 ───────────────────────────────────────── */
+  function answerQuiz(i, btnEl) {
+    if (missionDone('quiz')) return false;
+    var q = quizOfToday();
+    if (Number(i) === q.ans) { completeMission('quiz'); return true; }
+    if (btnEl) { try { btnEl.classList.add('is-wrong'); } catch (e) {} }
+    toast('아까워요! 다시 골라 보세요');
+    return false;
+  }
+
+  /* ── 이벤트 연결 ──────────────────────────────────────────── */
+  function bindTap(rootSel, sel, fn) {
+    var root = $(rootSel); if (!root) return;
+    root.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest(sel) : null;
+      if (t && root.contains(t)) fn(t, ev);
+    });
+  }
+  function bindEvents() {
+    bindTap('#tabbar', '[data-tab]', function (t) { setTab(t.getAttribute('data-tab')); });
+    var shareBtn = $('#btn-share'); if (shareBtn) shareBtn.addEventListener('click', shareApp);
+    var themeBtn = $('#theme-btn'); if (themeBtn) themeBtn.addEventListener('click', cycleTheme);
+
+    /* 적립 */
+    var avaBtn = $('#ava-btn'); if (avaBtn) avaBtn.addEventListener('click', function () { var f = $('#ava-input'); if (f) f.click(); });
+    var avaCh = $('#ava-change-btn'); if (avaCh) avaCh.addEventListener('click', function () { var f = $('#ava-input'); if (f) f.click(); });
+    var avaIn = $('#ava-input'); if (avaIn) avaIn.addEventListener('change', function () { var f = avaIn.files && avaIn.files[0]; if (f) handleAvatarFile(f); avaIn.value = ''; });
+    var meEdit = $('#btn-me-edit'); if (meEdit) meEdit.addEventListener('click', openMeSheet);
+    var meSave = $('#me-save'); if (meSave) meSave.addEventListener('click', saveMe);
+    var attend = $('#btn-attend'); if (attend) attend.addEventListener('click', attendToday);
+    var rou = $('#btn-roulette'); if (rou) rou.addEventListener('click', function () { spinRoulette(); });
+    bindTap('#mission-list', '[data-quiz-opt]', function (t) { answerQuiz(Number(t.getAttribute('data-quiz-opt')), t); });
+    bindTap('#mission-list', '[data-m-act]', function (t) {
+      var act = t.getAttribute('data-m-act');
+      if (act === 'goal') saveGoal();
+      else if (act === 'roulette') {
+        toast('아래 🎡 룰렛을 눌러 돌려 보세요');
+        try { var p = $('#btn-roulette'); if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      }
+      else if (act === 'browse') setTab('exchange');
+      else if (act === 'profile') openMeSheet();
+      else if (act === 'share') shareApp();
+    });
+    var goalIn = $('#mission-list');
+    if (goalIn) goalIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target && ev.target.id === 'mission-goal') { ev.preventDefault(); saveGoal(); } });
+
+    /* 교환 */
+    bindTap('#cat-chips', '[data-cat]', function (t) { setCat(t.getAttribute('data-cat')); });
+    bindTap('#gift-grid', '[data-ex-open]', function (t) { openExchangeSheet(t.getAttribute('data-ex-open')); });
+    bindTap('#gift-grid', '[data-ex-gift]', function () { completeMission('browse', true); renderEarn(); openGiftKakao(); });
+    var exOk = $('#ex-confirm'); if (exOk) exOk.addEventListener('click', confirmExchange);
+
+    /* 내 쿠폰 */
+    bindTap('#coupon-list', '[data-c-act]', function (t) {
+      var cardEl = t.closest('[data-coupon]'); if (!cardEl) return;
+      var id = cardEl.getAttribute('data-coupon'), act = t.getAttribute('data-c-act');
+      if (act === 'card') openCouponSheet(id);
+      else if (act === 'use') toggleCouponUsed(id);
+      else if (act === 'del') {
+        if (armedCouponId === id) { if (armedCouponTimer) clearTimeout(armedCouponTimer); armedCouponTimer = null; armedCouponId = null; deleteCoupon(id); }
+        else {
+          armedCouponId = id;
+          if (armedCouponTimer) clearTimeout(armedCouponTimer);
+          armedCouponTimer = setTimeout(function () { armedCouponTimer = null; armedCouponId = null; renderCoupons(); }, 3200);
+          renderCoupons();
+        }
+      }
+    });
+    var ccSave = $('#cc-save'); if (ccSave) ccSave.addEventListener('click', saveCouponPng);
+    var ccShare = $('#cc-share'); if (ccShare) ccShare.addEventListener('click', shareCouponPng);
+
+    /* 후원·연동 */
+    $$('[data-open-gift]').forEach(function (b) { b.addEventListener('click', openGiftKakao); });
+    var rpSend = $('#realpay-send-btn'); if (rpSend) rpSend.addEventListener('click', function () { openDonateLink('kakao'); });
+    var rpGift = $('#realpay-gift-btn'); if (rpGift) rpGift.addEventListener('click', openGiftKakao);
+    var rpCopy = $('#realpay-copy-btn'); if (rpCopy) rpCopy.addEventListener('click', shareRealpayLink);
+    bindTap('#check-list', '[data-check-toggle]', function (t) { toggleCheck(t.getAttribute('data-check-toggle')); });
+
+    /* 시트 닫기 */
+    $$('.scrim').forEach(function (sc) {
+      sc.addEventListener('click', function (ev) {
+        if (ev.target === sc) closeScrim(sc);
+        else {
+          var c = ev.target && ev.target.closest ? ev.target.closest('[data-close]') : null;
+          if (c) closeScrim(sc);
+        }
+      });
+    });
+    var shNative = $('#share-native'); if (shNative) shNative.addEventListener('click', nativeShare);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { if (closeTopScrim()) return; }
+    });
+    try {
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onChange = function () { if (theme === 'auto') applyTheme(); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+    } catch (e) {}
+
+    /* 뒤로가기 (Android) */
+    window.__handleBack = function () {
+      if (closeTopScrim()) return true;
+      if (state.tab !== 'earn') { setTab('earn'); return true; }
+      return false;
+    };
+  }
+
+  /* ── 부트 ─────────────────────────────────────────────────── */
+  function init() {
+    loadState();
+    loadTheme();
+    applyTheme();
+    bindEvents();
+    var welcome = grantWelcome();
+    renderAll();
+    restoreRouletteView();
+    renderRoulette();
+    setTab(state.tab || 'earn');
+    loadImage('cardbg.jpg', function () {});
+    if (welcome) { setTimeout(function () { toast('🎉 웰컴 보너스 ' + fmtNum(WELCOME_POINTS) + 'P를 드렸어요!'); }, 350); }
+
+    window.__mini = {
+      version: VERSION, appName: APP_NAME, appUrl: APP_URL, kakaoUrl: KAKAO_URL, giftUrl: GIFT_URL,
+      state: function () { return state; },
+      lastExternal: function () { return lastExternal; },
+      realpayQr: function () { return lastRealpayQr; },
+      setTab: setTab, setTheme: setTheme, cycleTheme: cycleTheme, applyTheme: applyTheme,
+      /* 적립 */
+      addPoints: addPoints, grantWelcome: grantWelcome,
+      attendToday: attendToday, attendedToday: attendedToday, streakCount: streakCount, nextDayNo: nextDayNo, nextAttendReward: nextAttendReward,
+      ATTEND_REWARDS: ATTEND_REWARDS, ROULETTE_PRIZES: ROULETTE_PRIZES,
+      MISSIONS: MISSIONS, QUIZ_BANK: QUIZ_BANK, quizOfToday: quizOfToday,
+      missionDone: missionDone, completeMission: completeMission, answerQuiz: answerQuiz, saveGoal: saveGoal, dayRec: dayRec,
+      spinRoulette: spinRoulette, drawWheel: drawWheel, restoreRouletteView: restoreRouletteView,
+      /* 교환 */
+      CATALOG: CATALOG, CATS: CATS, itemById: itemById, setCat: setCat, renderExchange: renderExchange,
+      openExchangeSheet: openExchangeSheet, confirmExchange: confirmExchange, exchangeCode: exchangeCode, openGiftKakao: openGiftKakao,
+      /* 내 쿠폰 */
+      renderCoupons: renderCoupons, toggleCouponUsed: toggleCouponUsed, deleteCoupon: deleteCoupon, couponById: couponById,
+      openCouponSheet: openCouponSheet, paintCouponCard: paintCouponCard, couponDataUrl: couponDataUrl, saveCouponPng: saveCouponPng, shareCouponPng: shareCouponPng,
+      barcodeStyle: barcodeStyle,
+      /* 후원·연동 */
+      CHECKS: CHECKS, toggleCheck: toggleCheck, renderChecklist: renderChecklist, checkCount: checkCount,
+      drawRealpayQr: drawRealpayQr, realpayQrMatrix: realpayQrMatrix, shareRealpayLink: shareRealpayLink, openDonateLink: openDonateLink, openExternal: openExternal,
+      /* 공통 */
+      shareApp: shareApp, openShareSheet: openShareSheet, nativeShare: nativeShare, appShareText: appShareText,
+      openMeSheet: openMeSheet, saveMe: saveMe, handleAvatarFile: handleAvatarFile, applyAvatar: applyAvatar,
+      openScrim: openScrim, closeScrim: closeScrim, closeTopScrim: closeTopScrim,
+      renderAll: renderAll, renderEarn: renderEarn,
+      _internals: { imgCache: imgCache, loadImage: loadImage, makeCanvas: makeCanvas, hashStr: hashStr }
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
