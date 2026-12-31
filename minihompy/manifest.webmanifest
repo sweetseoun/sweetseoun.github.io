@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 미니홈피",
+  "short_name": "미니홈피",
+  "description": "실버 블루·파스텔 라벤더·크림 화이트·소프트 차콜 Y2K 미니홈피 — 미니룸 꾸미기(벽지 6·바닥 5·가구 12·미니미 10+내 사진) · 유료 스킨·소품 상점(모의 도토리) · 미니 BGM 주크박스(내장 6곡 Web Audio 합성+내 노래 IndexedDB) · 다이어리·사진첩(IndexedDB seonu-minihompy-media)·방명록 · 도토리·수익 대시보드 · 카카오페이·토스·계좌 14종·MNH-YYYYMMDD-NNN · 1080×1350 인증 카드 & 정산 명세서 PNG · iOS/iPadOS PWA",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/minihompy/",
+  "start_url": "/minihompy/",
+  "scope": "/minihompy/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#F3F2FA",
+  "background_color": "#F3F2FA",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
