@@ -1,0 +1,19 @@
+{
+  "name": "스위트서누 로고 스튜디오",
+  "short_name": "로고 스튜디오",
+  "description": "딥 네이비 블랙·골드 샴페인·아이보리 화이트·슬레이트 그레이 하이엔드 로고 스튜디오 — 실시간 SVG + 1024×1024 PNG(투명 배경)·SVG 벡터 내보내기 · 템플릿 10종 · 아이콘 20종 · 팔레트 6세트 · 목업 4종(명함·앱 아이콘·머그컵·간판) · 로고 마켓·모의 구매 · 제작 의뢰 패키지 3종 · 1080×1350 포트폴리오/정산 명세서 PNG · 수익·정산(카카오페이·토스·계좌 14종·LGO-YYYYMMDD-NNN) · iOS/iPadOS PWA",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/logo-studio/",
+  "start_url": "/logo-studio/",
+  "scope": "/logo-studio/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#F4F0E7",
+  "background_color": "#F4F0E7",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
